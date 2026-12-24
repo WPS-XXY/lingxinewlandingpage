@@ -12,7 +12,7 @@ window.playCover = function(frame,id) {
  const pulse=(s,color)=>animate(s,[{},{backgroundColor:color,offset:.13},{offset:.31},{}],5400,850)
  const grow=(s,axis='x')=>{for(let e of all(s))e.style.transformOrigin=axis==='x'?'left':'bottom';animate(s,[{scale:axis==='x'?'.15 1':'1 .15'},{scale:'1 1',offset:.26},{scale:'1 1',offset:.93}],6300,120)}
  const lift=(s,dy=18)=>animate(s,[{},{translate:'0 -'+dy+'px',rotate:'-2deg',offset:.14},{offset:.35},{}],6400,890)
- function cycle(ms,fn){let n=0;const step=()=>{if(frame.contentDocument!==d)return;fn(n++);w.setTimeout(step,ms)};w.setTimeout(step,800+id%5*350)}
+ function cycle(ms,fn){let n=0;const step=()=>{if(frame.contentDocument!==d)return;fn(n++);w.setTimeout(step,Math.round(ms*1.28))};w.setTimeout(step,1400+id%7*370)}
  const pick=(s,i)=>{const a=all(s);a[i%a.length]?.click()}
  switch(id){
  case 36:cycle(3600,n=>{const rows=all('.record:not(.ok)');rows[n%rows.length]?.click()});break
@@ -71,7 +71,7 @@ window.playCover = function(frame,id) {
  case 17:animate('#chinaMap circle',[{opacity:.55},{opacity:1,stroke:'#33a7f2',strokeWidth:'7px'},{opacity:.7}],3600,430);break
  case 18:animate('.hero-visual img',[{scale:1},{scale:1.1},{scale:1}],16500);break
  case 19:cycle(3600,n=>pick('.revision button',n+1));break
- case 20:cycle(2900,n=>{let e=one('.revision input');e.value=[65,90,42,20][n%4];e.dispatchEvent(new w.Event('input',{bubbles:true}))});break
+ case 20:cycle(2900,n=>{let e=one('.revision input');if(!e)return;e.value=[65,90,42,20][n%4];e.dispatchEvent(new w.Event('input',{bubbles:true}))});break
  case 22:cycle(4200,()=>one('[aria-label="下一场景"]')?.click());break
  case 23:lift('.badge-card',10);break
  case 24:lift('.mood-btn',12);break

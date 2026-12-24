@@ -296,6 +296,17 @@ footer{border-top:1px solid var(--line);padding:14px 0 20px;margin-top:12px}
  .today-panel .task-row time {font-variant-numeric:tabular-nums}
 }
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body{background:#f8f9fb}
+body .today-panel{border-radius:8px;box-shadow:none}
+body .revision>div:first-child{background:#24344b;padding:24px}
+body .week-grid .day-head{padding-block:16px}
+body .week-grid .task:not(:hover){box-shadow:none;border-radius:3px;border-color:transparent;border-left:2px solid #acbdd2}
+body .week-grid .day-col.today{background:#fff9ec}
+body .summary{padding-block:16px}
+}
+</style>
 </head>
 <body>
 

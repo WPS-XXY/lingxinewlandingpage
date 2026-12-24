@@ -17,6 +17,17 @@ article{text-align:center;position:relative}#caption{letter-spacing:4px;color:#f
 .group .score{border-top-width:2px}
 #draw{letter-spacing:.09em;box-shadow:0 5px 12px #001f1826}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body section{height:45vh;min-height:340px}
+body section .note{transform:none;font-family:inherit;font-size:16px;letter-spacing:.06em}
+body section #hero{font-weight:550;letter-spacing:.12em;text-indent:.12em}
+body section #draw{box-shadow:none;border-radius:8px;padding-inline:42px}
+body .group .student{border:0;border-bottom:1px solid #eeede6}
+body .group+.group{border-color:#e8e6df}
+body nav{padding-block:17px}
+}
+</style>
 </head>
 <header><svg style="width:30px;height:30px;color:#225245" viewBox="0 0 24 24"><path d="M4 4h15q2 0 2 2v14H5q-2 0-2-2V6q0-2 2-2M7 4v16M11 11l2 2 5-5"/></svg><b>课堂点名册</b><span id=title></span><button id=edit><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>导入名单</button><button id=full title="全屏投影" aria-label="全屏投影"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
 <section><div class=note>本轮已点<strong id=stat></strong><small id=abs></small></div>

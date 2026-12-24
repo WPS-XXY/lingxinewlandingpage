@@ -828,6 +828,20 @@ body:has(.unit-page) .toolbar{border-radius:12px;box-shadow:0 3px 14px #2b1a1224
 @media(min-width:1100px){.unit-head-main{max-width:63%}.unit-head .unit-abilities{margin-left:auto}}
 @media(max-width:800px){.unit-head .eyebrow,.unit-head .unit-q{background:#fff9ebd9;width:fit-content}.unit-page .section-nav{scroll-snap-type:x proximity}.section-nav .nav-item{scroll-snap-align:start}}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body .home .unit-card{box-shadow:none;border-radius:0;border-inline:0;background:transparent}
+body .home .unit-card:after{display:none}
+body .home .unit-card h3{font-weight:530;letter-spacing:.035em}
+body .home .unit-card:hover{transform:none;background:#f5eee2}
+body .home h1{letter-spacing:.025em}
+body .home .spread{grid-template-columns:45% minmax(0,1fr);gap:5vw}
+body .home .jacket{border-radius:4px 14px 14px 4px;box-shadow:inset 7px 0 #8a5b2412,0 8px 25px #3729100a}
+body .home .jacket h1{font-weight:620;letter-spacing:.04em}
+body .home .toc .chapter{border-color:#e6dfd4}
+body .home .toc .chapter:hover{background:#f4eee3}
+}
+</style>
 </head>
 <body>
 <header class="topbar" role="banner">
@@ -910,7 +924,7 @@ body:has(.unit-page) .toolbar{border-radius:12px;box-shadow:0 3px 14px #2b1a1224
 
 const miniature=(()=>{try{return window.frameElement?.dataset.motionCover==='1'}catch{return false}})();
  const autoLesson=miniature&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
- const later=(t,fn)=>setTimeout(()=>{if(document.body&&autoLesson)fn()},t);
+ const later=(t,fn)=>setTimeout(()=>{if(document.body&&autoLesson)fn()},t+3200);
  const lessonStorage=miniature?{getItem:()=>null,setItem(){},removeItem(){}}:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
  const ORIGINAL_SHELL = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const DATA_KEY = 'wenji-2026-data-v1';

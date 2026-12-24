@@ -37,6 +37,21 @@ nav select:hover{border-color:#90a4c5}
 }
 #canvas g[data-id]:hover text:first-of-type{text-decoration:underline}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body header{padding-inline:32px;background:#fff;border-color:#eceae5}
+body main section{background:#faf9f5}
+body #canvas{padding:16px 2.4% 68px}
+#canvas [data-id] text{font-weight:500}
+#canvas [data-id]:not([data-id*=":"]) text{font-weight:650}
+body .tools{box-shadow:0 3px 14px #3931200a;border-color:#e5e2d9;border-radius:9px}
+body footer{opacity:.8}
+#canvas [data-id] text{letter-spacing:.015em}
+#canvas [data-pin] circle:first-of-type{stroke-width:1;stroke:#ffffff85}
+body header .primary{background:#24493f}
+body header input{border-radius:6px}
+}
+</style>
 </head>
 <header><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#6641cd" rx="10"/><path d="M9 17H14Q17 17 17 12T24 8M14 17Q17 17 17 22T24 26M14 17H26" stroke="white" stroke-width="2" fill="none"/><g fill="white"><circle cx="9" cy="17" r="3"/><circle cx="24" cy="8" r="2.5"/><circle cx="24" cy="26" r="2.5"/><circle cx="26" cy="17" r="2.5"/></g></svg><b>枝页</b><strong>文档导图</strong><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6"/></svg><input id="find" placeholder="搜索节点…" type="search" aria-label="搜索节点"></label><button id="compare" onclick="compare()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H21V20H3Z M13 4V20"/></svg><span>原文对照</span></button><button class="line" onclick="editor()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8L12 3L17 8M3 15V20H21V15"/></svg>导入提纲</button><button class="primary" onclick="save()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M3 15V20H21V15"/></svg>导出导图</button></header>
 <main><section><footer><span id="info"></span><span id="status"></span></footer><div id="canvas"></div><div id="tree"></div>

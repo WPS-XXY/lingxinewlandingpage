@@ -29,6 +29,29 @@ section:first-of-type article+article{border:1px solid #dbe2ed;border-bottom:0;p
 #heat button.active{outline:2px solid #173c84;outline-offset:1px}
 @media print{article:has(#search){display:none}}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body header{height:62px;background:#fafbfd}
+body main{width:91%;margin:32px auto}
+body main .kpi{background:white;padding:16px 0;border-top:1px solid #e1e6ef;gap:26px}
+body main section:first-of-type article:first-child{background:#193a77;padding:28px 32px 20px;border-radius:8px}
+body main section:first-of-type article:first-child:before{display:none}
+body main section:first-of-type{border:0;margin-bottom:20px}
+body #chart{height:218px}
+body #movement{border-inline:none;padding:16px 0}
+body main section article+article{border-left:0;padding-left:36px}
+body #heat button{border-radius:3px}
+body main .dark{background:#1b458e}
+body main .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:22px 0 26px}
+body main .kpi div{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;padding-inline:24px;font-size:14px;color:#55677e}
+body main .kpi div:first-child{padding-left:0}
+body main .kpi strong{font-size:clamp(21px,1.95vw,32px);font-weight:580;letter-spacing:-.035em}
+body main .kpi small{font-size:13px;font-weight:450;letter-spacing:0}
+#summary{color:#66778f}
+body main h1{font-weight:600;font-size:28px}
+body #heat button:not(.active){border:2px solid white}
+}
+</style>
 </head>
 <header><strong><svg width="30" height="31" viewBox="0 0 30 31"><path d="M0 7L14 13V30L0 24ZM16 13L30 7V24L16 30Z" fill="#1a4fe7"/><path d="M4 2L15 7L26 2V6L15 11L4 6Z" fill="#121f40"/></svg>学情研究室</strong><span>八年级　 /　 教研组</span><button onclick="openImport()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8L12 3L17 8M3 15V20H21V15"/></svg>导入成绩</button></header>
 <main><div class="row"><div><h1>班级成绩分析</h1><p id="summary"></p></div><nav><select id="term" aria-label="学期" onchange="season()"><option>秋季学期</option><option>春季学期</option></select><select id="cls" aria-label="选择班级"></select><select id="subject" aria-label="选择学科"></select><select id="exam" aria-label="考试批次"></select><button class="dark" onclick="exportData()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M3 15V20H21V15"/></svg>导出明细</button></nav></div>

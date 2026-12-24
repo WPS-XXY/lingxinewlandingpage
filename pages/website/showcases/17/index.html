@@ -15,6 +15,25 @@
 #overview .rank-list .rank-bar {height:5px}
 #overview .rank-sub {font-variant-numeric:tabular-nums}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body #overview .overview-grid{gap:20px}
+#overview .map-panel{border-radius:8px;box-shadow:none;background:#f7fafc}
+#overview .kpi-panel,#overview .rank-panel{border-radius:6px;box-shadow:none}
+#overview .kpi-item{padding-block:18px}
+#overview .kpi-value{font-variant-numeric:tabular-nums}
+#overview .revision{background:#12364b}
+@media(min-width:1160px){body #overview .overview-grid{grid-template-columns:minmax(0,1fr) 28%;align-items:stretch;height:auto;grid-template-rows:auto auto}
+#overview .overview-grid .map-panel:not(.wideMap){grid-area:1/1;height:clamp(570px,71vh,780px)}
+#overview .overview-grid .kpi-panel{grid-area:1/2}
+#overview .overview-grid .rank-panel{grid-area:2/1/3/-1;padding:14px}
+#overview #rankList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-height:240px}
+#overview .overview-grid .kpi-panel{overflow-y:auto;max-height:clamp(570px,71vh,780px)}
+}
+body #overview .revision{background:#15374c;border-radius:6px;padding:26px 32px}
+body #overview .revision article i{height:5px}
+}
+</style>
 </head>
 <body>
 

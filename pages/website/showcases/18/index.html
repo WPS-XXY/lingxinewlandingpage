@@ -46,6 +46,17 @@
  #growthBars{font-size:10px;gap:1px}
 }
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 1100px) {
+#main .hero-grid{grid-template-columns:44% minmax(0,1fr);gap:5%}
+#main .hero .revision{background:#e7ebf3;color:#152e59;border-left:3px solid #38548d;padding:24px}
+#main .hero .revision :is(b,strong,small,p){color:#21385c}
+#main .hero-copy h1{line-height:1.22;font-weight:550}
+#main .hero-visual{box-shadow:none}
+#main .hero .revision textarea{color:#1c365e;line-height:1.65}
+#main .hero .revision aside{border-color:#cbd6e4}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至报告正文</a>

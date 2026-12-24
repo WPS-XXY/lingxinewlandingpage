@@ -310,6 +310,21 @@ footer{border-top:1px solid var(--line);background:var(--surface);margin-top:8px
 .wrap .revision .shelf input {text-align:right;font-variant-numeric:tabular-nums}
 .wrap .revision .shelf label:focus-within {outline:2px solid #ffb64d}
 </style>
+<style id="folio-layout">
+@media screen and (min-width: 950px) {
+body .wrap .revision{background:#193a39;padding:24px 18px;border-radius:8px}
+body .revision .shelf{gap:1px;border-radius:5px;overflow:hidden}
+body .revision .shelf label:not([data-diff=true]){background:#254947;color:#f5fcf9;border:0}
+body .revision .shelf label:not([data-diff=true]) *{color:inherit}
+body .metric-band .metric-cell:first-child,body .table-card thead th{background:#e2ede9;color:#193a39}
+body .table-card td{padding-block:17px}
+body .metric-band .m-value{font-variant-numeric:tabular-nums}
+body .wrap .metric-band .metric-cell:first-child{background:#193a39;color:white}
+body .wrap .metric-band .metric-cell:first-child :is(.m-value,.m-label,.m-sub){color:white}
+body .revision .shelf label input{background:white;color:#132c2c}
+body .revision .shelf label:not([data-diff=true]) input{color:#132c2c}
+}
+</style>
 </head>
 <body>
 

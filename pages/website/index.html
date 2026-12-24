@@ -732,6 +732,54 @@
 <link rel="stylesheet" href="assets/banner-demo.css">
 <script src="assets/banner-demo.js?v=copy3"></script>
 
+<style>
+.web-inner{max-width:1120px}
+.web-section-hd{margin-bottom:11px}
+.web-section-title{font-size:16px;font-weight:600}
+.web-section{margin-bottom:30px}
+.web-search{height:33px;border-radius:9px;background:#fcfcfc}
+.web-search:focus-within{border-color:#989ba0;background:white}
+.web-filter-bar{margin-bottom:18px}
+.web-tab{border-radius:8px;font-size:13px;height:32px;color:#656567}
+.web-tab.active{background:#f0f0ef}
+#webGrid{gap:28px 20px}
+#webGrid .tpl-card{background:none;overflow:visible;border-radius:0;min-width:0;transform:none}
+#webGrid .tpl-cover{border:0;border-radius:13px;isolation:isolate}
+#webGrid .tpl-cover:after{content:"";position:absolute;inset:0;border:1px solid #1a191816;border-radius:inherit;pointer-events:none;z-index:1}
+#webGrid .tpl-card:hover .tpl-cover{box-shadow:0 4px 14px #10101012}
+#webGrid .tpl-card:focus-visible{outline:2px solid #275ee7;outline-offset:4px;border-radius:12px}
+#webGrid .tpl-body{padding:11px 1px 0;gap:4px}
+#webGrid .tpl-name{font-size:15px;line-height:22px;font-weight:600;letter-spacing:.01em;color:#222220}
+#webGrid .tpl-tags{gap:0}
+#webGrid .tpl-tag{padding:0;border:none;background:none;font-size:12px;line-height:18px;height:auto;color:#737477}
+#webGrid .tpl-tag+.tpl-tag:before{content:"";width:3px;height:3px;border-radius:50%;background:#bfc0c2;margin:0 9px}
+.web-inner .continue-row{gap:20px}
+.web-inner .continue-card{height:66px;border-color:#19191914;padding:8px;gap:11px}
+.web-inner .continue-thumb{flex-basis:min(35%,78px)}
+.web-inner .continue-name{font-weight:550}
+@media(min-width:701px){
+ #wbCarousel .web-banner-card{height:218px;background:#fff;border-color:#1919191c;box-shadow:0 2px 6px #25232005}
+ #wbCarousel .web-banner-title{font-weight:560;letter-spacing:0}
+ #wbCarousel .web-banner-desc{color:#626468}
+ #wbCarousel .web-banner-visual{height:196px}
+}
+@media(max-width:1000px) and (min-width:741px){
+ #webGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .web-inner .continue-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:740px){
+ #webGrid,.web-inner .continue-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .web-search{width:min(54%,210px)}
+ .web-tabs{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+ .web-tab{flex:none;padding:0 9px}
+ #webGrid .tpl-tag:nth-child(3){display:none}
+ #webGrid .tpl-name{font-size:14px}
+}
+@media(max-width:440px){
+ .web-inner .continue-row{grid-template-columns:1fr}
+ #webGrid .tpl-tag+.tpl-tag:before{margin:0 5px}
+}
+</style>
 </head>
 <body>
   <a class="demo-back" href="index.html#website">← 返回 Demo 入口</a>
@@ -970,6 +1018,10 @@
               <div class="web-section">
                 <div class="web-section-hd">
                   <h2 class="web-section-title">网站模板</h2>
+                  <label class="web-search">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.3"/><path d="m11 11 2.8 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                    <input type="text" id="webSearch" placeholder="搜索场景或模板">
+                  </label>
                 </div>
                 <div class="web-filter-bar">
                   <div class="web-tabs" id="webTabs">
@@ -981,20 +1033,17 @@
                     <button type="button" class="web-tab" data-cat="form">活动与表单</button>
                     <button type="button" class="web-tab" data-cat="share">互动分享</button>
                   </div>
-                  <label class="web-search">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.3"/><path d="m11 11 2.8 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                    <input type="text" id="webSearch" placeholder="搜索场景或模板">
-                  </label>
+
                 </div>
 
                 <div class="web-grid" id="webGrid">
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/29/index.html" data-external="showcases/29/index.html" data-scene="给团队发一张节日贺卡" data-example="送给设计组，署名小林，祝大家新年快乐" data-prompt="用团队名称和祝福语制作可在手机打开的发光粒子树，点亮星星后展开寄语，允许关闭动效。" data-type="互动贺卡" data-brief="轻点树顶的星星，打开一封写给你的信。拖动可以旋转圣诞树，还能切换灯光配色、飘雪和彩球。" data-use="给团队发一张年末贺卡，或把音乐会邀请藏在星光里，让朋友点开星星查看节目单。" data-guide="写下收件人、祝福语和落款，也可以附上想放进信里的图片。" data-ideas="把树上的灯光换成暖金色|点亮星星后，逐行展开祝福信|在信末加上手写风格的团队署名|加一个倒计时，平安夜当天才能拆信">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/29/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="节日发光粒子树互动祝福贺卡" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/33/index.html" data-external="showcases/33/index.html" data-scene="午休快速决定吃什么" data-example="公司附近步行十分钟以内，人均三十元" data-prompt="按预算、距离和忌口筛选附近餐厅，从符合条件的菜单里随机选一道，尽量避开最近吃过的菜。" data-type="菜单盲选器" data-brief="转动立体菜单，从一份份工作餐里挑出今天的午饭。选好预算和口味后，还能交给转盘决定。" data-use="午休只有一小时，先筛掉太远的餐厅，再从大家都能吃的几道菜里抽一道。" data-guide="把公司附近的店名、菜品和价格发来，加上同事的忌口。" data-ideas="只抽人均 30 元以内的工作餐|排除步行超过十分钟的店|最近三天吃过的菜先不参加|给每道菜标出辣度和过敏原" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/33/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="「今天中午吃什么」3D 灵感菜单盲选器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">节日发光粒子树互动祝福贺卡</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">节日贺卡</span><span class="tpl-tag">粒子动效</span><span class="tpl-tag">互动寄语</span><span class="tpl-tag">圣诞节</span><span class="tpl-tag">拖动旋转</span></div>
+                      <h3 class="tpl-name" data-full="「今天中午吃什么」3D 灵感菜单盲选器">今天午餐吃什么</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">午餐选择</span><span class="tpl-tag">随机抽取</span><span class="tpl-tag">忌口筛选</span><span class="tpl-tag">附近餐厅</span><span class="tpl-tag">预算</span></div>
                     </div>
                   </article>
                   <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/35/index.html" data-external="showcases/35/index.html" data-scene="入职培训时，对照厂区设备讲解安全要点" data-example="按我们车间的设备和消防通道重新布局" data-prompt="把安全培训手册整理成一张可缩放的厂区思维导图，从消防罐区、配电站等位置延伸出知识点，能对照原文、改名、搜索和导出。" data-keywords="文档 知识地图 导图 安全生产" tabindex="0" role="button" data-type="思维导图" data-brief="沿厂区里的建筑展开安全知识。点开配电站看用电规范，选中知识点就能对照手册原文。" data-use="带新员工走一遍从车间到集合点的路线，边走边讲哪里能找到灭火器、遇到险情该往哪撤。" data-guide="附上培训手册或厂区平面图，说明车间名称和需要重点讲解的设备。" data-ideas="按入厂参观顺序排列知识分支|用红线标出各车间的疏散路线|给每台设备补上停机检查清单|在知识点旁标注手册页码">
@@ -1002,7 +1051,7 @@
                       <iframe class="tpl-cover-live-iframe" title="新员工安全培训 · 厂区思维导图" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">新员工安全培训 · 厂区思维导图</h3>
+                      <h3 class="tpl-name" data-full="新员工安全培训 · 厂区思维导图">厂区安全思维导图</h3>
                       <div class="tpl-tags"><span class="tpl-tag">安全培训</span><span class="tpl-tag">思维导图</span><span class="tpl-tag">原文对照</span><span class="tpl-tag">工厂</span><span class="tpl-tag">消防安全</span></div>
                     </div>
                   </article>
@@ -1011,44 +1060,62 @@
                       <iframe class="tpl-cover-live-iframe" title="光的折射 · 湖边观察与光路实验" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">光的折射 · 湖边观察与光路实验</h3>
+                      <h3 class="tpl-name" data-full="光的折射 · 湖边观察与光路实验">光的折射</h3>
                       <div class="tpl-tags"><span class="tpl-tag">初中物理</span><span class="tpl-tag">交互实验</span><span class="tpl-tag">光学</span><span class="tpl-tag">随堂练习</span><span class="tpl-tag">课堂投屏</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/44/index.html" data-external="showcases/44/index.html" data-scene="月考后对照年级均分，找出薄弱学科和需要跟进的同学" data-example="对比九年级三个班的两次数学月考" data-prompt="按学期、班级和考试批次分析成绩，将本班均分与年级对照，显示分数分布和进退步名单，缺考单独统计，可筛选导出。" data-keywords="教研 学情 成绩单 学生 分数" tabindex="0" role="button" data-type="成绩看板" data-brief="切换班级、科目和考试批次，对照本班与年级均分。分数段分布和学生进退步名单会同步更新。" data-use="月考后，找出人数变化最大的分数段，再核对哪些同学连续两次退步，安排下一次分组辅导。" data-guide="可附上去掉姓名和学号的成绩表，用匿名编号对应学生。写明想比较的考试和分数段。" data-ideas="每 10 分一档，对比两次考试的人数变化|标出连续两次进步的学生|把缺考名单单列，不计入平均分|按学科列出本班与年级的均分差距">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/44/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="班级成绩分析与学科对比" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">班级成绩分析与学科对比</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">考试分析</span><span class="tpl-tag">分数分布</span><span class="tpl-tag">Excel</span><span class="tpl-tag">班级对比</span><span class="tpl-tag">缺考统计</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/33/index.html" data-external="showcases/33/index.html" data-scene="午休快速决定吃什么" data-example="公司附近步行十分钟以内，人均三十元" data-prompt="按预算、距离和忌口筛选附近餐厅，从符合条件的菜单里随机选一道，尽量避开最近吃过的菜。" data-type="菜单盲选器" data-brief="转动立体菜单，从一份份工作餐里挑出今天的午饭。选好预算和口味后，还能交给转盘决定。" data-use="午休只有一小时，先筛掉太远的餐厅，再从大家都能吃的几道菜里抽一道。" data-guide="把公司附近的店名、菜品和价格发来，加上同事的忌口。" data-ideas="只抽人均 30 元以内的工作餐|排除步行超过十分钟的店|最近三天吃过的菜先不参加|给每道菜标出辣度和过敏原">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/33/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="「今天中午吃什么」3D 灵感菜单盲选器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">「今天中午吃什么」3D 灵感菜单盲选器</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">午餐选择</span><span class="tpl-tag">随机抽取</span><span class="tpl-tag">忌口筛选</span><span class="tpl-tag">附近餐厅</span><span class="tpl-tag">预算</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/21/index.html" data-external="showcases/21/index.html" data-scene="出发前把攻略整理成每日路线" data-example="五一带父母去苏州三天，住在平江路" data-prompt="用我的行程和收藏地点生成旅行地图，按天切换路线，列出交通时间、预约提醒和雨天备选方案。" data-type="旅行路书" data-brief="从大理古城到洱海两岸，按天切换路线，在地图上核对沿途停靠点、交通时间和游玩顺序。" data-use="出发前把路书发到家庭群。带孩子的家人可以先看车程，想拍日出的人也能查到集合地点。" data-guide="写下目的地、天数、同行人和出行方式，已有的车票或酒店安排可以一起附上。" data-ideas="每天留出两小时给孩子午休|标出喜洲到双廊沿途的停车点|把适合看日出的地点放到地图上|下雨时把骑行改成室内行程">
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/21/index.html" data-external="showcases/21/index.html" data-scene="出发前把攻略整理成每日路线" data-example="五一带父母去苏州三天，住在平江路" data-prompt="用我的行程和收藏地点生成旅行地图，按天切换路线，列出交通时间、预约提醒和雨天备选方案。" data-type="旅行路书" data-brief="从大理古城到洱海两岸，按天切换路线，在地图上核对沿途停靠点、交通时间和游玩顺序。" data-use="出发前把路书发到家庭群。带孩子的家人可以先看车程，想拍日出的人也能查到集合地点。" data-guide="写下目的地、天数、同行人和出行方式，已有的车票或酒店安排可以一起附上。" data-ideas="每天留出两小时给孩子午休|标出喜洲到双廊沿途的停车点|把适合看日出的地点放到地图上|下雨时把骑行改成室内行程" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/21/index.html">
                       <iframe class="tpl-cover-live-iframe" title="城市深度旅行攻略与打卡地图页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">城市深度旅行攻略与打卡地图页</h3>
+                      <h3 class="tpl-name" data-full="城市深度旅行攻略与打卡地图页">大理四日旅行手账</h3>
                       <div class="tpl-tags"><span class="tpl-tag">旅行攻略</span><span class="tpl-tag">路线地图</span><span class="tpl-tag">每日行程</span><span class="tpl-tag">自由行</span><span class="tpl-tag">雨天备选</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/39/index.html" data-external="showcases/39/index.html" data-scene="投屏点名、小组讨论和随堂计分" data-example="四年级二班，按实际到课人数分组" data-prompt="从 Excel 导入学生姓名，点到的同学在小组名单里同步高亮。缺席跳过，同一轮不重复。按到课人数均匀分组，记录小组积分，刷新后保留。" data-keywords="抽签 教师 课堂互动" tabindex="0" role="button" data-type="课堂点名册" data-brief="导入学生名单，按空格随机点名。点过的学生会在名单中高亮，缺席的学生不参与本轮抽取。" data-use="临时有学生请假时，按实到人数重新分组。抢答环节给小组加分，下课前核对总分。" data-guide="说明班级人数、分组规则和计分方式。如需附上名单，请用代号替代姓名。" data-ideas="每组四人，余下的同学分到不同组|一轮结束前不重复点名|答对加两分，补充回答加一分|投屏时放大抽中的学生代号">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/39/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="课堂点名册 · 随机点名与分组" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/29/index.html" data-external="showcases/29/index.html" data-scene="给团队发一张节日贺卡" data-example="送给设计组，署名小林，祝大家新年快乐" data-prompt="用团队名称和祝福语制作可在手机打开的发光粒子树，点亮星星后展开寄语，允许关闭动效。" data-type="互动贺卡" data-brief="轻点树顶的星星，打开一封写给你的信。拖动可以旋转圣诞树，还能切换灯光配色、飘雪和彩球。" data-use="给团队发一张年末贺卡，或把音乐会邀请藏在星光里，让朋友点开星星查看节目单。" data-guide="写下收件人、祝福语和落款，也可以附上想放进信里的图片。" data-ideas="把树上的灯光换成暖金色|点亮星星后，逐行展开祝福信|在信末加上手写风格的团队署名|加一个倒计时，平安夜当天才能拆信" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/29/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="节日发光粒子树互动祝福贺卡" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">课堂点名册 · 随机点名与分组</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">随机点名</span><span class="tpl-tag">课堂分组</span><span class="tpl-tag">小组积分</span><span class="tpl-tag">Excel</span><span class="tpl-tag">考勤</span></div>
+                      <h3 class="tpl-name" data-full="节日发光粒子树互动祝福贺卡">星光圣诞树</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">节日贺卡</span><span class="tpl-tag">粒子动效</span><span class="tpl-tag">互动寄语</span><span class="tpl-tag">圣诞节</span><span class="tpl-tag">拖动旋转</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-writing/index.html" data-external="showcases/teacher-writing/index.html" data-scene="从审题到改稿，逐段讲评学生作文" data-example="重点讲七年级写人作文中的细节描写" data-prompt="帮我按七年级上下册整理作文讲评课件。每个单元从教材原题讲到立意、选材和写法，范文逐段揭晓。支持展开构思导图、上传匿名习作、当堂批注和编辑保存。教参内容请标明出处，缺少依据的地方留给我核对。" data-type="作文讲评课件" data-brief="从七年级单元原题进入审题、选材和构思，展开思维导图，逐段阅读范文并用画笔批注。" data-use="讲写人作文时，先让全班圈出动作细节，再对比两个版本，讨论哪一句更能写出人物性格。" data-guide="附上教材题目或匿名习作，说明本节课要练习的写法。" data-ideas="把审题关键词留给学生圈画|用树状图展示三种选材思路|把习作原句和修改稿并排展示|课末留五分钟仿写人物动作" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-writing/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="拾光 · 七年级作文讲评" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="拾光 · 七年级作文讲评">七年级作文讲评</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">作文讲评</span><span class="tpl-tag">初中语文</span><span class="tpl-tag">范文批注</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">构思导图</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/13/index.html" data-external="showcases/13/index.html" data-scene="把财务表变成可核对的经营看板" data-example="用今年各大区的销售表做季度经营汇报" data-prompt="请把这份财务表做成季度经营看板，按季度切换营收、净利润和毛利率，按区域对比经营表现。" data-type="经营看板" data-brief="导入 Excel 或 CSV，切换季度查看营收、净利润和毛利率，按区域对比经营表现。" data-use="季度会上，先看利润增速是否跟得上营收，再按区域查找毛利率变化最大的业务。" data-guide="附上经营表，说明财年起点、金额单位和会议上要重点看的指标。" data-ideas="增加去年同期和上季度两组对照|金额统一用万元，保留一位小数|按区域标出目标完成率低于八成的业务|点开毛利率查看收入和成本明细" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/13/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="Excel 财报与经营分析看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="Excel 财报与经营分析看板">季度经营看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">财务分析</span><span class="tpl-tag">季度对比</span><span class="tpl-tag">Excel</span><span class="tpl-tag">经营汇报</span><span class="tpl-tag">区域业绩</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/10/index.html" data-external="showcases/10/index.html" data-scene="让孩子动手练习数字分合" data-example="给一年级练习十以内的数，只显示一道题" data-prompt="用可拖动的小物件练习十以内数字分合，先让孩子自己试，答错给图形提示，最后重练错题。" data-type="数学练习" data-brief="拖动彩色小方块，把一个数拆成两组。图形和算式一起变化，孩子能看见两部分怎样凑成总数。" data-use="讲解 6 的分合时，先让孩子摆出 2 和 4，再换一种分法，最后遮住一组让孩子猜数量。" data-guide="告诉灵犀孩子的年级、数字范围和希望练习的题型。" data-ideas="第一轮只练 5 以内的分合|把方块换成红苹果和青苹果|答错后先给图形提示，再显示答案|把没做对的题留到最后再练" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/10/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="小学数学 · 2-10 数字分合趣味练习" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="小学数学 · 2-10 数字分合趣味练习">数字分合乐园</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">小学数学</span><span class="tpl-tag">数字分合</span><span class="tpl-tag">拖拽练习</span><span class="tpl-tag">低年级</span><span class="tpl-tag">错题重练</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/9/index.html" data-external="showcases/9/index.html" data-scene="上课时逐段讲解赤壁赋" data-example="高一公开课，用一课时讲苏轼的情感变化" data-prompt="把《赤壁赋》做成投屏课件，点击原句展开注释，每段配一道理解题，答案由老师控制显示。" data-type="互动课件" data-brief="从《赤壁赋》的原句进入分段精读，查看文言知识和名句赏析，再用讨论题串起全文的情感变化。" data-use="讲到由乐转悲时，先让学生找出引发变化的意象，再展开注释，比较主客两种不同的感受。" data-guide="说明教材版本、授课时长和重点段落，可附上备课笔记。" data-ideas="按一屏一段排成 16:9 投屏课件|点击文言实词再显示释义|给诵读段落标出停顿和重音|用时间线串起乐、悲、喜的变化" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/9/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="《赤壁赋》古风互动导学课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="《赤壁赋》古风互动导学课件">《赤壁赋》互动导学</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">高中语文</span><span class="tpl-tag">古文精读</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">逐句注释</span><span class="tpl-tag">随堂提问</span></div>
                     </div>
                   </article>
                   <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/36/index.html" data-external="showcases/36/index.html" data-scene="核对业务单和收款流水，单独导出差异" data-example="用订单号核对订单表和微信收款明细" data-prompt="在本机打开两张 Excel 表，按单号核对收款金额。保留左右原表行号，区分金额不符、缺单与重复单号，将筛选出的结果导出为 Excel。" data-keywords="财务 账单 Excel 差异核对" tabindex="0" role="button" data-type="对账工具" data-brief="按单号核对订单和收款两张表，分别列出金额不符、单边缺单和重复记录。每笔差异都能查到原表行号。" data-use="月底核销时，先查收了款却没有订单的流水，再把需要业务同事核实的记录单独导出。" data-guide="附上两份脱敏表格，指出两边对应的单号列、金额列和允许的误差。" data-ideas="保留订单号开头的零|同一订单分次收款时先合计再比对|退款和正常收款分开核对|只导出差额超过一分钱的记录">
@@ -1056,305 +1123,287 @@
                       <iframe class="tpl-cover-live-iframe" title="双表对账 · 订单与收款核对" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">双表对账 · 订单与收款核对</h3>
+                      <h3 class="tpl-name" data-full="双表对账 · 订单与收款核对">订单与收款对账</h3>
                       <div class="tpl-tags"><span class="tpl-tag">Excel</span><span class="tpl-tag">财务对账</span><span class="tpl-tag">差异导出</span><span class="tpl-tag">重复单号</span><span class="tpl-tag">收款核对</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-quiz/index.html" data-external="showcases/teacher-quiz/index.html" data-scene="讲评周测，带学生回到原文找依据" data-example="七年级期中卷，重点讲现代文阅读" data-prompt="请把我上传的七年级语文试卷和答案做成希沃白板能用的互动课件。先展示题目，再由我逐步揭晓思路、答案和解析。阅读题要能定位原文，支持圈画、放大字号、标记错题和编辑后离线保存。" data-type="试卷讲评课件" data-brief="按题号切换周测原题，先看题干，再依次展开思路、答案和解析。阅读题可以回到原文寻找依据。" data-use="在白板上圈出题干里的限制词，让学生先讲自己的思路，再揭晓评分要点，把分歧大的题留到错题本。" data-guide="可附上试卷和参考答案，说明年级、课时及重点题号。请先遮去学生信息。" data-ideas="先讲全班失分最多的三道题|给阅读题的原文依据加下划线|每点一次只揭晓一个得分点|把错题整理成课后重练页">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-quiz/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="语文周测讲评课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">语文周测讲评课件</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">语文周测</span><span class="tpl-tag">试卷讲评</span><span class="tpl-tag">逐步揭晓</span><span class="tpl-tag">希沃白板</span><span class="tpl-tag">阅读理解</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/4/index.html" data-external="showcases/4/index.html" data-scene="比较年终奖两种计税方式" data-example="按今年的收入和专项扣除明细计算" data-prompt="根据全年收入、扣除项和奖金算出两种方式的到手差额，列明适用年度、计算依据和假设。" data-type="个税计算器" data-brief="输入全年收入、扣除和奖金，对照年终奖单独计税与并入综合所得两种方式下的税额和到手差额。" data-use="收到奖金通知后，试算不同奖金金额下的结果，核对扣除项有没有重复计算。" data-guide="说明纳税年度、收入和扣除口径。用估算金额即可，无需提供身份信息。" data-ideas="把社保和公积金分列输入|对照三种奖金金额的到手差额|逐项展示税率和速算扣除数|标明所用政策的适用年度">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/4/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="薪酬与年终奖个税核算器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">薪酬与年终奖个税核算器</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">年终奖</span><span class="tpl-tag">个税测算</span><span class="tpl-tag">收入对比</span><span class="tpl-tag">到手工资</span><span class="tpl-tag">专项扣除</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/26/index.html" data-external="showcases/26/index.html" data-scene="年会现场登记与制票" data-example="年会主题是冬日来信，地点在二楼宴会厅" data-prompt="做一张年会现场登记表，登记姓名和部门，按顺序分配座位区，生成一张可留存的电子纪念票。" data-type="活动报名页" data-brief="从年会时间、地点和流程进入现场登记，填写姓名和部门后查看座位区，领取一张电子纪念票。" data-use="年会入口放一台登记设备，来宾签到后就能看见座位区，工作人员可以按部门核对到场人数。" data-guide="附上活动海报、议程和分区规则，列出签到时需要填写的项目。" data-ideas="把开场前半小时设为签到时段|按部门分配不同颜色的座位区|给外部嘉宾增加单位和接待人|在纪念票上印上年会主题">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/26/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="2026 公司年会 / 发布会嘉宾报名页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">2026 公司年会 / 发布会嘉宾报名页</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">年会签到</span><span class="tpl-tag">座位分配</span><span class="tpl-tag">电子票</span><span class="tpl-tag">活动现场</span><span class="tpl-tag">部门登记</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/13/index.html" data-external="showcases/13/index.html" data-scene="把财务表变成可核对的经营看板" data-example="用今年各大区的销售表做季度经营汇报" data-prompt="请把这份财务表做成季度经营看板，按季度切换营收、净利润和毛利率，按区域对比经营表现。" data-type="经营看板" data-brief="导入 Excel 或 CSV，切换季度查看营收、净利润和毛利率，按区域对比经营表现。" data-use="季度会上，先看利润增速是否跟得上营收，再按区域查找毛利率变化最大的业务。" data-guide="附上经营表，说明财年起点、金额单位和会议上要重点看的指标。" data-ideas="增加去年同期和上季度两组对照|金额统一用万元，保留一位小数|按区域标出目标完成率低于八成的业务|点开毛利率查看收入和成本明细">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/13/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="Excel 财报与经营分析看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">Excel 财报与经营分析看板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">财务分析</span><span class="tpl-tag">季度对比</span><span class="tpl-tag">Excel</span><span class="tpl-tag">经营汇报</span><span class="tpl-tag">区域业绩</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/1/index.html" data-external="showcases/1/index.html" data-scene="出差报销前检查缺件" data-example="按公司的国内出差制度整理出差票据" data-prompt="按我上传的报销制度列出必交材料，区分交通、住宿和餐补。每勾一项都更新缺件清单，方便我一次补齐。" data-type="材料核对单" data-brief="选择差旅报销、入职或投标事项，逐项勾选已备材料，随时查看缺件和临期项目。" data-use="出差回来报销前，先查车票、住宿发票和审批单是否齐全，再复制缺件清单发给经办人。" data-guide="附上最新制度或材料清单，说明哪些必交、哪些只在特定条件下需要。" data-ideas="按交通、住宿和餐补分组|自驾出差时才显示过路费凭证|证件到期前七天提醒补交|催办消息只保留缺件和截止日">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/1/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="差旅报销与入职材料核对清单" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">差旅报销与入职材料核对清单</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">差旅报销</span><span class="tpl-tag">材料清单</span><span class="tpl-tag">缺件核对</span><span class="tpl-tag">财务制度</span><span class="tpl-tag">发票</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/32/index.html" data-external="showcases/32/index.html" data-scene="把读书摘录做成可收藏的夜读卡片" data-example="用我整理的爵士乐评做一组夜读卡片" data-prompt="把我整理的乐评和摘录做成雨夜主题卡片，保留出处，点击切换、收藏，支持回看喜欢的句子。" data-type="乐评摘录集" data-brief="在雨夜电台按心情翻看乐评，喜欢的句子可以收藏，也能写下自己的听歌片段。" data-use="给朋友做一份毕业歌单，每首歌旁留一句当时的心情，一起回看那些熟悉的夜晚。" data-guide="附上歌名、歌手和你写的短评，说明想用什么场景串起这些歌。" data-ideas="按相识、毕业和重逢分成三辑|在每段乐评下标注歌曲和出处|把雨夜窗景换成傍晚的站台|加一个只看已收藏句子的入口">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/32/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="乐评金句与治愈系氛围展示页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">乐评金句与治愈系氛围展示页</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">音乐摘录</span><span class="tpl-tag">雨夜</span><span class="tpl-tag">收藏</span><span class="tpl-tag">乐评</span><span class="tpl-tag">文字卡片</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/8/index.html" data-external="showcases/8/index.html" data-scene="把课件和真题做成离线资料库" data-example="整理初中语文组的教案和历年真题" data-prompt="按学科、年级和章节整理我的课件和真题，支持按关键词查找、离线阅读和回到上次阅读位置。" data-type="教研资料库" data-brief="把课件、试题和讲义放在同一个书架，按学科、考点或年份检索，打开学习记录继续阅读。" data-use="备课组集体备课时，先找同一考点的历年真题，再把配套讲义和课件放在一起供老师查阅。" data-guide="附上资料目录，注明学段、教材版本、章节和文件所在位置。" data-ideas="按教材单元整理课件和习题|给真题标注地区、年份和题型|把参考答案与学生用卷分开|首页优先展示本周备课资料">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/8/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="教研课件与历年真题资料库" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">教研课件与历年真题资料库</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">教研资料</span><span class="tpl-tag">课件检索</span><span class="tpl-tag">阅读进度</span><span class="tpl-tag">真题</span><span class="tpl-tag">备课</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/20/index.html" data-external="showcases/20/index.html" data-scene="让老用户看懂版本改了什么" data-example="介绍新版审批系统里提交和撤回的变化" data-prompt="把更新记录做成新旧功能对照页，按使用场景说明改动、操作入口和升级注意事项。" data-type="版本发布页" data-brief="从新增功能到修复记录，按使用场景查看版本变化。新旧版本并排展示，方便找到移动过的入口。" data-use="给老用户发一份升级指南，讲清常用操作挪到了哪里、哪些设置需要重新确认。" data-guide="附上更新日志和前后两版截图，标明版本号、发布日期和需要提醒的改动。" data-ideas="用前后截图标出新版导出入口|把兼容性提醒放在升级按钮前|按剪辑、调色和导出整理改动|为每项性能数据补上测试条件">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/20/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="产品新版本（V2.0）发布说明与更新手记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">产品新版本（V2.0）发布说明与更新手记</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">版本更新</span><span class="tpl-tag">新旧对比</span><span class="tpl-tag">操作指引</span><span class="tpl-tag">产品公告</span><span class="tpl-tag">升级</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/28/index.html" data-external="showcases/28/index.html" data-scene="内训报名时避免时间冲突" data-example="安排五天新人培训，上午讲授下午实操" data-prompt="把一周的内训排成课程表，标出时间和地点，选择想参加的课程，避免安排冲突。" data-type="课程预约页" data-brief="按日期浏览本周内训和团建活动，查看时段、地点及报名情况，在个人安排里核对已选课程。" data-use="新人培训周有几门课同时开讲，可以先定必修课，再找时间合适的选修场次。" data-guide="提供本周课表、讲师、场地、名额和报名截止时间。" data-ideas="区分全员必修和自由选修|选课时提示与已报课程重叠的时段|满员场次显示下一期开课时间|按讲师汇总报名人数">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/28/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="公司内训课程与团建活动预约页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">公司内训课程与团建活动预约页</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">企业内训</span><span class="tpl-tag">课程表</span><span class="tpl-tag">选课</span><span class="tpl-tag">培训安排</span><span class="tpl-tag">时间冲突</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/15/index.html" data-external="showcases/15/index.html" data-scene="销售周会检查商机进展" data-example="以华东区销售团队的周会为例" data-prompt="把客户跟进表做成销售漏斗，按销售和阶段筛选，突出超期未联系的客户及下一步跟进时间。" data-type="销售看板" data-brief="从签约目标进入商机漏斗，按负责人和阶段查看客户，核对上次联系记录和下次跟进时间。" data-use="销售晨会上先过一遍本周有望签约的单子，再逐一确认卡在报价或谈判阶段的原因。" data-guide="附上脱敏的商机表，说明各阶段名称、签约目标和跟进周期。" data-ideas="七天没联系的客户排到最前|列出本月预计签约金额最高的五单|给停留超过两周的商机标注原因|按销售人员拆分剩余签约目标">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/15/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="销售业绩达成与客户跟进漏斗看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">销售业绩达成与客户跟进漏斗看板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">销售漏斗</span><span class="tpl-tag">客户跟进</span><span class="tpl-tag">逾期提醒</span><span class="tpl-tag">商机</span><span class="tpl-tag">CRM</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-writing/index.html" data-external="showcases/teacher-writing/index.html" data-scene="从审题到改稿，逐段讲评学生作文" data-example="重点讲七年级写人作文中的细节描写" data-prompt="帮我按七年级上下册整理作文讲评课件。每个单元从教材原题讲到立意、选材和写法，范文逐段揭晓。支持展开构思导图、上传匿名习作、当堂批注和编辑保存。教参内容请标明出处，缺少依据的地方留给我核对。" data-type="作文讲评课件" data-brief="从七年级单元原题进入审题、选材和构思，展开思维导图，逐段阅读范文并用画笔批注。" data-use="讲写人作文时，先让全班圈出动作细节，再对比两个版本，讨论哪一句更能写出人物性格。" data-guide="附上教材题目或匿名习作，说明本节课要练习的写法。" data-ideas="把审题关键词留给学生圈画|用树状图展示三种选材思路|把习作原句和修改稿并排展示|课末留五分钟仿写人物动作">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-writing/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="拾光 · 七年级作文讲评" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">拾光 · 七年级作文讲评</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">作文讲评</span><span class="tpl-tag">初中语文</span><span class="tpl-tag">范文批注</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">构思导图</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/2/index.html" data-external="showcases/2/index.html" data-scene="周一排任务，周五写周报" data-example="按产品组本周的迭代任务安排周历" data-prompt="把本周任务按日期和负责人排进周历，标出延期项，周五按完成、阻塞和下周计划汇总成可复制的周报。" data-type="任务周历" data-brief="把本周任务排进日历，随时记录当天进展，查看已完成、待办和逾期事项。" data-use="周五写周报时，从每天的工作日志里找出已交付成果，把尚未解决的问题带到下周例会。" data-guide="贴入本周待办或工作日志，注明负责人、截止日和团队的周报格式。" data-ideas="按负责人给任务分色|把跨天任务画成连续时间条|单列需要其他团队配合的事项|周报按成果、阻塞和下周计划整理">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/2/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="每日工作日志与本周任务排程板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">每日工作日志与本周任务排程板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">任务周历</span><span class="tpl-tag">周报</span><span class="tpl-tag">项目协作</span><span class="tpl-tag">延期跟踪</span><span class="tpl-tag">负责人</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/10/index.html" data-external="showcases/10/index.html" data-scene="让孩子动手练习数字分合" data-example="给一年级练习十以内的数，只显示一道题" data-prompt="用可拖动的小物件练习十以内数字分合，先让孩子自己试，答错给图形提示，最后重练错题。" data-type="数学练习" data-brief="拖动彩色小方块，把一个数拆成两组。图形和算式一起变化，孩子能看见两部分怎样凑成总数。" data-use="讲解 6 的分合时，先让孩子摆出 2 和 4，再换一种分法，最后遮住一组让孩子猜数量。" data-guide="告诉灵犀孩子的年级、数字范围和希望练习的题型。" data-ideas="第一轮只练 5 以内的分合|把方块换成红苹果和青苹果|答错后先给图形提示，再显示答案|把没做对的题留到最后再练">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/10/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="小学数学 · 2-10 数字分合趣味练习" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">小学数学 · 2-10 数字分合趣味练习</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">小学数学</span><span class="tpl-tag">数字分合</span><span class="tpl-tag">拖拽练习</span><span class="tpl-tag">低年级</span><span class="tpl-tag">错题重练</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/22/index.html" data-external="showcases/22/index.html" data-scene="用招聘数据讲清个人年度贡献" data-example="按技术岗和运营岗分别汇报全年招聘情况" data-prompt="把招聘台账和述职材料整理成年度报告，对比目标、入职人数和招聘周期，区分团队结果与我负责的改进。" data-type="述职报告" data-brief="沿着年度目标、重点招聘项目和数据复盘展开，比较到岗人数与招聘周期，再回看个人推动的改进。" data-use="晋升答辩时，用一个难招岗位讲清遇到的困难、自己调整了哪些环节，以及调整后的结果。" data-guide="附上个人总结和脱敏招聘台账，注明岗位职责、考核目标和答辩时长。" data-ideas="首屏只放年度目标和完成结果|分开呈现个人贡献与团队业绩|对比调整面试流程前后的招聘周期|把明年计划拆成四个季度的里程碑">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/22/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="个人年度总结与晋升述职网页报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">个人年度总结与晋升述职网页报告</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">招聘分析</span><span class="tpl-tag">年度述职</span><span class="tpl-tag">目标对比</span><span class="tpl-tag">人力资源</span><span class="tpl-tag">招聘周期</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/6/index.html" data-external="showcases/6/index.html" data-scene="散会后把任务分到人" data-example="用项目例会记录整理本周的行动项" data-prompt="把会议纪要整理成一页结论卡和行动清单，保留负责人、截止日和原文依据，没说清的标为待确认。" data-type="会议工作台" data-brief="从会议原文整理出行动清单，按负责人查待办，点开任务回到对应发言，还能复制未完成事项。" data-use="项目会结束后，把每个人的任务和交付日期发到群里。遇到有争议的安排，回到原话核对。" data-guide="粘贴会议纪要或附上转写稿，说明参会角色和后续跟进方式。" data-ideas="把决议与待讨论问题分开|没说清截止日的任务标为待确认|按负责人生成各自的待办清单|每项任务保留对应的原文摘录">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/6/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="会议纪要与行动项拆解工作台" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">会议纪要与行动项拆解工作台</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">会议纪要</span><span class="tpl-tag">行动清单</span><span class="tpl-tag">原文溯源</span><span class="tpl-tag">截止提醒</span><span class="tpl-tag">会议决议</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/31/index.html" data-external="showcases/31/index.html" data-scene="给团队写一封新年信" data-example="写给一起毕业的同学，落款是三班" data-prompt="用团队年度回忆做一间新年邮局，点开信封逐段阅读，最后抽取一张新年签，支持保存结果。" data-type="互动信笺" data-brief="挑一封岁末来信，逐段读完这一年发生的小事，再抽一张新年签，把喜欢的信留在自己的信箱里。" data-use="团队年终聚会时，给每个项目留一封信，写下那些差点被忘记、却值得感谢的瞬间。" data-guide="提供几段共同回忆和署名，说明信写给谁、希望用什么语气。" data-ideas="按春夏秋冬整理四封来信|把项目合照夹在信纸中间|每封信末尾留一句给同事的感谢|把新年签改成团队来年的小愿望">
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/31/index.html" data-external="showcases/31/index.html" data-scene="给团队写一封新年信" data-example="写给一起毕业的同学，落款是三班" data-prompt="用团队年度回忆做一间新年邮局，点开信封逐段阅读，最后抽取一张新年签，支持保存结果。" data-type="互动信笺" data-brief="挑一封岁末来信，逐段读完这一年发生的小事，再抽一张新年签，把喜欢的信留在自己的信箱里。" data-use="团队年终聚会时，给每个项目留一封信，写下那些差点被忘记、却值得感谢的瞬间。" data-guide="提供几段共同回忆和署名，说明信写给谁、希望用什么语气。" data-ideas="按春夏秋冬整理四封来信|把项目合照夹在信纸中间|每封信末尾留一句给同事的感谢|把新年签改成团队来年的小愿望" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/31/index.html">
                       <iframe class="tpl-cover-live-iframe" title="新年有信 · 团队惊喜邮局" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">新年有信 · 团队惊喜邮局</h3>
+                      <h3 class="tpl-name" data-full="新年有信 · 团队惊喜邮局">新年有信</h3>
                       <div class="tpl-tags"><span class="tpl-tag">新年祝福</span><span class="tpl-tag">互动信笺</span><span class="tpl-tag">抽签</span><span class="tpl-tag">团队回忆</span><span class="tpl-tag">电子贺卡</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/17/index.html" data-external="showcases/17/index.html" data-scene="在地图上查看各区域业绩" data-example="用全国门店明细展示本季度各省销售表现" data-prompt="将网点表按省市汇总到地图，点击省份联动显示门店、营收和目标达成率，单列无法识别的地址。" data-type="网点地图" data-brief="从全国地图进入省市和网点明细，查看网点数量、营收和目标达成情况，还能导出月报。" data-use="区域例会上，对比新开门店与成熟门店，找出网点增加但销售没有同步增长的城市。" data-guide="附上网点表，注明省市、开业日期、营收和考核目标的字段。" data-ideas="按目标达成率给省份分色|新开不足三个月的网点单独统计|点击城市列出未达标的门店|把识别不了的地址列成待核对清单">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/17/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="全国各区域业务网点与业绩分布看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/44/index.html" data-external="showcases/44/index.html" data-scene="月考后对照年级均分，找出薄弱学科和需要跟进的同学" data-example="对比九年级三个班的两次数学月考" data-prompt="按学期、班级和考试批次分析成绩，将本班均分与年级对照，显示分数分布和进退步名单，缺考单独统计，可筛选导出。" data-keywords="教研 学情 成绩单 学生 分数" tabindex="0" role="button" data-type="成绩看板" data-brief="切换班级、科目和考试批次，对照本班与年级均分。分数段分布和学生进退步名单会同步更新。" data-use="月考后，找出人数变化最大的分数段，再核对哪些同学连续两次退步，安排下一次分组辅导。" data-guide="可附上去掉姓名和学号的成绩表，用匿名编号对应学生。写明想比较的考试和分数段。" data-ideas="每 10 分一档，对比两次考试的人数变化|标出连续两次进步的学生|把缺考名单单列，不计入平均分|按学科列出本班与年级的均分差距">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/44/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="班级成绩分析与学科对比" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">全国各区域业务网点与业绩分布看板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">门店分布</span><span class="tpl-tag">区域地图</span><span class="tpl-tag">业绩联动</span><span class="tpl-tag">网点管理</span><span class="tpl-tag">目标达成</span></div>
+                      <h3 class="tpl-name" data-full="班级成绩分析与学科对比">班级成绩分析</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">考试分析</span><span class="tpl-tag">分数分布</span><span class="tpl-tag">Excel</span><span class="tpl-tag">班级对比</span><span class="tpl-tag">缺考统计</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/7/index.html" data-external="showcases/7/index.html" data-scene="用订单表学会常用函数" data-example="给运营新人练习跨表查询商品价格" data-prompt="用订单表讲解查找、条件汇总和错误排查。让我填公式，答错时指出哪个引用出了问题。" data-type="函数微课" data-brief="用订单明细练习查找、条件汇总和公式排错。每节课从一个工作问题开始，在表格里试填公式。" data-use="培训运营新人时，先按商品编号查单价，再计算某个地区的销售额，最后一起找出错位的引用。" data-guide="附上脱敏的业务表，说明学员基础和工作中常用的函数。" data-ideas="第一题练习按货号查单价|用退货订单讲多条件求和|答错时高亮引用错的单元格|最后用一张新订单表做独立测验">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/7/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="Excel 职场函数实战微课" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/39/index.html" data-external="showcases/39/index.html" data-scene="投屏点名、小组讨论和随堂计分" data-example="四年级二班，按实际到课人数分组" data-prompt="从 Excel 导入学生姓名，点到的同学在小组名单里同步高亮。缺席跳过，同一轮不重复。按到课人数均匀分组，记录小组积分，刷新后保留。" data-keywords="抽签 教师 课堂互动" tabindex="0" role="button" data-type="课堂点名册" data-brief="导入学生名单，按空格随机点名。点过的学生会在名单中高亮，缺席的学生不参与本轮抽取。" data-use="临时有学生请假时，按实到人数重新分组。抢答环节给小组加分，下课前核对总分。" data-guide="说明班级人数、分组规则和计分方式。如需附上名单，请用代号替代姓名。" data-ideas="每组四人，余下的同学分到不同组|一轮结束前不重复点名|答对加两分，补充回答加一分|投屏时放大抽中的学生代号">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/39/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="课堂点名册 · 随机点名与分组" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">Excel 职场函数实战微课</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">Excel</span><span class="tpl-tag">函数练习</span><span class="tpl-tag">订单数据</span><span class="tpl-tag">公式排错</span><span class="tpl-tag">职场技能</span></div>
+                      <h3 class="tpl-name" data-full="课堂点名册 · 随机点名与分组">课堂点名册</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">随机点名</span><span class="tpl-tag">课堂分组</span><span class="tpl-tag">小组积分</span><span class="tpl-tag">Excel</span><span class="tpl-tag">考勤</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/24/index.html" data-external="showcases/24/index.html" data-scene="在访谈中记录产品体验反馈" data-example="访谈第一次使用云文档的用户" data-prompt="为一对一访谈设计一份产品体验问卷，记录使用频率、满意度和需要改进的细节。" data-type="调研问卷" data-brief="从常用功能问到满意度和具体困难，逐题记录一次产品访谈中的选择与补充意见。" data-use="新版本试用后，请用户回忆最近一次没能完成的操作，追问卡在哪一步、后来如何解决。" data-guide="说明调研对象、要验证的功能和预计填写时长。" data-ideas="把问卷控制在三分钟以内|没用过该功能时跳过满意度评分|低分时追问最近一次遇到的问题|最后留一道自愿填写的改进建议">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/24/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="产品与客户满意度调研问卷" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/22/index.html" data-external="showcases/22/index.html" data-scene="用招聘数据讲清个人年度贡献" data-example="按技术岗和运营岗分别汇报全年招聘情况" data-prompt="把招聘台账和述职材料整理成年度报告，对比目标、入职人数和招聘周期，区分团队结果与我负责的改进。" data-type="述职报告" data-brief="沿着年度目标、重点招聘项目和数据复盘展开，比较到岗人数与招聘周期，再回看个人推动的改进。" data-use="晋升答辩时，用一个难招岗位讲清遇到的困难、自己调整了哪些环节，以及调整后的结果。" data-guide="附上个人总结和脱敏招聘台账，注明岗位职责、考核目标和答辩时长。" data-ideas="首屏只放年度目标和完成结果|分开呈现个人贡献与团队业绩|对比调整面试流程前后的招聘周期|把明年计划拆成四个季度的里程碑" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/22/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="个人年度总结与晋升述职网页报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">产品与客户满意度调研问卷</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">产品调研</span><span class="tpl-tag">体验问卷</span><span class="tpl-tag">满意度</span><span class="tpl-tag">用户访谈</span><span class="tpl-tag">反馈收集</span></div>
+                      <h3 class="tpl-name" data-full="个人年度总结与晋升述职网页报告">年度招聘报告</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">招聘分析</span><span class="tpl-tag">年度述职</span><span class="tpl-tag">目标对比</span><span class="tpl-tag">人力资源</span><span class="tpl-tag">招聘周期</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/30/index.html" data-external="showcases/30/index.html" data-scene="年会投屏玩抓娃娃" data-example="部门年会投屏，奖品换成咖啡券和电影票" data-prompt="做一台年会投屏用的抓娃娃机，用方向键移动爪子，按空格抓扭蛋，在奖品袋里查看抓到的虚拟礼券。" data-type="互动抽奖" data-brief="用方向键移动爪子，按空格抓一枚扭蛋。打开扭蛋揭晓虚拟礼券，奖品袋里能回看结果。" data-use="年会中场把抓娃娃机投到大屏，让同事轮流上台操作，主持人按抓到的礼券揭晓奖品。" data-guide="附上奖品清单和活动主题，说明每人能玩几次、怎样兑奖。" data-ideas="把扭蛋换成带部门标志的礼盒|每人两次机会，显示剩余次数|抓到奖品后全屏展示奖品名称|礼券上标出兑换地点和截止日">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/30/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="公司年会 / 节日抓娃娃机抽奖 H5" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">公司年会 / 节日抓娃娃机抽奖 H5</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">年会抽奖</span><span class="tpl-tag">抓娃娃</span><span class="tpl-tag">大屏互动</span><span class="tpl-tag">虚拟礼券</span><span class="tpl-tag">键盘操作</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/5/index.html" data-external="showcases/5/index.html" data-scene="给客户出一份可调整的报价单" data-example="为一场品牌发布会整理搭建和摄影报价" data-prompt="用服务清单生成报价单，修改数量和折扣后重算含税合计，客户打印版隐藏内部成本。" data-type="报价工具" data-brief="逐项调整服务数量、单价和折扣，核对含税总价。切到客户预览时，内部成本会隐藏。" data-use="客户临时缩减活动预算时，试着减少拍摄机位或搭建天数，当场比较两版报价的差额。" data-guide="提供服务项目、计价单位、税率和折扣规则，注明客户版需要保留的字段。" data-ideas="把必选服务与可选增项分开|同时列出含税和未税金额|低于成本价时只提醒内部同事|客户打印版加上有效期和签字栏">
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/5/index.html" data-external="showcases/5/index.html" data-scene="给客户出一份可调整的报价单" data-example="为一场品牌发布会整理搭建和摄影报价" data-prompt="用服务清单生成报价单，修改数量和折扣后重算含税合计，客户打印版隐藏内部成本。" data-type="报价工具" data-brief="逐项调整服务数量、单价和折扣，核对含税总价。切到客户预览时，内部成本会隐藏。" data-use="客户临时缩减活动预算时，试着减少拍摄机位或搭建天数，当场比较两版报价的差额。" data-guide="提供服务项目、计价单位、税率和折扣规则，注明客户版需要保留的字段。" data-ideas="把必选服务与可选增项分开|同时列出含税和未税金额|低于成本价时只提醒内部同事|客户打印版加上有效期和签字栏" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/5/index.html">
                       <iframe class="tpl-cover-live-iframe" title="项目报价单与预算核价生成器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">项目报价单与预算核价生成器</h3>
+                      <h3 class="tpl-name" data-full="项目报价单与预算核价生成器">项目报价单</h3>
                       <div class="tpl-tags"><span class="tpl-tag">客户报价</span><span class="tpl-tag">含税计算</span><span class="tpl-tag">打印</span><span class="tpl-tag">服务清单</span><span class="tpl-tag">折扣</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/9/index.html" data-external="showcases/9/index.html" data-scene="上课时逐段讲解赤壁赋" data-example="高一公开课，用一课时讲苏轼的情感变化" data-prompt="把《赤壁赋》做成投屏课件，点击原句展开注释，每段配一道理解题，答案由老师控制显示。" data-type="互动课件" data-brief="从《赤壁赋》的原句进入分段精读，查看文言知识和名句赏析，再用讨论题串起全文的情感变化。" data-use="讲到由乐转悲时，先让学生找出引发变化的意象，再展开注释，比较主客两种不同的感受。" data-guide="说明教材版本、授课时长和重点段落，可附上备课笔记。" data-ideas="按一屏一段排成 16:9 投屏课件|点击文言实词再显示释义|给诵读段落标出停顿和重音|用时间线串起乐、悲、喜的变化">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/9/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="《赤壁赋》古风互动导学课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/7/index.html" data-external="showcases/7/index.html" data-scene="用订单表学会常用函数" data-example="给运营新人练习跨表查询商品价格" data-prompt="用订单表讲解查找、条件汇总和错误排查。让我填公式，答错时指出哪个引用出了问题。" data-type="函数微课" data-brief="用订单明细练习查找、条件汇总和公式排错。每节课从一个工作问题开始，在表格里试填公式。" data-use="培训运营新人时，先按商品编号查单价，再计算某个地区的销售额，最后一起找出错位的引用。" data-guide="附上脱敏的业务表，说明学员基础和工作中常用的函数。" data-ideas="第一题练习按货号查单价|用退货订单讲多条件求和|答错时高亮引用错的单元格|最后用一张新订单表做独立测验" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/7/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="Excel 职场函数实战微课" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">《赤壁赋》古风互动导学课件</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">高中语文</span><span class="tpl-tag">古文精读</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">逐句注释</span><span class="tpl-tag">随堂提问</span></div>
+                      <h3 class="tpl-name" data-full="Excel 职场函数实战微课">Excel 函数微课</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">Excel</span><span class="tpl-tag">函数练习</span><span class="tpl-tag">订单数据</span><span class="tpl-tag">公式排错</span><span class="tpl-tag">职场技能</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/16/index.html" data-external="showcases/16/index.html" data-scene="工程例会追踪异常工单" data-example="复盘本月交付项目，重点看跨部门阻塞" data-prompt="根据项目问题清单展示延期天数、责任人和处理进度，点击项目查看阻塞原因，复盘时可筛出未关闭事项。" data-type="工程看板" data-brief="从项目概览进入异常工单，查看负责人、处理进度和延期情况，再按项目追踪还未解决的问题。" data-use="生产早会上，先找出影响交付的停线故障，再核实备件到位时间和下一位处理人。" data-guide="附上工单台账，说明异常等级、承诺完成时间和关闭标准。" data-ideas="把影响交货的停线工单置顶|按车间统计逾期未关闭的工单|给等待备件的工单显示预计到货日|复盘时列出本月反复出现的故障">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/16/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="工程异常与工单进度看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">工程异常与工单进度看板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">项目复盘</span><span class="tpl-tag">风险跟踪</span><span class="tpl-tag">延期分析</span><span class="tpl-tag">责任人</span><span class="tpl-tag">项目管理</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/18/index.html" data-external="showcases/18/index.html" data-scene="把月报整理成领导能快速浏览的页面" data-example="用五月经营数据给管理层做月度汇报" data-prompt="根据月报先列三条关键结论，再展示目标差距、原因和下月行动。每个数字都能回查到原表。" data-type="月报网页" data-brief="按核心成果、项目交付、问题复盘和下月计划浏览月报。开会时可以直接跳到某一章，会后可打印留档。" data-use="向主管汇报时，先用三条结论交代进度，再展开落后于计划的项目，说明还需要哪些支持。" data-guide="附上本月工作小结、目标数据和项目进度表，标明汇报对象。" data-ideas="开头用三句话概括本月进展|把实际结果与月初目标并排展示|给每个延期项目补上补救日期|将需要主管决策的事项单独列出">
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/18/index.html" data-external="showcases/18/index.html" data-scene="把月报整理成领导能快速浏览的页面" data-example="用五月经营数据给管理层做月度汇报" data-prompt="根据月报先列三条关键结论，再展示目标差距、原因和下月行动。每个数字都能回查到原表。" data-type="月报网页" data-brief="按核心成果、项目交付、问题复盘和下月计划浏览月报。开会时可以直接跳到某一章，会后可打印留档。" data-use="向主管汇报时，先用三条结论交代进度，再展开落后于计划的项目，说明还需要哪些支持。" data-guide="附上本月工作小结、目标数据和项目进度表，标明汇报对象。" data-ideas="开头用三句话概括本月进展|把实际结果与月初目标并排展示|给每个延期项目补上补救日期|将需要主管决策的事项单独列出" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/18/index.html">
                       <iframe class="tpl-cover-live-iframe" title="月度工作汇报 HTML 展示页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">月度工作汇报 HTML 展示页</h3>
+                      <h3 class="tpl-name" data-full="月度工作汇报 HTML 展示页">月度经营复盘</h3>
                       <div class="tpl-tags"><span class="tpl-tag">经营月报</span><span class="tpl-tag">目标差距</span><span class="tpl-tag">数据溯源</span><span class="tpl-tag">行动计划</span><span class="tpl-tag">管理汇报</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/25/index.html" data-external="showcases/25/index.html" data-scene="按人数和时间找空会议室" data-example="三间会议室，开放时间为工作日九点到六点" data-prompt="用会议室排期表展示容量和设备，在前台电脑上按日期查看空闲时段，核对后登记。" data-type="场地预约" data-brief="按日期查看会议室、报告厅和户外场地的可用时段，核对容纳人数和设备后登记预约。" data-use="临时安排一场跨城评审时，先找有视频设备且坐得下全组的会议室，再确认前后场的布置时间。" data-guide="附上场地清单和开放时间，注明容量、设备及最短预约时长。" data-ideas="只显示能坐下十二人的会议室|筛选配有摄像头和投屏设备的场地|两场会议之间预留十五分钟|预约登记里增加会务联系人">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/25/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="会议室与园区场地预约登记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/32/index.html" data-external="showcases/32/index.html" data-scene="把读书摘录做成可收藏的夜读卡片" data-example="用我整理的爵士乐评做一组夜读卡片" data-prompt="把我整理的乐评和摘录做成雨夜主题卡片，保留出处，点击切换、收藏，支持回看喜欢的句子。" data-type="乐评摘录集" data-brief="在雨夜电台按心情翻看乐评，喜欢的句子可以收藏，也能写下自己的听歌片段。" data-use="给朋友做一份毕业歌单，每首歌旁留一句当时的心情，一起回看那些熟悉的夜晚。" data-guide="附上歌名、歌手和你写的短评，说明想用什么场景串起这些歌。" data-ideas="按相识、毕业和重逢分成三辑|在每段乐评下标注歌曲和出处|把雨夜窗景换成傍晚的站台|加一个只看已收藏句子的入口" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/32/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="乐评金句与治愈系氛围展示页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">会议室与园区场地预约登记</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">会议室</span><span class="tpl-tag">空闲查询</span><span class="tpl-tag">时段预约</span><span class="tpl-tag">办公排期</span><span class="tpl-tag">设备筛选</span></div>
+                      <h3 class="tpl-name" data-full="乐评金句与治愈系氛围展示页">雨夜电台</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">音乐摘录</span><span class="tpl-tag">雨夜</span><span class="tpl-tag">收藏</span><span class="tpl-tag">乐评</span><span class="tpl-tag">文字卡片</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/14/index.html" data-external="showcases/14/index.html" data-scene="早会快速找出销售下滑的门店" data-example="按商圈对比旗下门店的周末销售额" data-prompt="根据每日流水对比各店销售、订单和客单价，拆解销售变化来自订单量还是客单价，列出需跟进门店。" data-type="零售看板" data-brief="在日销、商品和订单明细之间切换，结合订单数和客单价，查看各门店销售额变化的原因。" data-use="周一晨会回看周末促销，判断销售上涨是因为顾客下单更多，还是每单买得更多。" data-guide="附上脱敏的门店流水，注明订单号、支付金额和退款的统计口径。" data-ideas="与上周同一星期几对比|把退款订单从实收金额中扣除|按商圈对比各门店客单价|列出销量上升但毛利下降的商品">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/14/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="门店零售日销与客单价经营看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/24/index.html" data-external="showcases/24/index.html" data-scene="在访谈中记录产品体验反馈" data-example="访谈第一次使用云文档的用户" data-prompt="为一对一访谈设计一份产品体验问卷，记录使用频率、满意度和需要改进的细节。" data-type="调研问卷" data-brief="从常用功能问到满意度和具体困难，逐题记录一次产品访谈中的选择与补充意见。" data-use="新版本试用后，请用户回忆最近一次没能完成的操作，追问卡在哪一步、后来如何解决。" data-guide="说明调研对象、要验证的功能和预计填写时长。" data-ideas="把问卷控制在三分钟以内|没用过该功能时跳过满意度评分|低分时追问最近一次遇到的问题|最后留一道自愿填写的改进建议" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/24/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="产品与客户满意度调研问卷" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">门店零售日销与客单价经营看板</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">零售分析</span><span class="tpl-tag">客单价</span><span class="tpl-tag">门店对比</span><span class="tpl-tag">每日流水</span><span class="tpl-tag">订单趋势</span></div>
+                      <h3 class="tpl-name" data-full="产品与客户满意度调研问卷">产品体验问卷</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">产品调研</span><span class="tpl-tag">体验问卷</span><span class="tpl-tag">满意度</span><span class="tpl-tag">用户访谈</span><span class="tpl-tag">反馈收集</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/12/index.html" data-external="showcases/12/index.html" data-scene="把单词表做成每天能复习的词卡" data-example="用我的四级词表，每天学习二十个词" data-prompt="按我的词表生成翻面卡，先看英文再揭晓释义，把不熟的词加入次日复习并统计掌握率。" data-type="单词闪卡" data-brief="从例句猜词义，翻开单词卡核对答案。把不熟悉的词留给下一轮，查看今天的掌握进度。" data-use="通勤时先复习昨天答错的词，再学一组新词。晚上遮住释义，用例句检验自己能否想起来。" data-guide="附上词表或说明考试范围、每日词量和例句难度。" data-ideas="每天安排十个新词和十个旧词|先做例句填空，再翻卡看释义|给容易混淆的词配一组对比例句|连续答对三次后再移出复习队列">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/12/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="英语高频词 · 每日打卡与闪卡自测" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/17/index.html" data-external="showcases/17/index.html" data-scene="在地图上查看各区域业绩" data-example="用全国门店明细展示本季度各省销售表现" data-prompt="将网点表按省市汇总到地图，点击省份联动显示门店、营收和目标达成率，单列无法识别的地址。" data-type="网点地图" data-brief="从全国地图进入省市和网点明细，查看网点数量、营收和目标达成情况，还能导出月报。" data-use="区域例会上，对比新开门店与成熟门店，找出网点增加但销售没有同步增长的城市。" data-guide="附上网点表，注明省市、开业日期、营收和考核目标的字段。" data-ideas="按目标达成率给省份分色|新开不足三个月的网点单独统计|点击城市列出未达标的门店|把识别不了的地址列成待核对清单" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/17/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="全国各区域业务网点与业绩分布看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">英语高频词 · 每日打卡与闪卡自测</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">英语单词</span><span class="tpl-tag">翻面闪卡</span><span class="tpl-tag">每日复习</span><span class="tpl-tag">自测</span><span class="tpl-tag">记忆打卡</span></div>
+                      <h3 class="tpl-name" data-full="全国各区域业务网点与业绩分布看板">全国网点地图</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">门店分布</span><span class="tpl-tag">区域地图</span><span class="tpl-tag">业绩联动</span><span class="tpl-tag">网点管理</span><span class="tpl-tag">目标达成</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/19/index.html" data-external="showcases/19/index.html" data-scene="给选型会准备竞品对比" data-example="比较三款适合小团队的在线协作工具" data-prompt="依据我给的调研资料，对比各产品的价格、功能和适用团队，标明来源和日期，资料没提到的保留待核实。" data-type="调研报告" data-brief="从市场全景进入技术路线和竞品矩阵，横向比较不同产品的特点、应用场景与数据口径。" data-use="为团队做采购选型时，把几款产品放在同一张表里，区分已经确认的能力和还需要向厂商核实的问题。" data-guide="附上调研资料和产品名单，列出决策时最关心的比较维度。" data-ideas="按相同使用人数折算年度费用|给关键数据标注来源和发布日期|资料里没有提到的功能标为待核实|按小团队和大型企业分别给出建议">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/19/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="行业市场调研与竞品分析报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/8/index.html" data-external="showcases/8/index.html" data-scene="把课件和真题做成离线资料库" data-example="整理初中语文组的教案和历年真题" data-prompt="按学科、年级和章节整理我的课件和真题，支持按关键词查找、离线阅读和回到上次阅读位置。" data-type="教研资料库" data-brief="把课件、试题和讲义放在同一个书架，按学科、考点或年份检索，打开学习记录继续阅读。" data-use="备课组集体备课时，先找同一考点的历年真题，再把配套讲义和课件放在一起供老师查阅。" data-guide="附上资料目录，注明学段、教材版本、章节和文件所在位置。" data-ideas="按教材单元整理课件和习题|给真题标注地区、年份和题型|把参考答案与学生用卷分开|首页优先展示本周备课资料" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/8/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="教研课件与历年真题资料库" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">行业市场调研与竞品分析报告</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">竞品调研</span><span class="tpl-tag">功能对比</span><span class="tpl-tag">信息来源</span><span class="tpl-tag">价格分析</span><span class="tpl-tag">选型</span></div>
+                      <h3 class="tpl-name" data-full="教研课件与历年真题资料库">青藤教研资料库</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">教研资料</span><span class="tpl-tag">课件检索</span><span class="tpl-tag">阅读进度</span><span class="tpl-tag">真题</span><span class="tpl-tag">备课</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/11/index.html" data-external="showcases/11/index.html" data-scene="考研前每天知道该复习什么" data-example="离考试还有九十天，每晚复习两小时" data-prompt="根据考试日期、科目和剩余章节安排每日复习，漏学后重新分配余下任务，显示今天要补的内容。" data-type="备考计划" data-brief="从考试倒计时看到当天的复习任务，跟踪各科章节进度，配合专注计时完成一轮学习。" data-use="距离考研只剩三个月时，按工作日和周末可用的时间分配任务，给错题复盘和模拟考试留出整块时间。" data-guide="写下考试日期、各科剩余章节和每天能用来复习的时间。" data-ideas="工作日晚间只安排两小时|把数学薄弱章节放在每天第一项|每周日留半天整理错题|未完成的任务平摊到接下来三天">
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/4/index.html" data-external="showcases/4/index.html" data-scene="比较年终奖两种计税方式" data-example="按今年的收入和专项扣除明细计算" data-prompt="根据全年收入、扣除项和奖金算出两种方式的到手差额，列明适用年度、计算依据和假设。" data-type="个税计算器" data-brief="输入全年收入、扣除和奖金，对照年终奖单独计税与并入综合所得两种方式下的税额和到手差额。" data-use="收到奖金通知后，试算不同奖金金额下的结果，核对扣除项有没有重复计算。" data-guide="说明纳税年度、收入和扣除口径。用估算金额即可，无需提供身份信息。" data-ideas="把社保和公积金分列输入|对照三种奖金金额的到手差额|逐项展示税率和速算扣除数|标明所用政策的适用年度" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/4/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="薪酬与年终奖个税核算器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="薪酬与年终奖个税核算器">年终奖个税计算器</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年终奖</span><span class="tpl-tag">个税测算</span><span class="tpl-tag">收入对比</span><span class="tpl-tag">到手工资</span><span class="tpl-tag">专项扣除</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/26/index.html" data-external="showcases/26/index.html" data-scene="年会现场登记与制票" data-example="年会主题是冬日来信，地点在二楼宴会厅" data-prompt="做一张年会现场登记表，登记姓名和部门，按顺序分配座位区，生成一张可留存的电子纪念票。" data-type="活动报名页" data-brief="从年会时间、地点和流程进入现场登记，填写姓名和部门后查看座位区，领取一张电子纪念票。" data-use="年会入口放一台登记设备，来宾签到后就能看见座位区，工作人员可以按部门核对到场人数。" data-guide="附上活动海报、议程和分区规则，列出签到时需要填写的项目。" data-ideas="把开场前半小时设为签到时段|按部门分配不同颜色的座位区|给外部嘉宾增加单位和接待人|在纪念票上印上年会主题" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/26/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="2026 公司年会 / 发布会嘉宾报名页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="2026 公司年会 / 发布会嘉宾报名页">年会邀请与报名</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年会签到</span><span class="tpl-tag">座位分配</span><span class="tpl-tag">电子票</span><span class="tpl-tag">活动现场</span><span class="tpl-tag">部门登记</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/15/index.html" data-external="showcases/15/index.html" data-scene="销售周会检查商机进展" data-example="以华东区销售团队的周会为例" data-prompt="把客户跟进表做成销售漏斗，按销售和阶段筛选，突出超期未联系的客户及下一步跟进时间。" data-type="销售看板" data-brief="从签约目标进入商机漏斗，按负责人和阶段查看客户，核对上次联系记录和下次跟进时间。" data-use="销售晨会上先过一遍本周有望签约的单子，再逐一确认卡在报价或谈判阶段的原因。" data-guide="附上脱敏的商机表，说明各阶段名称、签约目标和跟进周期。" data-ideas="七天没联系的客户排到最前|列出本月预计签约金额最高的五单|给停留超过两周的商机标注原因|按销售人员拆分剩余签约目标" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/15/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="销售业绩达成与客户跟进漏斗看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="销售业绩达成与客户跟进漏斗看板">销售漏斗与客户跟进</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">销售漏斗</span><span class="tpl-tag">客户跟进</span><span class="tpl-tag">逾期提醒</span><span class="tpl-tag">商机</span><span class="tpl-tag">CRM</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/1/index.html" data-external="showcases/1/index.html" data-scene="出差报销前检查缺件" data-example="按公司的国内出差制度整理出差票据" data-prompt="按我上传的报销制度列出必交材料，区分交通、住宿和餐补。每勾一项都更新缺件清单，方便我一次补齐。" data-type="材料核对单" data-brief="选择差旅报销、入职或投标事项，逐项勾选已备材料，随时查看缺件和临期项目。" data-use="出差回来报销前，先查车票、住宿发票和审批单是否齐全，再复制缺件清单发给经办人。" data-guide="附上最新制度或材料清单，说明哪些必交、哪些只在特定条件下需要。" data-ideas="按交通、住宿和餐补分组|自驾出差时才显示过路费凭证|证件到期前七天提醒补交|催办消息只保留缺件和截止日" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/1/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="差旅报销与入职材料核对清单" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="差旅报销与入职材料核对清单">报销与入职材料核对</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">差旅报销</span><span class="tpl-tag">材料清单</span><span class="tpl-tag">缺件核对</span><span class="tpl-tag">财务制度</span><span class="tpl-tag">发票</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/11/index.html" data-external="showcases/11/index.html" data-scene="考研前每天知道该复习什么" data-example="离考试还有九十天，每晚复习两小时" data-prompt="根据考试日期、科目和剩余章节安排每日复习，漏学后重新分配余下任务，显示今天要补的内容。" data-type="备考计划" data-brief="从考试倒计时看到当天的复习任务，跟踪各科章节进度，配合专注计时完成一轮学习。" data-use="距离考研只剩三个月时，按工作日和周末可用的时间分配任务，给错题复盘和模拟考试留出整块时间。" data-guide="写下考试日期、各科剩余章节和每天能用来复习的时间。" data-ideas="工作日晚间只安排两小时|把数学薄弱章节放在每天第一项|每周日留半天整理错题|未完成的任务平摊到接下来三天" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/11/index.html">
                       <iframe class="tpl-cover-live-iframe" title="考研冲刺倒计时与备考进度板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">考研冲刺倒计时与备考进度板</h3>
+                      <h3 class="tpl-name" data-full="考研冲刺倒计时与备考进度板">考研倒计时</h3>
                       <div class="tpl-tags"><span class="tpl-tag">考研倒计时</span><span class="tpl-tag">复习计划</span><span class="tpl-tag">进度追踪</span><span class="tpl-tag">每日任务</span><span class="tpl-tag">备考</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/27/index.html" data-external="showcases/27/index.html" data-scene="在服务台登记报修和处理进度" data-example="用在学校信息中心，登记教室投影仪故障" data-prompt="在服务台电脑上登记设备和故障描述，生成工单编号，按紧急程度处理并跟踪进度。" data-type="工单工作台" data-brief="登记设备和故障现象，生成工单编号，按紧急程度查看待受理、处理中和已完成的报修。" data-use="学校信息中心接到多间教室的报修时，先处理影响上课的投影故障，再按楼栋安排巡检。" data-guide="列出设备类型、报修地点、值班分工和处理时限。" data-ideas="报修时先选楼栋和教室号|增加上传故障照片的入口|影响上课的故障优先派给值班员|关单时记录故障原因与处理办法">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/27/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="内部 IT 报修与行政工单受理页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
-                    </div>
-                    <div class="tpl-body">
-                      <h3 class="tpl-name">内部 IT 报修与行政工单受理页</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">设备报修</span><span class="tpl-tag">工单跟踪</span><span class="tpl-tag">优先级</span><span class="tpl-tag">服务台</span><span class="tpl-tag">故障登记</span></div>
-                    </div>
-                  </article>
-                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/23/index.html" data-external="showcases/23/index.html" data-scene="新人第一周快速找到资料和联系人" data-example="适用于新入职的前端工程师，配上导师信息" data-prompt="把研发团队的入职手册做成首周任务清单，配上常用链接和制度问答，每完成一项就打勾。" data-type="入职指南" data-brief="沿着首周任务清单熟悉团队，查找账号申请入口、常用资料和制度问答。完成一项就能勾掉一项。" data-use="新人报到第一天，跟着清单开通权限、约导师见面。遇到报销或请假问题时，直接查对应制度。" data-guide="附上入职手册和常用链接，说明岗位、导师安排及首周目标。" data-ideas="按第一天、前三天和第一周分组|给每项权限申请配上办理入口|区分研发与产品岗位的必读资料|周五增加一次导师反馈记录">
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/23/index.html" data-external="showcases/23/index.html" data-scene="新人第一周快速找到资料和联系人" data-example="适用于新入职的前端工程师，配上导师信息" data-prompt="把研发团队的入职手册做成首周任务清单，配上常用链接和制度问答，每完成一项就打勾。" data-type="入职指南" data-brief="沿着首周任务清单熟悉团队，查找账号申请入口、常用资料和制度问答。完成一项就能勾掉一项。" data-use="新人报到第一天，跟着清单开通权限、约导师见面。遇到报销或请假问题时，直接查对应制度。" data-guide="附上入职手册和常用链接，说明岗位、导师安排及首周目标。" data-ideas="按第一天、前三天和第一周分组|给每项权限申请配上办理入口|区分研发与产品岗位的必读资料|周五增加一次导师反馈记录" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/23/index.html">
                       <iframe class="tpl-cover-live-iframe" title="团队新人入职手册与常用导航页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">团队新人入职手册与常用导航页</h3>
+                      <h3 class="tpl-name" data-full="团队新人入职手册与常用导航页">新员工入职指南</h3>
                       <div class="tpl-tags"><span class="tpl-tag">新人入职</span><span class="tpl-tag">首周任务</span><span class="tpl-tag">制度问答</span><span class="tpl-tag">研发团队</span><span class="tpl-tag">入职手册</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/3/index.html" data-external="showcases/3/index.html" data-scene="月底盘点办公资产" data-example="盘点办公室的电脑、显示器和借出设备" data-prompt="根据资产表核对账面和实盘数量，按部门筛选，列出盘亏、闲置和待归还的设备。" data-type="资产台账" data-brief="在同一份台账里登记设备和耗材，记录入库、出库与领用，按库存状态找出闲置或短缺的物品。" data-use="季度盘点时，核对电脑和显示器的领用去向，再根据耗材余量整理下一批采购清单。" data-guide="附上资产表，说明资产编号、使用部门、存放地点和预警库存。" data-ideas="按资产编号核对账面和实盘数量|单列借出超过三十天的设备|按部门汇总闲置显示器|耗材低于安全库存时列出补货量">
-                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/3/index.html">
-                      <iframe class="tpl-cover-live-iframe" title="轻量进销存与固定资产台账" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/30/index.html" data-external="showcases/30/index.html" data-scene="年会投屏玩抓娃娃" data-example="部门年会投屏，奖品换成咖啡券和电影票" data-prompt="做一台年会投屏用的抓娃娃机，用方向键移动爪子，按空格抓扭蛋，在奖品袋里查看抓到的虚拟礼券。" data-type="互动抽奖" data-brief="用方向键移动爪子，按空格抓一枚扭蛋。打开扭蛋揭晓虚拟礼券，奖品袋里能回看结果。" data-use="年会中场把抓娃娃机投到大屏，让同事轮流上台操作，主持人按抓到的礼券揭晓奖品。" data-guide="附上奖品清单和活动主题，说明每人能玩几次、怎样兑奖。" data-ideas="把扭蛋换成带部门标志的礼盒|每人两次机会，显示剩余次数|抓到奖品后全屏展示奖品名称|礼券上标出兑换地点和截止日" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/30/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="公司年会 / 节日抓娃娃机抽奖 H5" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">轻量进销存与固定资产台账</h3>
-                      <div class="tpl-tags"><span class="tpl-tag">资产盘点</span><span class="tpl-tag">账实核对</span><span class="tpl-tag">差异清单</span><span class="tpl-tag">设备管理</span><span class="tpl-tag">部门筛选</span></div>
+                      <h3 class="tpl-name" data-full="公司年会 / 节日抓娃娃机抽奖 H5">年会抓娃娃机</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年会抽奖</span><span class="tpl-tag">抓娃娃</span><span class="tpl-tag">大屏互动</span><span class="tpl-tag">虚拟礼券</span><span class="tpl-tag">键盘操作</span></div>
                     </div>
                   </article>
-                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/34/index.html" data-external="showcases/34/index.html" data-scene="在班会大屏上轮流写下新年愿望" data-example="给六年级一班做一本毕业纪念册" data-prompt="做一本新年许愿书，让同学在同一台设备上轮流写祝福、选印章，再一起翻看祝福墙。" data-type="互动许愿墙" data-brief="写下一段愿望，选一枚印章封好投递。翻开祝福墙，可以逐条阅读大家留下的新年寄语。" data-use="班会时把平板传给每位同学，轮流匿名写下对新学期的期待，最后投屏一起读。" data-guide="写下班级、活动主题和想让大家回答的问题，也可以附上班徽。" data-ideas="把封面换成六年级毕业纪念册|用班徽做一枚专属印章|投递时默认隐藏署名|投屏时每次随机翻开一条祝福">
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/12/index.html" data-external="showcases/12/index.html" data-scene="把单词表做成每天能复习的词卡" data-example="用我的四级词表，每天学习二十个词" data-prompt="按我的词表生成翻面卡，先看英文再揭晓释义，把不熟的词加入次日复习并统计掌握率。" data-type="单词闪卡" data-brief="从例句猜词义，翻开单词卡核对答案。把不熟悉的词留给下一轮，查看今天的掌握进度。" data-use="通勤时先复习昨天答错的词，再学一组新词。晚上遮住释义，用例句检验自己能否想起来。" data-guide="附上词表或说明考试范围、每日词量和例句难度。" data-ideas="每天安排十个新词和十个旧词|先做例句填空，再翻卡看释义|给容易混淆的词配一组对比例句|连续答对三次后再移出复习队列" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/12/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="英语高频词 · 每日打卡与闪卡自测" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="英语高频词 · 每日打卡与闪卡自测">每日英语词卡</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">英语单词</span><span class="tpl-tag">翻面闪卡</span><span class="tpl-tag">每日复习</span><span class="tpl-tag">自测</span><span class="tpl-tag">记忆打卡</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/14/index.html" data-external="showcases/14/index.html" data-scene="早会快速找出销售下滑的门店" data-example="按商圈对比旗下门店的周末销售额" data-prompt="根据每日流水对比各店销售、订单和客单价，拆解销售变化来自订单量还是客单价，列出需跟进门店。" data-type="零售看板" data-brief="在日销、商品和订单明细之间切换，结合订单数和客单价，查看各门店销售额变化的原因。" data-use="周一晨会回看周末促销，判断销售上涨是因为顾客下单更多，还是每单买得更多。" data-guide="附上脱敏的门店流水，注明订单号、支付金额和退款的统计口径。" data-ideas="与上周同一星期几对比|把退款订单从实收金额中扣除|按商圈对比各门店客单价|列出销量上升但毛利下降的商品" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/14/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="门店零售日销与客单价经营看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="门店零售日销与客单价经营看板">门店销售日报</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">零售分析</span><span class="tpl-tag">客单价</span><span class="tpl-tag">门店对比</span><span class="tpl-tag">每日流水</span><span class="tpl-tag">订单趋势</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/19/index.html" data-external="showcases/19/index.html" data-scene="给选型会准备竞品对比" data-example="比较三款适合小团队的在线协作工具" data-prompt="依据我给的调研资料，对比各产品的价格、功能和适用团队，标明来源和日期，资料没提到的保留待核实。" data-type="调研报告" data-brief="从市场全景进入技术路线和竞品矩阵，横向比较不同产品的特点、应用场景与数据口径。" data-use="为团队做采购选型时，把几款产品放在同一张表里，区分已经确认的能力和还需要向厂商核实的问题。" data-guide="附上调研资料和产品名单，列出决策时最关心的比较维度。" data-ideas="按相同使用人数折算年度费用|给关键数据标注来源和发布日期|资料里没有提到的功能标为待核实|按小团队和大型企业分别给出建议" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/19/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="行业市场调研与竞品分析报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="行业市场调研与竞品分析报告">AI 终端行业研究</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">竞品调研</span><span class="tpl-tag">功能对比</span><span class="tpl-tag">信息来源</span><span class="tpl-tag">价格分析</span><span class="tpl-tag">选型</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/2/index.html" data-external="showcases/2/index.html" data-scene="周一排任务，周五写周报" data-example="按产品组本周的迭代任务安排周历" data-prompt="把本周任务按日期和负责人排进周历，标出延期项，周五按完成、阻塞和下周计划汇总成可复制的周报。" data-type="任务周历" data-brief="把本周任务排进日历，随时记录当天进展，查看已完成、待办和逾期事项。" data-use="周五写周报时，从每天的工作日志里找出已交付成果，把尚未解决的问题带到下周例会。" data-guide="贴入本周待办或工作日志，注明负责人、截止日和团队的周报格式。" data-ideas="按负责人给任务分色|把跨天任务画成连续时间条|单列需要其他团队配合的事项|周报按成果、阻塞和下周计划整理" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/2/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="每日工作日志与本周任务排程板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="每日工作日志与本周任务排程板">每周任务日历</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">任务周历</span><span class="tpl-tag">周报</span><span class="tpl-tag">项目协作</span><span class="tpl-tag">延期跟踪</span><span class="tpl-tag">负责人</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/28/index.html" data-external="showcases/28/index.html" data-scene="内训报名时避免时间冲突" data-example="安排五天新人培训，上午讲授下午实操" data-prompt="把一周的内训排成课程表，标出时间和地点，选择想参加的课程，避免安排冲突。" data-type="课程预约页" data-brief="按日期浏览本周内训和团建活动，查看时段、地点及报名情况，在个人安排里核对已选课程。" data-use="新人培训周有几门课同时开讲，可以先定必修课，再找时间合适的选修场次。" data-guide="提供本周课表、讲师、场地、名额和报名截止时间。" data-ideas="区分全员必修和自由选修|选课时提示与已报课程重叠的时段|满员场次显示下一期开课时间|按讲师汇总报名人数" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/28/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="公司内训课程与团建活动预约页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="公司内训课程与团建活动预约页">本周内训与团建</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">企业内训</span><span class="tpl-tag">课程表</span><span class="tpl-tag">选课</span><span class="tpl-tag">培训安排</span><span class="tpl-tag">时间冲突</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/16/index.html" data-external="showcases/16/index.html" data-scene="工程例会追踪异常工单" data-example="复盘本月交付项目，重点看跨部门阻塞" data-prompt="根据项目问题清单展示延期天数、责任人和处理进度，点击项目查看阻塞原因，复盘时可筛出未关闭事项。" data-type="工程看板" data-brief="从项目概览进入异常工单，查看负责人、处理进度和延期情况，再按项目追踪还未解决的问题。" data-use="生产早会上，先找出影响交付的停线故障，再核实备件到位时间和下一位处理人。" data-guide="附上工单台账，说明异常等级、承诺完成时间和关闭标准。" data-ideas="把影响交货的停线工单置顶|按车间统计逾期未关闭的工单|给等待备件的工单显示预计到货日|复盘时列出本月反复出现的故障" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/16/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="工程异常与工单进度看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="工程异常与工单进度看板">工程异常追踪</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">项目复盘</span><span class="tpl-tag">风险跟踪</span><span class="tpl-tag">延期分析</span><span class="tpl-tag">责任人</span><span class="tpl-tag">项目管理</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/34/index.html" data-external="showcases/34/index.html" data-scene="在班会大屏上轮流写下新年愿望" data-example="给六年级一班做一本毕业纪念册" data-prompt="做一本新年许愿书，让同学在同一台设备上轮流写祝福、选印章，再一起翻看祝福墙。" data-type="互动许愿墙" data-brief="写下一段愿望，选一枚印章封好投递。翻开祝福墙，可以逐条阅读大家留下的新年寄语。" data-use="班会时把平板传给每位同学，轮流匿名写下对新学期的期待，最后投屏一起读。" data-guide="写下班级、活动主题和想让大家回答的问题，也可以附上班徽。" data-ideas="把封面换成六年级毕业纪念册|用班徽做一枚专属印章|投递时默认隐藏署名|投屏时每次随机翻开一条祝福" role="button" tabindex="0">
                     <div class="tpl-cover tpl-cover-live" data-live-src="showcases/34/index.html">
                       <iframe class="tpl-cover-live-iframe" title="2026 新年许愿书与匿名祝福墙 H5" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
                     </div>
                     <div class="tpl-body">
-                      <h3 class="tpl-name">2026 新年许愿书与匿名祝福墙 H5</h3>
+                      <h3 class="tpl-name" data-full="2026 新年许愿书与匿名祝福墙 H5">新年许愿书</h3>
                       <div class="tpl-tags"><span class="tpl-tag">新年许愿</span><span class="tpl-tag">祝福墙</span><span class="tpl-tag">电子印章</span><span class="tpl-tag">班级活动</span><span class="tpl-tag">互动留言</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/6/index.html" data-external="showcases/6/index.html" data-scene="散会后把任务分到人" data-example="用项目例会记录整理本周的行动项" data-prompt="把会议纪要整理成一页结论卡和行动清单，保留负责人、截止日和原文依据，没说清的标为待确认。" data-type="会议工作台" data-brief="从会议原文整理出行动清单，按负责人查待办，点开任务回到对应发言，还能复制未完成事项。" data-use="项目会结束后，把每个人的任务和交付日期发到群里。遇到有争议的安排，回到原话核对。" data-guide="粘贴会议纪要或附上转写稿，说明参会角色和后续跟进方式。" data-ideas="把决议与待讨论问题分开|没说清截止日的任务标为待确认|按负责人生成各自的待办清单|每项任务保留对应的原文摘录" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/6/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="会议纪要与行动项拆解工作台" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="会议纪要与行动项拆解工作台">会议纪要与任务分工</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">会议纪要</span><span class="tpl-tag">行动清单</span><span class="tpl-tag">原文溯源</span><span class="tpl-tag">截止提醒</span><span class="tpl-tag">会议决议</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/20/index.html" data-external="showcases/20/index.html" data-scene="让老用户看懂版本改了什么" data-example="介绍新版审批系统里提交和撤回的变化" data-prompt="把更新记录做成新旧功能对照页，按使用场景说明改动、操作入口和升级注意事项。" data-type="版本发布页" data-brief="从新增功能到修复记录，按使用场景查看版本变化。新旧版本并排展示，方便找到移动过的入口。" data-use="给老用户发一份升级指南，讲清常用操作挪到了哪里、哪些设置需要重新确认。" data-guide="附上更新日志和前后两版截图，标明版本号、发布日期和需要提醒的改动。" data-ideas="用前后截图标出新版导出入口|把兼容性提醒放在升级按钮前|按剪辑、调色和导出整理改动|为每项性能数据补上测试条件" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/20/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="产品新版本（V2.0）发布说明与更新手记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="产品新版本（V2.0）发布说明与更新手记">产品更新手记</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">版本更新</span><span class="tpl-tag">新旧对比</span><span class="tpl-tag">操作指引</span><span class="tpl-tag">产品公告</span><span class="tpl-tag">升级</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/25/index.html" data-external="showcases/25/index.html" data-scene="按人数和时间找空会议室" data-example="三间会议室，开放时间为工作日九点到六点" data-prompt="用会议室排期表展示容量和设备，在前台电脑上按日期查看空闲时段，核对后登记。" data-type="场地预约" data-brief="按日期查看会议室、报告厅和户外场地的可用时段，核对容纳人数和设备后登记预约。" data-use="临时安排一场跨城评审时，先找有视频设备且坐得下全组的会议室，再确认前后场的布置时间。" data-guide="附上场地清单和开放时间，注明容量、设备及最短预约时长。" data-ideas="只显示能坐下十二人的会议室|筛选配有摄像头和投屏设备的场地|两场会议之间预留十五分钟|预约登记里增加会务联系人" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/25/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="会议室与园区场地预约登记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="会议室与园区场地预约登记">会议室预约</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">会议室</span><span class="tpl-tag">空闲查询</span><span class="tpl-tag">时段预约</span><span class="tpl-tag">办公排期</span><span class="tpl-tag">设备筛选</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-quiz/index.html" data-external="showcases/teacher-quiz/index.html" data-scene="讲评周测，带学生回到原文找依据" data-example="七年级期中卷，重点讲现代文阅读" data-prompt="请把我上传的七年级语文试卷和答案做成希沃白板能用的互动课件。先展示题目，再由我逐步揭晓思路、答案和解析。阅读题要能定位原文，支持圈画、放大字号、标记错题和编辑后离线保存。" data-type="试卷讲评课件" data-brief="按题号切换周测原题，先看题干，再依次展开思路、答案和解析。阅读题可以回到原文寻找依据。" data-use="在白板上圈出题干里的限制词，让学生先讲自己的思路，再揭晓评分要点，把分歧大的题留到错题本。" data-guide="可附上试卷和参考答案，说明年级、课时及重点题号。请先遮去学生信息。" data-ideas="先讲全班失分最多的三道题|给阅读题的原文依据加下划线|每点一次只揭晓一个得分点|把错题整理成课后重练页" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-quiz/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="语文周测讲评课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="语文周测讲评课件">语文周测讲评</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">语文周测</span><span class="tpl-tag">试卷讲评</span><span class="tpl-tag">逐步揭晓</span><span class="tpl-tag">希沃白板</span><span class="tpl-tag">阅读理解</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/3/index.html" data-external="showcases/3/index.html" data-scene="月底盘点办公资产" data-example="盘点办公室的电脑、显示器和借出设备" data-prompt="根据资产表核对账面和实盘数量，按部门筛选，列出盘亏、闲置和待归还的设备。" data-type="资产台账" data-brief="在同一份台账里登记设备和耗材，记录入库、出库与领用，按库存状态找出闲置或短缺的物品。" data-use="季度盘点时，核对电脑和显示器的领用去向，再根据耗材余量整理下一批采购清单。" data-guide="附上资产表，说明资产编号、使用部门、存放地点和预警库存。" data-ideas="按资产编号核对账面和实盘数量|单列借出超过三十天的设备|按部门汇总闲置显示器|耗材低于安全库存时列出补货量" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/3/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="轻量进销存与固定资产台账" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="轻量进销存与固定资产台账">固定资产盘点</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">资产盘点</span><span class="tpl-tag">账实核对</span><span class="tpl-tag">差异清单</span><span class="tpl-tag">设备管理</span><span class="tpl-tag">部门筛选</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/27/index.html" data-external="showcases/27/index.html" data-scene="在服务台登记报修和处理进度" data-example="用在学校信息中心，登记教室投影仪故障" data-prompt="在服务台电脑上登记设备和故障描述，生成工单编号，按紧急程度处理并跟踪进度。" data-type="工单工作台" data-brief="登记设备和故障现象，生成工单编号，按紧急程度查看待受理、处理中和已完成的报修。" data-use="学校信息中心接到多间教室的报修时，先处理影响上课的投影故障，再按楼栋安排巡检。" data-guide="列出设备类型、报修地点、值班分工和处理时限。" data-ideas="报修时先选楼栋和教室号|增加上传故障照片的入口|影响上课的故障优先派给值班员|关单时记录故障原因与处理办法" role="button" tabindex="0">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/27/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="内部 IT 报修与行政工单受理页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name" data-full="内部 IT 报修与行政工单受理页">IT 报修工作台</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">设备报修</span><span class="tpl-tag">工单跟踪</span><span class="tpl-tag">优先级</span><span class="tpl-tag">服务台</span><span class="tpl-tag">故障登记</span></div>
                     </div>
                   </article>
                 </div>
@@ -1994,7 +2043,7 @@
       const q = ($('#webSearch')?.value || '').trim().toLowerCase();
       $('#webGrid').querySelectorAll('.tpl-card').forEach((card) => {
         const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
-        const text = [card.textContent,catNames[card.dataset.cat],card.dataset.keywords,card.dataset.scene].join(' ').toLowerCase();
+        const text = [card.textContent,card.querySelector(".tpl-name").dataset.full,catNames[card.dataset.cat],card.dataset.keywords,card.dataset.scene].join(' ').toLowerCase();
         const matchQ = !q || text.includes(q);
         card.style.display = (matchCat && matchQ) ? '' : 'none';
       });
@@ -2031,7 +2080,7 @@
     }
     new ResizeObserver(fitTemplatePreview).observe($('#tplPreviewFrame').parentElement);
     function openTplModal(card) {
-      const title = card.querySelector('.tpl-name')?.textContent || '模板详情';
+      const title = card.querySelector('.tpl-name')?.dataset.full || '模板详情';
       const img = card.querySelector('.tpl-cover img')?.getAttribute('src') || '';
       const tagsHtml = card.querySelector('.tpl-tags')?.innerHTML || '';
       const localForm = card.dataset.cloud === '1' || card.dataset.live === 'showcases/34/index.html';
@@ -2207,7 +2256,7 @@
     function coverPriority(cover) {
       const rect = cover.getBoundingClientRect();
       const distance = Math.abs(rect.top + rect.height/2 - innerHeight/2);
-      return seen.get(cover) - distance/innerHeight * .45 + (cover.matches(':hover,:focus-within') ? 1 : 0);
+      return seen.get(cover) - distance/innerHeight * .45 + (cover.closest('.tpl-card').matches(':hover,:focus-within') ? 1 : 0);
     }
     function updateCovers(){
       // Keep two desktop rows live, prioritising hovered and fully visible cards.
@@ -2241,7 +2290,7 @@
       cover.append(poster);
       cover.addEventListener('pointerenter',updateCovers);
       cover.addEventListener('pointerleave',updateCovers);
-      cover.addEventListener('focusin',updateCovers);
+      cover.closest('.tpl-card').addEventListener('focusin',updateCovers);
       coverSize.observe(cover);
       liveIo.observe(cover);
     });
@@ -2264,7 +2313,7 @@
     $('#miHidePet')?.addEventListener('click', () => { setMenuOpen(false); showToast('桌宠已隐藏（演示）'); });
     $('#miSettings')?.addEventListener('click', () => { setMenuOpen(false); showToast('设置（演示）'); });
   </script>
-<script src="cover-motion.js?v=gallery43"></script>
+<script src="cover-motion.js?v=gallery44"></script>
 <script src="../embedded.js"></script>
 </body>
 </html>
