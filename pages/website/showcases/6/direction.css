@@ -1,0 +1,97 @@
+/* 把会议交接排成时间线，负责人置于左侧，正文与待办分栏。 */
+@media screen {
+
+html body{background:#f2f1eb;color:#23342f}
+
+body .main .revision{border:0;background:#fff;gap:0;padding:0;border-radius:16px;overflow:hidden;grid-template-columns:26% 1fr}
+
+.main .revision>div:first-child{background:radial-gradient(circle at 0 105%,#385f54 0 18%,transparent 18.5%),#173d38;padding:22px;color:#fff}
+
+.main .revision b{font-size:25px}
+
+.main .revision button{background:#d2ec9e;color:#12362d}
+
+.main .revision article{max-height:266px;padding:12px 22px}
+
+.main .handoff{padding:16px 0;border-color:#d9e8e3}
+
+.main .handoff time{color:#235b50;border-left:2px solid #598b79;padding-left:12px}
+
+.main .handoff strong:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#e78e48;margin-right:6px}
+
+.main .pane-head{background:#dce9e3}
+
+body .btn-primary,body #meetingSeg [aria-pressed=true]{background:#234e44;color:white}
+
+@media(max-width:650px){.main .revision article{padding:8px 14px}
+}
+
+
+}
+
+@media screen{
+body #meetingSeg button.active{background:#1d4a41}
+
+@media(min-width:1050px){body .main{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:18px}
+
+.main .toolbar,.main #work{grid-column:1/-1;margin:0}
+
+.main .revision{display:block;margin:0}
+
+.main .revision>div:first-child{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:15px 24px}
+
+.main .revision select{width:150px;margin-left:auto}
+
+.main .revision article{max-height:236px}
+
+.main .handoff{grid-template-columns:15% 18% 1fr}
+
+.main .kpis{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:8px}
+
+.main .kpis .kpi{grid-column:auto;min-width:0;padding:20px 13px;background:#fdfcf7}
+
+.main .kpis .kpi:first-child{background:#d5e8b6}
+
+.main .kpis .kpi:last-child{grid-column:1/-1}
+
+.main .kpis .kpi .n{font-size:38px;color:#163a32}
+}
+}
+
+@media screen{
+html:root{--primary:#245247;--primary-strong:#14392f;--primary-soft:#d8eee3;--primary-softer:#f1f7ee}
+
+@media(min-width:1050px){body .main .kpis .kpi{padding:13px}
+body .main .revision article{max-height:280px}
+body .main .handoff{padding:20px 0}
+}
+}
+@media screen {
+  .main .revision>div:first-child {background:#163f38}
+  .main .revision b {font-size:22px}
+  .main .handoff:last-child {border:0}
+  @media(min-width:1050px){
+    body .main {grid-template-columns:minmax(0,1fr) minmax(340px,31%);gap:14px}
+    .main .revision>div:first-child {padding:12px 20px}
+    .main .revision select {margin-block:0}
+    body .main .revision article {padding:4px 18px;max-height:330px}
+    body .main .handoff {grid-template-columns:14% 110px 1fr;padding:10px 0;align-items:center}
+    .main .handoff time {padding-left:9px}
+    .main .kpis {grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #d9ddd2;border-radius:12px;overflow:hidden}
+    body .main .kpis .kpi {display:flex;flex-direction:column;justify-content:center;gap:5px;background:#fff;padding:14px}
+    body .main .kpis .kpi:first-child {background:#e0edca}
+    body .main .kpis .kpi:last-child {grid-column:1/-1;border-top:1px solid #dfe4da;background:#fafbf7;padding:20px}
+    .main .kpis .kpi .n {font-size:32px}
+    .kpi-sub {font-size:12px}
+  }
+}
+@media screen and (min-width:1050px){
+  .main .kpis {grid-template-columns:1fr;grid-template-rows:repeat(3,1fr) auto}
+  body .main .kpis .kpi:not(:last-child) {display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:8px;padding:10px 20px;border:0;border-bottom:1px solid #dfe4da}
+  body .main .kpis .kpi:last-child {border:0;padding:16px 20px}
+  .main .kpi-label,.main .kpi-sub {margin:0}
+  .main .ring,.main .ring svg {width:74px;height:74px}
+  .main .ring-val {font-size:17px}
+  .main .kpi-sub {text-align:right}
+  .main .kpi .kpi-label {color:#46584e}
+}

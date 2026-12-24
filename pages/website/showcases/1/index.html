@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="材料核对清：差旅报销、新员工入职、项目投标材料齐备度核对工作台。勾选核对、按文件名归类上传、一键催办缺失材料。">
+<title>材料核对清 · 材料齐备度核对工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F69E0'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F7F9FC; --card:#FFFFFF; --panel-soft:#FBFCFE;
+  --blue:#1F69E0; --blue-deep:#1856BE; --blue-soft:#EAF1FD; --blue-line:#CFE0FA;
+  --ink:#1B2733; --ink-2:#5A6B7F; --ink-3:#64748B;
+  --green:#0E9F6E; --green-text:#0A7B54; --green-soft:#E3F6EE;
+  --amber:#C77E10; --amber-text:#8F5B08; --amber-soft:#FBF0DC;
+  --red:#D9432F; --red-text:#C0361F; --red-soft:#FBEAE7;
+  --line:#E6ECF5; --line-soft:#F0F4F9;
+  --shadow-sm:0 1px 2px rgba(23,43,77,.05),0 3px 12px rgba(23,43,77,.06);
+  --shadow-lg:0 8px 18px rgba(23,43,77,.12),0 28px 60px rgba(23,43,77,.16);
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --ctrl-h:40px; --mono:"SF Mono","Menlo","Consolas","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+}
+::selection{background:var(--blue-soft)}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px;scroll-margin-top:70px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.35}
+h1,h2{text-wrap:balance}
+
+/* 跳转正文 */
+.skip-link{position:absolute;left:12px;top:-48px;z-index:200;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;transition:top .2s ease;text-decoration:none}
+.skip-link:focus{top:10px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;height:54px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:0 22px;
+}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(23,43,77,.18);flex:none}
+.brand-mark svg{width:16px;height:16px}
+.brand-name{font-size:16px;font-weight:700;letter-spacing:.5px}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:10px;
+  font-size:13.5px;font-weight:600;min-height:44px;padding:10px 18px;line-height:1.2;
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(31,105,224,.28)}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-primary:disabled{background:#B9C8DE;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--card);color:var(--blue);border:1px solid var(--blue-line)}
+.btn-ghost:hover{background:var(--blue-soft);color:var(--blue-deep)}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* ---------- 主容器 ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:20px 22px 8px}
+
+/* ---------- 紧凑首屏 ---------- */
+.hero{display:flex;align-items:center;gap:26px;margin-bottom:12px}
+.hero-copy{flex:1;min-width:0}
+.hero-art{width:280px;height:187px;flex:none;border-radius:var(--r-lg);border:1px solid var(--line);background:#fff}
+.hero h1{font-size:24px;font-weight:800;letter-spacing:.5px}
+.hero h1 .hl{color:var(--blue)}
+.hero-focus{margin-top:5px;font-size:13px;color:var(--ink-2);max-width:860px}
+.hero-focus b{color:var(--ink);font-weight:600}
+
+/* ---------- KPI 统计卡 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat-card{
+  background:var(--card);border-radius:var(--r-md);border:1px solid var(--line);
+  padding:12px 14px;display:flex;flex-direction:column;gap:7px;min-width:0;
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) backwards;
+}
+.stat-card:nth-child(2){animation-delay:.08s}
+.stat-card:nth-child(3){animation-delay:.16s}
+.stat-card:nth-child(4){animation-delay:.24s}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stat-label{font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.stat-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--blue);flex:none}
+.stat-main{display:flex;align-items:center;gap:11px;min-width:0}
+.stat-num{font-family:var(--mono);font-size:27px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-num.pop{animation:numPop .4s ease}
+@keyframes numPop{0%{transform:scale(1)}40%{transform:scale(1.12);color:var(--blue)}100%{transform:scale(1)}}
+.stat-num small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:2px}
+.stat-desc{font-size:12px;color:var(--ink-2);line-height:1.55;min-width:0}
+.stat-desc .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;transform:translateY(-.5px)}
+.d-g{background:var(--green)} .d-a{background:var(--amber)} .d-r{background:var(--red)}
+.mini-bar,.ratio-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#EEF2F8}
+.mini-bar{height:7px}
+.mini-bar span,.ratio-bar span{transition:flex-grow .5s ease;min-width:0}
+.warn-line{font-size:12px;font-weight:600;color:var(--amber-text);display:flex;align-items:center;gap:5px}
+.warn-line svg{width:13px;height:13px;flex:none}
+.ring-wrap{position:relative;width:62px;height:62px;flex:none}
+.ring-wrap svg{width:62px;height:62px;transform:rotate(-90deg);display:block}
+.ring-bg{fill:none;stroke:#EAEFF7;stroke-width:8}
+.ring-fg{fill:none;stroke:var(--blue);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-pct{font-family:var(--mono);font-size:15px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.ring-cap{font-size:11px;color:var(--ink-3);margin-top:1px}
+.legend{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.legend b{font-family:var(--mono);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- 三栏工作区 ---------- */
+.board{display:grid;grid-template-columns:212px minmax(0,1fr) 292px;gap:16px;align-items:stretch;margin-bottom:24px}
+
+/* 左：事项切换 */
+.scene-rail{display:flex;flex-direction:column;gap:8px}
+.rail-title{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:1px;padding:2px 4px}
+.scene-btn{
+  display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:11px 13px;min-height:44px;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
+}
+.scene-btn:hover{border-color:var(--blue-line)}
+.scene-btn[aria-current="true"]{background:var(--blue);border-color:var(--blue)}
+.sb-row{display:flex;align-items:baseline;gap:7px}
+.sb-name{font-size:14px;font-weight:700;color:var(--ink)}
+.sb-prog{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sb-meta{font-size:11px;color:var(--ink-3);line-height:1.5}
+.sb-bar{height:4px;border-radius:99px;background:#EAEFF7;overflow:hidden;margin-top:4px}
+.sb-bar i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .5s ease}
+.scene-btn[aria-current="true"] .sb-name{color:#fff}
+.scene-btn[aria-current="true"] .sb-prog{color:rgba(255,255,255,.85)}
+.scene-btn[aria-current="true"] .sb-meta{color:rgba(255,255,255,.75)}
+.scene-btn[aria-current="true"] .sb-bar{background:rgba(255,255,255,.25)}
+.scene-btn[aria-current="true"] .sb-bar i{background:#fff}
+.rail-note{font-size:12px;color:var(--ink-3);line-height:1.7;padding:6px 4px 0;border-top:1px solid var(--line);margin-top:6px}
+
+/* 右：侧栏块 */
+.side-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.side-block{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.side-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.side-title .cnt{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.side-sub{font-size:12px;color:var(--ink-3);line-height:1.65;margin-bottom:9px}
+.upload-btn{width:100%}
+.queue-line{margin-top:8px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.queue-line b{font-family:var(--mono);font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.queue-next{margin-top:3px;font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-next .qn-name{font-family:var(--mono);font-weight:600}
+/* 临期预警 */
+.warn-item{padding:7px 0;border-top:1px solid var(--line-soft)}
+.warn-item:first-of-type{border-top:none;padding-top:0}
+.warn-item .wi-name{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);word-break:break-all}
+.warn-item .wi-text{font-size:12px;color:var(--amber-text);margin-top:2px;line-height:1.55}
+.side-empty{font-size:12px;color:var(--ink-3);padding:4px 0 2px}
+/* 归档文件（基线对齐行） */
+.ar-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line-soft);min-width:0}
+.ar-row:first-of-type{border-top:none;padding-top:0}
+.ar-row .clip{width:13px;height:13px;color:#9AA9BC;transform:rotate(-32deg);flex:none}
+.ar-name{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.ar-meta{font-size:11px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.st-dot.g{background:var(--green)} .st-dot.a{background:var(--amber)} .st-dot.b{background:var(--blue)}
+.ar-row.new-row{animation:flyIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes flyIn{0%{opacity:0;transform:translateY(-10px)}60%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+/* 近次操作 */
+.op-item{display:flex;gap:7px;padding:5px 0;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.op-item:first-of-type{border-top:none;padding-top:0}
+.op-item .op-t{font-family:var(--mono);color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
+.op-item .op-mark{flex:none;width:6px;height:6px;border-radius:50%;margin-top:6px}
+.op-mark.g{background:var(--green)} .op-mark.a{background:var(--amber)} .op-mark.b{background:var(--blue)}
+
+/* 中：核对清单（首屏主角） */
+.list-panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);min-width:0;display:flex;flex-direction:column;animation:riseIn .55s cubic-bezier(.22,1,.36,1) .3s backwards}
+.scene-rail,.side-col{animation:riseIn .55s cubic-bezier(.22,1,.36,1) .38s backwards}
+.check-list{flex:1 1 auto}
+.panel-head{display:flex;align-items:center;gap:10px;padding:16px 18px;flex-wrap:wrap}
+.panel-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel-title .p-ico{width:24px;height:24px;border-radius:7px;background:var(--green-soft);color:var(--green-text);display:flex;align-items:center;justify-content:center;flex:none}
+.panel-title .p-ico svg{width:14px;height:14px}
+.panel-count{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.panel-count b{font-family:var(--mono);color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums}
+.scene-meta{padding:9px 18px;font-size:12px;color:var(--ink-2);background:var(--panel-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sm-name{font-weight:700;color:var(--ink)}
+.sm-tag{font-size:12px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border-radius:6px;padding:2px 9px;white-space:nowrap}
+.sm-tag.sm-due{color:var(--red-text);background:var(--red-soft)}
+.sm-hint{margin-left:auto;font-size:12px;color:var(--ink-3)}
+/* 筛选 */
+.filters{display:flex;gap:7px;flex-wrap:wrap;padding:11px 18px;border-bottom:1px solid var(--line-soft)}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+  border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  transition:border-color .18s ease,background-color .18s ease,color .18s ease;min-height:36px;
+}
+.chip:hover{border-color:var(--blue-line);color:var(--blue-deep)}
+.chip .chip-n{font-family:var(--mono);font-size:11px;font-weight:600;background:#EEF2F8;color:var(--ink-2);border-radius:99px;padding:0 6px;line-height:17px;font-variant-numeric:tabular-nums}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.active .chip-n{background:rgba(255,255,255,.22);color:#fff}
+/* 清单行 */
+.check-list{padding:2px 0 4px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;transition:background-color .15s ease;position:relative;cursor:pointer}
+.check-item + .check-item{border-top:1px solid var(--line-soft)}
+.check-item:hover{background:#FAFCFF}
+.check-item.is-missing::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--red);opacity:.8}
+.check-item.is-review::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--amber);opacity:.8}
+.cbox{
+  position:relative;width:21px;height:21px;flex:none;margin-top:2px;border-radius:7px;
+  border:2px solid #C6D2E2;background:#fff;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;cursor:pointer;padding:0;
+}
+.cbox::after{content:"";position:absolute;inset:-12px} /* 扩大命中区至约45px */
+.cbox:hover{border-color:var(--green)}
+.cbox svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.cbox[aria-checked="true"]{background:var(--green);border-color:var(--green)}
+.cbox[aria-checked="true"] svg{opacity:1;transform:scale(1)}
+.ci-main{flex:1;min-width:0}
+.ci-top{display:flex;align-items:center;gap:8px;min-width:0}
+.ci-name{position:relative;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .25s ease}
+.ci-name::after{content:"";position:absolute;left:0;top:55%;height:1.5px;width:0;border-radius:1px;background:var(--ink-3);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.check-item.is-done .ci-name{color:var(--ink-3)}
+.check-item.is-done .ci-name::after{width:100%}
+.check-item.is-done .ci-req{color:var(--ink-3)}
+.ci-name:hover{color:var(--blue-deep);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.ci-warn{font-size:11px;font-weight:600;color:var(--amber-text);background:var(--amber-soft);border-radius:5px;padding:1.5px 7px;white-space:nowrap}
+.st-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:auto;white-space:nowrap;flex:none}
+.st-badge.g{background:var(--green-soft);color:var(--green-text)}
+.st-badge.a{background:var(--amber-soft);color:var(--amber-text)}
+.st-badge.r{background:var(--red-soft);color:var(--red-text)}
+.st-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-badge.badge-in{animation:badgeIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes badgeIn{0%{transform:scale(1.7);opacity:0}60%{transform:scale(.94);opacity:1}100%{transform:scale(1);opacity:1}}
+.ci-req{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ci-req .req-link{color:var(--blue);cursor:pointer;font-weight:600;white-space:nowrap}
+.ci-req .req-link:hover{text-decoration:underline}
+.ci-meta{font-size:12px;color:var(--ink-3);margin-top:3px;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.ci-meta .clip{width:12px;height:12px;color:#9AA9BC;transform:rotate(-32deg);flex:none}
+/* 空态 */
+.empty{padding:34px 18px;text-align:center}
+.empty .e-ico{width:40px;height:40px;border-radius:12px;background:#EEF2F8;color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.empty .e-ico svg{width:20px;height:20px}
+.empty .e-title{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.empty .e-sub{font-size:12px;color:var(--ink-3);margin-top:3px}
+.check-foot{padding:13px 18px 15px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel-soft);border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:auto}
+.check-foot .cf-tip{font-size:12px;color:var(--ink-3);flex:1;min-width:150px}
+
+/* ---------- 速查表 ---------- */
+.quickref{margin-bottom:24px}
+.qr-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.qr-head h2{font-size:19px;font-weight:800;letter-spacing:.5px}
+.qr-head p{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+.qr-nav{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qr-jump{font-size:12.5px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border-radius:99px;padding:5px 14px;text-decoration:none;transition:background-color .18s ease}
+.qr-jump:hover{background:var(--blue-line)}
+.table-card{background:var(--card);border-radius:var(--r-lg);border:1px solid var(--line);overflow-x:auto}
+.table-hint{display:none;font-size:12px;color:var(--ink-3);padding:8px 16px;border-bottom:1px solid var(--line-soft)}
+table{width:100%;border-collapse:collapse;min-width:660px}
+thead th{
+  background:var(--blue-soft);color:var(--blue-deep);font-size:12.5px;font-weight:700;text-align:left;
+  padding:11px 16px;letter-spacing:.5px;white-space:nowrap;
+}
+tbody td{padding:11px 16px;font-size:13px;border-top:1px solid var(--line-soft);vertical-align:top}
+td.group-row{scroll-margin-top:66px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+tbody tr:hover td{background:#FAFCFF}
+td.group-row{background:#F4F7FC;font-weight:700;font-size:13px;color:var(--ink);border-top:1px solid var(--line)}
+td.group-row .grp-sub{font-weight:500;font-size:12px;color:var(--ink-3);margin-left:8px}
+td.t-name{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+td.t-req{color:var(--ink-2);line-height:1.65;min-width:300px}
+td.t-st{white-space:nowrap}
+
+/* ---------- 页脚 ---------- */
+.footer{background:var(--card);border-top:1px solid var(--line);padding:22px;text-align:center}
+.footer .f-brand{font-size:13.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.footer .f-brand svg{width:14px;height:14px}
+.footer p{font-size:12px;color:var(--ink-3);margin-top:5px}
+
+/* ---------- 弹窗 ---------- */
+.modal-mask{
+  position:fixed;inset:0;z-index:100;background:rgba(16,24,40,.42);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.modal-mask.open{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--card);border-radius:18px;box-shadow:var(--shadow-lg);max-width:480px;width:100%;
+  padding:24px 26px;transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  max-height:82vh;overflow:auto;overscroll-behavior:contain;
+}
+.modal-mask.open .modal{transform:translateY(0) scale(1)}
+.modal-head{display:flex;align-items:flex-start;gap:10px}
+.modal-kicker{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:2px}
+.modal-title{font-family:var(--mono);font-size:17px;font-weight:800;margin-top:3px;word-break:break-all}
+.modal-close{margin-left:auto;width:36px;height:36px;border-radius:8px;border:none;background:#F1F5FA;color:var(--ink-2);font-size:15px;line-height:1;flex:none;transition:background-color .15s ease,color .15s ease}
+.modal-close:hover{background:var(--red-soft);color:var(--red-text)}
+.modal-body{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.m-row{display:flex;gap:10px;font-size:13px}
+.m-row .m-key{flex:none;width:76px;color:var(--ink-3);font-weight:600}
+.m-row .m-val{flex:1;color:var(--ink);line-height:1.7;min-width:0}
+.modal-tip{margin-top:14px;font-size:12px;background:var(--panel-soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink-2);line-height:1.7}
+.modal-foot{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);z-index:120;
+  background:var(--ink);color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:11px 20px;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1);
+  display:flex;align-items:center;gap:8px;max-width:86vw;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:15px;height:15px;color:#5EEAB4;flex:none}
+
+.fade-swap{animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .hero-art{width:232px;height:155px}
+  .board{grid-template-columns:1fr}
+  .side-col{display:contents}
+  .scene-rail{order:1;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .rail-title,.rail-note{display:none}
+  .scene-btn{width:172px;flex:none}
+  .rail-note{display:none}
+  .rail-upload{order:2}
+  .list-panel{order:3}
+  .rail-stats{order:4}
+  .side-col{order:4}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding-top:16px}
+}
+@media (max-width:720px){
+  .topbar{padding:0 14px}
+  .wrap{padding:14px 14px 4px}
+  .hero-art{display:none}
+  .hero h1{font-size:20px}
+  .hero-focus{font-size:12.5px}
+  .stats{gap:9px}
+  .stat-card{padding:11px 12px}
+  .stat-num{font-size:23px}
+  .board{gap:12px}
+  .check-item{padding:11px 13px;gap:9px}
+  .ci-top{flex-wrap:wrap}
+  .st-badge{margin-left:0}
+  .sm-hint{margin-left:0;width:100%}
+  .table-hint{display:block}
+  .filters{padding:10px 13px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .chip{flex:none;min-height:40px}
+  .panel-head,.scene-meta{padding-left:13px;padding-right:13px}
+  .check-foot{padding:12px 13px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+@media screen and (min-width:900px) {
+  #main .revision>div:first-child,#main .revision .queue {padding:16px 24px}
+  #main .revision h1 {margin-block:5px;font-size:clamp(24px,2.35vw,35px)}
+  #main .revision .note {margin-top:8px}
+  #main .stats {margin-block:12px}
+  #main .stat-card {padding-block:9px;gap:4px}
+  #main .filters {padding-block:9px}
+}
+#main .check-item.is-missing {box-shadow:inset 3px 0 #db8432;background:#fffaf1}
+#main .check-item.is-done .ci-req {color:#637080}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到核对清单</a>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="brand-name">材料核对清</span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- ===== 紧凑首屏 ===== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>报销、入职与投标材料核对</h1>
+      <p class="hero-focus">选择要办理的事项，核对缺件与临期材料，一键复制催办清单。</p>
+    </div>
+    <img class="hero-art" src="assets/hero-art.png" alt="材料核对插画：带绿色对勾徽章的文件与回形针" width="280" height="187">
+  </section>
+
+  <!-- ===== KPI 统计卡 ===== -->
+  <section class="stats" aria-label="实时统计">
+    <div class="stat-card">
+      <div class="stat-label">清单材料总数</div>
+      <div class="stat-main">
+        <div class="stat-num" id="stTotal">0<small>项</small></div>
+        <div class="stat-desc" id="stTotalDesc"></div>
+      </div>
+      <div class="mini-bar" id="stMiniBar" aria-hidden="true"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">材料齐备率</div>
+      <div class="stat-main">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 62 62" aria-hidden="true">
+            <circle class="ring-bg" cx="31" cy="31" r="24"/>
+            <circle class="ring-fg" id="ringFg" cx="31" cy="31" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+          </svg>
+          <div class="ring-center"><span class="ring-pct" id="ringPct">0%</span><span class="ring-cap">齐备率</span></div>
+        </div>
+        <div class="stat-desc" id="ringDesc"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">待处理与预警</div>
+      <div class="stat-main">
+        <div class="stat-num" id="stPending">0<small>项</small></div>
+        <div class="stat-desc" id="stPendingDesc"></div>
+      </div>
+      <div class="warn-line" id="stWarn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor"/><path d="M10.3 3.8L2.7 17.2A2 2 0 004.4 20h15.2a2 2 0 001.7-2.8L13.7 3.8a2 2 0 00-3.4 0z" stroke-linejoin="round"/></svg>
+        <span id="stWarnText"></span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">三态占比</div>
+      <div class="ratio-bar" id="ratioBar" aria-hidden="true"></div>
+      <div class="legend" id="ratioLegend"></div>
+    </div>
+  </section>
+
+  <!-- ===== 三栏工作区 ===== -->
+  <div class="board">
+    <!-- 左：事项切换 -->
+    <nav class="scene-rail" aria-label="核对事项切换">
+      <div class="rail-title">核对事项</div>
+      <div id="sceneRailBtns" style="display:contents"></div>
+      <p class="rail-note">统计口径：按当前事项全部清单项计算，与筛选无关。</p>
+    </nav>
+
+    <!-- 中：核对清单 -->
+    <section class="list-panel" aria-label="核对清单">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="p-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4.5"/></svg>
+          </span>
+          核对清单
+        </h2>
+        <span class="panel-count">已核 <b id="checkCount">0</b>/<span id="checkTotal">0</span> 项 · 点材料名看格式要求</span>
+      </div>
+      <div class="scene-meta" id="listMeta"></div>
+      <div class="filters" id="filters" role="group" aria-label="按状态筛选明细"></div>
+      <div class="check-list" id="checkList"></div>
+      <div class="check-foot">
+        <button class="btn btn-ghost" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>
+          一键复制缺失项催办文本
+        </button>
+        <span class="cf-tip" id="copyTip">按当前事项全部清单生成催办内容并复制到剪贴板</span>
+      </div>
+    </section>
+
+    <!-- 右：紧凑统计侧栏 -->
+    <div class="side-col">
+      <section class="side-block rail-upload" aria-label="材料归档">
+        <h3 class="side-title">待归档材料</h3>
+        <p class="side-sub">按队列逐份归档，再核对格式与有效期。</p>
+        <button class="btn btn-primary upload-btn" id="uploadBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5"/><path d="M4 16.5V19a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19v-2.5"/></svg>
+          <span id="uploadBtnText">归档下一份材料</span>
+        </button>
+        <div class="queue-line" id="queueLine"></div>
+      </section>
+
+      <section class="side-block rail-stats" aria-label="临期预警">
+        <h3 class="side-title">临期预警 <span class="cnt" id="warnCnt"></span></h3>
+        <div id="warnList"></div>
+      </section>
+
+      <section class="side-block rail-stats" aria-label="已归档文件">
+        <h3 class="side-title">已归档文件 <span class="cnt" id="arcCnt"></span></h3>
+        <div id="arcList"></div>
+      </section>
+
+      <section class="side-block rail-stats" aria-label="近次操作">
+        <h3 class="side-title">近次操作</h3>
+        <div id="opList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== 格式要求速查表 ===== -->
+  <section class="quickref" aria-label="格式要求速查表">
+    <div class="qr-head">
+      <h2>常见事项材料格式要求速查</h2>
+      <p>共 3 个事项 · 21 项材料 · 全部为常用经办口径，供对照准备</p>
+    </div>
+    <nav class="qr-nav" aria-label="速查表事项跳转">
+      <a class="qr-jump" href="#qr-travel">差旅报销</a>
+      <a class="qr-jump" href="#qr-onboarding">新员工入职</a>
+      <a class="qr-jump" href="#qr-bidding">项目投标</a>
+    </nav>
+    <div class="table-card">
+      <p class="table-hint">表格较宽，可左右滑动查看全部内容</p>
+      <table>
+        <thead>
+          <tr><th scope="col" style="width:210px">材料名称</th><th scope="col">格式要求</th><th scope="col" style="width:110px">当前状态</th></tr>
+        </thead>
+        <tbody id="qrBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <span class="f-brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F69E0"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    材料核对清
+  </span>
+  <p>勾选核对、按文件名归类上传、一键催办——材料齐备度核对工作台，2026年12月</p>
+</footer>
+
+<!-- ===== 格式要求弹窗 ===== -->
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker" id="modalKicker">所属事项</div>
+        <div class="modal-title" id="modalTitle">材料名</div>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-tip" id="modalTip"></div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="modalOk" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+/* ================= 数据：3 套真实中文事项清单 ================= */
+const CLIP_SVG = '<svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7.1-7.1l8.5-8.5a3.4 3.4 0 014.8 4.8l-8.5 8.5a1.8 1.8 0 01-2.5-2.5l7.8-7.8"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SCENES = {
+  travel: {
+    name: "差旅报销", org: "财务部 · 经办人 王琳", dept: "财务部",
+    due: "12月26日（周五）17:00", dueShort: "12月26日",
+    items: [
+      { id:"t1", name:"高铁电子发票.pdf", type:"pdf", pin:true, status:"ready", revertTo:"ready",
+        req:"铁路电子客票（增值税电子发票），乘客姓名须与出差人一致，乘车日期与区间须在出差审批期间内；抬头为公司全称及纳税人识别号。",
+        note:"依据《差旅费管理办法》第十二条：公共交通费凭票实报实销。",
+        file:{ size:"212 KB", date:"12月18日" } },
+      { id:"t2", name:"住宿费增值税发票.pdf", type:"pdf", pin:false, status:"review", revertTo:"review",
+        warn:"开具于 10月2日，距报销有效期截止还剩 5 天",
+        req:"增值税普通发票或专用发票，抬头须为公司全称及纳税人识别号，备注栏须注明入住与离店日期；单价超过 600 元/晚的须附酒店说明。",
+        note:"发票开票日期距今超过 80 天，须在报销有效期截止前完成提交。",
+        file:{ size:"96 KB", date:"12月19日" } },
+      { id:"t3", name:"出差审批单.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"OA 出差流程打印件或扫描件，须部门负责人已签字同意，出差事由、地点与天数须与实际行程一致。",
+        note:"审批单提交日期不得晚于实际出差日期，补审批需另附情况说明。",
+        file:null },
+      { id:"t4", name:"市内交通行程单.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"网约车行程发票或出租车机打发票，起止地点须在出差城市范围内；按职级标准报销，超出标准部分须个人承担。",
+        note:"同一行程不得重复报销地铁票与网约车票。",
+        file:null },
+      { id:"t5", name:"会议邀请函.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"参加外部会议须附主办方邀请函、通知或报名邮件截图，须能体现会议名称、时间与地点，与出差事由对应。",
+        note:"无邀请函的培训类出差，可用培训通知加盖主办方电子章代替。",
+        file:null },
+      { id:"t6", name:"银行收款账户确认单.jpg", type:"img", pin:false, status:"ready", revertTo:"ready",
+        req:"首次报销须填写收款账户确认单，开户行、户名须为出差人本人 I 类借记卡，账号须与工资卡一致，本人签字确认。",
+        note:"账户信息变更须重新填写并经财务复核后生效。",
+        file:{ size:"1.2 MB", date:"12月20日" } }
+    ],
+    queue: [
+      { name:"出差审批单.pdf", type:"pdf", pin:false, size:"340 KB", date:"12月22日", target:"t3" },
+      { name:"市内交通行程单.pdf", type:"pdf", pin:false, size:"386 KB", date:"12月22日", target:"t4" },
+      { name:"会议邀请函.pdf", type:"pdf", pin:false, size:"95 KB", date:"12月22日", target:"t5" }
+    ]
+  },
+  onboarding: {
+    name: "新员工入职", org: "人力资源部 · 经办人 陈嘉明", dept: "人力资源部",
+    due: "12月31日（周三）下班前", dueShort: "12月31日",
+    items: [
+      { id:"o1", name:"身份证复印件.pdf", type:"pdf", pin:true, status:"ready", revertTo:"ready",
+        req:"身份证正反面须复印在同一页 A4 纸上，四边完整、字迹与照片清晰可辨；证件须在有效期内且覆盖整个试用期。",
+        note:"临时身份证可用于报到，但须在 30 日内补交正式证件复印件。",
+        file:{ size:"184 KB", date:"12月16日" } },
+      { id:"o2", name:"入职体检报告.jpg", type:"img", pin:false, status:"ready", revertTo:"ready",
+        warn:"体检日期 11月27日，12月25日满 30 天有效期",
+        req:"二级甲等及以上医院出具，须包含血常规、胸片与肝功能项目，结论页须有医院体检专用章；报到日前 30 日内有效。",
+        note:"报告须为完整版（含各科室分项结果），速检卡不可替代。",
+        file:{ size:"2.1 MB", date:"12月17日" } },
+      { id:"o3", name:"学历学位证书.pdf", type:"pdf", pin:false, status:"review", revertTo:"review",
+        req:"最高学历毕业证书与学位证书各一份彩色扫描件，须与学信网在线验证报告一致，验证码须在有效期内。",
+        note:"目前正在核验学信网在线验证码，通过后即可勾选确认。",
+        file:{ size:"3.4 MB", date:"12月18日" } },
+      { id:"o4", name:"银行卡复印件.jpg", type:"img", pin:false, status:"ready", revertTo:"ready",
+        req:"本人 I 类借记卡正面复印件，图像清晰可辨卡号，空白处须手写「仅供工资代发使用」并签名，不得遮挡卡号。",
+        note:"开户行须为工资代发合作银行，否则首月工资将延迟发放。",
+        file:{ size:"890 KB", date:"12月18日" } },
+      { id:"o5", name:"原单位离职证明.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"原用人单位开具并加盖公章，须注明入职与离职日期、岗位名称；离职日期须晚于原单位社保减员日期。",
+        note:"应届毕业生无需提供，可用毕业生就业推荐表代替。",
+        file:null },
+      { id:"o6", name:"一寸免冠证件照.jpg", type:"img", pin:false, status:"missing", revertTo:"missing",
+        req:"白底彩色免冠电子照，近 6 个月内拍摄，像素不低于 295×413，正面露耳免冠，不得使用生活照或翻拍照。",
+        note:"同底版照片将同步用于工牌、考勤与社保参保登记。",
+        file:null },
+      { id:"o7", name:"背景调查授权书.pdf", type:"pdf", pin:false, status:"ready", revertTo:"ready",
+        req:"候选人本人签字，勾选授权范围（学历核验、工作履历核实），公司仅可将授权信息用于本次入职审核。",
+        note:"授权书原件由人力资源部存档，保存期 3 年。",
+        file:{ size:"230 KB", date:"12月19日" } }
+    ],
+    queue: [
+      { name:"原单位离职证明.pdf", type:"pdf", pin:false, size:"560 KB", date:"12月22日", target:"o5" },
+      { name:"一寸免冠证件照.jpg", type:"img", pin:false, size:"720 KB", date:"12月22日", target:"o6" }
+    ]
+  },
+  bidding: {
+    name: "项目投标", org: "商务标书组 · 经办人 赵倩", dept: "商务标书组",
+    due: "12月30日（周二）09:30", dueShort: "12月30日",
+    items: [
+      { id:"b1", name:"营业执照副本.pdf", type:"pdf", pin:false, status:"ready", revertTo:"ready",
+        req:"加盖公章的彩色扫描件，经营范围须涵盖本次招标装饰装修施工范围，须通过最新年度公示且处于存续状态。",
+        note:"如近期完成经营范围变更，须同步提供变更通知书。",
+        file:{ size:"1.5 MB", date:"12月15日" } },
+      { id:"b2", name:"法定代表人授权委托书.pdf", type:"pdf", pin:false, status:"review", revertTo:"review",
+        req:"法定代表人签字并加盖公章，被授权人须为拟派项目负责人本人，授权期限须覆盖开标日至合同签订日。",
+        note:"被授权人身份信息与项目负责人的对应关系尚待复核。",
+        file:{ size:"420 KB", date:"12月17日" } },
+      { id:"b3", name:"装饰装修专业承包资质证书.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"建筑装修装饰工程专业承包二级及以上资质，证书须在有效期内并完成最新年检，资质等级须满足招标文件第 3.2 条。",
+        note:"资质证书正在办公室加急调取原件扫描。",
+        file:null },
+      { id:"b4", name:"近三年财务审计报告.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"具有资质的会计师事务所出具并盖章，须包含资产负债表、利润表与现金流量表，报告年度覆盖 2023—2025 年。",
+        note:"须同时提供事务所执业证书复印件。",
+        file:null },
+      { id:"b5", name:"类似项目业绩合同.pdf", type:"pdf", pin:true, status:"ready", revertTo:"ready",
+        req:"近三年同类装修工程合同不少于 2 份，单份合同额不低于 500 万元，须附竣工验收证明或结算书关键页。",
+        note:"业绩时间以竣工验收日期为准，不以合同签订日期计。",
+        file:{ size:"6.8 MB", date:"12月18日" } },
+      { id:"b6", name:"投标保证金缴纳凭证.pdf", type:"pdf", pin:false, status:"ready", revertTo:"ready",
+        req:"自公司基本户转出 20 万元整至招标人指定账户，银行电子回单须清晰显示付款户名、账号与摘要「投标保证金」。",
+        note:"以个人账户或分公司账户缴纳的保证金视为无效。",
+        file:{ size:"310 KB", date:"12月19日" } },
+      { id:"b7", name:"无重大违法记录声明.pdf", type:"pdf", pin:false, status:"missing", revertTo:"missing",
+        req:"按招标文件附件三的固定格式出具，法定代表人签字并加盖公章，声明近三年在经营活动中无重大违法记录。",
+        note:"格式须与附件三完全一致，自行改动的按无效声明处理。",
+        file:null },
+      { id:"b8", name:"项目组社保证明.pdf", type:"pdf", pin:false, status:"review", revertTo:"review",
+        req:"拟派项目组成员近 3 个月社保缴纳记录，须体现单位名称与成员姓名，人数须满足招标文件最低配置要求。",
+        note:"待人事导出 12 月最新缴费明细后更新。",
+        file:{ size:"840 KB", date:"12月20日" } }
+    ],
+    queue: [
+      { name:"装饰装修资质证书.pdf", type:"pdf", pin:false, size:"2.2 MB", date:"12月22日", target:"b3" },
+      { name:"财务审计报告.pdf", type:"pdf", pin:true, size:"9.4 MB", date:"12月22日", target:"b4" },
+      { name:"无重大违法记录声明.pdf", type:"pdf", pin:false, size:"180 KB", date:"12月22日", target:"b7" }
+    ]
+  }
+};
+
+const STATUS_META = {
+  ready:  { text:"齐备",   badge:"g", dot:"g" },
+  review: { text:"待核对", badge:"a", dot:"a" },
+  missing:{ text:"待补",   badge:"r", dot:"r" }
+};
+const FILTERS = [
+  { key:"all",     label:"全部" },
+  { key:"missing", label:"待补" },
+  { key:"review",  label:"待核对" },
+  { key:"ready",   label:"齐备" },
+  { key:"warn",    label:"临期" }
+];
+
+/* ================= 全局状态 ================= */
+let curScene = "travel";
+let curFilter = "all";
+const opLog = [];
+
+/* ================= 工具 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function calc(scene){
+  const items = SCENES[scene].items;
+  const ready = items.filter(i => i.status === "ready").length;
+  const review = items.filter(i => i.status === "review").length;
+  const missing = items.filter(i => i.status === "missing").length;
+  const warn = items.filter(i => i.warn).length;
+  return { total: items.length, ready, review, missing, warn, pct: Math.round(ready / items.length * 100) };
+}
+function nowTime(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+function logAction(text, mark){
+  opLog.unshift({ text, mark: mark || "b", time: nowTime() });
+  if(opLog.length > 4) opLog.length = 4;
+  renderOps();
+}
+
+/* ================= Toast ================= */
+let toastTimer = null;
+function showToast(msg){
+  $("toastText").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2400);
+}
+
+/* ================= 场景切换（左栏） ================= */
+function renderSceneRail(){
+  $("sceneRailBtns").innerHTML = Object.keys(SCENES).map(key => {
+    const s = SCENES[key], c = calc(key);
+    return `<button type="button" class="scene-btn" data-scene="${key}" aria-current="${key===curScene}">
+      <span class="sb-row"><span class="sb-name">${esc(s.name)}</span><span class="sb-prog">${c.ready}/${c.total}</span></span>
+      <span class="sb-meta">${esc(s.dept)} · 截止 ${esc(s.dueShort)}</span>
+      <span class="sb-bar"><i style="width:${c.pct}%"></i></span>
+    </button>`;
+  }).join("");
+}
+$("sceneRailBtns").addEventListener("click", e => {
+  const btn = e.target.closest(".scene-btn");
+  if(!btn || btn.dataset.scene === curScene) return;
+  changeScene(btn.dataset.scene);
+});
+function changeScene(key){
+  curScene = key;
+  curFilter = "all";
+  syncHash();
+  renderSceneRail();
+  renderScene(true);
+  logAction(`切换到「${SCENES[key].name}」清单`, "b");
+}
+
+/* ================= KPI 统计卡（恒为全量口径） ================= */
+function popNum(el){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function segSpan(n, color){ return n > 0 ? `<span style="flex-grow:${n};background:${color}"></span>` : ""; }
+
+function renderStats(){
+  const c = calc(curScene);
+  const t = $("stTotal");
+  t.innerHTML = c.total + "<small>项</small>";
+  popNum(t);
+  $("stTotalDesc").innerHTML =
+    `<span class="dot d-g"></span>已齐 ${c.ready} · <span class="dot d-a"></span>待核 ${c.review} · <span class="dot d-r"></span>待补 ${c.missing}`;
+  $("stMiniBar").innerHTML = segSpan(c.ready,"#0E9F6E") + segSpan(c.review,"#C77E10") + segSpan(c.missing,"#D9432F");
+
+  const CIRC = 150.8;
+  $("ringFg").style.strokeDashoffset = (CIRC * (1 - c.pct / 100)).toFixed(1);
+  $("ringPct").textContent = c.pct + "%";
+  $("ringDesc").innerHTML = `已齐备 <b style="font-family:var(--mono)">${c.ready}</b> 项<br>共 ${c.total} 项待核对材料`;
+
+  const p = $("stPending");
+  p.innerHTML = (c.review + c.missing) + "<small>项</small>";
+  popNum(p);
+  $("stPendingDesc").innerHTML =
+    `<span class="dot d-a"></span>待核对 ${c.review}<br><span class="dot d-r"></span>待补齐 ${c.missing}`;
+  const warnBox = $("stWarn");
+  if(c.warn > 0){ warnBox.hidden = false; $("stWarnText").textContent = `临期预警 ${c.warn} 项，请优先处理`; }
+  else warnBox.hidden = true;
+
+  $("ratioBar").innerHTML = segSpan(c.ready,"#0E9F6E") + segSpan(c.review,"#C77E10") + segSpan(c.missing,"#D9432F");
+  $("ratioLegend").innerHTML =
+    `<span><i style="background:#0E9F6E"></i>齐备 <b>${c.ready}</b> 项（${c.total?Math.round(c.ready/c.total*100):0}%）</span>
+     <span><i style="background:#C77E10"></i>待核对 <b>${c.review}</b> 项（${c.total?Math.round(c.review/c.total*100):0}%）</span>
+     <span><i style="background:#D9432F"></i>待补 <b>${c.missing}</b> 项（${c.total?Math.round(c.missing/c.total*100):0}%）</span>`;
+}
+
+/* ================= 筛选 chips ================= */
+function filterCount(key, c){
+  if(key === "all") return c.total;
+  if(key === "warn") return c.warn;
+  return c[key];
+}
+function renderFilters(){
+  const c = calc(curScene);
+  $("filters").innerHTML = FILTERS.map(f => {
+    const n = filterCount(f.key, c);
+    return `<button type="button" class="chip ${f.key===curFilter?"active":""}" data-filter="${f.key}" aria-pressed="${f.key===curFilter}">
+      ${f.label}<span class="chip-n">${n}</span></button>`;
+  }).join("");
+}
+$("filters").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if(!chip || chip.dataset.filter === curFilter) return;
+  curFilter = chip.dataset.filter;
+  syncHash();
+  renderFilters();
+  renderList();
+});
+
+/* ================= 核对清单（可筛选明细） ================= */
+function matchFilter(item, key){
+  if(key === "all") return true;
+  if(key === "warn") return !!item.warn;
+  return item.status === key;
+}
+function checkItemHTML(item, justReady){
+  const st = STATUS_META[item.status];
+  const done = item.status === "ready";
+  const meta = item.file
+    ? `${item.pin ? CLIP_SVG : ""}已归档 · ${esc(item.file.size)} · ${esc(item.file.date)}`
+    : "未归档 · 待补交";
+  return `<div class="check-item ${done ? "is-done " : ""}${item.status==="missing"?"is-missing":item.status==="review"?"is-review":""}" data-id="${item.id}">
+    <button type="button" class="cbox" role="checkbox" aria-checked="${done}" aria-label="切换「${esc(item.name)}」核对状态">${CHECK_SVG}</button>
+    <div class="ci-main">
+      <div class="ci-top">
+        <span class="ci-name" data-detail="${item.id}" title="查看格式要求">${esc(item.name)}</span>
+        ${item.warn ? `<span class="ci-warn">临期 · ${esc(item.warn)}</span>` : ""}
+        <span class="st-badge ${st.badge} ${justReady ? "badge-in" : ""}">${st.text}</span>
+      </div>
+      <div class="ci-req">${esc(item.req)}　<span class="req-link" data-detail="${item.id}">查看完整要求</span></div>
+      <div class="ci-meta">${meta}</div>
+    </div>
+  </div>`;
+}
+function renderList(swap){
+  const scene = SCENES[curScene];
+  const list = $("checkList");
+  if(swap){ list.classList.remove("fade-swap"); void list.offsetWidth; list.classList.add("fade-swap"); }
+  const priority = { missing:0, review:1, ready:2 };
+  const shown = scene.items.filter(i => matchFilter(i, curFilter))
+    .sort((a,b) => priority[a.status] - priority[b.status]);
+  if(shown.length === 0){
+    list.innerHTML = `<div class="empty">
+      <div class="e-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+      <div class="e-title">该筛选下暂无材料</div>
+      <div class="e-sub">可切换到其他状态，或点击「全部」查看全部 ${scene.items.length} 项</div>
+    </div>`;
+  } else {
+    list.innerHTML = shown.map(i => checkItemHTML(i, false)).join("");
+  }
+  const c = calc(curScene);
+  $("checkCount").textContent = c.ready;
+  $("checkTotal").textContent = c.total;
+  $("listMeta").innerHTML =
+    `<b class="sm-name">${esc(scene.name)}</b><span class="sm-tag">${esc(scene.org)}</span><span class="sm-tag sm-due">${esc(scene.due)} 截止</span><span class="sm-hint">勾选表示材料已按格式要求核对通过</span>`;
+}
+
+/* 勾选 / 撤销（整行命中，链接除外） */
+$("checkList").addEventListener("click", e => {
+  if(e.target.closest("[data-detail]")) { openModal(e.target.closest("[data-detail]").dataset.detail); return; }
+  const row = e.target.closest(".check-item");
+  if(!row) return;
+  const item = SCENES[curScene].items.find(i => i.id === row.dataset.id);
+  toggleItem(item, row);
+});
+function toggleItem(item, row){
+  if(item.status === "ready"){
+    item.status = item.revertTo;
+    showToast(`已撤销核讫：${item.name}`);
+    logAction(`撤销核讫 · ${item.name}`, "a");
+  } else {
+    item.status = "ready";
+    showToast(`已核对齐备：${item.name}`);
+    logAction(`核对齐备 · ${item.name}`, "g");
+  }
+  row.outerHTML = checkItemHTML(item, item.status === "ready");
+  updateCheckCount();
+  renderFilters();
+  renderStats();
+  renderSceneRail();
+  renderSideRail(false);
+}
+function updateCheckCount(){
+  $("checkCount").textContent = calc(curScene).ready;
+}
+
+/* ================= 右侧统计侧栏 ================= */
+function renderSideRail(animateNewId){
+  const scene = SCENES[curScene];
+  /* 归档队列 */
+  const empty = scene.queue.length === 0;
+  $("uploadBtn").disabled = empty;
+  $("uploadBtnText").textContent = empty ? "材料已全部入库" : "归档下一份材料";
+  $("queueLine").innerHTML = empty
+    ? `队列已清空 · 可在左侧清单中勾选核对，或切换其他事项继续体验`
+    : `待传队列还剩 <b>${scene.queue.length}</b> 份 · 下一份：<span class="qn-name">${esc(scene.queue[0].name)}</span>`;
+  /* 临期预警 */
+  const warns = scene.items.filter(i => i.warn);
+  $("warnCnt").textContent = warns.length ? warns.length + " 项" : "";
+  $("warnList").innerHTML = warns.length
+    ? warns.map(i => `<div class="warn-item"><div class="wi-name">${esc(i.name)}</div><div class="wi-text">${esc(i.warn)}</div></div>`).join("")
+    : `<div class="side-empty">暂无临期预警，材料时效均正常。</div>`;
+  /* 已归档文件（基线对齐行） */
+  const archived = scene.items.filter(i => i.file);
+  $("arcCnt").textContent = archived.length + " 份";
+  $("arcList").innerHTML = archived.map(i => {
+    const isNew = animateNewId && i.id === animateNewId;
+    const dot = isNew ? "b" : STATUS_META[i.status].dot;
+    const title = isNew ? "新入库" : STATUS_META[i.status].text;
+    return `<div class="ar-row ${isNew ? "new-row" : ""}" title="状态：${title}">
+      ${i.pin ? CLIP_SVG : '<span style="width:13px;flex:none"></span>'}
+      <span class="ar-name">${esc(i.name)}</span>
+      <span class="ar-meta">${esc(i.file.size)} · ${esc(i.file.date)}</span>
+      <span class="st-dot ${dot}" aria-hidden="true"></span>
+    </div>`;
+  }).join("") || `<div class="side-empty">尚无归档文件，先归档下一份材料。</div>`;
+}
+function renderOps(){
+  $("opList").innerHTML = opLog.map(o =>
+    `<div class="op-item"><span class="op-t">${o.time}</span><span class="op-mark ${o.mark}" aria-hidden="true"></span><span>${esc(o.text)}</span></div>`
+  ).join("") || `<div class="side-empty">暂无操作记录。</div>`;
+}
+
+/* ================= 材料归档（按文件名归类） ================= */
+function uploadNext(){
+  const scene = SCENES[curScene];
+  if(scene.queue.length === 0) return;
+  const up = scene.queue.shift();
+  const item = scene.items.find(i => i.id === up.target);
+  item.file = { size: up.size, date: up.date };
+  item.pin = up.pin;
+  if(item.status === "missing"){ item.status = "review"; item.revertTo = "review"; }
+  const row = document.querySelector(`.check-item[data-id="${item.id}"]`);
+  if(row && matchFilter(item, curFilter)) row.outerHTML = checkItemHTML(item, false);
+  updateCheckCount();
+  renderFilters();
+  renderStats();
+  renderSceneRail();
+  renderSideRail(item.id);
+  showToast(`已按文件名归类：${up.name} → ${item.name.replace(/\.[a-z]+$/i,"")}（待核对）`);
+  logAction(`材料归档 · ${up.name}`, "b");
+}
+$("uploadBtn").addEventListener("click", uploadNext);
+
+/* ================= 一键复制催办 ================= */
+function buildChaseText(){
+  const scene = SCENES[curScene];
+  const c = calc(curScene);
+  if(c.missing === 0 && c.review === 0)
+    return `【${scene.name}材料通报】当前 ${c.total} 项材料已全部齐备，无需催办，感谢各位同事配合！`;
+  let text = `【${scene.name}材料催办】\n各位同事好，本次${scene.name}共需 ${c.total} 项材料，目前还差以下 ${c.missing + c.review} 项：\n`;
+  let n = 1;
+  scene.items.filter(i => i.status === "missing").forEach(i => {
+    text += `${n++}. ${i.name} —— ${i.req}\n`;
+  });
+  scene.items.filter(i => i.status === "review").forEach(i => {
+    text += `${n++}. ${i.name} —— 已提交待复核：${i.note || "经办人正在复核"}\n`;
+  });
+  const warns = scene.items.filter(i => i.warn);
+  if(warns.length) text += `临期提醒：${warns.map(i => `${i.name}（${i.warn}）`).join("；")}。\n`;
+  text += `请于 ${scene.due} 补交至 ${scene.dept}，谢谢配合！`;
+  return text;
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(text);
+  return new Promise((res, rej) => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); res(); }catch(e){ rej(e); }
+    document.body.removeChild(ta);
+  });
+}
+$("copyBtn").addEventListener("click", () => {
+  const text = buildChaseText();
+  copyText(text).then(
+    () => { showToast("催办文本已复制，可直接粘贴发送"); logAction("复制缺失项催办文本", "g"); },
+    () => showToast("复制失败，请手动选择文本复制")
+  );
+});
+
+/* ================= 格式要求弹窗 ================= */
+let lastFocus = null;
+function openModal(id){
+  const scene = SCENES[curScene];
+  const item = scene.items.find(i => i.id === id);
+  if(!item) return;
+  const st = STATUS_META[item.status];
+  $("modalKicker").textContent = `所属事项 · ${scene.name}（${scene.dept}）`;
+  $("modalTitle").textContent = item.name;
+  const fileRow = item.file
+    ? `<div class="m-row"><span class="m-key">归档文件</span><span class="m-val mono">${esc(item.file.size)} · ${esc(item.file.date)}${item.pin ? " · 已用回形针标注原件" : ""}</span></div>`
+    : `<div class="m-row"><span class="m-key">归档文件</span><span class="m-val">尚未归档，可从材料队列归档</span></div>`;
+  $("modalBody").innerHTML = `
+    <div class="m-row"><span class="m-key">当前状态</span><span class="m-val"><span class="st-badge ${st.badge}">${st.text}</span></span></div>
+    <div class="m-row"><span class="m-key">格式要求</span><span class="m-val">${esc(item.req)}</span></div>
+    <div class="m-row"><span class="m-key">备注依据</span><span class="m-val">${esc(item.note || "按通用经办口径执行")}</span></div>
+    ${fileRow}`;
+  $("modalTip").textContent = item.status === "ready"
+    ? "该项材料已按上述要求核对通过，无需再处理。"
+    : item.status === "review"
+      ? "材料已归档，请对照上方格式要求逐项确认，确认无误后点击行内勾选即可。"
+      : "请按上方格式要求准备材料并归档，完成后勾选核对。";
+  lastFocus = document.activeElement;
+  $("modalMask").classList.add("open");
+  $("modalOk").focus();
+}
+function closeModal(){
+  $("modalMask").classList.remove("open");
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("modalClose").addEventListener("click", closeModal);
+$("modalOk").addEventListener("click", closeModal);
+$("modalMask").addEventListener("click", e => { if(e.target === $("modalMask")) closeModal(); });
+document.addEventListener("keydown", e => {
+  if(!$("modalMask").classList.contains("open")) return;
+  if(e.key === "Escape") closeModal();
+  if(e.key === "Tab"){
+    const focusables = [$("modalClose"), $("modalOk")];
+    const idx = focusables.indexOf(document.activeElement);
+    if(e.shiftKey && (idx <= 0)){ e.preventDefault(); focusables[focusables.length-1].focus(); }
+    else if(!e.shiftKey && (idx === focusables.length-1 || idx === -1)){ e.preventDefault(); focusables[0].focus(); }
+  }
+});
+
+/* ================= URL 状态（场景 / 筛选） ================= */
+function syncHash(){
+  history.replaceState(null, "", `#scene=${curScene}&filter=${curFilter}`);
+}
+function loadFromHash(){
+  const m = location.hash.match(/scene=([a-z]+)/);
+  if(m && SCENES[m[1]]) curScene = m[1];
+  const f = location.hash.match(/filter=([a-z]+)/);
+  if(f && FILTERS.some(x => x.key === f[1])) curFilter = f[1];
+}
+
+/* ================= 格式要求速查表 ================= */
+function renderQuickref(){
+  let html = "";
+  Object.keys(SCENES).forEach(key => {
+    const s = SCENES[key];
+    html += `<tr><td colspan="3" class="group-row" id="qr-${key}">${esc(s.name)}<span class="grp-sub">${esc(s.dept)}经办，${esc(s.due)} 截止，共 ${s.items.length} 项材料</span></td></tr>`;
+    s.items.forEach(i => {
+      const st = STATUS_META[i.status];
+      html += `<tr>
+        <td class="t-name">${esc(i.name)}</td>
+        <td class="t-req">${esc(i.req)}</td>
+        <td class="t-st"><span class="st-badge ${st.badge}" style="margin-left:0">${st.text}</span></td>
+      </tr>`;
+    });
+  });
+  $("qrBody").innerHTML = html;
+}
+
+/* ================= 场景级刷新 ================= */
+function renderScene(swap){
+  renderFilters();
+  renderList(swap);
+  renderStats();
+  renderSideRail(null);
+}
+
+/* ================= 初始化 ================= */
+loadFromHash();
+renderSceneRail();
+renderScene(true);
+renderQuickref();
+logAction(`载入「${SCENES[curScene].name}」清单`, "b");
+</script>
+<script defer src="revision.js"></script></body>
+</html>

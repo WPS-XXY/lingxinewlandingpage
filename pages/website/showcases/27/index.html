@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>办公报修与工单跟进</title>
+<meta name="description" content="公司内部 IT 报修与行政工单受理台：提交报修、跟踪处理进度、查看受理统计。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#formFields .field:has(#urgLabel),#formFields .field:has(#filesLabel) {padding:12px 14px;border:1px solid #dce5ef;background:#f3f7fb;border-radius:8px 8px 0 0}
+#formFields .field:has(#urgLabel) {margin-bottom:0;border-bottom:0}
+#formFields .field:has(#filesLabel) {margin-top:0;border-top-style:dashed;border-radius:0 0 8px 8px}
+#formFields {row-gap:12px}
+#formFields .field:has(#filesLabel) .hint {color:#4b627e}
+.form-panel .revision {padding:14px 18px;border-left:3px solid #3167ae}
+.queue-panel .ticket-table {font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M2.5 9.5a13.5 13.5 0 0 1 19 0M5.5 12.8a9 9 0 0 1 13 0M8.6 16a4.6 4.6 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="18" rx="1.4"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="1.6"/><path d="M7 13.5h10V21H7z"/><circle cx="17.6" cy="11" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.2 6.9 19l1.1-5.6-4.2-3.9 5.7-.7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-8.2 8.2a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.3a1.7 1.7 0 0 1-2.4-2.4l7.8-7.7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3v5.5H19"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">
+      <div class="brand-text">
+        <h1>办公报修与工单跟进</h1>
+        <p class="brand-sub">IT 服务台 · 工单受理工作台</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="resetBtn" class="btn btn-ghost">
+        <svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>重置数据
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="layout">
+
+  <!-- 左：报修表单 / 成功回执 -->
+  <section class="panel form-panel" aria-labelledby="formTitle">
+    <div id="formView">
+      <header class="panel-head">
+        <h2 id="formTitle">新建工单</h2>
+        <p class="panel-sub">带 <em class="req">*</em> 为必填，提交后生成工单号并进入待受理队列。</p>
+      </header>
+
+      <div id="draftBanner" class="draft-banner" hidden>
+        <p id="draftBannerText">检测到未提交的草稿。</p>
+        <div class="draft-banner-actions">
+          <button type="button" id="draftRestoreBtn" class="btn btn-small btn-outline">恢复草稿</button>
+          <button type="button" id="draftDiscardBtn" class="btn btn-small btn-ghost">丢弃</button>
+        </div>
+      </div>
+
+      <div id="formError" class="form-error" role="alert" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div>
+          <p id="formErrorText">提交失败。</p>
+          <button type="button" id="retryBtn" class="btn btn-small btn-danger-outline">重试提交</button>
+        </div>
+      </div>
+
+      <form id="ticketForm" novalidate>
+        <fieldset id="formFields" class="fields">
+          <div class="field">
+            <span class="label" id="typeLabel">工单类型 <em class="req" aria-hidden="true">*</em></span>
+            <div class="tiles" role="radiogroup" aria-labelledby="typeLabel" aria-required="true">
+              <label class="tile"><input class="sr-only" type="radio" name="type" value="pc"><svg class="ic tile-ic t-pc" aria-hidden="true"><use href="#i-pc"/></svg><span>电脑</span></label>
+              <label class="tile"><input class="sr-only" type="radio" name="type" value="net"><svg class="ic tile-ic t-net" aria-hidden="true"><use href="#i-net"/></svg><span>网络</span></label>
+              <label class="tile"><input class="sr-only" type="radio" name="type" value="door"><svg class="ic tile-ic t-door" aria-hidden="true"><use href="#i-door"/></svg><span>门禁</span></label>
+              <label class="tile"><input class="sr-only" type="radio" name="type" value="device"><svg class="ic tile-ic t-device" aria-hidden="true"><use href="#i-device"/></svg><span>办公设备</span></label>
+            </div>
+            <p class="field-err" id="typeErr" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="station">工位 / 位置 <em class="req" aria-hidden="true">*</em></label>
+            <input id="station" name="station" type="text" autocomplete="off" maxlength="30" placeholder="如 T3-12F-B05 或 T3-1F-闸机02…" aria-describedby="stationErr">
+            <p class="field-err" id="stationErr" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="desc">故障描述 <em class="req" aria-hidden="true">*</em></label>
+            <textarea id="desc" name="desc" rows="2" maxlength="200" placeholder="描述现象、发生时间与影响范围，至少 8 个字…" aria-describedby="descErr descCount"></textarea>
+            <div class="field-foot">
+              <p class="field-err" id="descErr" hidden></p>
+              <span id="descCount" class="count" aria-live="off">0/200</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="urgLabel">优先级</span>
+            <div class="pills" role="radiogroup" aria-labelledby="urgLabel">
+              <label class="pill"><input class="sr-only" type="radio" name="urgency" value="normal" checked><span class="dot d-normal" aria-hidden="true"></span>P3 一般</label>
+              <label class="pill"><input class="sr-only" type="radio" name="urgency" value="urgent"><span class="dot d-urgent" aria-hidden="true"></span>P2 紧急</label>
+              <label class="pill"><input class="sr-only" type="radio" name="urgency" value="critical"><span class="dot d-critical" aria-hidden="true"></span>P1 特急</label>
+            </div>
+            <p class="hint" id="urgHint" hidden>P1 为最高优先级，请另行联系值班人员。</p>
+          </div>
+
+          <div class="field">
+            <span class="label" id="filesLabel">附件（选填，最多 3 个）</span>
+            <label class="file-btn" for="files">
+              <svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>选择附件
+            </label>
+            <input id="files" type="file" multiple class="sr-only" aria-labelledby="filesLabel">
+            <ul id="fileList" class="file-list"></ul>
+            <p class="hint">仅登记附件名称，文件内容不会上传或保存。</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">登记工单</button><small>仅在本机登记，不发送给维修人员</small>
+          <div class="form-secondary">
+            <button type="button" id="sampleBtn" class="btn btn-ghost btn-small">快速填写</button>
+            <button type="button" id="clearBtn" class="btn btn-ghost btn-small">清空</button>
+            <span id="draftSaved" class="draft-saved" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div id="receiptView" hidden></div>
+  </section>
+
+  <!-- 中：近期工单队列 -->
+  <section class="panel queue-panel" aria-labelledby="queueTitle">
+    <header class="panel-head queue-head">
+      <div class="queue-title-row">
+        <h2 id="queueTitle">工单队列</h2>
+        <span id="queueCount" class="queue-count" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" id="sortBtn" class="sort-btn" aria-label="切换工单排序"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>排序：最新提交</button>
+      </div>
+      <div class="search-box">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="搜索单号、主题或工位…" aria-label="搜索工单">
+      </div>
+      <div class="filter-rail-wrap">
+        <div class="filter-rail" id="statusChips" role="group" aria-label="按状态筛选">
+          <button type="button" class="chip" data-status="all" aria-pressed="true">全部</button>
+          <button type="button" class="chip" data-status="pending" aria-pressed="false"><span class="dot d-pending" aria-hidden="true"></span>待受理</button>
+          <button type="button" class="chip" data-status="working" aria-pressed="false"><span class="dot d-working" aria-hidden="true"></span>处理中</button>
+          <button type="button" class="chip" data-status="done" aria-pressed="false"><span class="dot d-done" aria-hidden="true"></span>已完成</button>
+          <button type="button" class="chip" data-status="overdue" aria-pressed="false"><span class="dot d-overdue" aria-hidden="true"></span>超时</button>
+        </div>
+        <div class="rail-fade" aria-hidden="true"></div>
+      </div>
+      <p class="rail-hint" id="railHint" hidden>左右滑动查看更多筛选</p>
+      <div class="filter-row2">
+        <label class="select-wrap">
+          <span class="sr-only">按类型筛选</span>
+          <select id="typeFilter">
+            <option value="all">全部类型</option>
+            <option value="pc">电脑</option>
+            <option value="net">网络</option>
+            <option value="door">门禁</option>
+            <option value="device">办公设备</option>
+          </select>
+        </label>
+        <button type="button" id="favFilter" class="chip chip-fav" aria-pressed="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>只看收藏
+        </button>
+        <button type="button" id="clearFilters" class="link-btn" style="visibility:hidden">清除筛选</button>
+      </div>
+    </header>
+    <div class="table-wrap" id="tableWrap">
+      <table class="ticket-table">
+        <caption class="sr-only">工单列表：工单号、类型、主题与工位、优先级、状态、收藏</caption>
+        <colgroup><col class="c-id"><col class="c-type"><col class="c-sub"><col class="c-pri"><col class="c-st"><col class="c-fav"></colgroup>
+        <thead><tr>
+          <th scope="col">工单号</th><th scope="col">类型</th><th scope="col">主题 / 工位</th>
+          <th scope="col">优先级</th><th scope="col">状态</th><th scope="col"><span class="sr-only">收藏</span></th>
+        </tr></thead>
+        <tbody id="queueList"></tbody>
+      </table>
+    </div>
+    <p class="table-hint" id="tableHint" hidden>左右滑动查看更多列</p>
+    <div id="queueEmpty" class="empty" hidden>
+      <img src="assets/empty-art.webp" alt="" width="160" height="120">
+      <p>没有符合条件的工单</p>
+      <button type="button" id="emptyClear" class="btn btn-ghost">清除筛选条件</button>
+    </div>
+  </section>
+
+  <!-- 右：统计侧栏 -->
+  <aside class="panel stats-panel" aria-labelledby="statsTitle">
+    <header class="panel-head">
+      <h2 id="statsTitle">受理概览</h2>
+      <p class="panel-sub">统计口径与队列一致</p>
+    </header>
+    <div class="stat-grid" id="statGrid">
+      <button type="button" class="stat stat-pending" data-status="pending" aria-pressed="false">
+        <span class="stat-label"><span class="dot d-pending" aria-hidden="true"></span>待受理</span>
+        <span class="stat-num"><b id="numPending">0</b><i>条</i></span>
+      </button>
+      <button type="button" class="stat stat-working" data-status="working" aria-pressed="false">
+        <span class="stat-label"><span class="dot d-working" aria-hidden="true"></span>处理中</span>
+        <span class="stat-num"><b id="numWorking">0</b><i>条</i></span>
+      </button>
+      <button type="button" class="stat stat-done" data-status="done" aria-pressed="false">
+        <span class="stat-label"><span class="dot d-done" aria-hidden="true"></span>已完成</span>
+        <span class="stat-num"><b id="numDone">0</b><i>条</i></span>
+      </button>
+      <button type="button" class="stat stat-overdue" data-status="overdue" aria-pressed="false">
+        <span class="stat-label"><span class="dot d-overdue" aria-hidden="true"></span>超时</span>
+        <span class="stat-num"><b id="numOverdue">0</b><i>条</i></span>
+      </button>
+    </div>
+    <p class="sla-line" id="slaLine">SLA 时限 24 小时 · 超时率 0%</p>
+    <div class="stats-block">
+      <h3>工单类型分布</h3>
+      <div id="typeBars" class="type-bars"></div>
+    </div>
+    <div class="stats-block">
+      <h3>受理动态</h3>
+      <ol id="activityFeed" class="feed"></ol>
+    </div>
+    
+  </aside>
+</main>
+
+<footer class="foot">
+  
+</footer>
+
+<div id="drawerRoot"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;text-align:center">本页面需要启用 JavaScript 才能使用。</p></noscript>
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经营罗盘 · 季度经营分析</title>
+<meta name="description" content="集团季度经营数据看板：营收、净利润、毛利率、回款率与三大区趋势对比，支持本地 CSV / Excel 导入。">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M8 21.5 13.5 15l4 3.5L24 10.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css?v=20261222i">
+<style>
+
+body{background:#eef1f5}.topbar{background:#102442;color:white}.topbar .brand__name,.topbar .brand__sub,.topbar .update{color:#fff}.topbar .btn--ghost{color:#183052;background:white}
+.page-head h1{letter-spacing:-.03em}.kpi,.card{border-radius:7px;box-shadow:none}
+.kpi:has(.jump[aria-pressed=true]){border-color:#2852c9;box-shadow:inset 0 3px #2852c9;background:#f4f8ff}
+.jump{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}.jump:after{content:' ↗';color:#315bba}.jump:hover{text-decoration:underline}
+
+</style><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" media="screen" href="art.css"><style id="case-polish">
+@media(min-width:1024px){
+ body #main {grid-template-columns:minmax(270px,24%) minmax(0,1fr);padding-top:17px;gap:14px}
+ #main .page-head {padding-block:0}
+ #main .page-head .lede {margin-top:6px;font-size:14px}
+ #main #kpis .kpi {padding-block:10px}
+ #main .revision {padding:16px;gap:6px}
+ #main .revision button:not(:last-child) {min-height:104px;gap:6px;padding:12px}
+ #main .revision button b {font-size:clamp(25px,2.2vw,38px)}
+ #main .revision button i {height:5px}
+ #main .revision strong {padding-bottom:10px}
+}
+#main .period .period__track {font-variant-numeric:tabular-nums}
+#main .chart-card .chart-foot {line-height:1.65}
+
+#main .mix-card{container-type:inline-size}
+@container (max-width:530px){
+ #main .mix-card .mix{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ #main .mix-card .donut-wrap{flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+ #main .mix-card .donut{margin:0 auto}
+ #main .mix-card .mix-list{flex:0 0 auto}
+ #main .mix-list{width:100%;min-width:0}
+ #main .mix-list__row{margin-inline:0;padding-inline:0;gap:5px}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#top" aria-label="经营罗盘首页">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1d4ed8"/>
+        <path d="M8 21.5 13.5 15l4 3.5L24 10.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="10.5" r="2.2" fill="#fff"/>
+      </svg>
+      <span class="brand__name">经营罗盘</span>
+      <span class="brand__sub">财务分析</span>
+    </a>
+    <div class="topbar__right">
+      <span class="update"><i class="update__dot"></i>数据更新 <span id="updatedText">2026-12-22 09:30</span></span>
+      <button class="btn btn--ghost" id="exportBtn" type="button">
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7.2 8 10.4l3.2-3.2M2.8 12.6h10.4"/></svg>
+        导出报表
+      </button>
+      <button class="btn btn--primary" id="importBtn" type="button" title="导入本地 CSV / Excel 替换数据">
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V3M4.8 6.2 8 3l3.2 3.2M2.8 12.6h10.4"/></svg>
+        <span class="btn__full">导入 CSV / Excel</span><span class="btn__short">导入数据</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="page-head__text">
+      <p class="eyebrow"><span class="tag" id="yearTag">2026 年度</span><span class="tag tag--demo" id="demoTag">季度合并报表</span>集团经营分析，管理口径</p>
+      <h1>季度经营分析</h1>
+      <p class="lede" id="ledeText">全年营收 1,284.6 万元，同比增长 12.9%；第 4 季度毛利率 40.4%，为全年最高。</p>
+    </div>
+    <div class="period">
+      <span class="period__label">统计区间</span>
+      <div class="period__track" id="periodTrack" role="tablist" aria-label="统计区间">
+        <span class="period__thumb" id="periodThumb" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="核心经营指标"></section>
+
+  <section class="charts">
+    <article class="card chart-card">
+      <div class="card__head">
+        <div>
+          <h2 class="card__title">趋势对比</h2>
+          <p class="card__sub" id="chartSub">2026 年 1–12 月，单位：万元</p>
+        </div>
+        <div class="seg" id="metricTabs" role="tablist" aria-label="趋势指标">
+          <button class="seg__btn is-active" type="button" data-metric="rev" role="tab" aria-selected="true">营收</button>
+          <button class="seg__btn" type="button" data-metric="np" role="tab" aria-selected="false">净利润</button>
+          <button class="seg__btn" type="button" data-metric="gm" role="tab" aria-selected="false">毛利率</button>
+          <button class="seg__btn" type="button" data-metric="rr" role="tab" aria-selected="false">回款率</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="linechart" id="lineChart">
+        <div class="linechart__band is-hidden" id="chartBand"><span class="linechart__band-label"></span></div>
+        <svg id="lineSvg" aria-hidden="true"></svg>
+        <div class="linechart__tip" id="chartTip" hidden></div>
+      </div>
+      <div class="chart-foot" id="chartFoot"></div>
+    </article>
+
+    <article class="card mix-card">
+      <div class="card__head">
+        <div>
+          <h2 class="card__title">区域结构</h2>
+          <p class="card__sub" id="mixSub">所选期间营收占比</p>
+        </div>
+        <div class="seg" id="mixTabs" role="tablist" aria-label="结构图形式">
+          <button class="seg__btn is-active" type="button" data-mix="donut" role="tab" aria-selected="true">环图</button>
+          <button class="seg__btn" type="button" data-mix="bar" role="tab" aria-selected="false">柱状</button>
+        </div>
+      </div>
+      <div class="mix" id="mixView"></div>
+    </article>
+  </section>
+
+  <section class="card table-card" aria-labelledby="tableTitle">
+    <div class="table-head">
+      <div>
+        <h2 class="card__title" id="tableTitle">季度经营明细</h2>
+        <p class="card__sub"><span id="tableSub">共 12 条，按季度与区域汇总</span><span class="scroll-hint" id="tableScrollHint" hidden>左右滑动查看</span></p>
+      </div>
+      <div class="table-tools">
+        <label class="search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>
+          <input id="tableSearch" type="search" placeholder="搜索区域或季度" aria-label="搜索明细">
+        </label>
+        <div class="chips" id="regionFilter" role="group" aria-label="按区域筛选"></div>
+        <select class="select" id="growthFilter" aria-label="按增长状态筛选">
+          <option value="all">全部增长状态</option>
+          <option value="pos">正增长</option>
+          <option value="neg">负增长</option>
+          <option value="na">同比待补充</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="detailTable">
+        <thead>
+          <tr>
+            <th class="is-sortable" data-sort="q" aria-sort="ascending">季度<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="region">区域<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="rev">营收（万元）<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="np">净利润（万元）<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="gm">毛利率<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="rr">回款率<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th class="is-sortable" data-sort="yoy">营收同比<span class="sort-ind" aria-hidden="true"><i></i><i></i></span></th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span class="table-foot__count" id="tableCount">显示 1–6 条，共 12 条</span>
+      <div class="pager">
+        <button class="icon-btn" id="pagerPrev" type="button" aria-label="上一页">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3.5-4.5 4.5L10 12.5"/></svg>
+        </button>
+        <span class="pager__page" id="pagerPage">1 / 2</span>
+        <button class="icon-btn" id="pagerNext" type="button" aria-label="下一页">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card insights" id="insights" aria-label="经营洞察"></section>
+
+  <section class="card notes" id="notes" aria-label="数据说明">
+    <div class="notes__item">
+      <h3>数据口径</h3>
+      <p>营业收入按交付确认口径统计；净利润为扣除非经常性损益后归母净利润；毛利率 =（营业收入 − 营业成本）/ 营业收入；回款率 = 当期回款金额 / 当期营业收入。</p>
+    </div>
+    <div class="notes__item">
+      <h3>更新机制</h3>
+      <p>每个工作日 09:30 从集团财务共享中心同步管理报表；季度数据在结账后 3 个工作日内完成校准，校准后页面底部更新时间同步刷新。</p>
+    </div>
+    <div class="notes__item">
+      <h3>导入说明</h3>
+      <p id="noteImport">支持导入 CSV 与 Excel（.xlsx）替换当前数据，需包含「季度」「区域」「营收」三列，可选「年度」「净利润」「毛利率」「回款率」。Q4 为 2026-12-20 快照数据。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="footer__brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1d4ed8"/>
+        <path d="M8 21.5 13.5 15l4 3.5L24 10.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="10.5" r="2.2" fill="#fff"/>
+      </svg>
+      经营罗盘
+    </span>
+    <span class="footer__meta" id="footerSource">数据来源：集团财务共享中心管理报表 · 每日 09:30 更新</span>
+    <nav class="footer__nav" aria-label="页脚导航">
+      <a href="#notes">数据口径</a>
+      <button class="link-btn" type="button" id="footerImport">导入说明</button>
+      <a href="#top">回到顶部</a>
+    </nav>
+    <p class="footer__copy">© 2026 经营罗盘　集团财务共享中心　数据仅供内部经营分析使用</p>
+  </div>
+</footer>
+
+<!-- 导入弹窗 -->
+<div class="modal" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 id="importTitle">导入本地 CSV / Excel 替换数据</h2>
+      <button class="modal__x" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__lede">支持 .csv 与 .xlsx 文件，单文件不超过 5 MB。列名需包含「季度」「区域」「营收」，可选「年度」「净利润」「毛利率」「回款率」；导入后将替换当前看板数据，可随时恢复初始数据。</p>
+      <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="选择或拖拽文件">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5m0 0-3.5 3.5M12 5l3.5 3.5"/><path d="M4 15.5v2A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+        <p class="drop__title">拖拽文件到此处，或点击选择</p>
+        <p class="drop__hint">支持 .csv / .xlsx · 建议 UTF-8 编码 · 首行为表头</p>
+      </div>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,text/csv" hidden>
+      <div class="import-actions">
+        <button class="link-btn" type="button" id="downloadTpl">下载 CSV 模板</button>
+        <button class="link-btn link-btn--muted" type="button" id="resetDemo">恢复初始数据</button>
+      </div>
+      <div class="import-preview" id="importPreview" hidden></div>
+      <div class="import-error" id="importError" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" id="confirmImport" disabled>替换当前数据</button>
+    </div>
+  </div>
+</div>
+
+<!-- 明细弹窗 -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" style="max-width:520px">
+    <div class="modal__head">
+      <h2 id="detailTitle">区域季度明细</h2>
+      <button class="modal__x" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal__body" id="detailBody"></div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-close>关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js?v=20261222i"></script>
+<script src="assets/charts.js?v=20261222i"></script>
+<script src="assets/app.js?v=20261222i"></script>
+<script defer src="edition.js"></script><script defer src="revision.js"></script></body>
+</html>

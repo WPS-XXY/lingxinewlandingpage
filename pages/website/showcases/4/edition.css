@@ -1,0 +1,7 @@
+
+body{background:#faf7f1}.hero-inner{background:#f4ebdf;border:0;border-radius:10px;overflow:hidden;position:relative;padding:0;gap:0}.hero-copy{padding:30px;z-index:1}.hero-figure{height:100%;min-height:240px}.hero-figure img{height:100%;width:100%;object-fit:cover;max-height:none;border-radius:0}.hero-copy h1{font:600 clamp(30px,3.4vw,48px)/1.14 "Songti SC",serif;color:#5b1820}.hero .hero-kicker,.hero .meta-tag{color:#6e3030;background:#fff9f0}.hero-verdict{background:white}.hero .hero-verdict-badge{background:#822b27;color:white}.result-head{border-radius:6px}
+@media(max-width:750px){.hero-figure{min-height:0;max-height:140px;overflow:hidden}.hero-copy{padding:20px}.hero-figure img{height:140px}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.table-scroll{position:relative}@media(max-width:700px){.table-scroll:before{content:"左右滑动查看更多";font-size:12px;color:#656970;display:block;position:sticky;left:0;padding:6px}}

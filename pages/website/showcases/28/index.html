@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F4F3">
+  <meta name="description" content="本周内训与团队活动页，查看本周排期、剩余名额并完成活动报名。">
+  <title>本周内训与团队活动页</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .hero .revision>div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#main .hero .revision>div button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:11px 0;text-align:left;font-size:15px}
+#main .hero .revision>div time {grid-column:1/-1;font-size:12px;font-weight:550;letter-spacing:.06em;color:#78522b;font-variant-numeric:tabular-nums}
+#main .hero .revision>div a,#main .hero .revision>div small {font-size:12px;color:#42624a}
+#main .hero .revision>div a {padding-left:10px}
+#main .hero .hero-availability,#main .hero .hero-availability strong {font-size:13px;line-height:1.6;color:#636149}
+@media(max-width:550px){#main .hero .revision>div button {font-size:14px}#main .hero .revision>div a {font-size:11px}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="共学社，返回页面顶部">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 10.5h10.5c3 0 5.5 2.5 5.5 5.5v14c0-3-2.5-5.5-5.5-5.5H8z" fill="currentColor"/>
+          <path d="M32 10.5h-4.5c-3 0-5.5 2.5-5.5 5.5v14c0-3 2.5-5.5 5.5-5.5H32z" fill="#C2410C"/>
+          <path d="M8 7v3.5M32 7v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-type"><strong>共学社</strong><small>公司学习与活动</small></span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#schedule">本周活动</a>
+        <a href="#insights">报名概览</a>
+      </nav>
+      <button class="button button-quiet header-bookings" type="button" data-action="open-bookings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>
+        <span>我的报名</span>
+        <span class="booking-count" data-booking-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="week-label"><span aria-hidden="true"></span>2026 年第 52 周 · 12 月 21 日至 27 日</p>
+        <h1 id="page-title">本周内训<br>与团队活动</h1>
+        <p class="hero-description">查看本周场次和余位，选一堂内训课，或约同事一起打羽毛球。</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" id="choose-event">
+            选择本周场次
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </button>
+          <button class="button button-link" type="button" data-action="open-bookings">查看我的报名</button>
+        </div>
+        <p class="hero-availability"><strong data-total-events>4</strong> 场活动，排期表余 <strong data-total-remaining>31</strong> 席。个人登记不占用实际名额。</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-photo">
+          <img src="assets/cover26.png" width="2048" height="1536" alt="园区内的开放式学习空间" fetchpriority="high">
+          <span class="photo-note" aria-hidden="true">一起学，也一起聊</span>
+        </div>
+        <figcaption>
+          <span><small>本周精选</small><strong>AI 提效实战营</strong></span>
+          <span class="hero-caption-seat">剩余 <strong data-ai-remaining>6</strong> 席</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="date-band" aria-labelledby="date-title">
+      <div class="container">
+        <div class="date-heading">
+          <h2 id="date-title">本周排期</h2>
+          <p>按日期找到合适的一场</p>
+        </div>
+        <div class="date-scroller" tabindex="0" role="region" aria-label="日期筛选，窄屏可左右滚动">
+          <div class="date-options" id="date-options">
+            <button class="date-button is-active" type="button" data-date="all" aria-pressed="true"><span>全部</span><strong>4 场</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-21" aria-pressed="false"><span>周一</span><strong>21 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-22" aria-pressed="false"><span>周二</span><strong>22 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-23" aria-pressed="false"><span>周三 · 今天</span><strong>23 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-24" aria-pressed="false"><span>周四</span><strong>24 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-25" aria-pressed="false"><span>周五</span><strong>25 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-26" aria-pressed="false"><span>周六</span><strong>26 日</strong></button>
+            <button class="date-button" type="button" data-date="2026-12-27" aria-pressed="false"><span>周日</span><strong>27 日</strong></button>
+          </div>
+        </div>
+        <p class="scroll-hint">左右滑动查看更多日期</p>
+      </div>
+    </section>
+
+    <div class="container schedule-layout">
+      <section class="schedule-main" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="schedule-title">本周活动</h2>
+            <p id="schedule-summary">4 场活动，按时间排列</p>
+          </div>
+          <div class="schedule-tools">
+            <button class="button button-quiet" type="button" id="favorites-filter" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+              仅看收藏
+            </button>
+            <button class="button button-quiet" type="button" id="random-event">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 14l3 3-3 3M4 17h3c1.8 0 3.1-2 4.4-4.3M15 7h5M17 4l3 3-3 3"/></svg>
+              <span>帮我选一场</span>
+            </button>
+          </div>
+        </div>
+        <div class="schedule-list" id="schedule-list" aria-live="polite"></div>
+        <div class="empty-state" id="schedule-empty" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28v26H10zM16 7v10M32 7v10M10 21h28"/></svg>
+          <h3>这个条件下还没有活动</h3>
+          <p>看看其他日期，或取消收藏筛选。</p>
+          <button class="button button-secondary" type="button" id="clear-filters">查看全部活动</button>
+        </div>
+      </section>
+
+      <aside class="insights" id="insights" aria-label="本周报名统计">
+        <section class="stats-panel" aria-labelledby="stats-title">
+          <div class="panel-heading">
+            <h2 id="stats-title">本周概览</h2>
+            <span>随报名更新</span>
+          </div>
+          <dl class="stats-grid">
+            <div><dt>本周场次</dt><dd><strong data-stat-events>4</strong><span>场</span></dd></div>
+            <div><dt>已报人数</dt><dd><strong data-stat-booked>51</strong><span>人</span></dd></div>
+            <div><dt>剩余名额</dt><dd><strong data-stat-remaining>31</strong><span>席</span></dd></div>
+          </dl>
+          <div class="heat-chart">
+            <div class="chart-heading"><h3>课程热度</h3><span>按报名率</span></div>
+            <div id="heat-bars"></div>
+          </div>
+        </section>
+        <section class="feed-panel" aria-labelledby="feed-title">
+          <div class="panel-heading">
+            <h2 id="feed-title">匿名报名动态</h2>
+            <span class="live-dot">本周</span>
+          </div>
+          <ul class="activity-feed" id="activity-feed"></ul>
+          <p class="privacy-note">仅展示活动与动作，不公开姓名、部门和联系方式。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>共学社</strong><span>让学习和兴趣，都有固定档期。</span></div>
+      <div class="storage-actions">
+        <span>报名、收藏与草稿仅保存在当前浏览器</span>
+        <button class="text-button danger-text" type="button" id="reset-data">重置本机记录</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="booking-drawer" id="booking-dialog" aria-labelledby="drawer-title">
+    <div class="drawer-shell">
+      <header class="drawer-header">
+        <div><p>共学社 · 活动预约</p><h2 id="drawer-title">报名本场</h2></div>
+        <button class="icon-button" type="button" id="close-drawer" aria-label="关闭报名面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer-content" id="drawer-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <svg class="confirm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+      <h2 id="reset-title">重置本机记录？</h2>
+      <p>将清除此浏览器中的报名、收藏和未提交草稿，课程名额会恢复到初始状态。</p>
+      <div class="confirm-actions">
+        <button class="button button-secondary" value="cancel">保留记录</button>
+        <button class="button button-danger" type="button" id="confirm-reset">确认重置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">请启用 JavaScript，以查看场次并完成报名。</p></noscript>
+<script defer src="revision.js"></script></body>
+</html>

@@ -1,0 +1,5 @@
+
+.hero__main .hero__title{font-family:"Songti SC",serif}.route{background:#fff9ed;border:1px dashed #c99068;border-radius:4px}.postcard{box-shadow:3px 5px 0 #81341b14;transform:rotate(-1deg)}.hero__side{border-top:4px solid #9f3e19}.hero__main{min-width:0}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

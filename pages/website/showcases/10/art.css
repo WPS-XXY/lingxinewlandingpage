@@ -1,0 +1,115 @@
+.site-header{background:#fff8e6;border:0;color:#302445}
+.site-header .header-inner{min-height:64px;height:auto;padding-block:8px}
+.hero{background:radial-gradient(ellipse at 50% 28%,#fff8cd 0%,#ffe291 62%,#ffbd63);position:relative;isolation:isolate;overflow:hidden;padding:0}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:url(toys.svg) center/cover no-repeat}
+.hero .hero-inner{display:flex;flex-direction:column;align-items:center;gap:12px;padding:clamp(20px,4vh,46px) 0 36px;width:min(96%,1220px);margin:auto}
+.hero .hero-copy{text-align:center;width:100%;max-width:none}
+.hero .geometry,.hero h1 br,.hero .eyebrow,.hero .desktop-break{display:none}
+.hero .hero-copy h1{font-size:clamp(42px,5.1vw,76px);margin:0;color:#302044;line-height:1.2;letter-spacing:-.04em;text-shadow:0 4px #fff5d8}
+.hero h1 .title-dot{color:#d73f22}
+.hero .hero-subtitle{font-size:16px;margin:10px auto 0;max-width:none;color:#664119;line-height:1.5}
+.hero .revision{align-self:center;width:min(100%,940px);padding:0;display:flex;flex-direction:column;background:none;border:0;box-shadow:none;border-radius:0;color:#362644;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.hero .revision .hint10{display:flex;gap:12px;align-items:center;justify-content:center}
+.hint10 select{border:0;background:#fff9e6;border-radius:20px;padding:6px 10px;font-weight:700}
+.hero .revision strong{font:900 clamp(38px,4.7vw,74px)/1.08 "Arial Rounded MT Bold",system-ui;letter-spacing:.02em;margin:3px auto 0;order:2}
+.hero .revision strong span:first-child{color:#be381e}.hero .revision strong span:last-child{color:#175489}
+.hero .revision article{order:1;display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7%;position:relative;margin:8px 0 14px}
+.hero .revision article:after{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:900 52px/1 system-ui;color:#5f3718}
+.hero .revision article div{--size:clamp(55px,6.5vw,91px);border-radius:50px;display:flex;justify-content:center;align-items:center;align-content:center;flex-wrap:wrap;gap:calc(var(--size)*.22);background:linear-gradient(#f8b856,#ffda85);box-shadow:inset 0 6px 10px #ae5d2855,0 4px 0 #fff8cd;border:3px solid #fff0b280;min-height:clamp(145px,20vh,205px);padding:24px 15px}
+.hero .revision article div:has(:nth-child(5)){--size:clamp(36px,4.6vw,67px)}
+.hero .revision article div:has(:nth-child(7)){--size:clamp(33px,4vw,56px)}
+.hero .revision article button{--base:#ec451b;--light:#ff9760;--rim:#a52612;--top:#ffbd81;position:relative;margin:0;flex:none;padding:0;width:var(--size);height:var(--size);min-height:0;transform:rotate(-6deg);background:linear-gradient(132deg,var(--light),var(--base) 76%);border:0;border-radius:21%;box-shadow:inset 3px 3px 4px #ffffff78,inset -3px -3px 5px #0001,0 .08em var(--base),0 .16em var(--rim),.065em .155em var(--rim),.12em .24em .13em #77311152;font-size:var(--size);transition:transform .2s}
+.hero .revision article div+div button{--base:#1766cc;--light:#6cc4ff;--rim:#123a85;--top:#a7e0ff}
+.hero .revision article button:before{content:'';position:absolute;width:32%;height:19%;top:-10%;left:34%;background:linear-gradient(var(--top),var(--light));border-radius:50%;box-shadow:0 .045em var(--base),0 .08em var(--base),0 .10em .04em #0002}
+.hero .revision article button:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 4% 7% at 36% 47%,#252039 89%,transparent),radial-gradient(ellipse 4% 7% at 64% 47%,#252039 89%,transparent),radial-gradient(ellipse 9% 5% at 23% 59%,#fff5 75%,transparent),radial-gradient(ellipse 9% 5% at 77% 59%,#fff5 75%,transparent),radial-gradient(ellipse 10% 10% at 50% 54%,transparent 54%,#252039 60% 85%,transparent 91%);clip-path:polygon(0 0,40% 0,40% 55%,60% 55%,60% 0,100% 0,100% 100%,0 100%)}
+.hero .revision article button:nth-child(even){transform:rotate(6deg) translateY(-6%)}
+.hero .revision article button:hover{transform:translateY(-14%) rotate(4deg)}
+.hero .split33{order:3;margin:5px 0 10px;gap:8px}
+.hero .split33 button{font:700 16px/1.3 system-ui;background:#fff4d1;border:0;border-radius:14px;box-shadow:0 3px #c6813a;padding:10px 17px}
+.hero .split33 button[aria-pressed=true]{background:#38294b}
+.hero .practice-card{width:min(98%,1030px);padding:18px;display:grid;grid-template-columns:1fr 1fr 210px;align-items:center;gap:8px 16px;background:#fffaf0;border:0;border-radius:26px;box-shadow:0 6px #ce873f,0 14px 28px #9a4e2022;margin:3px auto}
+.hero .practice-card-heading,.hero .practice-card-note{grid-column:1/-1;margin:0}
+.hero .practice-card-heading span:not(.star-total){display:none}
+.hero .practice-card-heading h2{font-size:17px;margin:0}
+.hero .practice-card .hero-number-grid,.hero .practice-card .hero-mode-grid{margin:0;gap:6px}
+.hero .hero-number-grid button{padding:4px;min-height:54px;height:54px;border-radius:14px}
+.hero .hero-number-grid button strong{font-size:22px}
+.hero .hero-number-grid button span{display:none}
+.hero .hero-mode-grid button{font-size:14px;min-height:50px;padding:4px}
+.hero .hero-start{margin:0;background:#38294b;border:0;min-height:54px;padding:6px 12px;box-shadow:0 4px #1e132a}
+@media(max-width:930px){.hero .practice-card{grid-template-columns:1fr 1fr}.hero .hero-start{grid-column:1/-1}.hero .revision article div{min-height:128px;padding:18px 6px}}
+@media(max-width:660px){
+.hero:before{opacity:.3}.hero .hero-inner{padding:20px 0 30px;gap:8px}.hero .hero-copy h1{font-size:8.5vw}.hero .hero-subtitle{font-size:13px;padding:0 18px}
+.hero .revision article{gap:9%;margin-bottom:7px}.hero .revision article:after{font-size:26px}
+.hero .revision article div{--size:11.8vw;border-radius:25px;min-height:146px}
+.hero .revision article div:has(:nth-child(5)){--size:9.4vw}.hero .revision article div:has(:nth-child(7)){--size:8vw}
+.hero .split33{gap:5px}.hero .split33 button{font-size:13px;padding:8px 9px;min-height:36px}
+.hero .practice-card{grid-template-columns:1fr;gap:7px;padding:12px}
+.hero .hero-mode-grid button,.hero .hero-number-grid button{height:42px;min-height:42px}
+.hero .practice-card-note{font-size:11px}
+}
+#root .hero{background:radial-gradient(ellipse at 50% 23%,#fff8d0 0,#ffe699 52%,#ffc364 90%);padding-block:0}
+#root .site-header{background:#fff9ea}
+.hero .revision article div{background:linear-gradient(#edab50,#ffe19d)}
+.hero .practice-card .hero-start{color:white}
+@media(max-width:660px){.hero .split33{gap:4px;max-width:100%}.hero .split33 button{font-size:12px;padding:6px 7px}.hero .hero-inner{gap:5px}.hero .revision article div{min-height:126px}.hero .hero-subtitle{max-width:24em}.hero .revision{gap:5px}}
+#root .hero .practice-card .is-selected{background:#bf3f22;color:white}
+#root .hero .hero-number-grid button strong{font-family:"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800}
+@media(max-width:660px){#root .hero .hero-subtitle{max-width:28em;text-wrap:balance}}
+html:root{--mint:#ffecae;--mint-deep:#ffdf86;--forest:#38294b;--forest-dark:#281d39;--forest-soft:#665246;--coral:#bd3f21;--coral-dark:#9f3015;--line:#eed19b;--blue:#4688ec;--shadow:0 12px 38px #8440121a;background:#fff6dc;color:#38294b}
+body .site-header .brand small,body .site-header .header-stars{color:#72502b}
+body .learning-strip{background:#ffdd87}
+body .chart-section,body .print-section{background:#fff6dc}
+body .rhyme-panel,body .quick-controls,body .progress-track,body .dialog-mode-tabs,body .empty-check{background:#ffebae}
+body :is(.chart-number-row,.mini-number-grid,.print-number-grid,.hero-number-grid,.pair-row,.split-row,.count-row) button:not(.is-selected,.split-number),body .icon-button{background:#fff3d5;border-color:#e3c786;color:#38294b}
+body .bond-node:not(.bond-top,.is-answer,.is-blank){background:#ffe39a;border-color:#f2cd72}
+body .question-card{background:#fff2cf;border-color:#efcf8d}
+body .block-plus{color:#694626}
+body .number-pad button{border:1px solid #e8c878;box-shadow:0 3px #e4b858;background:#fffdf6}
+body .number-pad button:hover:not(:disabled){background:#ffdf86}
+body .feedback-reveal{color:#1b4474;background:#e4edff}
+body .feedback-right{background:#ffe7aa;color:#6c3b0e}
+body .dialog-backdrop{background:radial-gradient(ellipse at top,#fff6ce,#ffdb7a 65%,#f6ac48);padding:12px;backdrop-filter:none}
+body .practice-dialog{background:#fffaf0;color:#302044;box-shadow:0 6px #cd893d,0 14px 40px #a3632529;padding:18px 22px;max-height:calc(100dvh - 30px)}
+body .practice-dialog .dialog-mode-tabs{margin-top:10px}
+body .practice-dialog .practice-body{margin-top:12px}
+body .practice-dialog .question-card{padding:12px;margin-top:10px}
+body .practice-dialog .feedback{margin-top:10px;min-height:54px}
+body .count-block{position:relative;--brick:#ec481e;--light:#ff9a65;--edge:#a82a14;border-radius:22%;background:linear-gradient(140deg,var(--light),var(--brick) 75%);box-shadow:inset 2px 2px 3px #ffffff80,0 4px var(--edge),2px 7px 5px #75411d4d;margin:4px 1px}
+body .count-block.block-blue{--brick:#1766cc;--light:#6cc4ff;--edge:#11397e}
+body .count-block:before{content:'';position:absolute;left:34%;top:-10%;width:32%;height:18%;background:var(--light);border-radius:50%;box-shadow:0 2px var(--brick)}
+body .count-block:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 4% 7% at 36% 47%,#252039 89%,transparent),radial-gradient(ellipse 4% 7% at 64% 47%,#252039 89%,transparent),radial-gradient(ellipse 10% 10% at 50% 54%,transparent 54%,#252039 60% 85%,transparent 91%);clip-path:polygon(0 0,40% 0,40% 55%,60% 55%,60% 0,100% 0,100% 100%,0 100%)}
+@media(min-width:860px){
+body .dialog-backdrop{background:url(toys.svg) center/cover,radial-gradient(#fff6ce,#ffce6e)}
+body .practice-dialog{width:min(86vw,150vh,1440px);padding:clamp(18px,3vh,36px) 3vw;position:relative}
+body .practice-dialog .dialog-mode-tabs{position:absolute;top:3vh;left:31%;right:12%;margin:0}
+body .practice-dialog .dialog-tip{margin:2px 0}
+body .practice-dialog .dialog-mode-tabs button{font-size:16px}
+body .practice-dialog .number-pad{grid-template-columns:repeat(10,1fr)}
+body .practice-dialog .number-pad button{height:clamp(46px,7vh,78px);font-size:clamp(20px,2vw,36px)}
+body .practice-dialog .question-prompt{font-size:clamp(20px,3.2vh,42px)}
+body .practice-dialog .block-set{max-width:32vw;gap:10px}
+body .practice-dialog .count-block{width:min(5.4vw,8vh);height:min(5.4vw,8vh)}
+body .practice-dialog .block-set:has(:nth-child(5)) .count-block{width:min(3vw,5vh);height:min(3vw,5vh)}
+body .practice-dialog .equation{margin-top:3px}
+body .practice-dialog .block-picture{min-height:13vh}
+body .practice-dialog .practice-status,body .practice-dialog .answer-label{font-size:15px}
+body .practice-dialog .feedback{justify-content:center}
+}
+@media(min-width:930px) and (max-height:900px){
+#root .hero .hero-inner{padding:14px 0 18px;gap:5px}
+#root .hero .hero-copy h1{font-size:7vh}
+#root .hero .revision article div{min-height:19vh;--size:min(6vw,9vh)}
+#root .hero .revision article div:has(:nth-child(5)){--size:min(3.5vw,5vh)}
+#root .hero .revision strong{font-size:6.5vh}
+#root .hero .revision{gap:6px}
+#root .hero .practice-card{padding:12px;gap:6px 12px}
+}
+@media(max-width:600px){
+body .practice-dialog{padding:16px}
+body .practice-dialog .block-set{gap:5px}
+body .practice-dialog .block-picture{gap:10px}
+body .practice-dialog .dialog-tip{margin:6px 0}
+body .practice-dialog .number-pad button{height:44px}
+}
+@media(min-width:930px) and (min-height:700px){#root .hero .hero-inner{min-height:calc(100svh - 68px);justify-content:space-evenly}}

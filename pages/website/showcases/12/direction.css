@@ -1,0 +1,30 @@
+/* 把背词界面做成对开的学习笔记，左页例句，右页翻卡。 */
+@media screen {
+
+#root .hero .hero-shade{background:linear-gradient(105deg,#390f1bef,#731530b8)}
+
+#root .hero .hero-title{font:600 clamp(32px,3.5vw,60px)/1.22 "Songti SC",serif!important}
+
+#root .hero .revision{background:transparent;border-top:1px solid #ffdc9b;padding:20px 0}
+
+#root .hero .revision strong{font-size:clamp(26px,2.55vw,46px)}
+
+#root .hero #start .panel{background:#fff2d9;color:#49182b;border-radius:5px 24px 24px 5px;box-shadow:-9px 6px #c49f83,-15px 12px #812940,0 18px 55px #27000866}
+
+#root .hero #start .panel :is(h2,h3,p,span,small,strong,div){color:#501f30}
+
+#root #start .panel button[role=tab]:not([aria-selected=true]){color:#68273b}
+
+#root #start .panel button.btn-go{background:#872342;color:#fff8e6}
+
+#root #start .panel button.btn-go *{color:inherit}
+
+@media(min-width:990px){#root .hero #start{transform:rotate(1.5deg);max-width:550px;margin-inline:auto}
+}
+
+
+}
+
+@media screen{
+html:root{--primary:#76223b;--sidebar-primary:#76223b}
+}

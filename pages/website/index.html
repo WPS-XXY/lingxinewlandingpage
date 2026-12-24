@@ -1,0 +1,2270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="lingxi-figma-align" content="ITNNxSG9Awg8ZULoXuKyTg">
+  <title>WPS 灵犀 · 首页（Figma 完整高保真）</title>
+  <link rel="stylesheet" href="assets/pet-boards.css">
+  <script src="assets/website-projects.js"></script>
+  <script src="assets/remix-files.js"></script>
+  <script src="assets/figma-align.js"></script>
+  <style>
+    :root{
+      --text:#0d0d0d;
+      --t2:#595959;
+      --t3:#8c8c8c;
+      --line:rgba(13,13,13,.08);
+      --line-strong:rgba(13,13,13,.12);
+      --hover:rgba(13,13,13,.06);
+      --blue:#1f69e0;
+      --bg:#f5f5f5;
+      --font:"MiSans","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e8e8;font-family:var(--font);color:var(--text);font-size:13px;-webkit-font-smoothing:antialiased}
+    button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+    a{color:inherit;text-decoration:none}
+
+    .demo-back{
+      position:fixed;top:12px;left:12px;z-index:100;display:inline-flex;align-items:center;gap:4px;
+      padding:6px 12px;border-radius:999px;font-size:12px;color:var(--t2);
+      background:#fff;border:1px solid var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .demo-back:hover{color:var(--blue);border-color:rgba(31,105,224,.35)}
+
+    /* 1920x1080 高保真画布 */
+    .app{
+      position:fixed;left:0;top:0;width:1920px;height:1080px;
+      background:var(--bg);transform-origin:top left;overflow:hidden;
+      display:flex;flex-direction:column;
+    }
+    .figma-badge{
+      position:fixed;top:12px;right:12px;z-index:110;height:28px;padding:0 12px;border-radius:999px;
+      font-size:11px;color:var(--t2);background:rgba(255,255,255,.94);border:1px solid var(--line-strong);
+      display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);
+    }
+    .figma-badge i{font-style:normal;width:6px;height:6px;border-radius:50%;background:#7c3aed}
+
+    /* 顶部窗口栏 */
+    .winbar{
+      height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;
+      background:var(--bg);
+    }
+    .dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.15)}
+    .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+    .win-toggle{
+      margin-left:10px;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;
+    }
+    .win-toggle:hover{background:var(--hover)}
+    .win-toggle img{width:16px;height:16px;display:block;opacity:.72}
+
+    /* 主体区：一级窄栏 + 主白卡（内含二级浮层侧栏 + 居中首页） */
+    .body{
+      flex:1;min-height:0;display:flex;padding:0 8px 8px 0;gap:0;position:relative;
+    }
+
+    /* 一级侧栏 58px（上：图标+下方文字；下：纯图标） */
+    .rail1{
+      width:58px;flex-shrink:0;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;
+    }
+    .rail1-top{display:flex;flex-direction:column;gap:4px;align-items:center;width:100%}
+    .rail1-div{width:28px;height:1px;background:rgba(13,13,13,.08);margin:6px 0}
+    .rail1-btn{
+      width:46px;height:46px;padding:4px 2px;border-radius:10px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      font-size:11px;line-height:14px;color:#525252;
+      transition:background .15s,color .15s;white-space:nowrap;
+    }
+    .rail1-btn:hover{background:var(--hover);color:#0d0d0d}
+    .rail1-btn.active{background:rgba(13,13,13,.07);color:#0d0d0d;font-weight:600}
+    .rail1-btn img,.rail1-btn svg{width:17px;height:17px;display:block;flex-shrink:0}
+    .rail1-bot{
+      margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;padding-bottom:2px;
+    }
+    .rail1-tool{
+      width:34px;height:34px;border-radius:999px;display:grid;place-items:center;color:#404040;
+    }
+    .rail1-tool:hover{background:var(--hover);color:#0d0d0d}
+    .rail1-tool img,.rail1-tool svg{width:17px;height:17px;display:block}
+    .rail1-ava-row{
+      width:30px;height:30px;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.08);
+      display:grid;place-items:center;padding:0;
+    }
+    .rail1-ava-row img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* 右侧主容器（圆角白底 + 二级浮层侧栏） */
+    .main-card{
+      flex:1;min-width:0;min-height:0;background:#fff;border-radius:12px;
+      border:1px solid rgba(13,13,13,.06);position:relative;display:flex;overflow:hidden;
+    }
+
+    /* 二级浮层侧栏（home | 二级导航hover态） */
+    .rail2{
+      width:258px;flex-shrink:0;background:#fafafa;border-right:1px solid rgba(13,13,13,.05);
+      box-shadow:4px 0 24px rgba(0,0,0,.04);padding:14px 12px;
+      display:flex;flex-direction:column;gap:4px;overflow-y:auto;
+      transition:width .18s ease,padding .18s ease,opacity .15s ease;
+    }
+    .rail2.collapsed{width:0;padding:14px 0;opacity:0;border-right:0;pointer-events:none}
+    .rail2-brand{
+      height:34px;padding:0 10px;display:flex;align-items:center;gap:8px;
+      font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;
+    }
+    .r2-item{
+      height:34px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:8px;
+      font-size:13px;color:var(--text);text-align:left;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .r2-item:hover{background:rgba(13,13,13,.04)}
+    .r2-item.active{background:rgba(13,13,13,.06);font-weight:500}
+    .r2-item img{width:15px;height:15px;flex-shrink:0;display:block}
+    .r2-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .r2-sec{
+      padding:12px 10px 4px;font-size:12px;color:var(--t3);font-weight:400;
+    }
+
+    /* 中央内容区 */
+    .stage{
+      flex:1;min-width:0;min-height:0;background:#fff;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:0 40px 80px;overflow:auto;
+    }
+    .stage.hidden{display:none}
+    .stage-web{
+      flex:1;min-width:0;min-height:0;background:#fff;position:relative;
+      display:none;flex-direction:column;align-items:stretch;overflow:hidden;
+    }
+    .stage-web.show{display:flex}
+    .web-scroll{
+      flex:1;min-height:0;overflow-y:auto;padding:22px 48px 180px;
+    }
+    .web-inner{width:100%;max-width:1180px;margin:0 auto}
+
+    /* —— 1. 顶部能力特性 Banner（对标 Manus 2.0，按灵犀真实能力定制） —— */
+    .web-promo{
+      border-radius:14px;padding:14px 20px;margin-bottom:14px;
+      background:linear-gradient(90deg,#121724 0%,#1c2942 62%,#243b6b 100%);
+      color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .web-promo-t{font-size:14px;font-weight:600;margin:0 0 2px}
+    .web-promo-d{font-size:12px;color:rgba(255,255,255,.76);margin:0}
+    .web-promo-btn{
+      height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#0d0d0d;
+      font-size:12px;font-weight:600;flex-shrink:0;
+    }
+    .web-promo-btn:hover{background:#f3f4f6}
+
+    .web-banner-card{
+      border-radius:16px;border:1px solid rgba(13,13,13,.08);background:#fff;
+      padding:20px 24px;display:grid;grid-template-columns:1.05fr 1.1fr;gap:24px;align-items:center;
+      box-shadow:0 2px 10px rgba(13,13,13,.03);
+    }
+    .web-banner-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+    .web-banner-title{margin:0;font-size:21px;line-height:29px;font-weight:600;color:#0d0d0d}
+    .web-banner-badge{
+      font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;
+      background:#eef3ff;color:var(--blue);
+    }
+    .web-banner-desc{margin:0 0 18px;font-size:13px;line-height:21px;color:var(--t2)}
+    .web-banner-actions{position:relative;display:inline-flex;align-items:center;gap:14px}
+    .web-banner-cta{
+      height:34px;padding:0 16px;border-radius:10px;background:#0d0d0d;color:#fff;
+      font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;
+    }
+    .web-banner-cta:hover{background:#262626}
+    .wb-cta-menu{
+      position:absolute;left:0;top:calc(100% + 8px);z-index:45;
+      width:248px;padding:6px;border-radius:14px;background:#fff;
+      border:1px solid rgba(13,13,13,.09);
+      box-shadow:0 14px 36px rgba(13,13,13,.14),0 2px 8px rgba(13,13,13,.05);
+      display:none;flex-direction:column;gap:2px;
+    }
+    #wbCtaMenu{width:min(292px,calc(100vw - 64px));padding:8px;max-height:calc(100dvh - 220px);overflow:auto}
+    #wbCtaMenuHd{font-size:12px;padding:6px 10px 7px;color:#73767c}
+    .wb-site-row{display:flex;align-items:center;border-radius:9px}
+    .wb-site-row:hover,.wb-site-row:focus-within{background:#f5f6f8}
+    .wb-site-row .wb-cta-item{flex:1;min-width:0;background:none;gap:11px;padding:8px 4px 8px 10px}
+    .wb-site-row img{width:32px;height:32px}
+    .wb-site-row .nm{font-size:13px;line-height:19px}
+    .wb-site-row .st{display:flex;align-items:center;gap:5px;margin-top:2px;color:#767a81}
+    .wb-site-row [data-published=true] .st:before{content:"";width:6px;height:6px;border-radius:50%;background:#10b981}
+    .wb-site-row .wb-site-action{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;margin-right:4px;border-radius:8px;color:#747981}
+    .wb-site-row .wb-cta-item[data-published=false]{padding-right:0}
+    .wb-site-row .wb-cta-item .wb-site-action{margin-left:auto;color:#999da3}
+    .wb-site-row:hover .wb-cta-item .wb-site-action{color:#32363b}
+    button.wb-site-action:is(:hover,:focus-visible){background:#e6ebf4;color:#205cc8}
+    button.wb-site-action:is(:hover,:focus-visible)::after,
+    [data-published=false]:is(:hover,:focus-visible) .wb-site-action::after{
+      content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 3px);z-index:1;pointer-events:none;
+      white-space:nowrap;background:#282a2e;color:white;font-size:12px;font-weight:400;line-height:26px;
+      padding:0 9px;border-radius:6px;animation:wbHint .5s
+    }
+    @keyframes wbHint{0%,70%{opacity:0}100%{opacity:1}}
+    #wbCtaMenu .wb-cta-sep{flex:none}
+    #wbCtaNew{flex:none;font-size:13px}
+    #wbCtaNew span:first-child{font-size:17px;font-weight:400}
+    #wbFileMenu{width:196px;padding:8px}
+    #wbFileMenu .wb-cta-item{min-height:36px;font-size:14px}
+    #wbFileMenu .wb-cta-item:is(:hover,:focus-visible){background:#f4f4f6}
+    #wbFileMenu .wb-cta-item img{width:16px;height:16px;border:0;border-radius:0}
+    .wb-cta-clip{width:12px;height:12px;flex:none;opacity:.85;filter:invert(1)}
+    #cloudDocumentPicker{width:min(740px,calc(100% - 32px));padding:0;border:1px solid #e4e0d7;border-radius:16px;color:#191917;background:#fff;box-shadow:0 18px 70px #0003}
+    #cloudDocumentPicker::backdrop{background:#18181555}
+    .cloud-picker-head,.cloud-picker-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+    .cloud-picker-head{border-bottom:1px solid #eeece7}
+    .cloud-picker-head h2{margin:0;font-size:17px}
+    .cloud-picker-head button{font-size:21px}
+    .cloud-picker-main{display:grid;grid-template-columns:120px minmax(0,1fr);min-height:270px}
+    .cloud-picker-nav{background:#f8f7f3;padding:12px;display:grid;align-content:start;gap:6px}
+    .cloud-picker-nav button{padding:8px;text-align:left;border-radius:7px}
+    .cloud-picker-nav button[aria-pressed=true]{background:#ebe9e1}
+    .cloud-picker-content{padding:12px 16px}
+    #cloudDocumentSearch{width:100%;padding:8px 10px;border:1px solid #e4e0d7;border-radius:8px;margin-bottom:8px}
+    .cloud-picker-row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #f0eee9;cursor:pointer}
+    .cloud-picker-row img{width:24px;height:24px}
+    .cloud-picker-foot{border-top:1px solid #eeece7}
+    .cloud-picker-foot span{margin-right:auto;color:#68665f;font-size:12px}
+    .cloud-picker-foot button{border-radius:8px;padding:8px 15px;background:#f2f0eb}
+    #cloudDocumentApply{background:#20201e;color:white}
+    #cloudDocumentApply:disabled{opacity:.45}
+    .wb-cta-menu.open{display:flex;animation:wbFadeIn .16s ease}
+    .wb-cta-menu-hd{padding:6px 10px 4px;font-size:11px;color:var(--t3);font-weight:500}
+    .wb-cta-item{
+      width:100%;padding:7px 9px;border-radius:9px;text-align:left;
+      display:flex;align-items:center;gap:9px;color:#0d0d0d;
+    }
+    .wb-cta-item:hover{background:#f4f4f6}
+    .wb-cta-item img{width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid rgba(13,13,13,.07)}
+    .wb-cta-item .nm{font-size:12px;font-weight:500;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wb-cta-item .st{font-size:11px;color:var(--t3);line-height:15px}
+    .wb-cta-sep{height:1px;background:rgba(13,13,13,.07);margin:4px 6px}
+    .wb-cta-new{
+      width:100%;height:34px;padding:0 10px;border-radius:9px;
+      display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#0d0d0d;
+    }
+    .wb-cta-new:hover{background:#f4f4f6}
+    /* Product previews are captured from local, runnable Chinese demo pages. */
+    .web-banner-card{position:relative;z-index:24;height:238px;padding:9px 16px 9px 26px;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:16px;background:linear-gradient(110deg,#fff 22%,#f1f5fc);border-color:#e1e7ef;box-shadow:0 2px 5px #20253105;isolation:isolate}
+    .web-banner-card[data-tone="warm"]{background:linear-gradient(110deg,#fff 22%,#f7f2e9);border-color:#e8dfd2}
+    .web-banner-card[data-tone="sage"]{background:linear-gradient(110deg,#fff 22%,#edf3ee);border-color:#dce6de}
+    .web-banner-head{flex-direction:column-reverse;align-items:flex-start;gap:8px;margin-bottom:10px}
+    #webBannerCard > :first-child{min-width:0;container-type:inline-size}
+    .web-banner-title{font-size:min(25px, 6.2cqi);line-height:1.4;font-weight:650;letter-spacing:-.45px;white-space:nowrap;max-width:100%}
+    .web-banner-badge{background:none;color:#637fa4;padding:0;font-size:11px;letter-spacing:.4px}
+    [data-tone="warm"] .web-banner-badge{color:#9c7c51}[data-tone="sage"] .web-banner-badge{color:#618272}
+    .web-banner-desc{font-size:13px;line-height:21px;color:#777d85;max-width:100%;margin-bottom:20px}
+    .web-banner-cta{height:36px;border-radius:9px;padding:0 16px;background:#292d33}
+    .web-banner-visual{position:relative;height:190px;min-width:0;background:none;border:0;overflow:hidden;border-radius:0;margin:-12px -26px -24px 0;align-self:end;pointer-events:none;user-select:none}
+    @media(max-width:700px){.web-banner-card{height:350px;padding:20px;grid-template-columns:minmax(0,1fr);gap:12px}.web-banner-title{font-size:min(24px, 6.2cqi)}.web-banner-desc{margin-bottom:16px;max-width:100%}.web-banner-visual{height:180px;width:min(100%,380px);margin:0 auto -20px}.wb-product.front{width:83%;left:20%;top:40px}.wb-art-caption{top:115px}.web-banner-actions{z-index:2}}
+    @media(prefers-reduced-motion:reduce){.wb-scene.active,.wb-cta-menu.open{animation:none}}
+    .wb-dot{position:relative;overflow:hidden}
+    .wb-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 22px}
+    .wb-dot{width:16px;height:3px;border-radius:999px;background:rgba(13,13,13,.14);transition:background .15s,width .15s}
+    .wb-dot.active{width:24px;background:#0d0d0d}
+
+    /* —— 2. 继续创作（单行紧凑横向小卡 + 右侧去产物空间） —— */
+    .web-section{margin-bottom:26px}
+    .web-section-hd{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;
+    }
+    .web-section-title{margin:0;font-size:15px;font-weight:600;color:#0d0d0d;line-height:22px}
+    .web-section-link{font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:4px}
+    .web-section-link:hover{color:var(--blue)}
+
+    .continue-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .continue-card{
+      position:relative;display:flex;align-items:center;height:76px;padding:7px;gap:9px;border-radius:12px;
+      border:1px solid rgba(13,13,13,.08);background:#fff;overflow:hidden;
+      transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+      min-width:0;
+    }
+    .continue-card:hover{
+      border-color:rgba(13,13,13,.18);
+      box-shadow:0 8px 22px rgba(13,13,13,.07);
+      transform:translateY(-1px);
+    }
+    .continue-thumb{
+      position:relative;flex:0 0 clamp(68px,41%,96px);aspect-ratio:16/10;overflow:hidden;background:#f5f5f7;border-radius:7px;
+      border-bottom:1px solid rgba(13,13,13,.05);
+    }
+    .continue-thumb > img{width:100%;height:100%;object-fit:cover;display:block}
+    .continue-pin{
+      --pin-size:clamp(16px,9cqi,20px);
+      position:absolute;top:4px;right:4px;z-index:2;
+      width:var(--pin-size);height:var(--pin-size);padding:0;border-radius:50%;
+      background:rgba(255,255,255,.94);border:1px solid rgba(13,13,13,.1);
+      box-shadow:0 2px 8px rgba(13,13,13,.12);
+      display:grid;place-items:center;color:#555;
+      opacity:0;transform:scale(.92);
+      transition:opacity .15s ease,transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease;
+    }
+    .continue-card:focus-within .continue-pin,
+    .continue-card:hover .continue-pin,
+    .continue-card.pinned .continue-pin{opacity:1;transform:scale(1)}
+    .continue-pin:hover{background:#fff;color:#0d0d0d;border-color:rgba(13,13,13,.22)}
+    .continue-card.pinned .continue-pin{
+      background:var(--blue);border-color:var(--blue);color:#fff;
+    }
+    .continue-foot{
+      display:flex;align-items:center;flex:1;min-width:0;
+    }
+    .continue-info{flex:1;min-width:0}
+    .continue-name{font-size:13px;font-weight:600;color:#0d0d0d;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .continue-meta{
+      margin-top:2px;font-size:11px;color:var(--t3);display:flex;align-items:center;gap:5px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .continue-meta .dot-ok{width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0}
+
+    /* —— 3. 寻找起点（真实 Top 4 场景 + 搜索 + 4 列卡片） —— */
+    .web-filter-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap;
+    }
+    .web-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .web-tab{
+      height:30px;padding:0 12px;border-radius:999px;font-size:12px;color:var(--t2);background:transparent;
+    }
+    .web-tab:hover{background:var(--hover);color:var(--text)}
+    .web-tab.active{background:#f0f0f2;color:#0d0d0d;font-weight:600}
+    .web-search{
+      width:220px;height:32px;border-radius:999px;border:1px solid rgba(13,13,13,.1);
+      background:#fff;padding:0 12px;display:flex;align-items:center;gap:6px;color:var(--t3);
+    }
+    .web-search input{
+      flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:12px;color:var(--text);
+    }
+    .web-search input::placeholder{color:#a8a8ad}
+
+    .web-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .tpl-card{
+      border-radius:12px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;
+      display:flex;flex-direction:column;transition:transform .16s ease;
+    }
+    .tpl-card:hover{transform:translateY(-2px)}
+    .tpl-cover{
+      position:relative;aspect-ratio:16/10;border-radius:12px;background:#f5f5f7;overflow:hidden;
+      border:1px solid rgba(13,13,13,.07);transition:box-shadow .16s ease,border-color .16s ease;
+    }
+    .tpl-card:hover .tpl-cover{border-color:rgba(13,13,13,.16);box-shadow:0 8px 22px rgba(13,13,13,.08)}
+    .tpl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-cover-live-iframe{
+      position:absolute;top:0;left:0;width:1280px;height:800px;border:0;z-index:0;
+      transform-origin:top left;transform:scale(.22);
+      pointer-events:none;background:#000;
+    }
+    .tpl-cover-live .tpl-cover-poster{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+      transition:opacity .35s ease;
+    }
+    .tpl-cover-live.is-playing .tpl-cover-poster{opacity:0}
+    .tpl-live-dot{
+      position:absolute;right:10px;top:10px;z-index:2;height:22px;padding:0 7px 0 6px;border-radius:6px;
+      font-size:10px;font-weight:600;color:#a8f0c8;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+      display:inline-flex;align-items:center;gap:4px;
+    }
+    .tpl-live-dot i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;animation:livePulse 1.4s ease-in-out infinite}
+    @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .tpl-cover-mask{display:none!important}
+    .tpl-action{
+      height:30px;padding:0 12px;border-radius:8px;background:#fff;color:#0d0d0d;font-size:12px;font-weight:500;
+    }
+    .tpl-action.primary{background:var(--blue);color:#fff}
+    .tpl-body{padding:10px 2px 4px;display:flex;flex-direction:column;gap:6px}
+    .tpl-name{margin:0;font-size:13px;font-weight:600;color:#0d0d0d;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tpl-tags{display:flex;flex-wrap:wrap;gap:5px}
+    .tpl-tag{
+      height:20px;padding:0 7px;border-radius:5px;font-size:11px;color:var(--t2);
+      background:#f4f4f6;display:inline-flex;align-items:center;
+    }
+    .tpl-tag.blue{background:#eef3ff;color:var(--blue)}
+
+    /* —— 4. 底部居中悬浮输入框（对齐灵犀首页：主白卡在上 + 专家模式/项目底座在下 + 柔和外围阴影） —— */
+    .web-float-wrap{
+      position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:none;
+      padding:28px 32px 16px;
+      background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 46%,#fff 100%);
+      display:flex;justify-content:center;
+    }
+    .web-float-composer{
+      pointer-events:auto;width:100%;max-width:740px;position:relative;
+      background:#f5f4f0;border-radius:20px;border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 16px 42px rgba(13,13,13,.12),0 3px 12px rgba(13,13,13,.05);
+      overflow:visible;
+    }
+    .web-float-body{
+      padding:13px 16px 11px;display:flex;flex-direction:column;gap:10px;
+      background:#fff;border-radius:19px;
+      border:1px solid rgba(13,13,13,.06);
+      box-shadow:0 2px 10px rgba(13,13,13,.04);
+      margin:-1px -1px 0;
+    }
+    .web-float-bottom{
+      padding:7px 14px 8px;position:relative;
+      display:flex;align-items:center;gap:12px;font-size:12px;color:var(--t2);
+    }
+    .web-float-bottom button{
+      display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;
+      font-size:12px;color:var(--t2);
+    }
+    .web-float-bottom button:hover,.web-float-bottom button.open{background:rgba(13,13,13,.06);color:var(--text)}
+    .web-float-bottom img,.web-float-bottom svg{width:13px;height:13px;display:block;opacity:.78}
+
+    .plus-menu hr{border:none;border-top:1px solid #eee;width:100%;margin:3px 0}
+    .plus-menu-wrap{
+      position:absolute;left:16px;bottom:84px;z-index:41;display:none;
+    }
+    .plus-menu-wrap.open{display:block}
+    .plus-menu{
+      width:188px;padding:6px;border-radius:14px;background:#fff;
+      border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 12px 32px rgba(13,13,13,.12),0 2px 6px rgba(13,13,13,.04);
+      display:flex;flex-direction:column;gap:2px;
+    }
+    .plus-item{
+      width:100%;height:38px;padding:0 10px;border-radius:9px;
+      display:flex;align-items:center;gap:10px;font-size:13px;color:#1f1f1f;text-align:left;
+    }
+    .plus-item:hover{background:#f4f4f5}
+    .plus-item.on{background:#eef3ff;color:var(--blue);font-weight:500}
+    .plus-item svg{width:16px;height:16px;flex-shrink:0}
+    .plus-item .ck{margin-left:auto;font-size:12px;opacity:0}
+    .plus-item.on .ck{opacity:1}
+
+    /* 输入框内已添加文件 / 已选增强能力芯片 */
+    .web-chips-bar{
+      display:none;flex-wrap:wrap;gap:6px;margin-bottom:2px;
+    }
+    .web-chips-bar.has-items{display:flex}
+    .wf-chip{
+      height:26px;padding:0 8px 0 9px;border-radius:7px;font-size:12px;
+      background:#f4f5f7;color:#262626;border:1px solid rgba(13,13,13,.08);
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .web-float-body:has(.wf-file){padding:11px 11px 10px}
+    .web-float-body:has(.wf-file) .web-input{min-height:48px}
+    .web-float-body:has(.wf-file) .web-send-circle{background:#b65223}
+    .web-chips-bar:has(.wf-file){gap:8px;margin-bottom:10px}
+    .wf-file{
+      position:relative;width:220px;max-width:100%;min-height:72px;height:auto;
+      padding:12px 26px 12px 12px;gap:12px;border:0;border-radius:12px;
+      background:#f1eee5;color:#171714;font-size:14px;line-height:20px;
+    }
+    .wf-file-icon{width:32px;height:32px;flex:none;display:grid;place-items:center}
+    .wf-file-icon img{width:100%;height:100%}
+    .wf-file-name{min-width:0;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+    .wf-file button{position:absolute;top:4px;right:4px;width:22px;height:22px;opacity:0}
+    .wf-file:hover button,.wf-file:focus-within button{opacity:1}
+    @media (hover:none){.wf-file button{opacity:1}}
+    .wf-chip.blue{background:#eef3ff;color:var(--blue);border-color:rgba(31,105,224,.2)}
+    .wf-chip button{font-size:13px;line-height:1;color:#8c8c8c;padding:0 2px}
+    .wf-chip button:hover{color:#0d0d0d}
+
+    /* 继续创作卡片快捷复制外链 */
+
+
+    /* 模板详情弹窗（左实时预览 + 右场景说明 + 做个同款） */
+    .tpl-modal-shade{
+      position:absolute;inset:0;z-index:95;background:rgba(13,13,13,.42);
+      display:none;align-items:center;justify-content:center;padding:32px;
+      backdrop-filter:blur(3px);
+    }
+    .tpl-modal-shade.open{display:flex}
+    .tpl-modal{
+      width:min(1460px,100%);height:min(820px,98%);background:#fff;border-radius:18px;
+      box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden;
+      display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,31%,440px);grid-template-rows:minmax(0,1fr);
+    }
+    .tpl-modal-left{
+      background:#eceef2;position:relative;display:flex;align-items:center;justify-content:center;
+      padding:16px;overflow:hidden;
+    }
+    .tpl-preview-frame{
+      width:100%;height:100%;border-radius:12px;overflow:hidden;background:#111;
+      box-shadow:0 8px 28px rgba(0,0,0,.12);transition:width .25s ease,border-radius .25s ease;
+    }
+    .tpl-preview-frame.mobile{width:310px;border-radius:26px;border:6px solid #1f1f1f}
+    .tpl-preview-frame img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-preview-frame iframe{
+      width:100%;height:100%;border:0;display:none;background:#000;
+    }
+    .tpl-preview-frame.has-live{flex:none;position:relative;transition:none}
+    .tpl-preview-frame.has-live iframe{display:block;position:absolute;top:0;left:0;transform-origin:top left}
+    .tpl-modal-left{padding-bottom:62px}
+    .tpl-device-bar#tplDeviceBar{bottom:13px;right:50%;transform:translateX(50%)}
+    @media(max-width:720px){
+      .tpl-modal-shade{padding:10px}
+      .tpl-modal-shade .tpl-modal{grid-template-columns:minmax(0,1fr);grid-template-rows:48% 52%}
+      .tpl-modal .tpl-modal-right{min-width:0}
+      .tpl-modal .tpl-mr-hd,.tpl-modal .tpl-mr-foot{padding:8px 14px}
+      .tpl-modal .tpl-mr-body{padding:10px 14px}
+    }
+    .tpl-preview-frame.has-live img{display:none}
+    .tpl-device-bar{
+      position:absolute;bottom:26px;right:26px;left:auto;transform:none;
+      background:rgba(255,255,255,.96);border:1px solid rgba(13,13,13,.1);border-radius:10px;padding:3px;
+      display:flex;align-items:center;gap:2px;box-shadow:0 4px 16px rgba(0,0,0,.12);
+    }
+    .tpl-device-btn{
+      width:30px;height:28px;padding:0;border-radius:7px;font-size:13px;color:var(--t2);
+      display:grid;place-items:center;
+    }
+    .tpl-device-btn:hover{background:var(--hover);color:#0d0d0d}
+    .tpl-device-btn.active{background:#f0f0f2;color:#0d0d0d}
+    .tpl-mr-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);margin-top:-6px}
+    .tpl-mr-meta img{width:16px;height:16px;border-radius:50%;display:block}
+    .tpl-mr-step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0d0d0d;margin-bottom:6px}
+    .tpl-mr-step span{font-size:11px;padding:1px 6px;border-radius:5px;background:#f0f0f2;color:var(--t2)}
+    .tpl-mr-mini{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid rgba(13,13,13,.08);margin-top:8px}
+    .tpl-mr-mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-mr-foot{
+      padding:14px 20px;border-top:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .tpl-modal-right{
+      display:flex;flex-direction:column;min-height:0;border-left:1px solid rgba(13,13,13,.07);
+    }
+    .tpl-mr-hd{
+      padding:16px 20px;border-bottom:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .tpl-mr-kicker{font-size:12px;color:var(--t3)}
+    .tpl-mr-close{width:28px;height:28px;border-radius:8px;font-size:18px;color:var(--t2);display:grid;place-items:center}
+    .tpl-mr-close:hover{background:var(--hover);color:var(--text)}
+    .tpl-mr-body{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+    .tpl-mr-title{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0d0d0d}
+    .tpl-mr-sec h4{margin:0 0 6px;font-size:13px;font-weight:600;color:#0d0d0d}
+    .tpl-mr-sec p{margin:0;font-size:13px;line-height:21px;color:var(--t2)}
+    .tpl-mr-prompt{
+      background:#f7f7f9;border:1px solid rgba(13,13,13,.06);border-radius:10px;
+      padding:10px 12px;font-size:12px;line-height:19px;color:#333;
+    }
+    .tpl-mr-foot{
+      padding:14px 20px;border-top:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:flex-end;gap:10px;
+    }
+    .tpl-btn-sec{
+      height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,13,13,.14);
+      background:#fff;color:#0d0d0d;font-size:13px;font-weight:500;
+    }
+    .tpl-btn-sec:hover{background:#f7f7f9}
+    .tpl-btn-pri{
+      height:36px;padding:0 18px;border-radius:10px;background:#0d0d0d;color:#fff;
+      font-size:13px;font-weight:500;
+    }
+    .tpl-btn-pri:hover{background:#262626}
+    .web-input{
+      width:100%;min-height:42px;max-height:96px;border:0;outline:none;resize:none;background:transparent;
+      font:inherit;font-size:14px;line-height:22px;color:var(--text);
+    }
+    .web-input::placeholder{color:#a8a8ad}
+    .web-composer-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .web-cap-pill{
+      height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--t2);
+      background:#f5f5f7;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px;
+      transition:all .15s;
+    }
+    .web-cap-pill:hover{background:#ececef;color:var(--text)}
+    .web-cap-pill.on{
+      background:#eef3ff;color:var(--blue);border-color:rgba(31,105,224,.28);font-weight:500;
+    }
+    .web-send-circle{
+      width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;
+      display:grid;place-items:center;transition:filter .15s;
+    }
+    .web-send-circle:hover{filter:brightness(1.06)}
+    .web-send-circle img{width:14px;height:14px;display:block;filter:brightness(0) invert(1)}
+
+
+    /* 标题：Logo + 衬线体「你说，灵犀来做」 */
+    .hero{
+      display:flex;align-items:center;gap:12px;margin-bottom:28px;
+    }
+    .hero-logo{position:relative;width:34px;height:34px;flex-shrink:0}
+    .hero-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .hero-title{
+      margin:0;font-size:28px;font-weight:500;line-height:38px;color:#0d0d0d;letter-spacing:.5px;
+      font-family:"Songti SC","STSong","Noto Serif SC","PingFang SC",serif;
+    }
+
+    /* 双层底座输入框 */
+    .composer-shell{
+      width:760px;max-width:100%;background:#f4f4f6;border-radius:18px;padding:0 0 8px;
+      border:1px solid rgba(13,13,13,.06);
+    }
+    .composer-box{
+      background:#fff;border-radius:16px;border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 2px 12px rgba(13,13,13,.04);padding:16px 16px 12px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .composer-input{
+      width:100%;height:56px;border:0;outline:none;resize:none;background:transparent;
+      font:inherit;font-size:15px;line-height:24px;color:var(--text);
+    }
+    .composer-input::placeholder{color:#a8a8ad}
+    .composer-bar{display:flex;align-items:center;gap:8px}
+    .c-icon-btn{
+      width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--t2);
+    }
+    .c-icon-btn:hover{background:var(--hover)}
+    .c-icon-btn img{width:16px;height:16px;display:block}
+    .c-pill{
+      height:28px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;
+      font-size:12px;color:var(--t2);
+    }
+    .c-pill:hover{background:var(--hover);color:var(--text)}
+    .c-pill img.ico{width:14px;height:14px;display:block}
+    .c-pill img.chev{width:12px;height:12px;display:block;opacity:.65}
+    .composer-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+    .send-btn{
+      width:30px;height:30px;border-radius:50%;background:var(--blue);
+      display:grid;place-items:center;transition:filter .15s;
+    }
+    .send-btn:hover{filter:brightness(1.06)}
+    .send-btn img{width:15px;height:15px;display:block;filter:brightness(0) invert(1)}
+
+    .composer-dock{
+      padding:8px 14px 0;display:flex;align-items:center;gap:14px;
+    }
+    .dock-pill{
+      height:24px;padding:0 6px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;
+      font-size:12px;color:var(--t2);
+    }
+    .dock-pill:hover{background:rgba(13,13,13,.05);color:var(--text)}
+    .dock-pill img.ico{width:14px;height:14px;display:block;opacity:.75}
+    .dock-pill img.chev{width:11px;height:11px;display:block;opacity:.6}
+
+    /* 技能胶囊 */
+    .skills{
+      margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+      width:760px;max-width:100%;
+    }
+    .skill-btn{
+      height:34px;padding:0 14px;border-radius:10px;background:#fff;
+      border:1px solid rgba(13,13,13,.1);display:inline-flex;align-items:center;gap:6px;
+      font-size:13px;color:#262626;transition:background .15s,border-color .15s;
+    }
+    .skill-btn:hover{background:#f7f7f9;border-color:rgba(13,13,13,.18)}
+    .skill-btn img{width:15px;height:15px;display:block}
+
+    /* 为你推荐 */
+    .rec-wrap{
+      width:760px;max-width:100%;margin-top:44px;
+    }
+    .rec-title{
+      font-size:12px;color:var(--t3);margin:0 0 8px 4px;font-weight:400;
+    }
+    .rec-list{display:flex;flex-direction:column;gap:2px}
+    .rec-item{
+      height:40px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;
+      font-size:13px;color:#333;text-align:left;width:100%;
+    }
+    .rec-item:hover{background:#f7f7f8}
+    .rec-item img.ico{width:15px;height:15px;flex-shrink:0;opacity:.65}
+    .rec-item span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rec-arrow{color:#b5b5ba;font-size:15px;margin-left:auto}
+
+    .toast{
+      position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+      padding:8px 16px;border-radius:8px;background:#1f1f1f;color:#fff;font-size:13px;
+      opacity:0;pointer-events:none;transition:opacity .18s;z-index:200;
+    }
+    .toast.show{opacity:1}
+      .tpl-mr-foot{justify-content:space-between}
+    #tplModalOpenNew:disabled{opacity:.35;cursor:not-allowed}
+  .resume::after{content:"";position:absolute;inset:0;z-index:1}
+    .continue-card:has(.resume:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+    .continue-card .visit{z-index:2}
+    .continue-card .continue-name a{color:inherit;text-decoration:none}
+    .visit{position:absolute;right:9px;bottom:13px;display:flex;align-items:center;gap:4px;padding:7px;color:#555;font-size:12px;border-radius:7px}
+    .visit:hover{background:#eef4ff;color:var(--blue)}
+    .continue-card{container-type:inline-size}
+    .continue-pin::after{content:"";position:absolute;top:-5px;right:-5px;width:28px;height:28px}
+    .continue-pin svg{width:65%;height:65%}
+    .continue-card .visit{bottom:12px;right:6px;padding:4px;gap:2px;font-size:11px}
+    .continue-card .visit svg{width:12px;height:12px}
+    .continue-card:has(.visit) .continue-meta{padding-right:43px}
+    @container (max-width:220px){
+      .continue-card .visit{font-size:0;gap:0}
+      .continue-card:has(.visit) .continue-meta{padding-right:19px}
+    }
+    @container (max-width:190px){
+      .continue-card:has(.visit) .continue-meta{gap:3px;font-size:10px;letter-spacing:-.25px}
+      .continue-card .visit{right:3px}
+    }
+    @media(hover:none){.continue-pin{opacity:1}}
+    @media(max-width:810px){.continue-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:460px){.continue-row{grid-template-columns:minmax(0,1fr)}}
+    .tpl-mr-foot{padding-inline:18px;white-space:nowrap}
+    @media(max-width:720px){.tpl-modal-shade .tpl-modal{height:96%;width:100%}}
+    #webGrid .tpl-tag:nth-child(n+4){display:none}
+    #webGrid .tpl-tags{flex-wrap:nowrap;overflow:hidden}
+    #webGrid .tpl-tag{background:white;border:1px solid #e8e8e9;color:#67686b;white-space:nowrap;padding:0 6px;height:22px}
+    .tpl-mr-body{gap:14px;padding:21px 22px}
+    #tplModalBrief{margin:0;font-size:14px;line-height:1.7;color:#45474d}
+    #tplModalTags{gap:6px}
+    #tplModalTags .tpl-tag{font-size:12px;height:23px}
+    .tpl-mr-body{gap:12px;min-height:0;padding:18px 23px}
+    #tplModalKicker{font-size:14px;color:#50545b;font-weight:500}
+    .remix-use,.remix-edit{margin-top:5px}
+    .remix-use h4,.remix-edit label{display:block;margin:0 0 6px;font-size:15px;font-weight:600}
+    .remix-use p,.remix-edit p{margin:0;font-size:14px;line-height:1.7;color:#51545a}
+    .remix-edit{border-top:1px solid #eee;padding-top:15px}
+    .remix-edit small{font-size:12px;font-weight:400;color:#85878d;margin-left:7px}
+    .remix-input{border:1px solid #dfe1e4;border-radius:12px;padding:10px 12px 7px;margin:10px 0}
+    .remix-input:focus-within{border-color:#85a7df}
+    #tplCustomize{width:100%;display:block;resize:none;height:58px;padding:0;border:0;font:inherit;font-size:14px;line-height:1.6;outline:none}
+    #tplCustomize::placeholder{color:#91949a}
+    .remix-files{display:flex;flex-wrap:wrap;gap:6px}
+    .remix-files button{display:flex;align-items:center;gap:5px;color:#64676c;font-size:12px;padding:4px;overflow-wrap:anywhere;text-align:left}
+    .remix-files button:hover{color:var(--blue)}
+    .remix-files .file{background:#f5f6f8;border-radius:6px}
+    #ideas{display:grid;gap:5px;justify-items:start}
+    #ideas button{display:flex;align-items:center;gap:8px;background:#f5f6f8;padding:5px 11px;border-radius:7px;font-size:13px;line-height:1.55;color:#383c43;text-align:left}
+    #ideas button:before{content:"";width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) center/11px 1.4px no-repeat,linear-gradient(currentColor,currentColor) center/1.4px 11px no-repeat}
+    #ideas button:hover,#ideas button[aria-pressed=true]{background:#eff4ff;color:#265dc6}
+    #ideas button[aria-pressed=true]:before{background:none;width:10px;height:6px;margin:0 1px 3px;border-left:1.6px solid;border-bottom:1.6px solid;transform:rotate(-45deg)}
+    #tplModalCap{font-size:12px;line-height:1.65;color:#777;margin:0}
+    .tpl-modal .tpl-mr-foot{justify-content:flex-end}
+    #tplModalClone{min-width:112px;height:40px;font-size:14px}
+    #tplModalClone:disabled{opacity:.6}
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+<link rel="stylesheet" href="assets/banner-demo.css">
+<script src="assets/banner-demo.js?v=copy3"></script>
+
+</head>
+<body>
+  <a class="demo-back" href="index.html#website">← 返回 Demo 入口</a>
+  <span class="figma-badge" title="资源来自 assets/home-figma · 对齐 ITNNxSG9Awg8ZULoXuKyTg"><i aria-hidden="true"></i>Figma 导出资源</span>
+
+  <div class="app" id="app">
+    <div class="winbar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <button type="button" class="win-toggle" id="toggleRail2" title="收起/展开侧边栏">
+        <img src="assets/home-figma/imgPanelLeft.svg" alt="">
+      </button>
+    </div>
+
+    <div class="body">
+      <!-- 一级图标+文字分组导航栏（对齐新版首页） -->
+      <aside class="rail1" aria-label="主导航">
+        <div class="rail1-top">
+          <button type="button" class="rail1-btn active" id="navHome" title="首页"><img src="assets/home-figma/imgHouse.svg" alt=""><span>首页</span></button>
+          <button type="button" class="rail1-btn" title="PPT" onclick="showToast('制作 PPT（演示）')"><img src="assets/home-figma/imgMonitorPlay.svg" alt=""><span>PPT</span></button>
+          <button type="button" class="rail1-btn" id="navWebsite" title="网站"><img src="assets/home-figma/icon-website-tab.svg" alt=""><span>网站</span></button>
+          <button type="button" class="rail1-btn" title="视频" onclick="showToast('制作视频（演示）')"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="8.5" height="9" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="m10.5 6.8 3.5-2v6.4l-3.5-2V6.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg><span>视频</span></button>
+          <div class="rail1-div" aria-hidden="true"></div>
+          <button type="button" class="rail1-btn" title="拓展" onclick="showToast('拓展与技能')"><img src="assets/home-figma/imgLucidePuzzle.svg" alt=""><span>拓展</span></button>
+          <button type="button" class="rail1-btn" title="定时" onclick="showToast('定时任务')"><img src="assets/home-figma/imgGroup0.svg" alt=""><span>定时</span></button>
+          <button type="button" class="rail1-btn" title="频道" onclick="showToast('频道')"><img src="assets/home-figma/imgLayoutList.svg" alt=""><span>频道</span></button>
+          <a class="rail1-btn" href="cloud-apps-manage.html" title="文档空间"><img src="assets/home-figma/imgFileText.svg" alt=""><span>文档</span></a>
+        </div>
+        <div class="rail1-bot">
+          <button type="button" class="rail1-tool" title="礼物" onclick="showToast('活动奖励')"><img src="assets/home-figma/imgGift.svg" alt=""></button>
+          <button type="button" class="rail1-tool" title="智点" onclick="showToast('智点余额：15,057')"><img src="assets/home-figma/imgGroup3.svg" alt=""></button>
+          <button type="button" class="rail1-tool rail1-tool--msg" title="消息通知" aria-label="消息通知"><img src="assets/home-figma/imgFrame2147230166.svg" alt=""></button>
+          <button type="button" class="rail1-ava-row" id="avaBtn" title="个人中心"><img src="assets/home-figma/imgAvatarInstance.png" alt="头像"></button>
+        </div>
+      </aside>
+
+      <!-- 主卡片容器 -->
+      <main class="main-card">
+        <!-- 二级浮层导航栏 -->
+        <aside class="rail2" id="rail2" aria-label="任务导航">
+          <div class="rail2-brand">WPS 灵犀</div>
+          <button type="button" class="r2-item active" id="navNewTask"><img src="assets/home-figma/imgMessageCirclePlus.svg" alt=""><span>新任务</span></button>
+          <button type="button" class="r2-item" onclick="showToast('助理Linx')"><img src="assets/home-figma/imgSheetAssistantGradient.svg" alt=""><span>助理Linx</span></button>
+
+          <div class="r2-sec">项目</div>
+          <a class="r2-item" href="fullstack-cloud.html"><img src="assets/home-figma/imgFolderClosed1.svg" alt=""><span>移动端Demo尝试</span></a>
+          <button type="button" class="r2-item" onclick="showToast('打开项目')"><img src="assets/home-figma/imgFolderClosed1.svg" alt=""><span>苹果和谷歌合作的具体时间是...</span></button>
+
+          <div class="r2-sec">群聊</div>
+          <button type="button" class="r2-item" onclick="showToast('打开群聊')"><span>灵犀技能列表按工作场景推荐说明</span></button>
+
+          <div class="r2-sec">历史任务</div>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>写一份小米YU7 和特斯拉 Mode...</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>灵犀技能列表按工作场景推荐说明</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>期中考试试卷草稿评估</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>学生错题集整理</span></button>
+        </aside>
+
+        <!-- 中央首页内容 -->
+        <section class="stage" id="stageHome">
+          <div class="hero">
+            <span class="hero-logo" aria-label="灵犀">
+              <img src="assets/home-figma/lingxi-logo-real.png" alt="灵犀">
+            </span>
+            <h1 class="hero-title">你说，灵犀来做</h1>
+          </div>
+
+          <div class="composer-shell">
+            <div class="composer-box">
+              <textarea class="composer-input" id="homeInput" placeholder="描述一个复杂目标，灵犀会规划、执行并汇报进度"></textarea>
+              <div class="composer-bar">
+                <button type="button" class="c-icon-btn" title="添加附件" onclick="showToast('添加附件')"><img src="assets/home-figma/imgPlus.svg" alt=""></button>
+                <button type="button" class="c-pill" onclick="showToast('切换权限模式')">
+                  <img class="ico" src="assets/home-figma/imgShieldCheck.svg" alt="">
+                  <span>默认权限</span>
+                  <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+                </button>
+                <div class="composer-right">
+                  <button type="button" class="c-pill" onclick="showToast('切换模型模式')">
+                    <span>Pro 模式</span>
+                    <img class="chev" src="assets/home-figma/imgChevronDown1.svg" alt="">
+                  </button>
+                  <button type="button" class="c-icon-btn" title="语音输入" onclick="showToast('语音输入')"><img src="assets/home-figma/imgMic.svg" alt=""></button>
+                  <button type="button" class="send-btn" id="sendBtn" title="发送"><img src="assets/home-figma/imgArrowUp.svg" alt=""></button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-dock">
+              <button type="button" class="dock-pill" onclick="showToast('切换运行环境')">
+                <img class="ico" src="assets/home-figma/imgMonitorSmartphone.svg" alt="">
+                <span>专家模式 · 本地</span>
+                <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+              </button>
+              <button type="button" class="dock-pill" onclick="showToast('选择项目')">
+                <img class="ico" src="assets/home-figma/imgFolderClosed.svg" alt="">
+                <span>选择项目（可选）</span>
+                <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+              </button>
+            </div>
+          </div>
+
+          <div class="skills">
+            <button type="button" class="skill-btn" data-prompt="帮我创建一份产品季度复盘 PPT"><img src="assets/home-figma/imgMonitorPlay.svg" alt="">创建PPT</button>
+            <button type="button" class="skill-btn" data-prompt="帮我生成一张科技感活动海报图片"><img src="assets/home-figma/imgImage.svg" alt="">生成图片</button>
+            <button type="button" class="skill-btn" data-prompt="帮我分析这份销售数据并生成可视化图表"><img src="assets/home-figma/imgChartPie.svg" alt="">数据分析</button>
+            <button type="button" class="skill-btn" data-prompt="帮我撰写一篇关于 AI 办公提效的论文提纲"><img src="assets/home-figma/imgFileText1.svg" alt="">撰写论文</button>
+            <button type="button" class="skill-btn" data-prompt="把财务表做成可以按季度切换的经营看板" data-web="1"><img src="assets/home-figma/imgEarth.svg" alt="">制作网页</button>
+          </div>
+        </section>
+
+        <!-- 网站功能入口（参考 Manus 2.0 布局 × 灵犀 Figma 风格 × 真实场景数据） -->
+        <section class="stage-web" id="stageWebsite" aria-label="网站">
+          <div class="web-scroll">
+            <div class="web-inner">
+              <!-- 1. 顶部能力特性 Banner（3 帧真实场景闭环 + 点阵微缩 UI 画布） -->
+              <div id="wbCarousel">
+              <div class="web-banner-card" id="webBannerCard">
+                <div>
+                  <div class="web-banner-head">
+                    <h2 class="web-banner-title" id="wbTitle">从表格到交互式数据看板</h2>
+                    <span class="web-banner-badge" id="wbBadge">经营汇报</span>
+                  </div>
+                  <p class="web-banner-desc" id="wbDesc">导入 Excel 表格，按季度筛选数据，直观对比营收与利润变化</p>
+                  <div class="web-banner-actions">
+                    <button type="button" class="web-banner-cta" id="wbCta" aria-expanded="false" aria-controls="wbFileMenu">创建看板</button>
+                    <button type="button" id="wbExample">看经营看板 ↗</button>
+                    <div class="wb-cta-menu" id="wbFileMenu" aria-label="选择文件来源">
+                      <button type="button" class="wb-cta-item" data-pick="本地文件"><img src="assets/banner/attachment-monitor.svg" alt="">本地文件</button>
+                      <button type="button" class="wb-cta-item" data-pick="本地文件夹"><img src="assets/banner/attachment-folder.svg" alt="">本地文件夹</button>
+                      <button type="button" class="wb-cta-item" data-pick="WPS 云文档"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" > <path d="M12.75 14.5H8.25C7.2835 14.5 6.5 13.7165 6.5 12.75C6.5 11.7835 7.2835 11 8.25 11L8.26374 11.0001C8.25466 10.918 8.25 10.8345 8.25 10.75C8.25 9.50736 9.25736 8.5 10.5 8.5C11.7426 8.5 12.75 9.50736 12.75 10.75C12.75 10.8345 12.7453 10.918 12.7363 11.0001L12.75 11C13.7165 11 14.5 11.7835 14.5 12.75C14.5 13.7165 13.7165 14.5 12.75 14.5Z" stroke="black" /> <path d="M5 14.5H3C2.72386 14.5 2.5 14.2761 2.5 14L2.5 2C2.5 1.72386 2.72386 1.5 3 1.5H9.79289C9.9255 1.5 10.0527 1.55268 10.1464 1.64645L13.3536 4.85368C13.4473 4.94744 13.5 5.07462 13.5 5.20722V8" stroke="black" stroke-linejoin="round" /> <path d="M9.50003 1.5L9.5 5.00004C9.5 5.27618 9.72386 5.50004 10 5.50004H13.5" stroke="black" stroke-linejoin="round" /> </svg>WPS 云文档</button>
+                    </div>
+                    <div class="wb-cta-menu" id="wbCtaMenu" role="menu">
+                      <div class="wb-cta-menu-hd" id="wbCtaMenuHd">选择要发布或分享的网站</div>
+                      <button type="button" class="wb-cta-item" data-site="cnc-dash">
+                        <img src="projects/cnc-dash.jpg" alt="">
+                        <div style="min-width:0"><div class="nm">机加生产异常仪表盘</div><div class="st">已发布</div></div>
+                      </button>
+                      <button type="button" class="wb-cta-item" data-site="daily-log">
+                        <img src="projects/daily-log.jpg" alt="">
+                        <div style="min-width:0"><div class="nm">每日工作日志复盘工具</div><div class="st">草稿</div></div>
+                      </button>
+                      <button type="button" class="wb-cta-item" data-site="gala-rsvp">
+                        <img src="projects/gala-rsvp.jpg" alt="">
+                        <div style="min-width:0"><div class="nm">年会活动报名与签到</div><div class="st">已发布</div></div>
+                      </button>
+                      <button type="button" class="wb-cta-item" data-site="edu-quiz">
+                        <img src="projects/edu-quiz.jpg" alt="">
+                        <div style="min-width:0"><div class="nm">高三错题与费曼测验</div><div class="st">草稿</div></div>
+                      </button>
+                      <button type="button" class="wb-cta-item" data-site="finance-board">
+                        <img src="assets/home-figma/cases/case-finance-board.jpg" alt="">
+                        <div style="min-width:0"><div class="nm">Q4 经营与财报分析看板</div><div class="st">已发布</div></div>
+                      </button>
+                      <div class="wb-cta-sep"></div>
+                      <button type="button" class="wb-cta-new" id="wbCtaNew"><span>+</span><span>新建网站</span></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="web-banner-visual" aria-hidden="true">
+                </div>
+              </div>
+              <div class="wb-dots" id="wbDots" role="group" aria-label="场景切换">
+                <button type="button" class="wb-dot active" data-slide="0" aria-label="经营汇报"></button>
+                <button type="button" class="wb-dot" data-slide="1" aria-label="备课与讲评"></button>
+                <button type="button" class="wb-dot" data-slide="2" aria-label="发布与分享"></button>
+              </div>
+
+              </div>
+
+              <!-- 2. 继续创作（单行紧凑小卡 + 去产物空间管理全部） -->
+              <div class="web-section">
+                <div class="web-section-hd">
+                  <h2 class="web-section-title">最近编辑</h2>
+                  <a class="web-section-link" href="cloud-apps-manage.html">全部网站 ›</a>
+                </div>
+                <div class="continue-row" id="continueRow">
+                  <article class="continue-card" data-app="cnc-dash" title="打开生成会话与右侧 Canvas">
+                    <div class="continue-thumb">
+                      <img src="projects/cnc-dash.jpg" alt="机加生产异常仪表盘">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume">机加生产异常仪表盘</a></div>
+                        <div class="continue-meta"><span class="dot-ok"></span>已发布</div>
+                      </div>
+                    </div>
+                  <a class="visit" aria-label="访问" target="_blank" rel="noopener noreferrer" title="在浏览器中打开网站">访问 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a></article>
+                  <article class="continue-card" data-app="daily-log" title="打开生成会话与右侧 Canvas">
+                    <div class="continue-thumb">
+                      <img src="projects/daily-log.jpg" alt="每日工作日志复盘工具">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume">每日工作日志复盘工具</a></div>
+                        <div class="continue-meta">草稿 · 12 分钟前</div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="continue-card" data-app="gala-rsvp" title="打开生成会话与右侧 Canvas">
+                    <div class="continue-thumb">
+                      <img src="projects/gala-rsvp.jpg" alt="年会活动报名与签到">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume">年会活动报名与签到</a></div>
+                        <div class="continue-meta"><span class="dot-ok"></span>已发布</div>
+                      </div>
+                    </div>
+                  <a class="visit" aria-label="访问" target="_blank" rel="noopener noreferrer" title="在浏览器中打开网站">访问 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a></article>
+                  <article class="continue-card" data-app="edu-quiz" title="打开生成会话与右侧 Canvas">
+                    <div class="continue-thumb">
+                      <img src="projects/edu-quiz.jpg" alt="高三错题与费曼测验">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume">高三错题与费曼测验</a></div>
+                        <div class="continue-meta">草稿 · 昨天更新</div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- 3. 寻找起点（按真实 Top 4 场景重构 + 搜索 + 4 列） -->
+              <div class="web-section">
+                <div class="web-section-hd">
+                  <h2 class="web-section-title">网站模板</h2>
+                </div>
+                <div class="web-filter-bar">
+                  <div class="web-tabs" id="webTabs">
+                    <button type="button" class="web-tab active" data-cat="all">全部</button>
+                    <button type="button" class="web-tab" data-cat="tool">效率工具</button>
+                    <button type="button" class="web-tab" data-cat="edu">教育学习</button>
+                    <button type="button" class="web-tab" data-cat="board">数据看板</button>
+                    <button type="button" class="web-tab" data-cat="report">网页报告</button>
+                    <button type="button" class="web-tab" data-cat="form">活动与表单</button>
+                    <button type="button" class="web-tab" data-cat="share">互动分享</button>
+                  </div>
+                  <label class="web-search">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.3"/><path d="m11 11 2.8 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                    <input type="text" id="webSearch" placeholder="搜索场景或模板">
+                  </label>
+                </div>
+
+                <div class="web-grid" id="webGrid">
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/29/index.html" data-external="showcases/29/index.html" data-scene="给团队发一张节日贺卡" data-example="送给设计组，署名小林，祝大家新年快乐" data-prompt="用团队名称和祝福语制作可在手机打开的发光粒子树，点亮星星后展开寄语，允许关闭动效。" data-type="互动贺卡" data-brief="轻点树顶的星星，打开一封写给你的信。拖动可以旋转圣诞树，还能切换灯光配色、飘雪和彩球。" data-use="给团队发一张年末贺卡，或把音乐会邀请藏在星光里，让朋友点开星星查看节目单。" data-guide="写下收件人、祝福语和落款，也可以附上想放进信里的图片。" data-ideas="把树上的灯光换成暖金色|点亮星星后，逐行展开祝福信|在信末加上手写风格的团队署名|加一个倒计时，平安夜当天才能拆信">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/29/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="节日发光粒子树互动祝福贺卡" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">节日发光粒子树互动祝福贺卡</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">节日贺卡</span><span class="tpl-tag">粒子动效</span><span class="tpl-tag">互动寄语</span><span class="tpl-tag">圣诞节</span><span class="tpl-tag">拖动旋转</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/35/index.html" data-external="showcases/35/index.html" data-scene="入职培训时，对照厂区设备讲解安全要点" data-example="按我们车间的设备和消防通道重新布局" data-prompt="把安全培训手册整理成一张可缩放的厂区思维导图，从消防罐区、配电站等位置延伸出知识点，能对照原文、改名、搜索和导出。" data-keywords="文档 知识地图 导图 安全生产" tabindex="0" role="button" data-type="思维导图" data-brief="沿厂区里的建筑展开安全知识。点开配电站看用电规范，选中知识点就能对照手册原文。" data-use="带新员工走一遍从车间到集合点的路线，边走边讲哪里能找到灭火器、遇到险情该往哪撤。" data-guide="附上培训手册或厂区平面图，说明车间名称和需要重点讲解的设备。" data-ideas="按入厂参观顺序排列知识分支|用红线标出各车间的疏散路线|给每台设备补上停机检查清单|在知识点旁标注手册页码">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/35/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="新员工安全培训 · 厂区思维导图" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">新员工安全培训 · 厂区思维导图</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">安全培训</span><span class="tpl-tag">思维导图</span><span class="tpl-tag">原文对照</span><span class="tpl-tag">工厂</span><span class="tpl-tag">消防安全</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/40/index.html" data-external="showcases/40/index.html" data-scene="从水中的鱼引入折射现象，在课堂上动手验证" data-example="给八年级上课，先让同学预测光路" data-prompt="做一套初中物理互动课件，让学生先猜水里鱼的位置，再拖动光源改变入射角，比较不同介质的折射角，记录实验并完成随堂练习。" data-keywords="物理 课件 全反射" tabindex="0" role="button" data-type="互动课件" data-brief="水里的鱼，看起来为什么比实际位置浅？从湖边观察开始，拖动光源、切换介质，看入射角和折射角如何变化。" data-use="上课时先让学生猜鱼的位置，再投屏演示光路。改变入射角，让学生记录数据，最后用随堂题检验猜想。" data-guide="告诉灵犀年级、课时和讲解重点，也可以附上教案或习题。" data-ideas="先让学生猜鱼的位置，再画出实际光路|加入空气、水和玻璃的折射对比|每次调整角度后，记录一组实验数据|最后加三道判断题，点击后显示解析">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/40/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="光的折射 · 湖边观察与光路实验" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">光的折射 · 湖边观察与光路实验</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">初中物理</span><span class="tpl-tag">交互实验</span><span class="tpl-tag">光学</span><span class="tpl-tag">随堂练习</span><span class="tpl-tag">课堂投屏</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/44/index.html" data-external="showcases/44/index.html" data-scene="月考后对照年级均分，找出薄弱学科和需要跟进的同学" data-example="对比九年级三个班的两次数学月考" data-prompt="按学期、班级和考试批次分析成绩，将本班均分与年级对照，显示分数分布和进退步名单，缺考单独统计，可筛选导出。" data-keywords="教研 学情 成绩单 学生 分数" tabindex="0" role="button" data-type="成绩看板" data-brief="切换班级、科目和考试批次，对照本班与年级均分。分数段分布和学生进退步名单会同步更新。" data-use="月考后，找出人数变化最大的分数段，再核对哪些同学连续两次退步，安排下一次分组辅导。" data-guide="可附上去掉姓名和学号的成绩表，用匿名编号对应学生。写明想比较的考试和分数段。" data-ideas="每 10 分一档，对比两次考试的人数变化|标出连续两次进步的学生|把缺考名单单列，不计入平均分|按学科列出本班与年级的均分差距">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/44/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="班级成绩分析与学科对比" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">班级成绩分析与学科对比</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">考试分析</span><span class="tpl-tag">分数分布</span><span class="tpl-tag">Excel</span><span class="tpl-tag">班级对比</span><span class="tpl-tag">缺考统计</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/33/index.html" data-external="showcases/33/index.html" data-scene="午休快速决定吃什么" data-example="公司附近步行十分钟以内，人均三十元" data-prompt="按预算、距离和忌口筛选附近餐厅，从符合条件的菜单里随机选一道，尽量避开最近吃过的菜。" data-type="菜单盲选器" data-brief="转动立体菜单，从一份份工作餐里挑出今天的午饭。选好预算和口味后，还能交给转盘决定。" data-use="午休只有一小时，先筛掉太远的餐厅，再从大家都能吃的几道菜里抽一道。" data-guide="把公司附近的店名、菜品和价格发来，加上同事的忌口。" data-ideas="只抽人均 30 元以内的工作餐|排除步行超过十分钟的店|最近三天吃过的菜先不参加|给每道菜标出辣度和过敏原">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/33/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="「今天中午吃什么」3D 灵感菜单盲选器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">「今天中午吃什么」3D 灵感菜单盲选器</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">午餐选择</span><span class="tpl-tag">随机抽取</span><span class="tpl-tag">忌口筛选</span><span class="tpl-tag">附近餐厅</span><span class="tpl-tag">预算</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/21/index.html" data-external="showcases/21/index.html" data-scene="出发前把攻略整理成每日路线" data-example="五一带父母去苏州三天，住在平江路" data-prompt="用我的行程和收藏地点生成旅行地图，按天切换路线，列出交通时间、预约提醒和雨天备选方案。" data-type="旅行路书" data-brief="从大理古城到洱海两岸，按天切换路线，在地图上核对沿途停靠点、交通时间和游玩顺序。" data-use="出发前把路书发到家庭群。带孩子的家人可以先看车程，想拍日出的人也能查到集合地点。" data-guide="写下目的地、天数、同行人和出行方式，已有的车票或酒店安排可以一起附上。" data-ideas="每天留出两小时给孩子午休|标出喜洲到双廊沿途的停车点|把适合看日出的地点放到地图上|下雨时把骑行改成室内行程">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/21/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="城市深度旅行攻略与打卡地图页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">城市深度旅行攻略与打卡地图页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">旅行攻略</span><span class="tpl-tag">路线地图</span><span class="tpl-tag">每日行程</span><span class="tpl-tag">自由行</span><span class="tpl-tag">雨天备选</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/39/index.html" data-external="showcases/39/index.html" data-scene="投屏点名、小组讨论和随堂计分" data-example="四年级二班，按实际到课人数分组" data-prompt="从 Excel 导入学生姓名，点到的同学在小组名单里同步高亮。缺席跳过，同一轮不重复。按到课人数均匀分组，记录小组积分，刷新后保留。" data-keywords="抽签 教师 课堂互动" tabindex="0" role="button" data-type="课堂点名册" data-brief="导入学生名单，按空格随机点名。点过的学生会在名单中高亮，缺席的学生不参与本轮抽取。" data-use="临时有学生请假时，按实到人数重新分组。抢答环节给小组加分，下课前核对总分。" data-guide="说明班级人数、分组规则和计分方式。如需附上名单，请用代号替代姓名。" data-ideas="每组四人，余下的同学分到不同组|一轮结束前不重复点名|答对加两分，补充回答加一分|投屏时放大抽中的学生代号">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/39/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="课堂点名册 · 随机点名与分组" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">课堂点名册 · 随机点名与分组</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">随机点名</span><span class="tpl-tag">课堂分组</span><span class="tpl-tag">小组积分</span><span class="tpl-tag">Excel</span><span class="tpl-tag">考勤</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/36/index.html" data-external="showcases/36/index.html" data-scene="核对业务单和收款流水，单独导出差异" data-example="用订单号核对订单表和微信收款明细" data-prompt="在本机打开两张 Excel 表，按单号核对收款金额。保留左右原表行号，区分金额不符、缺单与重复单号，将筛选出的结果导出为 Excel。" data-keywords="财务 账单 Excel 差异核对" tabindex="0" role="button" data-type="对账工具" data-brief="按单号核对订单和收款两张表，分别列出金额不符、单边缺单和重复记录。每笔差异都能查到原表行号。" data-use="月底核销时，先查收了款却没有订单的流水，再把需要业务同事核实的记录单独导出。" data-guide="附上两份脱敏表格，指出两边对应的单号列、金额列和允许的误差。" data-ideas="保留订单号开头的零|同一订单分次收款时先合计再比对|退款和正常收款分开核对|只导出差额超过一分钱的记录">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/36/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="双表对账 · 订单与收款核对" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">双表对账 · 订单与收款核对</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">Excel</span><span class="tpl-tag">财务对账</span><span class="tpl-tag">差异导出</span><span class="tpl-tag">重复单号</span><span class="tpl-tag">收款核对</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-quiz/index.html" data-external="showcases/teacher-quiz/index.html" data-scene="讲评周测，带学生回到原文找依据" data-example="七年级期中卷，重点讲现代文阅读" data-prompt="请把我上传的七年级语文试卷和答案做成希沃白板能用的互动课件。先展示题目，再由我逐步揭晓思路、答案和解析。阅读题要能定位原文，支持圈画、放大字号、标记错题和编辑后离线保存。" data-type="试卷讲评课件" data-brief="按题号切换周测原题，先看题干，再依次展开思路、答案和解析。阅读题可以回到原文寻找依据。" data-use="在白板上圈出题干里的限制词，让学生先讲自己的思路，再揭晓评分要点，把分歧大的题留到错题本。" data-guide="可附上试卷和参考答案，说明年级、课时及重点题号。请先遮去学生信息。" data-ideas="先讲全班失分最多的三道题|给阅读题的原文依据加下划线|每点一次只揭晓一个得分点|把错题整理成课后重练页">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-quiz/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="语文周测讲评课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">语文周测讲评课件</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">语文周测</span><span class="tpl-tag">试卷讲评</span><span class="tpl-tag">逐步揭晓</span><span class="tpl-tag">希沃白板</span><span class="tpl-tag">阅读理解</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/4/index.html" data-external="showcases/4/index.html" data-scene="比较年终奖两种计税方式" data-example="按今年的收入和专项扣除明细计算" data-prompt="根据全年收入、扣除项和奖金算出两种方式的到手差额，列明适用年度、计算依据和假设。" data-type="个税计算器" data-brief="输入全年收入、扣除和奖金，对照年终奖单独计税与并入综合所得两种方式下的税额和到手差额。" data-use="收到奖金通知后，试算不同奖金金额下的结果，核对扣除项有没有重复计算。" data-guide="说明纳税年度、收入和扣除口径。用估算金额即可，无需提供身份信息。" data-ideas="把社保和公积金分列输入|对照三种奖金金额的到手差额|逐项展示税率和速算扣除数|标明所用政策的适用年度">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/4/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="薪酬与年终奖个税核算器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">薪酬与年终奖个税核算器</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年终奖</span><span class="tpl-tag">个税测算</span><span class="tpl-tag">收入对比</span><span class="tpl-tag">到手工资</span><span class="tpl-tag">专项扣除</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/26/index.html" data-external="showcases/26/index.html" data-scene="年会现场登记与制票" data-example="年会主题是冬日来信，地点在二楼宴会厅" data-prompt="做一张年会现场登记表，登记姓名和部门，按顺序分配座位区，生成一张可留存的电子纪念票。" data-type="活动报名页" data-brief="从年会时间、地点和流程进入现场登记，填写姓名和部门后查看座位区，领取一张电子纪念票。" data-use="年会入口放一台登记设备，来宾签到后就能看见座位区，工作人员可以按部门核对到场人数。" data-guide="附上活动海报、议程和分区规则，列出签到时需要填写的项目。" data-ideas="把开场前半小时设为签到时段|按部门分配不同颜色的座位区|给外部嘉宾增加单位和接待人|在纪念票上印上年会主题">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/26/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="2026 公司年会 / 发布会嘉宾报名页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">2026 公司年会 / 发布会嘉宾报名页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年会签到</span><span class="tpl-tag">座位分配</span><span class="tpl-tag">电子票</span><span class="tpl-tag">活动现场</span><span class="tpl-tag">部门登记</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/13/index.html" data-external="showcases/13/index.html" data-scene="把财务表变成可核对的经营看板" data-example="用今年各大区的销售表做季度经营汇报" data-prompt="请把这份财务表做成季度经营看板，按季度切换营收、净利润和毛利率，按区域对比经营表现。" data-type="经营看板" data-brief="导入 Excel 或 CSV，切换季度查看营收、净利润和毛利率，按区域对比经营表现。" data-use="季度会上，先看利润增速是否跟得上营收，再按区域查找毛利率变化最大的业务。" data-guide="附上经营表，说明财年起点、金额单位和会议上要重点看的指标。" data-ideas="增加去年同期和上季度两组对照|金额统一用万元，保留一位小数|按区域标出目标完成率低于八成的业务|点开毛利率查看收入和成本明细">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/13/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="Excel 财报与经营分析看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">Excel 财报与经营分析看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">财务分析</span><span class="tpl-tag">季度对比</span><span class="tpl-tag">Excel</span><span class="tpl-tag">经营汇报</span><span class="tpl-tag">区域业绩</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/1/index.html" data-external="showcases/1/index.html" data-scene="出差报销前检查缺件" data-example="按公司的国内出差制度整理出差票据" data-prompt="按我上传的报销制度列出必交材料，区分交通、住宿和餐补。每勾一项都更新缺件清单，方便我一次补齐。" data-type="材料核对单" data-brief="选择差旅报销、入职或投标事项，逐项勾选已备材料，随时查看缺件和临期项目。" data-use="出差回来报销前，先查车票、住宿发票和审批单是否齐全，再复制缺件清单发给经办人。" data-guide="附上最新制度或材料清单，说明哪些必交、哪些只在特定条件下需要。" data-ideas="按交通、住宿和餐补分组|自驾出差时才显示过路费凭证|证件到期前七天提醒补交|催办消息只保留缺件和截止日">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/1/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="差旅报销与入职材料核对清单" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">差旅报销与入职材料核对清单</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">差旅报销</span><span class="tpl-tag">材料清单</span><span class="tpl-tag">缺件核对</span><span class="tpl-tag">财务制度</span><span class="tpl-tag">发票</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/32/index.html" data-external="showcases/32/index.html" data-scene="把读书摘录做成可收藏的夜读卡片" data-example="用我整理的爵士乐评做一组夜读卡片" data-prompt="把我整理的乐评和摘录做成雨夜主题卡片，保留出处，点击切换、收藏，支持回看喜欢的句子。" data-type="乐评摘录集" data-brief="在雨夜电台按心情翻看乐评，喜欢的句子可以收藏，也能写下自己的听歌片段。" data-use="给朋友做一份毕业歌单，每首歌旁留一句当时的心情，一起回看那些熟悉的夜晚。" data-guide="附上歌名、歌手和你写的短评，说明想用什么场景串起这些歌。" data-ideas="按相识、毕业和重逢分成三辑|在每段乐评下标注歌曲和出处|把雨夜窗景换成傍晚的站台|加一个只看已收藏句子的入口">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/32/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="乐评金句与治愈系氛围展示页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">乐评金句与治愈系氛围展示页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">音乐摘录</span><span class="tpl-tag">雨夜</span><span class="tpl-tag">收藏</span><span class="tpl-tag">乐评</span><span class="tpl-tag">文字卡片</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/8/index.html" data-external="showcases/8/index.html" data-scene="把课件和真题做成离线资料库" data-example="整理初中语文组的教案和历年真题" data-prompt="按学科、年级和章节整理我的课件和真题，支持按关键词查找、离线阅读和回到上次阅读位置。" data-type="教研资料库" data-brief="把课件、试题和讲义放在同一个书架，按学科、考点或年份检索，打开学习记录继续阅读。" data-use="备课组集体备课时，先找同一考点的历年真题，再把配套讲义和课件放在一起供老师查阅。" data-guide="附上资料目录，注明学段、教材版本、章节和文件所在位置。" data-ideas="按教材单元整理课件和习题|给真题标注地区、年份和题型|把参考答案与学生用卷分开|首页优先展示本周备课资料">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/8/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="教研课件与历年真题资料库" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">教研课件与历年真题资料库</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">教研资料</span><span class="tpl-tag">课件检索</span><span class="tpl-tag">阅读进度</span><span class="tpl-tag">真题</span><span class="tpl-tag">备课</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/20/index.html" data-external="showcases/20/index.html" data-scene="让老用户看懂版本改了什么" data-example="介绍新版审批系统里提交和撤回的变化" data-prompt="把更新记录做成新旧功能对照页，按使用场景说明改动、操作入口和升级注意事项。" data-type="版本发布页" data-brief="从新增功能到修复记录，按使用场景查看版本变化。新旧版本并排展示，方便找到移动过的入口。" data-use="给老用户发一份升级指南，讲清常用操作挪到了哪里、哪些设置需要重新确认。" data-guide="附上更新日志和前后两版截图，标明版本号、发布日期和需要提醒的改动。" data-ideas="用前后截图标出新版导出入口|把兼容性提醒放在升级按钮前|按剪辑、调色和导出整理改动|为每项性能数据补上测试条件">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/20/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="产品新版本（V2.0）发布说明与更新手记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">产品新版本（V2.0）发布说明与更新手记</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">版本更新</span><span class="tpl-tag">新旧对比</span><span class="tpl-tag">操作指引</span><span class="tpl-tag">产品公告</span><span class="tpl-tag">升级</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/28/index.html" data-external="showcases/28/index.html" data-scene="内训报名时避免时间冲突" data-example="安排五天新人培训，上午讲授下午实操" data-prompt="把一周的内训排成课程表，标出时间和地点，选择想参加的课程，避免安排冲突。" data-type="课程预约页" data-brief="按日期浏览本周内训和团建活动，查看时段、地点及报名情况，在个人安排里核对已选课程。" data-use="新人培训周有几门课同时开讲，可以先定必修课，再找时间合适的选修场次。" data-guide="提供本周课表、讲师、场地、名额和报名截止时间。" data-ideas="区分全员必修和自由选修|选课时提示与已报课程重叠的时段|满员场次显示下一期开课时间|按讲师汇总报名人数">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/28/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="公司内训课程与团建活动预约页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">公司内训课程与团建活动预约页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">企业内训</span><span class="tpl-tag">课程表</span><span class="tpl-tag">选课</span><span class="tpl-tag">培训安排</span><span class="tpl-tag">时间冲突</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/15/index.html" data-external="showcases/15/index.html" data-scene="销售周会检查商机进展" data-example="以华东区销售团队的周会为例" data-prompt="把客户跟进表做成销售漏斗，按销售和阶段筛选，突出超期未联系的客户及下一步跟进时间。" data-type="销售看板" data-brief="从签约目标进入商机漏斗，按负责人和阶段查看客户，核对上次联系记录和下次跟进时间。" data-use="销售晨会上先过一遍本周有望签约的单子，再逐一确认卡在报价或谈判阶段的原因。" data-guide="附上脱敏的商机表，说明各阶段名称、签约目标和跟进周期。" data-ideas="七天没联系的客户排到最前|列出本月预计签约金额最高的五单|给停留超过两周的商机标注原因|按销售人员拆分剩余签约目标">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/15/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="销售业绩达成与客户跟进漏斗看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">销售业绩达成与客户跟进漏斗看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">销售漏斗</span><span class="tpl-tag">客户跟进</span><span class="tpl-tag">逾期提醒</span><span class="tpl-tag">商机</span><span class="tpl-tag">CRM</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/teacher-writing/index.html" data-external="showcases/teacher-writing/index.html" data-scene="从审题到改稿，逐段讲评学生作文" data-example="重点讲七年级写人作文中的细节描写" data-prompt="帮我按七年级上下册整理作文讲评课件。每个单元从教材原题讲到立意、选材和写法，范文逐段揭晓。支持展开构思导图、上传匿名习作、当堂批注和编辑保存。教参内容请标明出处，缺少依据的地方留给我核对。" data-type="作文讲评课件" data-brief="从七年级单元原题进入审题、选材和构思，展开思维导图，逐段阅读范文并用画笔批注。" data-use="讲写人作文时，先让全班圈出动作细节，再对比两个版本，讨论哪一句更能写出人物性格。" data-guide="附上教材题目或匿名习作，说明本节课要练习的写法。" data-ideas="把审题关键词留给学生圈画|用树状图展示三种选材思路|把习作原句和修改稿并排展示|课末留五分钟仿写人物动作">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/teacher-writing/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="拾光 · 七年级作文讲评" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">拾光 · 七年级作文讲评</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">作文讲评</span><span class="tpl-tag">初中语文</span><span class="tpl-tag">范文批注</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">构思导图</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/2/index.html" data-external="showcases/2/index.html" data-scene="周一排任务，周五写周报" data-example="按产品组本周的迭代任务安排周历" data-prompt="把本周任务按日期和负责人排进周历，标出延期项，周五按完成、阻塞和下周计划汇总成可复制的周报。" data-type="任务周历" data-brief="把本周任务排进日历，随时记录当天进展，查看已完成、待办和逾期事项。" data-use="周五写周报时，从每天的工作日志里找出已交付成果，把尚未解决的问题带到下周例会。" data-guide="贴入本周待办或工作日志，注明负责人、截止日和团队的周报格式。" data-ideas="按负责人给任务分色|把跨天任务画成连续时间条|单列需要其他团队配合的事项|周报按成果、阻塞和下周计划整理">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/2/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="每日工作日志与本周任务排程板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">每日工作日志与本周任务排程板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">任务周历</span><span class="tpl-tag">周报</span><span class="tpl-tag">项目协作</span><span class="tpl-tag">延期跟踪</span><span class="tpl-tag">负责人</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/10/index.html" data-external="showcases/10/index.html" data-scene="让孩子动手练习数字分合" data-example="给一年级练习十以内的数，只显示一道题" data-prompt="用可拖动的小物件练习十以内数字分合，先让孩子自己试，答错给图形提示，最后重练错题。" data-type="数学练习" data-brief="拖动彩色小方块，把一个数拆成两组。图形和算式一起变化，孩子能看见两部分怎样凑成总数。" data-use="讲解 6 的分合时，先让孩子摆出 2 和 4，再换一种分法，最后遮住一组让孩子猜数量。" data-guide="告诉灵犀孩子的年级、数字范围和希望练习的题型。" data-ideas="第一轮只练 5 以内的分合|把方块换成红苹果和青苹果|答错后先给图形提示，再显示答案|把没做对的题留到最后再练">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/10/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="小学数学 · 2-10 数字分合趣味练习" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">小学数学 · 2-10 数字分合趣味练习</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">小学数学</span><span class="tpl-tag">数字分合</span><span class="tpl-tag">拖拽练习</span><span class="tpl-tag">低年级</span><span class="tpl-tag">错题重练</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/22/index.html" data-external="showcases/22/index.html" data-scene="用招聘数据讲清个人年度贡献" data-example="按技术岗和运营岗分别汇报全年招聘情况" data-prompt="把招聘台账和述职材料整理成年度报告，对比目标、入职人数和招聘周期，区分团队结果与我负责的改进。" data-type="述职报告" data-brief="沿着年度目标、重点招聘项目和数据复盘展开，比较到岗人数与招聘周期，再回看个人推动的改进。" data-use="晋升答辩时，用一个难招岗位讲清遇到的困难、自己调整了哪些环节，以及调整后的结果。" data-guide="附上个人总结和脱敏招聘台账，注明岗位职责、考核目标和答辩时长。" data-ideas="首屏只放年度目标和完成结果|分开呈现个人贡献与团队业绩|对比调整面试流程前后的招聘周期|把明年计划拆成四个季度的里程碑">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/22/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="个人年度总结与晋升述职网页报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">个人年度总结与晋升述职网页报告</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">招聘分析</span><span class="tpl-tag">年度述职</span><span class="tpl-tag">目标对比</span><span class="tpl-tag">人力资源</span><span class="tpl-tag">招聘周期</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/6/index.html" data-external="showcases/6/index.html" data-scene="散会后把任务分到人" data-example="用项目例会记录整理本周的行动项" data-prompt="把会议纪要整理成一页结论卡和行动清单，保留负责人、截止日和原文依据，没说清的标为待确认。" data-type="会议工作台" data-brief="从会议原文整理出行动清单，按负责人查待办，点开任务回到对应发言，还能复制未完成事项。" data-use="项目会结束后，把每个人的任务和交付日期发到群里。遇到有争议的安排，回到原话核对。" data-guide="粘贴会议纪要或附上转写稿，说明参会角色和后续跟进方式。" data-ideas="把决议与待讨论问题分开|没说清截止日的任务标为待确认|按负责人生成各自的待办清单|每项任务保留对应的原文摘录">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/6/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="会议纪要与行动项拆解工作台" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">会议纪要与行动项拆解工作台</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">会议纪要</span><span class="tpl-tag">行动清单</span><span class="tpl-tag">原文溯源</span><span class="tpl-tag">截止提醒</span><span class="tpl-tag">会议决议</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/31/index.html" data-external="showcases/31/index.html" data-scene="给团队写一封新年信" data-example="写给一起毕业的同学，落款是三班" data-prompt="用团队年度回忆做一间新年邮局，点开信封逐段阅读，最后抽取一张新年签，支持保存结果。" data-type="互动信笺" data-brief="挑一封岁末来信，逐段读完这一年发生的小事，再抽一张新年签，把喜欢的信留在自己的信箱里。" data-use="团队年终聚会时，给每个项目留一封信，写下那些差点被忘记、却值得感谢的瞬间。" data-guide="提供几段共同回忆和署名，说明信写给谁、希望用什么语气。" data-ideas="按春夏秋冬整理四封来信|把项目合照夹在信纸中间|每封信末尾留一句给同事的感谢|把新年签改成团队来年的小愿望">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/31/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="新年有信 · 团队惊喜邮局" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">新年有信 · 团队惊喜邮局</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">新年祝福</span><span class="tpl-tag">互动信笺</span><span class="tpl-tag">抽签</span><span class="tpl-tag">团队回忆</span><span class="tpl-tag">电子贺卡</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/17/index.html" data-external="showcases/17/index.html" data-scene="在地图上查看各区域业绩" data-example="用全国门店明细展示本季度各省销售表现" data-prompt="将网点表按省市汇总到地图，点击省份联动显示门店、营收和目标达成率，单列无法识别的地址。" data-type="网点地图" data-brief="从全国地图进入省市和网点明细，查看网点数量、营收和目标达成情况，还能导出月报。" data-use="区域例会上，对比新开门店与成熟门店，找出网点增加但销售没有同步增长的城市。" data-guide="附上网点表，注明省市、开业日期、营收和考核目标的字段。" data-ideas="按目标达成率给省份分色|新开不足三个月的网点单独统计|点击城市列出未达标的门店|把识别不了的地址列成待核对清单">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/17/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="全国各区域业务网点与业绩分布看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">全国各区域业务网点与业绩分布看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">门店分布</span><span class="tpl-tag">区域地图</span><span class="tpl-tag">业绩联动</span><span class="tpl-tag">网点管理</span><span class="tpl-tag">目标达成</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/7/index.html" data-external="showcases/7/index.html" data-scene="用订单表学会常用函数" data-example="给运营新人练习跨表查询商品价格" data-prompt="用订单表讲解查找、条件汇总和错误排查。让我填公式，答错时指出哪个引用出了问题。" data-type="函数微课" data-brief="用订单明细练习查找、条件汇总和公式排错。每节课从一个工作问题开始，在表格里试填公式。" data-use="培训运营新人时，先按商品编号查单价，再计算某个地区的销售额，最后一起找出错位的引用。" data-guide="附上脱敏的业务表，说明学员基础和工作中常用的函数。" data-ideas="第一题练习按货号查单价|用退货订单讲多条件求和|答错时高亮引用错的单元格|最后用一张新订单表做独立测验">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/7/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="Excel 职场函数实战微课" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">Excel 职场函数实战微课</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">Excel</span><span class="tpl-tag">函数练习</span><span class="tpl-tag">订单数据</span><span class="tpl-tag">公式排错</span><span class="tpl-tag">职场技能</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/24/index.html" data-external="showcases/24/index.html" data-scene="在访谈中记录产品体验反馈" data-example="访谈第一次使用云文档的用户" data-prompt="为一对一访谈设计一份产品体验问卷，记录使用频率、满意度和需要改进的细节。" data-type="调研问卷" data-brief="从常用功能问到满意度和具体困难，逐题记录一次产品访谈中的选择与补充意见。" data-use="新版本试用后，请用户回忆最近一次没能完成的操作，追问卡在哪一步、后来如何解决。" data-guide="说明调研对象、要验证的功能和预计填写时长。" data-ideas="把问卷控制在三分钟以内|没用过该功能时跳过满意度评分|低分时追问最近一次遇到的问题|最后留一道自愿填写的改进建议">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/24/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="产品与客户满意度调研问卷" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">产品与客户满意度调研问卷</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">产品调研</span><span class="tpl-tag">体验问卷</span><span class="tpl-tag">满意度</span><span class="tpl-tag">用户访谈</span><span class="tpl-tag">反馈收集</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/30/index.html" data-external="showcases/30/index.html" data-scene="年会投屏玩抓娃娃" data-example="部门年会投屏，奖品换成咖啡券和电影票" data-prompt="做一台年会投屏用的抓娃娃机，用方向键移动爪子，按空格抓扭蛋，在奖品袋里查看抓到的虚拟礼券。" data-type="互动抽奖" data-brief="用方向键移动爪子，按空格抓一枚扭蛋。打开扭蛋揭晓虚拟礼券，奖品袋里能回看结果。" data-use="年会中场把抓娃娃机投到大屏，让同事轮流上台操作，主持人按抓到的礼券揭晓奖品。" data-guide="附上奖品清单和活动主题，说明每人能玩几次、怎样兑奖。" data-ideas="把扭蛋换成带部门标志的礼盒|每人两次机会，显示剩余次数|抓到奖品后全屏展示奖品名称|礼券上标出兑换地点和截止日">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/30/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="公司年会 / 节日抓娃娃机抽奖 H5" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">公司年会 / 节日抓娃娃机抽奖 H5</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">年会抽奖</span><span class="tpl-tag">抓娃娃</span><span class="tpl-tag">大屏互动</span><span class="tpl-tag">虚拟礼券</span><span class="tpl-tag">键盘操作</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/5/index.html" data-external="showcases/5/index.html" data-scene="给客户出一份可调整的报价单" data-example="为一场品牌发布会整理搭建和摄影报价" data-prompt="用服务清单生成报价单，修改数量和折扣后重算含税合计，客户打印版隐藏内部成本。" data-type="报价工具" data-brief="逐项调整服务数量、单价和折扣，核对含税总价。切到客户预览时，内部成本会隐藏。" data-use="客户临时缩减活动预算时，试着减少拍摄机位或搭建天数，当场比较两版报价的差额。" data-guide="提供服务项目、计价单位、税率和折扣规则，注明客户版需要保留的字段。" data-ideas="把必选服务与可选增项分开|同时列出含税和未税金额|低于成本价时只提醒内部同事|客户打印版加上有效期和签字栏">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/5/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="项目报价单与预算核价生成器" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">项目报价单与预算核价生成器</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">客户报价</span><span class="tpl-tag">含税计算</span><span class="tpl-tag">打印</span><span class="tpl-tag">服务清单</span><span class="tpl-tag">折扣</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/9/index.html" data-external="showcases/9/index.html" data-scene="上课时逐段讲解赤壁赋" data-example="高一公开课，用一课时讲苏轼的情感变化" data-prompt="把《赤壁赋》做成投屏课件，点击原句展开注释，每段配一道理解题，答案由老师控制显示。" data-type="互动课件" data-brief="从《赤壁赋》的原句进入分段精读，查看文言知识和名句赏析，再用讨论题串起全文的情感变化。" data-use="讲到由乐转悲时，先让学生找出引发变化的意象，再展开注释，比较主客两种不同的感受。" data-guide="说明教材版本、授课时长和重点段落，可附上备课笔记。" data-ideas="按一屏一段排成 16:9 投屏课件|点击文言实词再显示释义|给诵读段落标出停顿和重音|用时间线串起乐、悲、喜的变化">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/9/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="《赤壁赋》古风互动导学课件" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">《赤壁赋》古风互动导学课件</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">高中语文</span><span class="tpl-tag">古文精读</span><span class="tpl-tag">课堂投屏</span><span class="tpl-tag">逐句注释</span><span class="tpl-tag">随堂提问</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/16/index.html" data-external="showcases/16/index.html" data-scene="工程例会追踪异常工单" data-example="复盘本月交付项目，重点看跨部门阻塞" data-prompt="根据项目问题清单展示延期天数、责任人和处理进度，点击项目查看阻塞原因，复盘时可筛出未关闭事项。" data-type="工程看板" data-brief="从项目概览进入异常工单，查看负责人、处理进度和延期情况，再按项目追踪还未解决的问题。" data-use="生产早会上，先找出影响交付的停线故障，再核实备件到位时间和下一位处理人。" data-guide="附上工单台账，说明异常等级、承诺完成时间和关闭标准。" data-ideas="把影响交货的停线工单置顶|按车间统计逾期未关闭的工单|给等待备件的工单显示预计到货日|复盘时列出本月反复出现的故障">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/16/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="工程异常与工单进度看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">工程异常与工单进度看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">项目复盘</span><span class="tpl-tag">风险跟踪</span><span class="tpl-tag">延期分析</span><span class="tpl-tag">责任人</span><span class="tpl-tag">项目管理</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/18/index.html" data-external="showcases/18/index.html" data-scene="把月报整理成领导能快速浏览的页面" data-example="用五月经营数据给管理层做月度汇报" data-prompt="根据月报先列三条关键结论，再展示目标差距、原因和下月行动。每个数字都能回查到原表。" data-type="月报网页" data-brief="按核心成果、项目交付、问题复盘和下月计划浏览月报。开会时可以直接跳到某一章，会后可打印留档。" data-use="向主管汇报时，先用三条结论交代进度，再展开落后于计划的项目，说明还需要哪些支持。" data-guide="附上本月工作小结、目标数据和项目进度表，标明汇报对象。" data-ideas="开头用三句话概括本月进展|把实际结果与月初目标并排展示|给每个延期项目补上补救日期|将需要主管决策的事项单独列出">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/18/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="月度工作汇报 HTML 展示页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">月度工作汇报 HTML 展示页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">经营月报</span><span class="tpl-tag">目标差距</span><span class="tpl-tag">数据溯源</span><span class="tpl-tag">行动计划</span><span class="tpl-tag">管理汇报</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/25/index.html" data-external="showcases/25/index.html" data-scene="按人数和时间找空会议室" data-example="三间会议室，开放时间为工作日九点到六点" data-prompt="用会议室排期表展示容量和设备，在前台电脑上按日期查看空闲时段，核对后登记。" data-type="场地预约" data-brief="按日期查看会议室、报告厅和户外场地的可用时段，核对容纳人数和设备后登记预约。" data-use="临时安排一场跨城评审时，先找有视频设备且坐得下全组的会议室，再确认前后场的布置时间。" data-guide="附上场地清单和开放时间，注明容量、设备及最短预约时长。" data-ideas="只显示能坐下十二人的会议室|筛选配有摄像头和投屏设备的场地|两场会议之间预留十五分钟|预约登记里增加会务联系人">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/25/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="会议室与园区场地预约登记" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">会议室与园区场地预约登记</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">会议室</span><span class="tpl-tag">空闲查询</span><span class="tpl-tag">时段预约</span><span class="tpl-tag">办公排期</span><span class="tpl-tag">设备筛选</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-live="showcases/14/index.html" data-external="showcases/14/index.html" data-scene="早会快速找出销售下滑的门店" data-example="按商圈对比旗下门店的周末销售额" data-prompt="根据每日流水对比各店销售、订单和客单价，拆解销售变化来自订单量还是客单价，列出需跟进门店。" data-type="零售看板" data-brief="在日销、商品和订单明细之间切换，结合订单数和客单价，查看各门店销售额变化的原因。" data-use="周一晨会回看周末促销，判断销售上涨是因为顾客下单更多，还是每单买得更多。" data-guide="附上脱敏的门店流水，注明订单号、支付金额和退款的统计口径。" data-ideas="与上周同一星期几对比|把退款订单从实收金额中扣除|按商圈对比各门店客单价|列出销量上升但毛利下降的商品">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/14/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="门店零售日销与客单价经营看板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">门店零售日销与客单价经营看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">零售分析</span><span class="tpl-tag">客单价</span><span class="tpl-tag">门店对比</span><span class="tpl-tag">每日流水</span><span class="tpl-tag">订单趋势</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/12/index.html" data-external="showcases/12/index.html" data-scene="把单词表做成每天能复习的词卡" data-example="用我的四级词表，每天学习二十个词" data-prompt="按我的词表生成翻面卡，先看英文再揭晓释义，把不熟的词加入次日复习并统计掌握率。" data-type="单词闪卡" data-brief="从例句猜词义，翻开单词卡核对答案。把不熟悉的词留给下一轮，查看今天的掌握进度。" data-use="通勤时先复习昨天答错的词，再学一组新词。晚上遮住释义，用例句检验自己能否想起来。" data-guide="附上词表或说明考试范围、每日词量和例句难度。" data-ideas="每天安排十个新词和十个旧词|先做例句填空，再翻卡看释义|给容易混淆的词配一组对比例句|连续答对三次后再移出复习队列">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/12/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="英语高频词 · 每日打卡与闪卡自测" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">英语高频词 · 每日打卡与闪卡自测</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">英语单词</span><span class="tpl-tag">翻面闪卡</span><span class="tpl-tag">每日复习</span><span class="tpl-tag">自测</span><span class="tpl-tag">记忆打卡</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/19/index.html" data-external="showcases/19/index.html" data-scene="给选型会准备竞品对比" data-example="比较三款适合小团队的在线协作工具" data-prompt="依据我给的调研资料，对比各产品的价格、功能和适用团队，标明来源和日期，资料没提到的保留待核实。" data-type="调研报告" data-brief="从市场全景进入技术路线和竞品矩阵，横向比较不同产品的特点、应用场景与数据口径。" data-use="为团队做采购选型时，把几款产品放在同一张表里，区分已经确认的能力和还需要向厂商核实的问题。" data-guide="附上调研资料和产品名单，列出决策时最关心的比较维度。" data-ideas="按相同使用人数折算年度费用|给关键数据标注来源和发布日期|资料里没有提到的功能标为待核实|按小团队和大型企业分别给出建议">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/19/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="行业市场调研与竞品分析报告" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">行业市场调研与竞品分析报告</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">竞品调研</span><span class="tpl-tag">功能对比</span><span class="tpl-tag">信息来源</span><span class="tpl-tag">价格分析</span><span class="tpl-tag">选型</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-live="showcases/11/index.html" data-external="showcases/11/index.html" data-scene="考研前每天知道该复习什么" data-example="离考试还有九十天，每晚复习两小时" data-prompt="根据考试日期、科目和剩余章节安排每日复习，漏学后重新分配余下任务，显示今天要补的内容。" data-type="备考计划" data-brief="从考试倒计时看到当天的复习任务，跟踪各科章节进度，配合专注计时完成一轮学习。" data-use="距离考研只剩三个月时，按工作日和周末可用的时间分配任务，给错题复盘和模拟考试留出整块时间。" data-guide="写下考试日期、各科剩余章节和每天能用来复习的时间。" data-ideas="工作日晚间只安排两小时|把数学薄弱章节放在每天第一项|每周日留半天整理错题|未完成的任务平摊到接下来三天">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/11/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="考研冲刺倒计时与备考进度板" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">考研冲刺倒计时与备考进度板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">考研倒计时</span><span class="tpl-tag">复习计划</span><span class="tpl-tag">进度追踪</span><span class="tpl-tag">每日任务</span><span class="tpl-tag">备考</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-live="showcases/27/index.html" data-external="showcases/27/index.html" data-scene="在服务台登记报修和处理进度" data-example="用在学校信息中心，登记教室投影仪故障" data-prompt="在服务台电脑上登记设备和故障描述，生成工单编号，按紧急程度处理并跟踪进度。" data-type="工单工作台" data-brief="登记设备和故障现象，生成工单编号，按紧急程度查看待受理、处理中和已完成的报修。" data-use="学校信息中心接到多间教室的报修时，先处理影响上课的投影故障，再按楼栋安排巡检。" data-guide="列出设备类型、报修地点、值班分工和处理时限。" data-ideas="报修时先选楼栋和教室号|增加上传故障照片的入口|影响上课的故障优先派给值班员|关单时记录故障原因与处理办法">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/27/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="内部 IT 报修与行政工单受理页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">内部 IT 报修与行政工单受理页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">设备报修</span><span class="tpl-tag">工单跟踪</span><span class="tpl-tag">优先级</span><span class="tpl-tag">服务台</span><span class="tpl-tag">故障登记</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-live="showcases/23/index.html" data-external="showcases/23/index.html" data-scene="新人第一周快速找到资料和联系人" data-example="适用于新入职的前端工程师，配上导师信息" data-prompt="把研发团队的入职手册做成首周任务清单，配上常用链接和制度问答，每完成一项就打勾。" data-type="入职指南" data-brief="沿着首周任务清单熟悉团队，查找账号申请入口、常用资料和制度问答。完成一项就能勾掉一项。" data-use="新人报到第一天，跟着清单开通权限、约导师见面。遇到报销或请假问题时，直接查对应制度。" data-guide="附上入职手册和常用链接，说明岗位、导师安排及首周目标。" data-ideas="按第一天、前三天和第一周分组|给每项权限申请配上办理入口|区分研发与产品岗位的必读资料|周五增加一次导师反馈记录">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/23/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="团队新人入职手册与常用导航页" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">团队新人入职手册与常用导航页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">新人入职</span><span class="tpl-tag">首周任务</span><span class="tpl-tag">制度问答</span><span class="tpl-tag">研发团队</span><span class="tpl-tag">入职手册</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="tool" data-cloud="0" data-live="showcases/3/index.html" data-external="showcases/3/index.html" data-scene="月底盘点办公资产" data-example="盘点办公室的电脑、显示器和借出设备" data-prompt="根据资产表核对账面和实盘数量，按部门筛选，列出盘亏、闲置和待归还的设备。" data-type="资产台账" data-brief="在同一份台账里登记设备和耗材，记录入库、出库与领用，按库存状态找出闲置或短缺的物品。" data-use="季度盘点时，核对电脑和显示器的领用去向，再根据耗材余量整理下一批采购清单。" data-guide="附上资产表，说明资产编号、使用部门、存放地点和预警库存。" data-ideas="按资产编号核对账面和实盘数量|单列借出超过三十天的设备|按部门汇总闲置显示器|耗材低于安全库存时列出补货量">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/3/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="轻量进销存与固定资产台账" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">轻量进销存与固定资产台账</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">资产盘点</span><span class="tpl-tag">账实核对</span><span class="tpl-tag">差异清单</span><span class="tpl-tag">设备管理</span><span class="tpl-tag">部门筛选</span></div>
+                    </div>
+                  </article>
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="showcases/34/index.html" data-external="showcases/34/index.html" data-scene="在班会大屏上轮流写下新年愿望" data-example="给六年级一班做一本毕业纪念册" data-prompt="做一本新年许愿书，让同学在同一台设备上轮流写祝福、选印章，再一起翻看祝福墙。" data-type="互动许愿墙" data-brief="写下一段愿望，选一枚印章封好投递。翻开祝福墙，可以逐条阅读大家留下的新年寄语。" data-use="班会时把平板传给每位同学，轮流匿名写下对新学期的期待，最后投屏一起读。" data-guide="写下班级、活动主题和想让大家回答的问题，也可以附上班徽。" data-ideas="把封面换成六年级毕业纪念册|用班徽做一枚专属印章|投递时默认隐藏署名|投屏时每次随机翻开一条祝福">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="showcases/34/index.html">
+                      <iframe class="tpl-cover-live-iframe" title="2026 新年许愿书与匿名祝福墙 H5" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">2026 新年许愿书与匿名祝福墙 H5</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">新年许愿</span><span class="tpl-tag">祝福墙</span><span class="tpl-tag">电子印章</span><span class="tpl-tag">班级活动</span><span class="tpl-tag">互动留言</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 底部居中悬浮输入框（滚动始终可见，对标 Manus 2.0） -->
+          <div class="web-float-wrap">
+            <div class="web-float-composer">
+              <div class="plus-menu-wrap" id="plusMenuWrap" role="menu">
+                <div class="plus-menu">
+                  <button type="button" class="plus-item" data-pick="本地文件">
+                    <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2.8" width="12" height="8.4" rx="1.4" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 13.5h5M8 11.2v2.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    <span>本地文件</span>
+                  </button>
+                  <button type="button" class="plus-item" data-pick="本地文件夹">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M2.2 4.2A1.2 1.2 0 0 1 3.4 3h2.8l1.2 1.4h5.2a1.2 1.2 0 0 1 1.2 1.2v6.2a1.2 1.2 0 0 1-1.2 1.2H3.4a1.2 1.2 0 0 1-1.2-1.2V4.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>本地文件夹</span>
+                  </button>
+                  <button type="button" class="plus-item" data-pick="WPS 云文档">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M4.2 2.2h4.6l3 3v8.6a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.4 10.8h3.4a1.3 1.3 0 0 0 .2-2.58 1.85 1.85 0 0 0-3.48-.44A1.25 1.25 0 0 0 6.4 10.8Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                    <span>WPS 云文档</span>
+                  </button>
+                  <hr>
+                  <button type="button" class="plus-item" data-cap="专业数据源">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h4a2 2 0 0 1 2 2v7.5a1.5 1.5 0 0 0-1.5-1.5h-4.5V3.5Zm11 0h-4a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 1 9 11.5h4.5V3.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>专业数据源</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="连接器">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5 9.5 6.5M5.3 7.8 4 9.1a2.2 2.2 0 1 0 3.1 3.1l1.3-1.3M10.7 8.2 12 6.9a2.2 2.2 0 1 0-3.1-3.1L7.6 5.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    <span>连接器</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="技能">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M9 1.8 3.6 9h4.1L7 14.2 12.4 7H8.3L9 1.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>技能</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="先出计划">
+                    <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2.2" width="10" height="11.6" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 6h5M5.5 8.8h5M5.5 11.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                    <span>计划</span><span class="ck">✓</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="web-float-body">
+                <input type="file" id="webLocalFiles" multiple hidden>
+                <input type="file" id="webLocalFolder" webkitdirectory hidden>
+                <div class="web-chips-bar" id="webChipsBar" aria-live="polite"></div>
+
+                <textarea class="web-input" id="webInput" placeholder="描述您想要创建的网站，或添加文件直接生成…"></textarea>
+                <div class="web-composer-bar">
+                  <button type="button" class="c-icon-btn" id="webPlusBtn" title="文件与更多能力" aria-haspopup="menu"><img src="assets/home-figma/imgPlus.svg" alt=""></button>
+                  <button type="button" class="c-pill" onclick="showToast('权限：默认权限')"><img class="ico" src="assets/home-figma/imgShieldCheck.svg" alt=""><span>默认权限</span><img class="chev" src="assets/home-figma/imgChevronDown.svg" alt=""></button>
+                  <div class="composer-right">
+                    <button type="button" class="c-pill" onclick="showToast('切换模型模式')"><span>Pro 模式</span><img class="chev" src="assets/home-figma/imgChevronDown1.svg" alt=""></button>
+                    <button type="button" class="c-icon-btn" title="语音输入" onclick="showToast('语音输入')"><img src="assets/home-figma/imgMic.svg" alt=""></button>
+                    <button type="button" class="web-send-circle" id="webSendBtn" title="开始生成"><img src="assets/home-figma/imgArrowUp.svg" alt=""></button>
+                  </div>
+                </div>
+              </div>
+              <div class="web-float-bottom">
+                <button type="button" onclick="showToast('当前运行环境：专家模式 · 本地')"><img src="assets/home-figma/imgMonitorSmartphone.svg" alt="">专家模式 · 本地<img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="" style="width:11px;height:11px"></button>
+                <button type="button" onclick="showToast('选择关联项目（可选）')"><img src="assets/home-figma/imgFolderClosed.svg" alt="">选择项目（可选）<img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="" style="width:11px;height:11px"></button>
+              </div>
+            </div>
+          </div>
+
+          <dialog id="cloudDocumentPicker" aria-labelledby="cloudDocumentTitle">
+            <form method="dialog">
+              <header class="cloud-picker-head"><h2 id="cloudDocumentTitle">添加云端文件</h2><button value="cancel" aria-label="关闭">×</button></header>
+              <div class="cloud-picker-main">
+                <nav class="cloud-picker-nav" aria-label="文档位置">
+                  <button type="button" data-cloud-view="recent" aria-pressed="true">最近使用</button>
+                  <button type="button" data-cloud-view="all" aria-pressed="false">我的云文档</button>
+                </nav>
+                <div class="cloud-picker-content">
+                  <input type="search" id="cloudDocumentSearch" placeholder="搜索文档" aria-label="搜索文档">
+                  <div id="cloudDocumentList"></div>
+                </div>
+              </div>
+              <footer class="cloud-picker-foot"><span id="cloudDocumentCount"></span><button value="cancel">取消</button><button type="button" id="cloudDocumentApply" disabled>确定</button></footer>
+            </form>
+          </dialog>
+
+          <!-- 5. 案例详情弹窗（对齐 Manus：左实时预览+右下设备栏 + 右侧模板说明与调整要求） -->
+          <div class="tpl-modal-shade" id="tplModalShade" role="dialog" aria-modal="true" aria-label="模板详情">
+            <div class="tpl-modal">
+              <div class="tpl-modal-left">
+                <div class="tpl-preview-frame" id="tplPreviewFrame">
+                  <img id="tplModalImg" src="" alt="模板预览">
+                  <iframe id="tplModalLive" allowfullscreen title="在线动效预览" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
+                </div>
+                <div class="tpl-device-bar" id="tplDeviceBar">
+                  <button type="button" class="tpl-device-btn active" data-dev="desktop" title="电脑端预览" aria-label="电脑端预览">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.8" width="12" height="8.2" rx="1.4" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 13.5h5M8 11v2.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                  </button>
+                  <button type="button" class="tpl-device-btn" data-dev="mobile" title="手机 / 微信预览" aria-label="手机预览">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="4.5" y="2" width="7" height="12" rx="1.4" stroke="currentColor" stroke-width="1.25"/><circle cx="8" cy="11.8" r=".7" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="tpl-device-btn" id="tplModalOpenNew" title="在新窗口打开网站" aria-label="新窗口打开">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9 2.5h4.5V7M13.5 2.5 8 8M7 3.5H3.5a1 1 0 0 0-1 1V12a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="tpl-modal-right">
+                <div class="tpl-mr-hd">
+                  <span class="tpl-mr-kicker" id="tplModalKicker">灵犀精选场景</span>
+                  <button type="button" class="tpl-mr-close" id="tplModalClose" aria-label="关闭">×</button>
+                </div>
+                <div class="tpl-mr-body">
+                  <h3 class="tpl-mr-title" id="tplModalTitle"></h3>
+                  <div class="tpl-mr-meta"><img src="assets/home-figma/lingxi-logo-real.png" alt=""><span>WPS 灵犀 · <span id="tplModalCatLabel">效率工具</span></span></div>
+                  <p id="tplModalBrief"></p>
+                  <div class="tpl-tags" id="tplModalTags"></div>
+                  <div class="remix-use"><h4>你可以用它做什么</h4><p id="tplUse"></p></div>
+                  <div class="remix-edit">
+                    <label for="tplCustomize">换成你的内容<small>选填</small></label>
+                    <p id="tplGuide"></p>
+                    <div class="remix-input">
+                      <textarea id="tplCustomize" aria-describedby="tplGuide"></textarea>
+                      <div class="remix-files">
+                        <button type="button" id="tplAttach"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 11 11 20a6 6 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></svg>添加文件</button>
+                        <input type="file" id="tplFiles" multiple hidden>
+                      </div>
+                    </div>
+                    <div id="ideas"></div>
+                  </div>
+                  <p id="tplModalCap"></p>
+                </div>
+                <div class="tpl-mr-foot">
+                  <button type="button" class="tpl-btn-pri" id="tplModalClone">做个同款</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="pet-layer" id="petLayer" aria-hidden="false">
+      <div class="menu-backdrop" id="menuBackdrop"></div>
+      <aside class="menu-panel" id="menuPanel" aria-label="个人中心">
+        <div class="acct">
+          <img src="assets/home-figma/imgAvatarInstance.png" alt="">
+          <div class="nm">向欣琰</div>
+          <button type="button" class="sw" id="menuSwitch">切换或退出 ›</button>
+        </div>
+        <div class="plan">
+          <div class="r1" style="display:flex;justify-content:space-between;align-items:center">
+            <span style="width:28px;height:28px;border-radius:8px;background:#e4edff;display:grid;place-items:center;color:#1f69e0">◆</span>
+            <a class="up" href="cloud-upgrade.html?from=home-figma" style="text-decoration:none;display:inline-block">升级套餐</a>
+          </div>
+          <div class="t">个人标准版</div>
+          <div class="d">套餐到期时间：2026-12-30</div>
+          <hr>
+          <div class="r2"><span>智点余额</span><span><b>15,057</b> 智点 ›</span></div>
+        </div>
+        <button type="button" class="mi"><span>灵犀移动端</span><span class="rt">未连接 ›</span></button>
+        <button type="button" class="mi"><span>邀请新好友得智点</span></button>
+        <button type="button" class="mi"><span>提交反馈</span></button>
+        <button type="button" class="mi" id="miHidePet"><span>隐藏桌宠</span><span class="hk">⌥Space</span></button>
+        <button type="button" class="mi" id="miSettings"><span>设置</span></button>
+      </aside>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/message-center.js"></script>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    let toastTimer = null;
+    let currentView = 'home';
+    function showToast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function fitApp() {
+      const app = $('#app');
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1920, (vh - 12) / 1080);
+      app.style.transform = `scale(${scale})`;
+      app.style.left = `${Math.max(0, (vw - 1920 * scale) / 2)}px`;
+      app.style.top = `${Math.max(0, (vh - 1080 * scale) / 2)}px`;
+    }
+    window.addEventListener('resize', fitApp);
+    fitApp();
+
+    function setView(view) {
+      currentView = view;
+      const viewHash = view === 'website' ? '#website' : '#home';
+      if (location.hash !== viewHash) history.replaceState(null, '', viewHash);
+      const isWeb = view === 'website';
+      $('#rail2').classList.remove('collapsed');
+      $('#stageHome').classList.toggle('hidden', isWeb);
+      $('#stageWebsite').classList.toggle('show', isWeb);
+      $('#navHome').classList.toggle('active', !isWeb);
+      $('#navWebsite').classList.toggle('active', isWeb);
+      if (isWeb) {
+        $('#webInput').focus({ preventScroll: true });
+
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      setView(location.hash === '#home' ? 'home' : 'website');
+    });
+    $('#navHome').addEventListener('click', () => setView('home'));
+    $('#navWebsite').addEventListener('click', () => setView('website'));
+    $('#navNewTask').addEventListener('click', () => {
+      setView('home');
+      $('#homeInput').focus({ preventScroll: true });
+    });
+
+    $('#toggleRail2').addEventListener('click', () => {
+      $('#rail2').classList.toggle('collapsed');
+    });
+
+    document.querySelectorAll('.skill-btn, .rec-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('#homeInput').value = btn.dataset.prompt || '';
+        $('#homeInput').focus();
+        if (btn.dataset.web) {
+          showToast('已填入提示词，点发送可进入全栈网页应用 Demo');
+        }
+      });
+    });
+
+    function handleSend() {
+      const val = $('#homeInput').value.trim();
+      if (!val) { showToast('请输入任务描述'); return; }
+      if (/网页|应用|云/.test(val)) {
+        setView('website');
+        if (!$('#webInput').value) $('#webInput').value = val;
+        return;
+      }
+      showToast('已发送任务：' + val.slice(0, 20));
+    }
+    $('#sendBtn').addEventListener('click', handleSend);
+    $('#homeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+    });
+
+    // 悬浮输入框：附件芯片 & +号增强能力芯片
+    const attachedFiles = [];
+    const selectedCaps = new Set();
+    function renderWebChips() {
+      const bar = $('#webChipsBar');
+      if (!bar) return;
+      bar.innerHTML = [...selectedCaps].map((c) => `<span class="wf-chip blue">✦ ${c}<button type="button" data-rm-cap="${c}" aria-label="取消">×</button></span>`).join('');
+      attachedFiles.forEach((filename, index) => {
+        const card = document.createElement('span');
+        card.className = 'wf-chip wf-file';
+        card.innerHTML = '<span class="wf-file-icon" aria-hidden="true"></span><span class="wf-file-name"></span><button type="button">×</button>';
+        const icon = card.querySelector('.wf-file-icon');
+        const extension = filename.split('.').pop().toLowerCase();
+        const format = {xlsx:'xlsx', xls:'xlsx', csv:'xlsx', docx:'docx', doc:'docx', pptx:'pptx', ppt:'pptx'}[extension];
+        if (format) {
+          const image = document.createElement('img');
+          image.src = `../../assets/icons/fmt_${format}_40.svg`;
+          image.alt = '';
+          icon.append(image);
+        } else {
+          icon.innerHTML = '<svg width="28" height="32" viewBox="0 0 28 32" fill="none"><path d="M5 1h12l8 8v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z" fill="#fff" stroke="#a19c90"/><path d="M17 1v8h8M8 16h12M8 21h12" stroke="#a19c90"/></svg>';
+        }
+        card.querySelector('.wf-file-name').textContent = filename;
+        card.title = filename;
+        const remove = card.querySelector('button');
+        remove.dataset.rmFile = index;
+        remove.setAttribute('aria-label', `移除 ${filename}`);
+        bar.append(card);
+      });
+      bar.classList.toggle('has-items', bar.childElementCount > 0);
+    }
+    $('#webChipsBar')?.addEventListener('click', (e) => {
+      const rmF = e.target.closest('[data-rm-file]');
+      if (rmF) {
+        const [removed] = attachedFiles.splice(Number(rmF.dataset.rmFile), 1);
+        addedCloudFiles.delete(removed);
+        renderWebChips();
+        return;
+      }
+      const rmC = e.target.closest('[data-rm-cap]');
+      if (rmC) {
+        const cap = rmC.dataset.rmCap;
+        selectedCaps.delete(cap);
+        $('#plusMenuWrap')?.querySelector(`[data-cap="${cap}"]`)?.classList.remove('on');
+        renderWebChips();
+      }
+    });
+
+    function handleWebSend() {
+      const val = $('#webInput').value.trim();
+      if (!val && attachedFiles.length === 0) { showToast('请先描述你想做的网页，或在输入框中添加文件'); return; }
+      const request = { prompt: val, files: attachedFiles, capabilities: [...selectedCaps] };
+      try { sessionStorage.setItem('lingxi:website:generation-request', JSON.stringify(request)); } catch {}
+      location.href = 'fullstack-cloud.html?from=website&new=1';
+    }
+    $('#webSendBtn').addEventListener('click', handleWebSend);
+    $('#webInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleWebSend(); }
+    });
+
+    const plusWrap = $('#plusMenuWrap');
+    function setPlusMenu(open) {
+      $('#webPlusBtn').setAttribute('aria-expanded',String(open));
+      plusWrap?.classList.toggle('open', open);
+    }
+    $('#webPlusBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPlusMenu(!plusWrap?.classList.contains('open'));
+    });
+    const localFiles = $('#webLocalFiles');
+    const localFolder = $('#webLocalFolder');
+    let attachmentScene;
+    function attachLocalSelection(picker, names) {
+      for (const name of names) {
+        if (!attachedFiles.includes(name)) attachedFiles.push(name);
+      }
+      if (picker) picker.value = '';
+      renderWebChips();
+      const composer = $('#webInput');
+      if(names.length && attachmentScene && !composer.value.trim()) {
+        const card = document.querySelector(`#webGrid [data-live="showcases/${attachmentScene.id}/index.html"]`);
+        composer.value = card.dataset.prompt;
+        composer.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      attachmentScene = null;
+      composer.placeholder = '擅长解决更复杂的任务，输入 / 使用技能';
+      composer.scrollIntoView({block:'nearest'});
+      composer.focus({preventScroll:true});
+    }
+    localFiles.addEventListener('change', () => {
+      attachLocalSelection(localFiles, [...localFiles.files].map(file => file.name));
+    });
+    localFolder.addEventListener('change', () => {
+      const folder = localFolder.files[0]?.webkitRelativePath.split('/')[0];
+      if (folder) attachLocalSelection(localFolder, [folder + '/']);
+    });
+    function chooseAttachment(e, fromBanner = false) {
+      e.stopPropagation();
+      const pick = e.target.closest('[data-pick]');
+      if (!pick) return;
+      attachmentScene = fromBanner ? websiteScenes[activeSlide] : null;
+      const src = pick.dataset.pick;
+      if (src === '本地文件' || src === '本地文件夹') {
+        const picker = src === '本地文件' ? localFiles : localFolder;
+        setPlusMenu(false);
+        if (typeof picker.showPicker === 'function') {
+          picker.showPicker();
+        } else {
+          picker.click();
+        }
+        return;
+      }
+      setPlusMenu(false);
+      openCloudDocuments();
+    }
+
+
+    const cloudDialog = $('#cloudDocumentPicker');
+    const cloudSearch = $('#cloudDocumentSearch');
+    const cloudFiles = ['第四季度经营数据.xlsx','园区预约记录.xlsx','月度工作汇报.docx','团队分享会方案.pptx','课程练习与反馈.docx'];
+    const cloudSelection = new Set();
+    const addedCloudFiles = new Set();
+    let cloudView = 'recent';
+    let cloudTrigger;
+    function renderCloudDocuments() {
+      const query = cloudSearch.value.trim().toLowerCase();
+      const files = (cloudView === 'recent' ? cloudFiles.slice(0, 3) : cloudFiles)
+        .filter(name => name.toLowerCase().includes(query));
+      const list = $('#cloudDocumentList');
+      list.replaceChildren();
+      for (const name of files) {
+        const row = document.createElement('label');
+        row.className = 'cloud-picker-row';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = cloudSelection.has(name);
+        checkbox.onchange = () => {
+          if (checkbox.checked) cloudSelection.add(name);
+          else cloudSelection.delete(name);
+          updateCloudCount();
+        };
+        const icon = document.createElement('img');
+        icon.src = '../../assets/icons/fmt_' + name.split('.').pop() + '_40.svg';
+        icon.alt = '';
+        row.append(checkbox, icon, name);
+        list.append(row);
+      }
+      if (!files.length) list.textContent = '未找到匹配的文档';
+      updateCloudCount();
+    }
+    function updateCloudCount() {
+      $('#cloudDocumentCount').textContent = '演示文档 · 已选 ' + cloudSelection.size + ' 项';
+      $('#cloudDocumentApply').disabled = cloudSelection.size === 0 && addedCloudFiles.size === 0;
+    }
+    function openCloudDocuments() {
+      cloudTrigger = document.activeElement?.closest('#wbFileMenu') ? $('#wbCta') : $('#webPlusBtn');
+      cloudSelection.clear();
+      addedCloudFiles.forEach(name => cloudSelection.add(name));
+      cloudDialog.querySelector('[data-cloud-view="recent"]').click();
+      cloudSearch.value = '';
+      cloudDialog.returnValue = '';
+      cloudDialog.showModal();
+      $('#wbCarousel')?.setAttribute('data-paused', '');
+      renderCloudDocuments();
+      cloudSearch.focus();
+    }
+    cloudSearch.addEventListener('input', renderCloudDocuments);
+    cloudDialog.querySelectorAll('[data-cloud-view]').forEach(button => {
+      button.onclick = () => {
+        cloudView = button.dataset.cloudView;
+        cloudDialog.querySelectorAll('[data-cloud-view]').forEach(item =>
+          item.setAttribute('aria-pressed', String(item === button)));
+        renderCloudDocuments();
+      };
+    });
+    $('#cloudDocumentApply').onclick = () => cloudDialog.close('apply');
+    cloudDialog.addEventListener('close', () => {
+      $('#wbCarousel')?.toggleAttribute('data-paused', document.hidden);
+      if (cloudDialog.returnValue !== 'apply') {
+        cloudTrigger?.focus();
+        return;
+      }
+      for (const name of addedCloudFiles) {
+        if (cloudSelection.has(name)) continue;
+        const index = attachedFiles.indexOf(name);
+        if (index >= 0) attachedFiles.splice(index, 1);
+      }
+      for (const name of addedCloudFiles) {
+        if (!cloudSelection.has(name)) addedCloudFiles.delete(name);
+      }
+      for (const name of cloudSelection) {
+        if (!attachedFiles.includes(name)) addedCloudFiles.add(name);
+      }
+      attachLocalSelection(null, [...cloudSelection]);
+    });
+
+    plusWrap?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (e.target.closest('[data-pick]')) return chooseAttachment(e);
+      const item = e.target.closest('[data-cap]');
+      if (!item) return;
+      const cap = item.dataset.cap;
+      if (selectedCaps.has(cap)) {
+        selectedCaps.delete(cap);
+        item.classList.remove('on');
+      } else {
+        selectedCaps.add(cap);
+        item.classList.add('on');
+      }
+      renderWebChips();
+      setPlusMenu(false);
+      showToast(selectedCaps.has(cap) ? `已开启：${cap}` : `已取消：${cap}`);
+    });
+    document.addEventListener('click', () => { setPlusMenu(false); });
+
+    // 继续创作：hover 置顶图钉（点击切换置顶并自动排到最前，不误触跳转）
+    const continueRow = document.getElementById('continueRow');
+    const visitTemplate = continueRow.querySelector('.visit');
+    for (const card of continueRow.querySelectorAll('[data-app]')) {
+      const site = websiteProjects.get(card.dataset.app);
+      card.querySelector('.resume').href = site.session;
+      const meta = card.querySelector('.continue-meta');
+      if (site.published) {
+        meta.innerHTML = '<span class="dot-ok"></span>已发布';
+        if (!card.querySelector('.visit')) card.append(visitTemplate.cloneNode(true));
+      } else {
+        card.querySelector('.visit')?.remove();
+        if (!meta.textContent.includes('草稿')) meta.textContent = '草稿';
+      }
+      const visit = card.querySelector('.visit');
+      if (!visit || !site.published) continue;
+      visit.href = site.publishUrl || site.page;
+      if (!site.publishUrl && document.documentElement.hasAttribute('data-native-visits')) {
+        visit.addEventListener('click', async event => {
+          if (!event.isTrusted || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          try {
+            const response = await fetch('/visit/' + site.id, {
+              method: 'POST', headers: { 'X-Website-Visit': '1' }, mode: 'same-origin'
+            });
+            if (response.status === 204) return;
+          } catch {}
+          window.open(visit.href, '_blank', 'noopener,noreferrer');
+        });
+      }
+    }
+    document.querySelectorAll('.continue-pin').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.continue-card');
+        if (!card || !continueRow) return;
+        const pinned = card.classList.toggle('pinned');
+        const title = card.querySelector('.continue-name')?.textContent || '项目';
+        btn.title = pinned ? '取消置顶' : '置顶该项目';
+        btn.setAttribute('aria-label', btn.title);
+        if (pinned) {
+          continueRow.prepend(card);
+          showToast('已置顶「' + title + '」');
+        } else {
+          showToast('已取消置顶「' + title + '」');
+        }
+      });
+    });
+
+    // 两个文档场景共用附件入口，发布场景只打开所选网站的发布面板。
+    let activeSlide = 0, elapsed = 0, lastTime = performance.now();
+    const carousel = $('#wbCarousel');
+    const bannerActions = carousel.querySelector('.web-banner-actions');
+    const bannerDots = $('#wbDots');
+    const drawDemo = createBannerDemo(carousel.querySelector('.web-banner-visual'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const wbCtaMenu = $('#wbCtaMenu');
+    const wbFileMenu = $('#wbFileMenu');
+    const wbCta = $('#wbCta');
+    const bannerSites = [...wbCtaMenu.querySelectorAll('.wb-cta-item')];
+    bannerSites.sort((a,b)=>websiteProjects.get(a.dataset.site).published - websiteProjects.get(b.dataset.site).published);
+    for (const item of bannerSites) {
+      const site = websiteProjects.get(item.dataset.site);
+      const row = document.createElement('div');
+      row.className = 'wb-site-row';
+      item.dataset.published = String(site.published);
+      item.querySelector('.st').textContent = site.published ? '已发布' : '草稿';
+      item.onclick = () => location.href = site.session + '&intent=publish';
+      const icon = document.createElement(site.published ? 'button' : 'span');
+      icon.className = 'wb-site-action';
+      icon.dataset.tip = site.published ? '复制链接' : '预览并发布';
+      const path = site.published
+        ? 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'
+        : 'M9 5l7 7-7 7';
+      icon.innerHTML = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+      row.append(item);
+      if (site.published) {
+        icon.type = 'button';
+        icon.setAttribute('aria-label', '复制链接 · ' + site.title);
+        icon.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(new URL(site.publishUrl || site.page, location.href).href);
+            showToast(site.publishUrl ? '分享链接已复制' : '已复制本机预览链接');
+          } catch { showToast('复制失败，请打开网站发布面板手动复制'); }
+        };
+        row.append(icon);
+      } else {
+        item.setAttribute('aria-label', site.title + ' · 草稿，预览并发布');
+        item.append(icon);
+      }
+      wbCtaMenu.insertBefore(row,wbCtaMenu.querySelector('.wb-cta-sep'));
+    }
+    window.addEventListener('pageshow', e=>{
+      if(e.persisted && bannerSites.some(item=>item.dataset.published !== String(websiteProjects.get(item.dataset.site).published))) location.reload();
+    });
+    function setWbCtaMenu(on) {
+      wbFileMenu.classList.toggle('open', on && activeSlide !== 2);
+      wbCtaMenu.classList.toggle('open', on && activeSlide === 2);
+      wbCta.setAttribute('aria-expanded', String(on));
+    }
+    function renderSlide(idx) {
+      const item = websiteScenes[idx];
+      activeSlide = idx;
+      elapsed = 0;
+      setWbCtaMenu(false);
+      bannerDots.querySelectorAll('.wb-dot').forEach((d,i)=>{
+        d.classList.toggle('active', i === idx);
+        d.setAttribute('aria-pressed', String(i === idx));
+      });
+      $('#webBannerCard').dataset.tone = ['blue','warm','sage'][idx];
+      $('#wbTitle').textContent = item.title;
+      $('#wbBadge').textContent = item.badge;
+      $('#wbDesc').textContent = item.desc;
+      $('#wbExample').textContent = item.example+' ↗';
+      wbCta.setAttribute('aria-controls',idx===2?'wbCtaMenu':'wbFileMenu');
+      wbCta.innerHTML = item.cta + (idx!==2 ? '<img class="wb-cta-clip" src="assets/banner/attachment-paperclip.svg" alt="">' : '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      drawDemo(idx, reduced.matches ? 7000 : 0);
+    }
+    function playBanner(now) {
+      const paused = document.hidden || cloudDialog.open || $('#tplModalShade').classList.contains('open') ||
+        bannerActions.matches(':hover,:has(:focus-visible)') || wbCta.getAttribute('aria-expanded') === 'true';
+      if (!paused && !reduced.matches) elapsed += Math.min(100,now-lastTime);
+      lastTime = now;
+      if (elapsed >= 7000) renderSlide((activeSlide+1)%websiteScenes.length);
+      drawDemo(activeSlide, reduced.matches ? 7000 : elapsed);
+      bannerDots.style.setProperty('--played', reduced.matches ? 1 : elapsed/7000);
+      requestAnimationFrame(playBanner);
+    }
+    const initialScene = Number(new URLSearchParams(location.search).get('banner'))-1;
+    renderSlide(websiteScenes[initialScene] ? initialScene : 0);
+    if (activeSlide === 2 && new URLSearchParams(location.search).get("menu") === "publish") setWbCtaMenu(true);
+    requestAnimationFrame(playBanner);
+    bannerDots.addEventListener('click',e=>{
+      const dot = e.target.closest('.wb-dot');
+      if(dot) renderSlide(Number(dot.dataset.slide));
+    });
+    wbFileMenu.addEventListener('click',e=>{
+      if(!e.target.closest('[data-pick]')) return;
+      setWbCtaMenu(false);
+      chooseAttachment(e,true);
+    });
+    $('#wbExample').addEventListener('click',()=>{
+      const scene = websiteScenes[activeSlide];
+      openTplModal(document.querySelector(`#webGrid [data-live="showcases/${scene.id}/index.html"]`));
+      if(activeSlide===2) $('.tpl-device-btn[data-dev="mobile"]').click();
+    });
+    wbCta.addEventListener('click',e=>{
+      e.stopPropagation();
+      setWbCtaMenu(wbCta.getAttribute('aria-expanded')!=='true');
+    });
+    $('#wbCtaNew').addEventListener('click',()=>{
+      setWbCtaMenu(false);
+      const input = $('#webInput');
+      if (!input.value.trim()) {
+        input.value = '帮我做一份大理四天三晚的亲子自驾攻略，方便发到微信家庭群。两大两小，想逛古城、喜洲和洱海，少爬坡，行程别太赶。手机上按天切换，标出车程、孩子能玩的地方和拍照点。';
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      input.focus();
+    });
+    document.addEventListener('click',()=>setWbCtaMenu(false));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && wbCta.getAttribute('aria-expanded')==='true'){
+        setWbCtaMenu(false);
+        wbCta.focus();
+      }
+    });
+
+    // 分类 Tab + 搜索联动过滤
+    function filterWebTemplates() {
+      const activeCat = $('#webTabs .web-tab.active')?.dataset.cat || 'all';
+      const q = ($('#webSearch')?.value || '').trim().toLowerCase();
+      $('#webGrid').querySelectorAll('.tpl-card').forEach((card) => {
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const text = [card.textContent,catNames[card.dataset.cat],card.dataset.keywords,card.dataset.scene].join(' ').toLowerCase();
+        const matchQ = !q || text.includes(q);
+        card.style.display = (matchCat && matchQ) ? '' : 'none';
+      });
+    }
+    $('#webTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.web-tab');
+      if (!tab) return;
+      $('#webTabs').querySelectorAll('.web-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      filterWebTemplates();
+    });
+    $('#webSearch')?.addEventListener('input', filterWebTemplates);
+
+    // 案例详情弹窗（对齐 Manus：点击卡片直出，每个按钮均可交互/跳转）
+    let currentCard = null;
+    const tplShade = $('#tplModalShade');
+    const catNames = { tool: '效率工具', edu: '教育学习', board: '数据看板', report: '网页报告', form: '活动与表单', share: '互动分享' };
+    let currentModalLive = '';
+    // Use the same virtual viewports as the gallery, including when the dialog is narrow.
+    function fitTemplatePreview() {
+      const frame = $('#tplPreviewFrame');
+      const live = $('#tplModalLive');
+      if (!frame?.classList.contains('has-live') || !frame.parentElement.clientWidth) return;
+      const mobile = frame.classList.contains('mobile');
+      const [width,height] = mobile ? [390,844] : [1280,800];
+      const border = mobile ? 12 : 0;
+      const scale = Math.min(1,(frame.parentElement.clientWidth-32-border)/width,
+        (frame.parentElement.clientHeight-78-border)/height);
+      if (scale <= 0) return;
+      frame.style.width = (width*scale+border)+'px';
+      frame.style.height = (height*scale+border)+'px';
+      live.style.width = width+'px';
+      live.style.height = height+'px';
+      live.style.transform = 'scale('+scale+')';
+    }
+    new ResizeObserver(fitTemplatePreview).observe($('#tplPreviewFrame').parentElement);
+    function openTplModal(card) {
+      const title = card.querySelector('.tpl-name')?.textContent || '模板详情';
+      const img = card.querySelector('.tpl-cover img')?.getAttribute('src') || '';
+      const tagsHtml = card.querySelector('.tpl-tags')?.innerHTML || '';
+      const localForm = card.dataset.cloud === '1' || card.dataset.live === 'showcases/34/index.html';
+
+      const cat = catNames[card.dataset.cat] || '精选场景';
+      currentCard = card;
+      currentModalLive = window.showcaseLink(card.dataset.live || '',card.querySelector('.tpl-cover-live-iframe'));
+      $('#tplModalKicker').textContent = card.dataset.type;
+      const frame = $('#tplPreviewFrame');
+      const liveFrame = $('#tplModalLive');
+      if (currentModalLive && liveFrame) {
+        frame?.classList.add('has-live');
+        liveFrame.src = currentModalLive;
+        $('#tplModalImg').removeAttribute('src');
+      } else {
+        frame?.classList.remove('has-live');
+        if (liveFrame) liveFrame.removeAttribute('src');
+        $('#tplModalImg').src = img;
+      }
+      $('.tpl-mr-body').scrollTop = 0;
+      $('#tplModalTitle').textContent = title;
+      $('#tplModalCatLabel').textContent = cat;
+      $('#tplModalBrief').textContent = card.dataset.brief || card.dataset.prompt;
+      $('#tplModalTags').innerHTML = tagsHtml;
+      const editor = $('#tplCustomize');
+      $('#tplUse').textContent = card.dataset.use;
+      $('#tplGuide').textContent = card.dataset.guide;
+      editor.value = '';
+      editor.placeholder = '例如：' + card.dataset.example;
+      const note = $('#tplModalCap');
+      note.textContent = localForm ? '填写内容仅保存在当前浏览器，分享网页不会汇总他人的提交。' : '';
+      note.hidden = !localForm;
+      remixFiles = [];
+      renderRemixFiles();
+      $('#ideas').replaceChildren(...card.dataset.ideas.split('|').map(text => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = text;
+        button.onclick = () => {
+          const line = text + '。';
+          const lines = editor.value.split('\n');
+          editor.value = lines.includes(line) ? lines.filter(x=>x!==line).join('\n')
+            : editor.value + (editor.value && !editor.value.endsWith('\n') ? '\n' : '') + line;
+          editor.scrollTop = editor.scrollHeight;
+          syncIdeas();
+        };
+        return button;
+      }));
+      syncIdeas();
+      const publishedUrl = card.dataset.external || '';
+      $('#tplModalOpenNew').dataset.url = publishedUrl;
+      $('#tplModalOpenNew').disabled = !publishedUrl;
+      $('#tplModalOpenNew').title = publishedUrl ? '在新窗口打开网站' : '此示例暂未提供发布地址';
+      $('#tplPreviewFrame')?.classList.remove('mobile');
+      tplShade?.querySelectorAll('.tpl-device-btn[data-dev]').forEach((b) => b.classList.toggle('active', b.dataset.dev === 'desktop'));
+      tplShade?.classList.add('open');
+      fitTemplatePreview();
+      updateCovers();
+    }
+    function closeTplModal() {
+      tplShade?.classList.remove('open');
+      const liveFrame = $('#tplModalLive');
+      if (liveFrame) liveFrame.removeAttribute('src');
+      $('#tplPreviewFrame')?.classList.remove('has-live');
+      $('#tplPreviewFrame')?.removeAttribute('style');
+      updateCovers();
+      currentModalLive = '';
+    }
+    $('#tplModalClose')?.addEventListener('click', closeTplModal);
+    tplShade?.addEventListener('click', (e) => { if (e.target === tplShade) closeTplModal(); });
+    tplShade?.querySelectorAll('.tpl-device-btn[data-dev]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tplShade.querySelectorAll('.tpl-device-btn[data-dev]').forEach((b) => b.classList.toggle('active', b === btn));
+        $('#tplPreviewFrame')?.classList.toggle('mobile', btn.dataset.dev === 'mobile');
+        fitTemplatePreview();
+      });
+    });
+    $('#tplModalOpenNew')?.addEventListener('click', () => {
+      const url = window.showcaseLink($('#tplModalOpenNew').dataset.url,$('#tplModalLive'));
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    function syncIdeas() {
+      const lines = $('#tplCustomize').value.split('\n');
+      for (const button of $('#ideas').children) button.setAttribute('aria-pressed', String(lines.includes(button.textContent+'。')));
+    }
+    $('#tplCustomize').oninput = syncIdeas;
+    let remixFiles = [];
+    function renderRemixFiles() {
+      document.querySelectorAll('.remix-files .file').forEach(button=>button.remove());
+      remixFiles.forEach((file,index)=>{
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'file';
+        button.textContent = file.name + ' ×';
+        button.setAttribute('aria-label','移除 ' + file.name);
+        button.onclick = () => { remixFiles.splice(index,1); renderRemixFiles(); };
+        $('.remix-files').append(button);
+      });
+    }
+    $('#tplAttach').onclick = () => $('#tplFiles').click();
+    $('#tplFiles').onchange = e => {
+      remixFiles.push(...e.target.files);
+      e.target.value = '';
+      renderRemixFiles();
+    };
+    $('#tplModalClone').onclick = async () => {
+      const button = $('#tplModalClone');
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        const id = 'remix-' + crypto.randomUUID();
+        const request = {
+          template: { path:currentCard.dataset.live, title:$('#tplModalTitle').textContent, prompt:currentCard.dataset.prompt },
+          prompt:$('#tplCustomize').value.trim(),
+          files:remixFiles.map(f=>f.name)
+        };
+        sessionStorage.setItem('lingxi:website:'+id, JSON.stringify(request));
+        if (remixFiles.length) await transferRemixFiles(id,remixFiles);
+        location.href = 'fullstack-cloud.html?from=website&app='+id;
+      } catch {
+        button.disabled = false;
+        showToast('未能发送，请检查浏览器存储空间后重试');
+      }
+    };
+    window.addEventListener('pageshow',()=>{ $('#tplModalClone').disabled = false; });
+    const previewId = new URLSearchParams(location.search).get('template');
+    if (previewId) {
+      const target = [...document.querySelectorAll('#webGrid .tpl-card')].find(card=>card.dataset.live === 'showcases/'+previewId+'/index.html');
+      if(target) document.addEventListener('DOMContentLoaded',()=>openTplModal(target),{once:true});
+    }
+
+    $('#webGrid').addEventListener('keydown', e => {
+      if (e.target.matches('.tpl-card[role="button"]') && ['Enter',' '].includes(e.key)) { e.preventDefault(); e.target.click(); }
+    });
+    $('#webGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.tpl-card');
+      if (!card) return;
+      e.preventDefault();
+      openTplModal(card);
+    });
+
+    // 模板卡片按可见区域加载实际网页
+    const liveCovers = [];
+    function fitLiveCover(cover) {
+      const iframe = cover?.querySelector('.tpl-cover-live-iframe');
+      if (!iframe) return;
+      const w = cover.clientWidth || 280;
+      iframe.style.transform = `scale(${w / 1280})`;
+    }
+    function bootLiveCover(cover) {
+      if (!cover) return;
+      fitLiveCover(cover);
+      if (cover.dataset.liveBooted === '1') return;
+      const src = cover.dataset.liveSrc;
+      const iframe = cover.querySelector('.tpl-cover-live-iframe');
+      if (!src || !iframe) return;
+      cover.dataset.liveBooted = '1';
+      iframe.dataset.motionCover = '1';
+      iframe.onload = () => {
+        if(!iframe.hasAttribute('src')) return;
+        fitLiveCover(cover); cover.classList.add('is-playing');
+        window.playCover?.(iframe,Number(src.split('/')[1]));
+      };
+      iframe.src = src;
+    }
+    const coverSize = new ResizeObserver(entries => {
+      for (const entry of entries) fitLiveCover(entry.target);
+    });
+  document.querySelectorAll('.tpl-cover-live[data-live-src]').forEach((cover) => liveCovers.push(cover));
+    const seen = new Map();
+    const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+    // When several rows fit, prefer the one being viewed instead of pinning the first row.
+    function coverPriority(cover) {
+      const rect = cover.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height/2 - innerHeight/2);
+      return seen.get(cover) - distance/innerHeight * .45 + (cover.matches(':hover,:focus-within') ? 1 : 0);
+    }
+    function updateCovers(){
+      // Keep two desktop rows live, prioritising hovered and fully visible cards.
+      const limit = innerWidth < 760 ? 3 : innerWidth < 1080 ? 6 : 8;
+      const active = document.hidden || tplShade.classList.contains('open') || !motionOK.matches ? [] : [...seen.keys()]
+        .sort((a,b)=>coverPriority(b)-coverPriority(a)).slice(0,limit);
+      for (const cover of liveCovers) {
+        if (active.includes(cover)) bootLiveCover(cover);
+        else if (cover.dataset.liveBooted) {
+          const frame=cover.querySelector('iframe');
+          frame.onload=null;
+          frame.removeAttribute('src');
+          delete cover.dataset.liveBooted;
+          cover.classList.remove('is-playing');
+        }
+      }
+    }
+    const liveIo = new IntersectionObserver(entries=>{
+      for(const e of entries) {
+        if(e.isIntersecting && e.intersectionRatio >= .15) seen.set(e.target,e.intersectionRatio);
+        else seen.delete(e.target);
+      }
+      updateCovers();
+    },{threshold:[0,.15,.45,.75,.95]});
+    liveCovers.forEach(cover=>{
+      const poster=new Image();
+      poster.loading='lazy';
+      poster.alt='';
+      poster.className='tpl-cover-poster';
+      poster.src='review31/refine/after/'+cover.dataset.liveSrc.split('/')[1]+'-1280.jpg';
+      cover.append(poster);
+      cover.addEventListener('pointerenter',updateCovers);
+      cover.addEventListener('pointerleave',updateCovers);
+      cover.addEventListener('focusin',updateCovers);
+      coverSize.observe(cover);
+      liveIo.observe(cover);
+    });
+    motionOK.addEventListener('change',updateCovers);
+    document.addEventListener('visibilitychange',updateCovers);
+    setView(location.hash === '#home' ? 'home' : 'website');
+
+    let menuOpen = false;
+
+    function setMenuOpen(on) {
+      menuOpen = !!on;
+      $('#menuBackdrop')?.classList.toggle('open', menuOpen);
+      $('#menuPanel')?.classList.toggle('open', menuOpen);
+      $('#avaBtn')?.classList.toggle('pulse', !menuOpen);
+    }
+
+    $('#avaBtn')?.addEventListener('click', () => setMenuOpen(!menuOpen));
+    $('#menuBackdrop')?.addEventListener('click', () => setMenuOpen(false));
+    $('#menuSwitch')?.addEventListener('click', () => { setMenuOpen(false); showToast('切换账号（演示）'); });
+    $('#miHidePet')?.addEventListener('click', () => { setMenuOpen(false); showToast('桌宠已隐藏（演示）'); });
+    $('#miSettings')?.addEventListener('click', () => { setMenuOpen(false); showToast('设置（演示）'); });
+  </script>
+<script src="cover-motion.js?v=gallery43"></script>
+<script src="../embedded.js"></script>
+</body>
+</html>

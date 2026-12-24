@@ -1,0 +1,5 @@
+
+.hero .hero-veil{background:linear-gradient(90deg,#300804cd,#490e0880 47%,#2907038c)}.hero .hero-bg img{filter:saturate(1.14);object-position:50% 64%}.hero-title{font-family:"STKaiti","Kaiti SC","Songti SC",serif;letter-spacing:.055em;color:#ffe6ba}.hero-intro .hero-lede{line-height:2;color:#fff6e9}.hero .hero-year{opacity:.12}.hero-inner textarea{font-family:"Kaiti SC","Songti SC",serif}.hero-motes i{background:#ffdb92}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

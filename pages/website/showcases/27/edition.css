@@ -1,0 +1,5 @@
+
+body{background:#e9eef2}.topbar{border-bottom:3px solid #134866}.layout .panel{border-radius:5px;box-shadow:none}.layout .form-panel{background:#f7fbfe;border-top:4px solid #147196}.form-panel :is(textarea,input){background:white}#submitBtn{border-radius:5px;background:#0b5074}.panel h2{letter-spacing:.04em}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

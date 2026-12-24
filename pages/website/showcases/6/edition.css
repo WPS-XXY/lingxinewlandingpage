@@ -1,0 +1,6 @@
+
+.head{margin-top:18px}.toolbar{margin-bottom:18px}.minutes-photo{display:none}.work #minutesPane{background:#fffdf6;border-top:3px solid #af572e}.work #actionsPane{border-top:3px solid #202d33}.pane-head{padding:16px 20px}.min-section{border-bottom:1px dashed #e2dacf}.min-section p{line-height:1.85}.kpi .n{font-family:Georgia,serif}.kpis .kpi:first-child{background:#f4eadd}.work table thead{background:#f1f4f5}#who{min-height:38px}
+@media(min-width:1060px){.main .head{display:flex;align-items:center;gap:25px}.head h1{font-size:29px}.head p{margin-top:0}.work{grid-template-columns:32% minmax(0,1fr)}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

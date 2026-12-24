@@ -1,0 +1,42 @@
+:root {
+  --indigo-700:#245644; --indigo-800:#173e32; --indigo-900:#102f26;
+  --indigo-100:#dae6dc; --indigo-50:#eef1e9; --cyan:#c6eb89;
+  --cyan-light:#c6eb89; --cyan-text:#336448; --paper:#f6f5ef;
+  --tint:#e7ebe1; --ink-900:#182b23; --ink-700:#293e33;
+  --ink-600:#47564c; --ink-400:#59685f; --radius-lg:6px; --radius-md:4px;
+}
+.spread {display:grid;grid-template-columns:44% 56%;flex:1}
+.foreword {padding:4vw 4.5vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.foreword p {font-size:14px;letter-spacing:.1em}
+.foreword .summary {font-size:clamp(15px,1.3vw,20px);line-height:1.85;letter-spacing:.02em;max-width:26em;color:#e0e6db}
+.foreword a {border-bottom:1px solid;padding:6px 0;font-size:15px}
+#reportTitle {font:600 5.1vw/1.3 'Songti SC',serif;letter-spacing:.02em;margin:24px 0}
+#reportTitle em {display:block;color:#d5ed96;font:normal 11vw/.99 Georgia,serif;letter-spacing:-.065em}
+.gallery {position:relative;margin:0;overflow:hidden}
+.gallery img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s}
+@media(prefers-reduced-motion:no-preference){.gallery:hover img {transform:scale(1.035)}}
+.gallery figcaption {position:absolute;inset:auto 0 0;display:flex;gap:10px;align-items:center;padding:80px 6% 5%;background:linear-gradient(transparent,#0b231ce6);color:white}
+.gallery b,.gallery span {display:block}
+.gallery b {font-size:21px;margin-bottom:4px}
+.gallery span {font-size:14px}
+.gallery div {flex:1}
+.gallery button {border:1px solid #ffffffab;border-radius:50%;width:44px;height:44px;color:white;font-size:22px;background:#14312555}
+.gallery button:hover {background:white;color:#163f31}
+@media screen {
+.site-header,.hero {background:#133b30}
+.hero .kpi-band {background:#f6f5ef;color:#17382c}
+.hero .kpi-band-head,.hero .kpi-source,.hero .kpi-note {color:#536359;border-color:#d8dbcf}
+.hero .kpi-label,.hero .kpi-value,.hero .kpi-value small {color:#143b2f}
+.hero .kpi-value {font:normal clamp(36px,4vw,70px)/1 Georgia,serif}
+.hero .kpi {border-color:#d8dbcf}
+}
+@media(max-width:850px){
+.spread {grid-template-columns:1fr}
+.foreword {padding:28px 6vw}
+#reportTitle {font-size:10vw;margin:16px 0}
+#reportTitle em {font-size:19vw}
+.foreword a {margin-top:14px}
+.gallery {height:36vh;min-height:250px}
+.gallery span {font-size:12px}
+}
+@media print {.gallery{display:none}.spread{display:block}.foreword{padding:0}#reportTitle em{color:black;font-size:32pt}.foreword .summary{color:black}}

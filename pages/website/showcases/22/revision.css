@@ -1,0 +1,7 @@
+.revision{box-sizing:border-box;min-width:0;font:14px/1.55 system-ui,sans-serif}.revision button,.revision input,.revision select,.revision textarea{font:inherit;color:inherit;min-width:0;max-width:100%;box-sizing:border-box}.revision button{cursor:pointer;border:0;background:transparent;padding:8px 12px;border-radius:6px}.revision button:hover{filter:brightness(1.12);text-decoration:underline}.revision input,.revision textarea,.revision select{border:1px solid #85939a80;padding:7px 10px;background:white;color:#18232a;border-radius:5px}.revision strong{font-variant-numeric:tabular-nums}.revision :focus-visible{outline:2px solid currentColor;outline-offset:2px}.revision .row33{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.revision .primary33{background:var(--act,#193d36);color:white}.revision [hidden]{display:none!important}@media(max-width:650px){.revision button{min-height:42px}}@media print{.revision{display:none!important}}
+
+.revision{margin:22px 0;border-block:1px solid #807c6f66;padding:12px 0}.revision div{display:grid;grid-template-columns:100px 1fr 62px;align-items:center;gap:10px;margin:10px 0}.revision i{background:#476761;height:10px;min-width:2px}.revision div+div i{background:#b57945}.revision b{text-align:right}
+
+.revision strong{display:block;margin-top:14px;font-family:serif;color:#845129;font-size:18px}
+
+.foreword .revision{width:100%;margin:12px 0}.foreword .revision strong{color:#f7dfa3!important}.foreword .revision i{background:#a5d8b1}.foreword .revision div+div i{background:#f3c684}

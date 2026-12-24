@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFB08A">
+<meta name="description" content="公司年会 / 节日抓娃娃机抽奖 H5：操作奶油白抓娃娃机抓取礼券扭蛋，战绩可复制分享。">
+<title>年会幸运抓娃娃机 · 公司年会节日抽奖 H5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FFF7EE'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23F58BA0'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23FFC94D'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg-a:#FFE3D0; --bg-b:#FFB08A; --bg-c:#F58BA0;
+  --surface:#FFF7EE; --surface-2:#FFEFE0; --line:#F0D9C2; --line-strong:#E2C3A4;
+  --ink:#46251A; --ink-soft:#6E5A4C;
+  --primary:#C73E1D; --primary-press:#A83214;
+  --warn:#9A5B00; --danger:#B3261E;
+  --gold:#F5B301; --gold-soft:#FFC94D; --gold-pale:#FFE9A8;
+  --focus:#7A2E12;
+  --r-panel:14px; --r-btn:12px;
+  --shadow-machine:0 18px 40px rgba(151,58,24,.28);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); font-size:15px; line-height:1.55;
+  background:linear-gradient(168deg,var(--bg-a) 0%,var(--bg-b) 46%,var(--bg-c) 100%) fixed;
+  min-height:100vh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-tap-highlight-color:transparent;
+}
+.num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+button{font-family:inherit; color:inherit; touch-action:manipulation; cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:6px}
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ---------- 顶栏 ---------- */
+.topbar{max-width:1240px; margin:0 auto; padding:14px 20px 6px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; position:relative; z-index:1}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand svg{flex:none}
+.brand h1{margin:0; font-size:21px; font-weight:800; letter-spacing:.5px; line-height:1.2; text-wrap:balance}
+.brand p{margin:0; font-size:12px; color:var(--ink)}
+.top-actions{margin-left:auto; display:flex; align-items:center; gap:8px}
+.chip-demo{font-size:12px; font-weight:600; color:var(--ink); background:var(--gold-pale); border:1px solid #EFC766; border-radius:999px; padding:3px 10px; white-space:nowrap}
+.chip-storage{font-size:12px; font-weight:600; color:var(--danger); background:#FFE4DE; border:1px solid #F0B4A6; border-radius:999px; padding:3px 10px}
+.btn{border-radius:var(--r-btn); border:1px solid var(--line-strong); background:var(--surface); font-size:14px; font-weight:600; padding:0 14px; height:44px; display:inline-flex; align-items:center; gap:6px; transition:background-color .15s ease,border-color .15s ease,transform .1s ease}
+.btn:hover{background:#FFFDF9; border-color:#D8B48F}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary); border-color:var(--primary); color:#FFF7EE}
+.btn-primary:hover{background:var(--primary-press); border-color:var(--primary-press)}
+.btn-danger{color:var(--danger); border-color:#E5B4AB}
+.btn-danger:hover{background:#FFEDE9}
+.btn-quiet{background:transparent; border-color:transparent; color:var(--ink-soft)}
+.btn-quiet:hover{background:rgba(255,247,238,.7); color:var(--ink)}
+.btn-icon{width:44px; padding:0; justify-content:center; position:relative}
+.bag-badge{position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--gold); color:#4A2B00; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid var(--surface)}
+.bag-badge.pop{animation:badgepop .45s ease}
+@keyframes badgepop{40%{transform:scale(1.35)}}
+
+/* ---------- 主布局 ---------- */
+.layout{max-width:1240px; margin:0 auto; padding:10px 20px 26px; display:grid; grid-template-columns:minmax(0,1fr) 384px; gap:22px; align-items:start; position:relative; z-index:1}
+.stage-col{display:flex; flex-direction:column; align-items:center; min-width:0}
+.machine-wrap{position:relative; width:min(100%,430px); user-select:none; -webkit-user-select:none}
+.machine-wrap svg{display:block; width:100%; height:auto; touch-action:pan-y}
+.door-btn{position:absolute; left:11.3%; top:74.8%; width:25.7%; height:15.5%; min-height:44px; background:transparent; border:none; border-radius:12px; color:transparent; font-size:0}
+.door-btn:hover{background:rgba(255,201,77,.12)}
+.door-btn.flash{animation:doorflash .6s ease}
+@keyframes doorflash{30%{background:rgba(255,201,77,.4)}}
+.machine-sign{position:absolute; left:50%; top:38%; transform:translate(-50%,-50%); background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-panel); padding:14px 18px; text-align:center; box-shadow:0 10px 26px rgba(90,30,10,.25); width:max-content; max-width:80%}
+.machine-sign p{margin:0 0 10px; font-weight:700}
+.console{width:min(100%,430px); margin-top:12px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-panel); padding:12px; display:grid; grid-template-columns:56px minmax(0,1fr) 56px; gap:12px}
+.steer{width:56px; height:56px; border-radius:var(--r-btn); border:1px solid var(--line-strong); background:var(--surface-2); display:flex; align-items:center; justify-content:center; transition:background-color .15s ease,transform .1s ease}
+.steer:hover{background:#FFF3E4}
+.steer:active,.steer.held{background:#FFE4CC; transform:translateY(1px)}
+.steer:disabled{opacity:.45}
+.grab{height:56px; border-radius:var(--r-btn); border:none; background:var(--primary); color:#FFF7EE; font-size:19px; font-weight:800; letter-spacing:6px; text-indent:6px; box-shadow:0 4px 0 var(--primary-press); transition:background-color .15s ease,transform .1s ease,box-shadow .1s ease}
+.grab:hover{background:#D24A26}
+.grab:active{transform:translateY(3px); box-shadow:0 1px 0 var(--primary-press)}
+.grab:disabled{background:#C9A794; box-shadow:0 4px 0 #B18F7C; color:#FFF3EA}
+.hint{margin:8px 0 0; font-size:12px; color:var(--ink); text-align:center}
+
+/* ---------- 右列 ---------- */
+.side-col{display:flex; flex-direction:column; gap:14px; min-width:0}
+.stats-strip{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-panel); padding:10px 16px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline}
+.stat{display:flex; align-items:baseline; gap:5px}
+.stat b{font-size:19px; font-weight:800; display:inline-block}
+.stat b.tick{animation:statTick .5s ease}
+@keyframes statTick{30%{transform:scale(1.18); color:#C73E1D}}
+.stat span{font-size:12px; color:var(--ink-soft)}
+.stat.gold b{color:#8A5A00}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-panel); padding:14px 16px}
+.panel h2{margin:0 0 10px; font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px}
+.panel h2 .sub{font-size:12px; font-weight:500; color:var(--ink-soft)}
+.scroll-hint{margin-left:auto; font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:999px; padding:2px 8px}
+.pool-list{list-style:none; margin:0; padding:0}
+.pool-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); min-width:0}
+.pool-row:first-child{border-top:none}
+.pool-row svg{flex:none}
+.pool-name{min-width:0; flex:1}
+.pool-name b{display:block; font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rarity{font-size:11px; font-weight:600; border-radius:999px; padding:1px 7px; border:1px solid currentColor}
+.rarity-传说{color:#8A5A00; background:var(--gold-pale)}
+.rarity-稀有{color:#A03A52; background:#FFE3EA}
+.rarity-常见{color:var(--ink-soft); background:var(--surface-2)}
+.pool-stock{font-size:13px; font-weight:700; white-space:nowrap}
+.pool-stock.low{color:var(--warn)}
+.pool-stock.out{color:var(--ink-soft); font-weight:500}
+.pool-row.is-out{opacity:.62}
+.records-scroll{max-height:252px; overflow-y:auto; overscroll-behavior:contain; margin:0 -6px; padding:0 6px}
+.record-row{display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1px solid var(--line); min-height:52px}
+.record-row:first-child{border-top:none}
+.record-time{font-size:12px; color:var(--ink-soft); flex:none; width:40px}
+.record-name{flex:1; min-width:0; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.record-name.miss{color:var(--ink-soft); font-weight:400}
+.tag{font-size:11px; font-weight:700; border-radius:999px; padding:2px 9px; white-space:nowrap}
+.tag-in{background:var(--gold-pale); color:#6B4500; border:1px solid #EFC766}
+.tag-miss{background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--line)}
+.btn-claim{height:44px; padding:0 14px; font-size:13px; font-weight:700; border-radius:10px; border:1px solid var(--primary); color:var(--primary); background:transparent; transition:background-color .15s ease}
+.btn-claim:hover{background:#FFEDE6}
+.btn-claim:disabled{opacity:.6}
+.empty-note{font-size:13px; color:var(--ink-soft); padding:10px 0 4px}
+
+/* ---------- 页脚 ---------- */
+footer{max-width:1240px; margin:0 auto; padding:0 20px 28px; font-size:12px; color:var(--ink); display:flex; gap:8px 18px; flex-wrap:wrap; position:relative; z-index:1}
+
+/* ---------- 弹窗 ---------- */
+dialog{border:none; border-radius:18px; padding:0; background:var(--surface); color:var(--ink); max-width:min(92vw,430px); width:100%; box-shadow:0 24px 64px rgba(74,22,8,.4)}
+dialog::backdrop{background:rgba(70,26,12,.5)}
+dialog[open]{animation:dlgpop .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dlgpop{from{transform:translateY(18px) scale(.94); opacity:0}}
+.dlg-head{padding:16px 20px 12px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line)}
+.dlg-head h3{margin:0; font-size:17px; font-weight:800; flex:1}
+.dlg-close{width:44px; height:44px; margin:-8px -10px -8px 0; border:none; background:transparent; border-radius:10px; font-size:20px; color:var(--ink-soft); display:flex; align-items:center; justify-content:center}
+.dlg-close:hover{background:var(--surface-2); color:var(--ink)}
+.dlg-body{padding:16px 20px 20px}
+.dlg-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+.dlg-actions .btn{flex:1; justify-content:center; min-width:120px}
+
+/* 礼券 */
+.ticket-foil{background:linear-gradient(120deg,#FFE9A8,#F5B301 55%,#FFE9A8); padding:14px 20px; display:flex; align-items:center; gap:10px; border-radius:18px 18px 0 0; position:relative; overflow:hidden}
+.ticket-foil::after{content:""; position:absolute; top:0; bottom:0; left:0; width:46%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent); transform:translateX(-160%) skewX(-18deg); pointer-events:none}
+dialog[open] .ticket-foil::after{animation:foilShine .9s .15s ease forwards}
+@keyframes foilShine{to{transform:translateX(320%) skewX(-18deg)}}
+.ticket-foil h3{margin:0; font-size:18px; font-weight:800; color:#4A2B00; flex:1}
+.ticket-foil .rarity{border-color:#8A5A00}
+.ticket{padding:18px 22px 6px; text-align:center}
+.ticket .cap-icon{margin:0 auto 8px; display:block}
+.ticket h4{margin:0; font-size:22px; font-weight:800; text-wrap:balance}
+.ticket .desc{margin:6px 0 0; font-size:13px; color:var(--ink-soft)}
+.tear{position:relative; border-top:2px dashed var(--line-strong); margin:16px -22px 0;
+  -webkit-mask:radial-gradient(circle 10px at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 10px at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat;}
+.ticket-meta{display:flex; justify-content:space-between; gap:10px; padding:12px 22px 4px; font-size:12px; color:var(--ink-soft)}
+.ticket-meta b{display:block; font-size:14px; color:var(--ink); letter-spacing:1px}
+.ticket-note{margin:8px 22px 0; font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:6px 10px}
+.ticket-actions{padding:14px 22px 20px; display:flex; gap:10px}
+.ticket-actions .btn{flex:1; justify-content:center}
+.btn-claimed{background:var(--gold-pale); border-color:#EFC766; color:#6B4500}
+
+/* 奖品袋 */
+.bag-list{list-style:none; margin:0; padding:0; max-height:52vh; overflow-y:auto; overscroll-behavior:contain}
+.bag-item{display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line)}
+.bag-item:first-child{border-top:none}
+.bag-item .bi-name{flex:1; min-width:0}
+.bag-item b{display:block; font-size:14px}
+.bag-item span{font-size:12px; color:var(--ink-soft)}
+.share-area{width:100%; min-height:132px; resize:vertical; font-family:inherit; font-size:14px; line-height:1.6; color:var(--ink); background:var(--surface-2); border:1px solid var(--line-strong); border-radius:10px; padding:10px 12px}
+.reset-note{font-size:13px; color:var(--ink-soft); margin:0 0 4px}
+
+/* ---------- 提示与彩带 ---------- */
+#toasts{position:fixed; top:calc(14px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:8px; z-index:60; width:max-content; max-width:92vw}
+.toast{background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 26px rgba(90,30,10,.22); display:flex; align-items:center; gap:10px; animation:toastin .22s ease}
+.toast button{border:none; background:var(--primary); color:#FFF7EE; border-radius:8px; height:32px; padding:0 12px; font-size:13px; font-weight:700}
+@keyframes toastin{from{transform:translateY(-8px); opacity:0}}
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:70; overflow:hidden}
+.confetto{position:absolute; width:9px; height:13px; border-radius:2px; will-change:transform,opacity}
+
+/* ---------- SVG 内部 ---------- */
+.cap-inner{transform-box:fill-box; transform-origin:center}
+.capsule.jostle .cap-inner{animation:jostle .55s ease}
+@keyframes jostle{25%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+.capsule.is-empty{opacity:.32; filter:grayscale(.7)}
+.bulb{fill:var(--gold-soft)}
+svg.celebrate .bulb{animation:bulbflash .5s ease 2}
+@keyframes bulbflash{50%{fill:#FFF3C4}}
+
+/* ---------- 背景氛围层 ---------- */
+.bg-scene{position:fixed; left:0; right:0; bottom:0; height:min(46vh,420px); z-index:0; pointer-events:none;
+  background:url("assets/bg-carnival.jpg") center bottom / cover no-repeat;
+  mix-blend-mode:multiply; opacity:.16;
+  -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);
+  mask-image:linear-gradient(to top,#000 55%,transparent)}
+.ambient{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.ambient i{position:absolute; bottom:-24px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#FFF3C4,#FFC94D); opacity:0; animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0); opacity:0} 8%{opacity:.32} 85%{opacity:.24} 100%{transform:translateY(-108vh) translateX(34px); opacity:0}}
+
+/* ---------- 瞄准与庆祝 ---------- */
+#aimRing{transition:opacity .18s ease}
+#aimRing.on{opacity:1; animation:aimPulse 1.2s ease infinite}
+@keyframes aimPulse{50%{stroke-opacity:.45}}
+.capsule.aimed .cap-inner{filter:drop-shadow(0 0 5px rgba(245,179,1,.75))}
+#bunting .flag{transform-box:fill-box; transform-origin:top center}
+svg.celebrate #bunting .flag{animation:flagsway .6s ease 2}
+@keyframes flagsway{25%{transform:rotate(5deg)} 75%{transform:rotate(-4deg)}}
+.grab:not(:disabled):not(:active){animation:grabPulse 2.6s ease-out infinite}
+@keyframes grabPulse{0%{box-shadow:0 4px 0 var(--primary-press),0 0 0 0 rgba(199,62,29,.30)} 70%{box-shadow:0 4px 0 var(--primary-press),0 0 0 12px rgba(199,62,29,0)} 100%{box-shadow:0 4px 0 var(--primary-press),0 0 0 0 rgba(199,62,29,0)}}
+.machine-wrap.land{animation:land .22s ease}
+@keyframes land{35%{transform:translateY(2.5px)}}
+.pool-row{transition:background-color .15s ease; border-radius:8px}
+.pool-row:hover{background:#FFF3E6}
+
+/* ---------- 玩法反馈与收藏元素 ---------- */
+.boost-chip{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:#6B4500; background:var(--gold-pale); border:1px solid #EFC766; border-radius:999px; padding:3px 10px; margin-left:6px; white-space:nowrap; vertical-align:middle}
+.boost-chip[hidden]{display:none}
+.legendary-ring{position:absolute; width:60px; height:60px; border-radius:50%; border:4px solid var(--gold); box-shadow:0 0 0 2px rgba(255,233,168,.8),0 0 26px rgba(245,179,1,.65); pointer-events:none}
+.ticket-rain{position:absolute; width:30px; height:42px; border-radius:5px; background:linear-gradient(160deg,#FFE9A8,#FFF7EE); border:1px solid #EFC766; box-shadow:0 4px 10px rgba(120,60,10,.18); pointer-events:none}
+.ticket-rain::before{content:""; position:absolute; left:4px; right:4px; top:9px; height:2px; background:#E9C46A; box-shadow:0 7px 0 #E9C46A}
+.ticket-foil.legendary{background:linear-gradient(120deg,#FFE09A,#EFAF12 55%,#FFE9A8)}
+.ticket{position:relative}
+.ticket-stamp{position:absolute; right:20px; top:22px; width:62px; height:62px; border-radius:50%; border:2px solid #B98317; outline:1px solid #B98317; outline-offset:-7px; color:#7A4A00; font-size:13px; font-weight:800; letter-spacing:2px; white-space:nowrap; display:flex; align-items:center; justify-content:center; transform:rotate(-13deg); opacity:.9; background:rgba(255,233,168,.35); pointer-events:none}
+.empty-illustration{display:block; width:112px; height:112px; margin:0 auto 4px; border-radius:12px}
+@media (max-width:960px){ .ticket-stamp{right:12px; top:16px; width:54px; height:54px; font-size:12px} }
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr; gap:16px; padding:8px 14px 22px}
+  .topbar{padding:12px 14px 4px}
+  .brand h1{font-size:17px}
+  .brand p{display:none}
+  .btn .btn-label{display:none}
+  .btn{padding:0 12px; min-width:44px}
+  .machine-wrap,.console{width:min(100%,372px)}
+  .pool-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px}
+  .pool-row:nth-child(2){border-top:none}
+  footer{padding:0 14px 24px}
+}
+@media (max-width:360px){ .pool-list{grid-template-columns:1fr} .pool-row:nth-child(2){border-top:1px solid var(--line)} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+}
+</style>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+@media screen and (max-width:680px){
+ .layout .stage-col .console {width:min(100%,420px);display:grid;grid-template-columns:minmax(56px,1fr) 1.9fr minmax(56px,1fr);align-items:center;gap:10px;padding:10px 12px;margin:10px auto 0;border-radius:22px}
+ .console #leftBtn,.console #rightBtn,.console #grabBtn {width:100%;height:58px;min-width:0;touch-action:none}
+ .console .steer:active,.console .grab:active {transform:translateY(3px)}
+ .stage-col .hint {line-height:1.55;margin-bottom:max(8px,env(safe-area-inset-bottom))}
+ .layout .stage-col .machine-wrap {max-width:min(100%,380px)}
+}
+@media(min-width:1100px){.side-col .stats-strip {font-variant-numeric:tabular-nums}.stage-col .console .steer {min-width:56px}}
+</style>
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true"></div>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FFF7EE" stroke="#E2C3A4"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#F58BA0"/><rect x="2" y="14.6" width="28" height="2.8" fill="#FFC94D"/><circle cx="16" cy="16" r="5.5" fill="#FFF7EE" stroke="#E2C3A4"/><path d="M13.5 16h5M16 13.5v5" stroke="#C73E1D" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <div>
+      <h1>年会幸运抓娃娃机</h1>
+      <p>公司年会 · 节日互动抽奖 · 抓一枚礼券扭蛋回家</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    
+    <span class="chip-storage" id="storageChip" hidden>存储不可用</span>
+    <button class="btn btn-icon" id="bagBtn" aria-label="打开奖品袋">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-badge num" id="bagBadge">0</span>
+    </button>
+    <button class="btn" id="shareBtn" aria-label="分享战绩"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.4 10.8 14.6 7.2M8.4 13.2l6.2 3.6"/></svg><span class="btn-label">分享战绩</span></button>
+    <button class="btn btn-quiet" id="resetBtn" aria-label="重置本机数据"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="btn-label">重置</span></button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-col" aria-label="抓娃娃机操作区">
+    <div class="machine-wrap">
+      <svg id="machineSvg" viewBox="0 0 460 620" role="img" aria-label="奶油白抓娃娃机：玻璃柜内有 6 枚礼券扭蛋，机械爪可在轨道上左右移动">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#F8EADA"/><stop offset="1" stop-color="#EFD8C0"/>
+          </linearGradient>
+          <linearGradient id="marqueeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C94A5E"/><stop offset="1" stop-color="#A82C44"/>
+          </linearGradient>
+          <radialGradient id="innerGlow" cx=".5" cy=".12" r="1">
+            <stop offset="0" stop-color="#FFF3E2"/><stop offset="1" stop-color="#FFD3B4"/>
+          </radialGradient>
+          <radialGradient id="spotGrad">
+            <stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F0A928"/>
+          </linearGradient>
+          <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#B7A496"/><stop offset=".45" stop-color="#8D7A6C"/><stop offset="1" stop-color="#6E5B50"/>
+          </linearGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#A8492A" flood-opacity=".3"/>
+          </filter>
+          <clipPath id="windowClip"><rect x="32" y="98" width="396" height="326" rx="12"/></clipPath>
+        </defs>
+
+        <!-- 机身（统一左上光源，柔和投影） -->
+        <g filter="url(#softShadow)">
+          <rect x="10" y="44" width="440" height="556" rx="26" fill="url(#bodyGrad)" stroke="#E9CFB6" stroke-width="1.5"/>
+        </g>
+        <rect x="52" y="598" width="70" height="12" rx="5" fill="#D9B896"/>
+        <rect x="338" y="598" width="70" height="12" rx="5" fill="#D9B896"/>
+        <path d="M24 70 Q24 56 40 54 L120 50" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>
+
+        <!-- 灯箱招牌 -->
+        <rect x="30" y="16" width="400" height="66" rx="16" fill="url(#marqueeGrad)" stroke="#8E2338" stroke-width="1.5"/>
+        <g id="bulbs" aria-hidden="true"></g>
+        <text x="230" y="55" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="5" fill="#FFF7EE">幸运礼券机</text>
+        <text x="230" y="73" text-anchor="middle" font-size="11" letter-spacing="3" fill="#FFE9C9">2027 年会特别版</text>
+
+        <!-- 橱窗框 -->
+        <rect x="26" y="92" width="408" height="338" rx="16" fill="#F3DFC9" stroke="#E2C3A4" stroke-width="1.5"/>
+        <rect x="32" y="98" width="396" height="326" rx="12" fill="url(#innerGlow)"/>
+        <!-- 节日彩旗（搭在橱窗上沿，不拦截指针） -->
+        <g id="bunting" pointer-events="none"></g>
+
+        <g clip-path="url(#windowClip)">
+          <circle cx="130" cy="170" r="64" fill="#FFEBD6" opacity=".5"/>
+          <circle cx="352" cy="150" r="42" fill="#FFEBD6" opacity=".4"/>
+          <ellipse id="spotlight" cx="0" cy="350" rx="76" ry="120" fill="url(#spotGrad)" opacity="0" pointer-events="none"/>
+          <!-- 轨道 -->
+          <rect x="40" y="110" width="380" height="7" rx="3.5" fill="#7A655A"/>
+          <rect x="40" y="110" width="380" height="2.4" rx="1.2" fill="#9C8878"/>
+          <!-- 取物口 -->
+          <rect x="50" y="336" width="78" height="80" rx="10" fill="#33201A" stroke="url(#goldGrad)" stroke-width="3"/>
+          <text x="89" y="382" text-anchor="middle" font-size="12" letter-spacing="2" fill="#FFC94D">取物口</text>
+          <!-- 分隔板与展台 -->
+          <rect x="134" y="150" width="9" height="274" rx="3" fill="#F6E7D6" stroke="#E2C3A4"/>
+          <rect x="134" y="398" width="294" height="26" fill="#F0D6BC"/>
+          <rect x="134" y="398" width="294" height="3" fill="#E2C3A4"/>
+          <!-- 奖品层 -->
+          <g id="prizeLayer"></g>
+          <ellipse id="aimRing" cx="0" cy="399" rx="31" ry="7.5" fill="rgba(245,179,1,.26)" stroke="#F5B301" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+          <!-- 落蛋 -->
+          <g id="fallG" opacity="0"></g>
+          <!-- 机械爪（滑车不摆，吊挂部分随动） -->
+          <g id="clawRoot">
+            <rect x="-20" y="103" width="40" height="15" rx="5" fill="url(#steelGrad)" stroke="#5E4C42"/>
+            <circle cx="-12" cy="111" r="4" fill="#4E3E35"/><circle cx="12" cy="111" r="4" fill="#4E3E35"/>
+            <g id="swayG">
+              <rect id="cableRect" x="-1.6" y="119" width="3.2" height="46" fill="#6E5B50"/>
+              <g id="headG">
+                <g id="heldG" opacity="0" transform="translate(0,64)"></g>
+                <rect x="-16" y="0" width="32" height="20" rx="6" fill="url(#steelGrad)" stroke="#5E4C42"/>
+                <rect x="-16" y="8" width="32" height="2.4" fill="#5E4C42" opacity=".4"/>
+                <circle cx="0" cy="4" r="2.2" fill="#E8DDD2"/>
+                <g id="prongL">
+                  <path d="M-10 18 C-26 28 -32 44 -27 58 C-24 66 -17 71 -9 73" fill="none" stroke="#5E4C42" stroke-width="8.5" stroke-linecap="round"/>
+                  <path d="M-10 18 C-26 28 -32 44 -27 58 C-24 66 -17 71 -9 73" fill="none" stroke="url(#steelGrad)" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <g id="prongR">
+                  <g transform="scale(-1,1)">
+                    <path d="M-10 18 C-26 28 -32 44 -27 58 C-24 66 -17 71 -9 73" fill="none" stroke="#5E4C42" stroke-width="8.5" stroke-linecap="round"/>
+                    <path d="M-10 18 C-26 28 -32 44 -27 58 C-24 66 -17 71 -9 73" fill="none" stroke="url(#steelGrad)" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <path d="M0 20 L0 52" stroke="#6E5B50" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+          <!-- 玻璃反光（最前层，不拦截指针） -->
+          <path d="M60 98 L150 98 L60 424 L32 424 Z" fill="#FFFFFF" opacity=".10" pointer-events="none"/>
+          <path d="M180 98 L216 98 L120 424 L96 424 Z" fill="#FFFFFF" opacity=".07" pointer-events="none"/>
+          <!-- 点按/拖动移动爪子 -->
+          <rect id="glassHit" x="32" y="98" width="396" height="326" fill="transparent" style="cursor:grab"/>
+        </g>
+
+        <!-- 下半面板 -->
+        <rect x="30" y="446" width="400" height="132" rx="14" fill="#FBEDDC" stroke="#E9CFB6" stroke-width="1.5"/>
+        <rect x="52" y="464" width="118" height="96" rx="12" fill="#3A241C"/>
+        <rect x="58" y="470" width="106" height="62" rx="8" fill="#57382C" stroke="url(#goldGrad)" stroke-width="1.6"/>
+        <rect x="96" y="524" width="30" height="4" rx="2" fill="#FFC94D"/>
+        <text x="111" y="551" text-anchor="middle" font-size="12" letter-spacing="2" fill="#FFC94D">奖品袋</text>
+        <rect x="200" y="470" width="204" height="54" rx="10" fill="#FFF7EE" stroke="#E9CFB6"/>
+        <text x="302" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#46251A">年会限定 · 礼券扭蛋</text>
+        <text x="302" y="510" text-anchor="middle" font-size="10.5" fill="#6E5A4C">虚拟礼券 · 不可兑换</text>
+        <rect x="214" y="538" width="54" height="8" rx="4" fill="#C9A176"/>
+        <g aria-hidden="true"><circle cx="380" cy="542" r="15" fill="url(#goldGrad)" stroke="#C98A12" stroke-width="1.4"/><circle cx="380" cy="542" r="11.5" fill="none" stroke="#A86C08" stroke-width=".8"/><text x="380" y="545.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4500">年会</text></g>
+      </svg>
+      <button class="door-btn" id="doorBtn" aria-label="打开取物口，查看奖品袋">打开奖品袋</button>
+      <div class="machine-sign" id="emptySign" hidden>
+        <p>奖池已空，今晚的手气都被抢走啦</p>
+        <button class="btn btn-primary" id="emptyResetBtn">重置奖池再来一轮</button>
+      </div>
+    </div>
+
+    <div class="console" role="group" aria-label="抓娃娃机控制台">
+      <button class="steer" id="leftBtn" aria-label="向左移动爪子（长按或方向键左）">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="grab" id="grabBtn">抓取</button>
+      <button class="steer" id="rightBtn" aria-label="向右移动爪子（长按或方向键右）">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="hint">长按 ◀ ▶ 或方向键移动 · 空格抓取 · 点按玻璃可直接把爪子移过去<span class="boost-chip" id="boostChip" hidden><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="#A86C08"/></svg>爪力加成 · 下一把更易抓中</span></p>
+  </section>
+
+  <aside class="side-col" aria-label="奖池与战绩">
+    <section class="stats-strip" aria-label="本机战绩">
+      <div class="stat"><b class="num" id="stAttempts">0</b><span>次尝试</span></div>
+      <div class="stat"><b class="num" id="stWins">0</b><span>次抓中</span></div>
+      <div class="stat"><b class="num" id="stRate">0%</b><span>成功率</span></div>
+      <div class="stat gold"><b class="num" id="stBag">0</b><span>张在袋</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>奖池库存 <span class="sub">抓中即扣减，抽完可重置</span></h2>
+      <ul class="pool-list" id="poolList"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>中奖记录 <span class="sub num" id="recCount"></span><span class="scroll-hint" id="scrollHint" hidden>可上下滚动</span></h2>
+      <div class="records-scroll" id="recordsScroll" tabindex="0" aria-label="中奖记录列表，可上下滚动">
+        <div id="recordsList"></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span>战绩保存在此设备</span>
+  <span>礼券无真实兑奖效力，分享为复制文案后自行粘贴。</span>
+</footer>
+
+<p class="sr-only" role="status" id="srPhase"></p>
+<div id="toasts" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<!-- 礼券弹窗 -->
+<dialog id="ticketDialog" aria-labelledby="ticketTitle">
+  <div class="ticket-foil">
+    <h3 id="ticketTitle">恭喜抓中！</h3>
+    <span class="rarity" id="ticketRarity"></span>
+    <button class="dlg-close" data-close aria-label="关闭礼券弹窗">✕</button>
+  </div>
+  <div class="ticket">
+    <div class="ticket-stamp" aria-hidden="true">收藏</div>
+    <svg class="cap-icon" id="ticketIcon" width="72" height="72" viewBox="-36 -36 72 72" aria-hidden="true"></svg>
+    <h4 id="ticketName"></h4>
+    <p class="desc" id="ticketDesc"></p>
+  </div>
+  <div class="tear"></div>
+  <div class="ticket-meta">
+    <div>收藏编号<b class="num" id="ticketSerial"></b></div>
+    <div style="text-align:right">抓取时间<b class="num" id="ticketTime"></b></div>
+  </div>
+  <p class="ticket-note">纪念礼券 · 仅供收藏，不可兑换</p>
+  <div class="ticket-actions">
+    <button class="btn btn-primary" id="claimBtn">收入奖品袋</button>
+    <button class="btn" id="ticketContinue">继续抓</button>
+  </div>
+</dialog>
+
+<!-- 奖品袋弹窗 -->
+<dialog id="bagDialog" aria-labelledby="bagTitle">
+  <div class="dlg-head">
+    <h3 id="bagTitle">我的奖品袋</h3>
+    <button class="dlg-close" data-close aria-label="关闭奖品袋">✕</button>
+  </div>
+  <div class="dlg-body">
+    <ul class="bag-list" id="bagList"></ul>
+    <div class="dlg-actions">
+      <button class="btn btn-primary" id="bagGoGrab">去抓一把</button>
+      <button class="btn" data-close>关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 重置确认 -->
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <div class="dlg-head">
+    <h3 id="resetTitle">重置本机数据</h3>
+    <button class="dlg-close" data-close aria-label="关闭重置弹窗">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p class="reset-note">将清除本机战绩、奖品袋与库存变化，此操作不可撤销。请选择重置方式：</p>
+    <div class="dlg-actions">
+      <button class="btn btn-danger" id="resetFresh">清空并从零开始</button>
+      <button class="btn btn-primary" id="resetSeed">恢复初始奖池</button>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn btn-quiet" data-close style="flex:1;justify-content:center">取消</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 分享兜底 -->
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <div class="dlg-head">
+    <h3 id="shareTitle">复制战绩文案</h3>
+    <button class="dlg-close" data-close aria-label="关闭分享弹窗">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p class="reset-note">自动复制未成功，文案已全选，可直接手动复制后粘贴到微信等聊天窗口：</p>
+    <textarea class="share-area" id="shareText" readonly aria-label="战绩分享文案"></textarea>
+    <div class="dlg-actions">
+      <button class="btn btn-primary" id="shareCopyBtn">再次复制</button>
+      <button class="btn" data-close>关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p style="text-align:center;padding:20px">本页面需要启用 JavaScript 才能操作抓娃娃机。</p></noscript>
+
+<script>
+"use strict";
+/* ================= 数据 ================= */
+const PRIZES = [
+  {id:"early",  name:"提前下班体验券", desc:"今晚提前 1 小时下班，快乐先行一步", rarity:"传说", init:2, color:"#FFB25E", icon:"clock"},
+  {id:"coffee", name:"咖啡兑换券",     desc:"任意门店中杯咖啡 1 杯，续命必备",   rarity:"常见", init:6, color:"#C99A6B", icon:"coffee"},
+  {id:"tea",    name:"下午茶套餐券",   desc:"蛋糕 + 茶饮双人套餐，摸鱼正当时",   rarity:"稀有", init:4, color:"#F49BB5", icon:"cake"},
+  {id:"late",   name:"迟到豁免券",     desc:"迟到 30 分钟内免打卡异常一次",      rarity:"稀有", init:3, color:"#8FC7E8", icon:"shield"},
+  {id:"movie",  name:"电影双人券",     desc:"任意场次电影票 2 张，约上搭子",     rarity:"稀有", init:3, color:"#B79CE8", icon:"film"},
+  {id:"snack",  name:"零食大礼包券",   desc:"进口零食大礼包 1 份，工位补给站",   rarity:"常见", init:5, color:"#9FD8A8", icon:"gift"},
+];
+const SLOTS = [162, 208, 254, 300, 346, 392];
+const HOME_X = 88, MIN_X = 88, MAX_X = 396, GRAB_RADIUS = 34;
+const KEY = "clawH5:v1";
+const ICONS = {
+  clock:'<circle cx="0" cy="0" r="8" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -4.5V0l3 2.2" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linecap="round"/>',
+  coffee:'<path d="M-7 -3h11v5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 -2h2a2.4 2.4 0 0 1 0 4.8H4" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M-4 -8c0 1.6 1 1.6 1 3.2M0 -8c0 1.6 1 1.6 1 3.2" fill="none" stroke="#46251A" stroke-width="1.6" stroke-linecap="round"/>',
+  cake:'<path d="M-7 1h14v7h-14z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 1c0-3 3-4.4 7-4.4S7 -2 7 1" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -3.4V-6" stroke="#46251A" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="-7.4" r="1.5" fill="#C73E1D"/>',
+  shield:'<path d="M0 -9l7 2.8v4.6c0 4.8-3.4 7.8-7 9.6-3.6-1.8-7-4.8-7-9.6v-4.6z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -3v3l2.4 1.6" fill="none" stroke="#46251A" stroke-width="1.7" stroke-linecap="round"/>',
+  film:'<rect x="-8" y="-6" width="16" height="12" rx="1.6" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M-4.5 -6v12M4.5 -6v12M-8 0h3.5M-8 -3.4h3.5M-8 3.4h3.5M4.5 0H8M4.5 -3.4H8M4.5 3.4H8" stroke="#46251A" stroke-width="1.4"/>',
+  gift:'<rect x="-7" y="-2" width="14" height="9" rx="1.4" fill="none" stroke="#46251A" stroke-width="1.8"/><rect x="-8" y="-5.4" width="16" height="3.4" rx="1" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -5.4V7" stroke="#46251A" stroke-width="1.6"/><path d="M0 -5.4c-1.8-3-5.6-2-4.6 0M0 -5.4c1.8-3 5.6-2 4.6 0" fill="none" stroke="#46251A" stroke-width="1.6"/>',
+};
+function capsuleSVG(p, withBadge){
+  const badge = withBadge ? `<g class="cap-badge"><rect x="12" y="-34" width="30" height="17" rx="8.5" fill="url(#goldGrad)" stroke="#D99A16"/><text id="badge-${p.id}" x="27" y="-21.5" text-anchor="middle" font-size="11" font-weight="800" fill="#4A2B00" class="num">×${state ? state.stocks[p.id] : p.init}</text></g>` : "";
+  return `<g class="cap-inner"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="1.5"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE" opacity=".9"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}<path d="M-18 -14a22 22 0 0 1 10 -7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".65" fill="none"/></g>${badge}`;
+}
+
+/* ================= 状态 ================= */
+let storageOK = true;
+function seedState(){
+  const s = {stocks:{}, records:[], seq:0};
+  PRIZES.forEach(p => s.stocks[p.id] = p.init);
+  const now = Date.now();
+  const plan = [null, "coffee", null, "tea", null, "early", null, null];
+  const claimed = {coffee:true, tea:true, early:false};
+  plan.forEach((pid, i) => {
+    s.seq++;
+    const rec = {id:s.seq, prizeId:pid, ts:now - (plan.length - i) * 95000, claimed: pid ? claimed[pid] : false};
+    if(pid){ rec.serial = "NO.2027-" + String(rec.id).padStart(4,"0"); s.stocks[pid]--; }
+    s.records.push(rec);
+  });
+  return s;
+}
+function freshState(){
+  const s = {stocks:{}, records:[], seq:0};
+  PRIZES.forEach(p => s.stocks[p.id] = p.init);
+  return s;
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || typeof s !== "object" || !s.stocks || !Array.isArray(s.records)) return null;
+    PRIZES.forEach(p => { if(typeof s.stocks[p.id] !== "number") s.stocks[p.id] = p.init; });
+    return s;
+  }catch(e){ storageOK = false; return null; }
+}
+function save(){
+    if (window.frameElement?.hasAttribute('data-motion-cover')) return;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){
+    if(storageOK){ storageOK = false; document.getElementById("storageChip").hidden = false; toast("本地存储不可用，数据仅保留在本次会话"); }
+  }
+}
+let state = load() || seedState();
+if(!storageOK) document.getElementById("storageChip").hidden = false;
+save();
+
+const attempts = () => state.records.length;
+const wins = () => state.records.filter(r => r.prizeId).length;
+const bagRecords = () => state.records.filter(r => r.prizeId && r.claimed);
+const poolEmpty = () => PRIZES.every(p => state.stocks[p.id] <= 0);
+function missStreak(){
+  let n = 0;
+  for(let i = state.records.length - 1; i >= 0 && !state.records[i].prizeId; i--) n++;
+  return n;
+}
+const boostActive = () => missStreak() >= 2;
+const prizeOf = id => PRIZES.find(p => p.id === id);
+const fmtTime = ts => { const d = new Date(ts); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+
+/* ================= 机械爪几何 ================= */
+const $ = id => document.getElementById(id);
+const clawRoot = $("clawRoot"), swayG = $("swayG"), cableRect = $("cableRect"), headG = $("headG"),
+      prongL = $("prongL"), prongR = $("prongR"), heldG = $("heldG"), fallG = $("fallG"),
+      prizeLayer = $("prizeLayer"), machineSvg = $("machineSvg");
+let clawX = HOME_X, cableLen = 46, grip = 0, sway = 0;
+let holdDir = 0, tapTarget = null, busy = false, lastAimed = null;
+const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+let reduced = mqReduce.matches;
+mqReduce.addEventListener?.("change", e => { reduced = e.matches; });
+
+function applyClaw(){
+  clawRoot.setAttribute("transform", `translate(${clawX},0)`);
+  swayG.setAttribute("transform", `rotate(${sway.toFixed(2)} 0 119)`);
+  cableRect.setAttribute("height", cableLen.toFixed(1));
+  headG.setAttribute("transform", `translate(0,${(119 + cableLen).toFixed(1)})`);
+  const a = 3 + (1 - grip) * 17;
+  prongL.setAttribute("transform", `rotate(${a.toFixed(1)} -10 18)`);
+  prongR.setAttribute("transform", `rotate(${(-a).toFixed(1)} 10 18)`);
+}
+function buildMachine(){
+  const bulbs = $("bulbs");
+  let b = "";
+  for(let i = 0; i < 11; i++){ b += `<circle class="bulb" cx="${52 + i * 35.6}" cy="25" r="3.4"/>`; }
+  bulbs.innerHTML = b;
+  const A = {x:36, y:84}, C = {x:230, y:100}, B = {x:424, y:84};
+  const cols = ["#FFC94D", "#F58BA0", "#FFF7EE", "#E86A4A"];
+  let fl = '<path d="M36 84 Q230 100 424 84" fill="none" stroke="#B8574A" stroke-width="1.6"/>';
+  for(let i = 0; i < 11; i++){
+    const t = .06 + i * .088, u = 1 - t;
+    const x = u*u*A.x + 2*u*t*C.x + t*t*B.x;
+    const y = u*u*A.y + 2*u*t*C.y + t*t*B.y;
+    fl += `<path class="flag" style="animation-delay:${i*45}ms" d="M${(x-8).toFixed(1)} ${y.toFixed(1)} L${(x+8).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y+13).toFixed(1)} Z" fill="${cols[i%4]}" stroke="rgba(90,30,10,.15)" stroke-width=".8"/>`;
+  }
+  $("bunting").innerHTML = fl;
+  prizeLayer.innerHTML = PRIZES.map((p, i) => {
+    const rot = [-5, 4, -3, 6, -4, 3][i], dy = [0, -3, 2, -2, 1, -1][i];
+    return `<g class="capsule" id="cap-${p.id}" transform="translate(${SLOTS[i]},${370 + dy}) rotate(${rot})">${capsuleSVG(p, true)}</g>`;
+  }).join("");
+}
+function nearestTarget(){
+  let best = null;
+  PRIZES.forEach((p, i) => {
+    if(state.stocks[p.id] <= 0) return;
+    const d = Math.abs(SLOTS[i] - clawX);
+    if(d <= GRAB_RADIUS && (!best || d < best.dist)) best = {prize:p, x:SLOTS[i], dist:d, idx:i};
+  });
+  return best;
+}
+const dialogOpen = () => !!document.querySelector("dialog[open]");
+function sr(msg){ $("srPhase").textContent = msg; }
+function easeInOut(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+function easeIn(k){ return k * k * k; }
+function tween(setter, from, to, dur, ease){
+  ease = ease || easeInOut;
+  if(reduced) dur = Math.min(dur, 120);
+  return new Promise(res => {
+    const t0 = performance.now();
+    (function step(t){
+      const k = Math.min(1, (t - t0) / dur);
+      setter(from + (to - from) * ease(k));
+      if(k < 1) requestAnimationFrame(step); else res();
+    })(t0);
+  });
+}
+
+/* ================= 渲染 ================= */
+const lastStats = {a:-1, w:-1, bag:-1};
+function renderStats(){
+  const a = attempts(), w = wins(), bag = bagRecords().length;
+  const set = (id, val, key) => {
+    const el = $(id);
+    el.textContent = val;
+    if(lastStats[key] !== -1 && lastStats[key] !== val){ el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+    lastStats[key] = val;
+  };
+  set("stAttempts", a, "a"); set("stWins", w, "w"); set("stBag", bag, "bag");
+  $("stRate").textContent = a ? (w / a * 100).toFixed(1) + "%" : "0%";
+  $("bagBadge").textContent = bag;
+  $("recCount").textContent = a ? "共 " + a + " 条" : "";
+}
+function renderPool(){
+  $("poolList").innerHTML = PRIZES.map(p => {
+    const n = state.stocks[p.id];
+    const cls = n <= 0 ? "out" : (n <= 2 ? "low" : "");
+    const label = n <= 0 ? "已抽完" : `剩 <span class="num">${n}</span> 份${n <= 2 ? " · 紧张" : ""}`;
+    return `<li class="pool-row ${n <= 0 ? "is-out" : ""}">
+      <svg width="34" height="34" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="2"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}</svg>
+      <div class="pool-name"><b>${p.name}</b><span class="rarity rarity-${p.rarity}">${p.rarity}</span></div>
+      <span class="pool-stock num ${cls}">${label}</span></li>`;
+  }).join("");
+}
+function renderRecords(){
+  const list = $("recordsList");
+  if(!state.records.length){
+    list.innerHTML = '<div class="empty-note" style="text-align:center"><img class="empty-illustration" style="width:84px;height:84px" src="assets/empty-bag.jpg" alt=""><p style="margin:0">还没有战绩，移动爪子抓第一枚扭蛋吧。</p></div>';
+  }else{
+    list.innerHTML = state.records.slice().reverse().map(r => {
+      if(!r.prizeId){
+        return `<div class="record-row"><span class="record-time num">${fmtTime(r.ts)}</span><span class="record-name miss">未中奖</span><span class="tag tag-miss">未中</span></div>`;
+      }
+      const p = prizeOf(r.prizeId);
+      const right = r.claimed
+        ? '<span class="tag tag-in">已入袋</span>'
+        : `<button class="btn-claim" data-claim="${r.id}">入袋</button>`;
+      return `<div class="record-row"><span class="record-time num">${fmtTime(r.ts)}</span><span class="record-name">${p.name}</span>${right}</div>`;
+    }).join("");
+  }
+  requestAnimationFrame(() => {
+    const sc = $("recordsScroll");
+    $("scrollHint").hidden = sc.scrollHeight <= sc.clientHeight + 4;
+  });
+}
+function renderMachine(){
+  PRIZES.forEach(p => {
+    const g = $("cap-" + p.id), badge = $("badge-" + p.id);
+    const n = state.stocks[p.id];
+    g.classList.toggle("is-empty", n <= 0);
+    if(badge) badge.textContent = "×" + n;
+  });
+  const empty = poolEmpty();
+  $("emptySign").hidden = !empty;
+  updateControls();
+}
+function updateControls(){
+  const lock = busy || poolEmpty();
+  $("grabBtn").disabled = lock;
+  $("grabBtn").textContent = busy ? "抓取中…" : "抓取";
+  $("grabBtn").setAttribute("aria-busy", busy ? "true" : "false");
+  $("leftBtn").disabled = lock;
+  $("rightBtn").disabled = lock;
+}
+let lastBoost = null;
+function renderBoost(){
+  const on = boostActive() && !poolEmpty();
+  $("boostChip").hidden = !on;
+  if(on && lastBoost === false) toast("连续 2 次没中，已为你加上爪力加成");
+  lastBoost = on;
+}
+function renderAll(){ renderStats(); renderPool(); renderRecords(); renderMachine(); renderBoost(); }
+
+/* ================= 抓取流程 ================= */
+function jostle(target){
+  if(!target || reduced) return;
+  PRIZES.forEach((p, i) => {
+    if(p.id === target.prize.id || state.stocks[p.id] <= 0) return;
+    if(Math.abs(SLOTS[i] - target.x) < 72){
+      const g = $("cap-" + p.id);
+      g.classList.remove("jostle"); g.getBBox(); g.classList.add("jostle");
+      setTimeout(() => g.classList.remove("jostle"), 600);
+    }
+  });
+}
+async function dropFall(p){
+  fallG.innerHTML = `<g transform="scale(.92)">${capsuleSVG(p, false)}</g>`;
+  fallG.setAttribute("opacity", "1");
+  const y0 = 119 + 46 + 64;
+  await tween(v => fallG.setAttribute("transform", `translate(${HOME_X},${v.toFixed(1)})`), y0, 398, 520, easeIn);
+  fallG.setAttribute("opacity", "0");
+  const wrap = document.querySelector(".machine-wrap");
+  wrap.classList.remove("land"); void wrap.offsetWidth; wrap.classList.add("land");
+  const door = $("doorBtn");
+  door.classList.remove("flash"); void door.offsetWidth; door.classList.add("flash");
+}
+function spotOff(){
+  const spot = $("spotlight");
+  const from = Number(spot.getAttribute("opacity")) || 0;
+  tween(v => spot.setAttribute("opacity", v.toFixed(2)), from, 0, 380);
+}
+function legendaryBurst(){
+  if(reduced) return;
+  const box = $("confetti");
+  const rect = $("doorBtn").getBoundingClientRect();
+  const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
+  const ring = document.createElement("span");
+  ring.className = "legendary-ring";
+  ring.style.left = (ox - 30) + "px"; ring.style.top = (oy - 30) + "px";
+  box.appendChild(ring);
+  ring.animate([{transform:"scale(.4)", opacity:.95}, {transform:"scale(4.2)", opacity:0}],
+    {duration:900, easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = () => ring.remove();
+  for(let i = 0; i < 9; i++){
+    const t = document.createElement("span");
+    t.className = "ticket-rain";
+    t.style.left = (8 + Math.random() * 84) + "vw"; t.style.top = "-60px";
+    box.appendChild(t);
+    const dx = (Math.random() - .5) * 140, rot = (Math.random() - .5) * 90;
+    t.animate([
+      {transform:`translate(0,0) rotate(${rot}deg)`, opacity:0},
+      {transform:`translate(${dx*.4}px,45vh) rotate(${rot}deg)`, opacity:1, offset:.25},
+      {transform:`translate(${dx}px,105vh) rotate(${rot*2}deg)`, opacity:0}
+    ], {duration:1300 + Math.random()*600, delay:i*90, easing:"linear"}).onfinish = () => t.remove();
+  }
+}
+async function doGrab(){
+  if(busy || dialogOpen() || poolEmpty()) return;
+  busy = true; updateControls();
+  holdDir = 0; tapTarget = null;
+  $("leftBtn").classList.remove("held"); $("rightBtn").classList.remove("held");
+  sr("爪子下降中…");
+  const target = nearestTarget(), boost = boostActive();
+  const spot = $("spotlight");
+  spot.setAttribute("cx", target ? target.x : clawX);
+  const jobs = [tween(v => cableLen = v, cableLen, 189, 950),
+                tween(v => spot.setAttribute("opacity", v.toFixed(2)), 0, .55, 420)];
+  if(target) jobs.push(tween(v => clawX = v, clawX, target.x, 460));
+  await Promise.all(jobs);
+  await tween(v => grip = v, 0, 1, 240);
+  spotOff();
+  jostle(target);
+  let won = false;
+  if(target){
+    const align = 1 - target.dist / GRAB_RADIUS;
+    const rate = {传说:.72, 稀有:.85, 常见:1}[target.prize.rarity];
+    won = Math.random() < Math.min(.98, (0.5 + 0.45 * align) * rate + (boost ? .15 : 0));
+  }
+  if(won){
+    const p = target.prize;
+    state.stocks[p.id]--;
+    state.seq++;
+    const rec = {id:state.seq, prizeId:p.id, ts:Date.now(), claimed:false, serial:"NO.2027-" + String(state.seq).padStart(4,"0")};
+    state.records.push(rec); save(); renderAll();
+    heldG.innerHTML = `<g transform="scale(.92)">${capsuleSVG(p, false)}</g>`;
+    heldG.setAttribute("opacity", "1");
+    sr("抓中了，正在提升…");
+    await tween(v => cableLen = v, cableLen, 46, 950);
+    await tween(v => clawX = v, clawX, HOME_X, 720);
+    await tween(v => grip = v, 1, 0, 200);
+    heldG.setAttribute("opacity", "0");
+    await dropFall(p);
+    busy = false; updateControls();
+    confettiBurst();
+    if(p.rarity === "传说"){ legendaryBurst(); confettiBurst(); }
+    machineSvg.classList.add("celebrate");
+    setTimeout(() => machineSvg.classList.remove("celebrate"), 1200);
+    openTicket(rec);
+  }else{
+    state.seq++;
+    state.records.push({id:state.seq, prizeId:null, ts:Date.now(), claimed:false});
+    save(); renderAll();
+    sr("未抓中，爪子已复位");
+    await tween(v => cableLen = v, cableLen, 46, 850);
+    await tween(v => grip = v, 1, 0, 200);
+    busy = false; updateControls();
+    toast(target ? "爪尖打滑了，差一点！对准扭蛋正上方更容易抓中" : "爪下空空，先把爪子移到扭蛋正上方再抓");
+  }
+}
+
+/* ================= 礼券与入袋 ================= */
+let ticketRec = null, claimPending = false, lastFocus = null;
+function openDialog(d){ lastFocus = document.activeElement; d.showModal(); }
+function openTicket(rec){
+  ticketRec = rec;
+  const p = prizeOf(rec.prizeId);
+  const legendary = p.rarity === "传说";
+  $("ticketTitle").textContent = legendary ? "传说礼券！" : "恭喜抓中！";
+  document.querySelector(".ticket-foil").classList.toggle("legendary", legendary);
+  $("ticketRarity").textContent = p.rarity;
+  $("ticketRarity").className = "rarity rarity-" + p.rarity;
+  $("ticketIcon").innerHTML = capsuleSVG(p, false);
+  $("ticketName").textContent = p.name;
+  $("ticketDesc").textContent = p.desc;
+  $("ticketSerial").textContent = rec.serial;
+  $("ticketTime").textContent = fmtTime(rec.ts);
+  syncClaimBtn();
+  openDialog($("ticketDialog"));
+}
+function syncClaimBtn(){
+  const btn = $("claimBtn");
+  if(!ticketRec) return;
+  if(ticketRec.claimed){
+    btn.textContent = "已入袋 ✓"; btn.disabled = true; btn.classList.add("btn-claimed"); btn.classList.remove("btn-primary");
+  }else{
+    btn.textContent = claimPending ? "入袋中…" : "收入奖品袋";
+    btn.disabled = claimPending; btn.classList.remove("btn-claimed"); btn.classList.add("btn-primary");
+    btn.setAttribute("aria-busy", claimPending ? "true" : "false");
+  }
+}
+function claim(recId, fromBtn){
+  const rec = state.records.find(r => r.id === recId);
+  if(!rec || !rec.prizeId || rec.claimed || claimPending) return;
+  claimPending = true;
+  if(fromBtn){ fromBtn.disabled = true; fromBtn.textContent = "入袋中…"; }
+  if(ticketRec && ticketRec.id === recId) syncClaimBtn();
+  setTimeout(() => {
+    rec.claimed = true; claimPending = false;
+    save(); renderAll();
+    if(ticketRec && ticketRec.id === recId) syncClaimBtn();
+    const badge = $("bagBadge");
+    badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop");
+    toast("「" + prizeOf(rec.prizeId).name + "」已收入奖品袋");
+  }, reduced ? 60 : 380);
+}
+function renderBag(){
+  const bag = bagRecords().slice().reverse();
+  $("bagTitle").textContent = "我的奖品袋 · " + bag.length + " 张";
+  $("bagList").innerHTML = bag.length ? bag.map(r => {
+    const p = prizeOf(r.prizeId);
+    return `<li class="bag-item">
+      <svg width="40" height="40" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="2"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}</svg>
+      <div class="bi-name"><b>${p.name}</b><span class="num">${r.serial} · ${fmtTime(r.ts)} 抓中</span></div>
+      <span class="rarity rarity-${p.rarity}">${p.rarity}</span></li>`;
+  }).join("") : '<div class="empty-note" style="text-align:center"><img class="empty-illustration" src="assets/empty-bag.jpg" alt=""><p style="margin:0">奖品袋还空着，去抓一枚礼券扭蛋吧。</p></div>';
+}
+
+/* ================= 分享 ================= */
+let sharePending = false;
+function shareText(){
+  const a = attempts(), w = wins();
+  const counts = {};
+  bagRecords().forEach(r => { const n = prizeOf(r.prizeId).name; counts[n] = (counts[n] || 0) + 1; });
+  const bagLine = Object.keys(counts).length ? Object.entries(counts).map(([n, c]) => n + "×" + c).join("、") : "还没入袋，再来一把！";
+  let t = "🎪 年会幸运抓娃娃机 · 我的战绩\n出手 " + a + " 次，抓中 " + w + " 次" + (a ? "，成功率 " + (w / a * 100).toFixed(1) + "%" : "") + "\n奖品袋：" + bagLine + "\n（虚拟奖品，仅供娱乐）";
+  if(/^https?:$/.test(location.protocol)) t += "\n来试试手气：" + location.href;
+  return t;
+}
+async function copyText(text){
+  try{
+    await Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("clipboard timeout")), 1500))
+    ]);
+    return true;
+  }
+  catch(e){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove(); return ok;
+    }catch(e2){ return false; }
+  }
+}
+async function doShare(){
+  if(sharePending) return;
+  sharePending = true;
+  const btn = $("shareBtn"); btn.disabled = true;
+  const label = btn.querySelector(".btn-label"); const old = label ? label.textContent : "";
+  if(label) label.textContent = "生成中…";
+  await new Promise(r => setTimeout(r, reduced ? 40 : 300));
+  const text = shareText();
+  const ok = await copyText(text);
+  sharePending = false; btn.disabled = false; if(label) label.textContent = old;
+  if(ok){ toast("战绩文案已复制，去微信粘贴分享吧"); }
+  else{
+    $("shareText").value = text;
+    openDialog($("shareDialog"));
+    $("shareText").select();
+    toast("自动复制未成功，已打开手动复制", {label:"重试", fn:doShare});
+  }
+}
+
+/* ================= 提示与彩带 ================= */
+function toast(msg, action){
+  const box = $("toasts");
+  const el = document.createElement("div");
+  el.className = "toast"; el.setAttribute("role", "status");
+  el.appendChild(document.createTextNode(msg));
+  if(action){
+    const b = document.createElement("button");
+    b.textContent = action.label;
+    b.addEventListener("click", () => { el.remove(); action.fn(); });
+    el.appendChild(b);
+  }
+  box.appendChild(el);
+  while(box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => el.remove(), action ? 5000 : 2800);
+}
+function confettiBurst(){
+  if(reduced) return;
+  const rect = $("doorBtn").getBoundingClientRect();
+  const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
+  const colors = ["#F5B301", "#FFC94D", "#FFE9A8", "#C73E1D", "#F58BA0", "#FFF7EE"];
+  const box = $("confetti");
+  for(let i = 0; i < 40; i++){
+    const c = document.createElement("span");
+    c.className = "confetto";
+    const ribbon = i % 3 === 0;
+    c.style.width = ribbon ? "4px" : "9px";
+    c.style.height = ribbon ? "17px" : "13px";
+    c.style.left = ox + "px"; c.style.top = oy + "px";
+    c.style.background = colors[i % colors.length];
+    box.appendChild(c);
+    const ang = -Math.PI / 2 + (Math.random() - .5) * 2.4;
+    const dist = 100 + Math.random() * 200;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+    const rot = (Math.random() - .5) * 540;
+    c.animate([
+      {transform:"translate(0,0) rotate(0deg)", opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:1, offset:.55},
+      {transform:`translate(${dx * 1.15}px,${dy + 190}px) rotate(${rot * 1.4}deg)`, opacity:0}
+    ], {duration:950 + Math.random() * 400, easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = () => c.remove();
+  }
+}
+
+/* ================= 输入 ================= */
+function bindHold(btn, dir){
+  const start = e => {
+    if(busy || poolEmpty() || dialogOpen()) return;
+    e.preventDefault();
+    try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    holdDir = dir; tapTarget = null; btn.classList.add("held");
+  };
+  const end = () => { if(holdDir === dir) holdDir = 0; btn.classList.remove("held"); };
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", end);
+  btn.addEventListener("pointercancel", end);
+  btn.addEventListener("lostpointercapture", end);
+  btn.addEventListener("keydown", e => {
+    if((e.key === " " || e.key === "Enter") && !e.repeat){ start(e); }
+  });
+  btn.addEventListener("keyup", e => { if(e.key === " " || e.key === "Enter") end(); });
+  btn.addEventListener("blur", end);
+}
+bindHold($("leftBtn"), -1);
+bindHold($("rightBtn"), 1);
+$("grabBtn").addEventListener("click", doGrab);
+
+const glassHit = $("glassHit");
+let glassDrag = false;
+function stageX(e){
+  const r = machineSvg.getBoundingClientRect();
+  return (e.clientX - r.left) / r.width * 460;
+}
+glassHit.addEventListener("pointerdown", e => {
+  if(busy || poolEmpty() || dialogOpen()) return;
+  glassDrag = true;
+  try{ glassHit.setPointerCapture(e.pointerId); }catch(_){}
+  tapTarget = Math.max(MIN_X, Math.min(MAX_X, stageX(e)));
+  holdDir = 0;
+});
+glassHit.addEventListener("pointermove", e => {
+  if(!glassDrag) return;
+  tapTarget = Math.max(MIN_X, Math.min(MAX_X, stageX(e)));
+});
+const glassEnd = () => { glassDrag = false; };
+glassHit.addEventListener("pointerup", glassEnd);
+glassHit.addEventListener("pointercancel", glassEnd);
+
+window.addEventListener("keydown", e => {
+  if(dialogOpen()) return;
+  if(e.target.closest?.("input,textarea,select")) return;
+  if(e.key === "ArrowLeft" || e.key === "a" || e.key === "A"){
+    if(busy || poolEmpty()) return;
+    e.preventDefault(); holdDir = -1; tapTarget = null; $("leftBtn").classList.add("held");
+  }else if(e.key === "ArrowRight" || e.key === "d" || e.key === "D"){
+    if(busy || poolEmpty()) return;
+    e.preventDefault(); holdDir = 1; tapTarget = null; $("rightBtn").classList.add("held");
+  }else if((e.key === " " || e.key === "Enter") && !e.repeat){
+    if(e.target.closest?.("button,a,[role=button]")) return;
+    e.preventDefault(); doGrab();
+  }
+});
+window.addEventListener("keyup", e => {
+  if(["ArrowLeft","a","A"].includes(e.key) && holdDir === -1){ holdDir = 0; $("leftBtn").classList.remove("held"); }
+  if(["ArrowRight","d","D"].includes(e.key) && holdDir === 1){ holdDir = 0; $("rightBtn").classList.remove("held"); }
+});
+window.addEventListener("blur", () => { holdDir = 0; tapTarget = null; glassDrag = false; });
+document.addEventListener("visibilitychange", () => { if(document.hidden){ holdDir = 0; tapTarget = null; } });
+
+/* ================= 弹窗与按钮 ================= */
+document.querySelectorAll("dialog").forEach(d => {
+  d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => d.close()));
+  d.addEventListener("close", () => { if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); });
+  d.addEventListener("click", e => { if(e.target === d) d.close(); });
+});
+$("bagBtn").addEventListener("click", () => { renderBag(); openDialog($("bagDialog")); });
+$("doorBtn").addEventListener("click", () => { renderBag(); openDialog($("bagDialog")); });
+$("bagGoGrab").addEventListener("click", () => { $("bagDialog").close(); $("grabBtn").focus(); });
+$("shareBtn").addEventListener("click", doShare);
+$("shareCopyBtn").addEventListener("click", async () => {
+  const ok = await copyText($("shareText").value);
+  toast(ok ? "战绩文案已复制，去微信粘贴分享吧" : "复制仍失败，请长按文案手动复制");
+});
+$("resetBtn").addEventListener("click", () => openDialog($("resetDialog")));
+$("emptyResetBtn").addEventListener("click", () => openDialog($("resetDialog")));
+function doReset(mode){
+  state = mode === "seed" ? seedState() : freshState();
+  save(); renderAll();
+  clawX = HOME_X; cableLen = 46; grip = 0;
+  $("resetDialog").close();
+  toast(mode === "seed" ? "已恢复初始奖池数据" : "已清空，从零开始抓");
+}
+$("resetFresh").addEventListener("click", () => doReset("fresh"));
+$("resetSeed").addEventListener("click", () => doReset("seed"));
+$("claimBtn").addEventListener("click", () => { if(ticketRec) claim(ticketRec.id, null); });
+$("ticketContinue").addEventListener("click", () => { $("ticketDialog").close(); $("grabBtn").focus(); });
+$("recordsList").addEventListener("click", e => {
+  const b = e.target.closest("[data-claim]");
+  if(b) claim(Number(b.dataset.claim), b);
+});
+
+/* ================= 主循环 ================= */
+// The idle pass uses the real carriage coordinate. Take over exactly where it stops.
+let lastT = performance.now(), idleTime = 0, cruising = true;
+for(const event of ['pointerdown','keydown','focusin','click']){
+  document.addEventListener(event,()=>{cruising=false},{capture:true,once:true});
+}
+function loop(t){
+  const dt = Math.min(48, t - lastT); lastT = t;
+  if(!busy && !dialogOpen() && !poolEmpty()){
+    let v = clawX;
+    if(cruising && !reduced && !document.hidden && !holdDir && tapTarget == null){
+      idleTime += dt;
+      v = HOME_X + (MAX_X-HOME_X)*.46*(1-Math.cos(idleTime*.00078));
+    }
+    if(holdDir){ v += holdDir * 0.28 * dt; tapTarget = null; }
+    else if(tapTarget != null){
+      const gap = tapTarget - v, step = 0.32 * dt;
+      v = Math.abs(gap) <= step ? tapTarget : v + Math.sign(gap) * step;
+      if(v === tapTarget) tapTarget = null;
+    }
+    clawX = Math.max(MIN_X, Math.min(MAX_X, v));
+  }
+  const aim = (!busy && !dialogOpen() && !poolEmpty()) ? nearestTarget() : null;
+  const ring = $("aimRing");
+  if(aim){ ring.setAttribute("cx", aim.x); ring.classList.add("on"); }
+  else ring.classList.remove("on");
+  const aimId = aim ? aim.prize.id : null;
+  if(aimId !== lastAimed){
+    if(lastAimed) $("cap-" + lastAimed)?.classList.remove("aimed");
+    if(aimId) $("cap-" + aimId).classList.add("aimed");
+    lastAimed = aimId;
+  }
+  const goal = reduced ? 0 : cruising && !busy ? Math.sin(idleTime*.00078)*-4 : holdDir * 4 + (tapTarget != null ? Math.sign(tapTarget - clawX) * 3 : 0);
+  sway += (goal - sway) * 0.12;
+  applyClaw();
+  requestAnimationFrame(loop);
+}
+
+buildMachine();
+(function ambient(){
+  const spots = [4, 11, 22, 55, 70, 80, 88, 94];
+  $("ambient").innerHTML = spots.map((l, i) => {
+    const s = 5 + (i % 3) * 2.5;
+    return `<i style="left:${l}%; width:${s}px; height:${s}px; animation-duration:${15 + (i % 5) * 3}s; animation-delay:${-i * 2.7}s"></i>`;
+  }).join("");
+})();
+renderAll();
+applyClaw();
+requestAnimationFrame(loop);
+</script>
+<script defer src="revision.js"></script></body>
+</html>

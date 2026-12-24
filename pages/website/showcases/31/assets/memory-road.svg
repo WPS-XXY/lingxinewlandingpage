@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="暮色里穿过层叠山丘的乡间小路">
+  <defs>
+    <linearGradient id="road-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8097A3"/>
+      <stop offset=".45" stop-color="#B7C4C3"/>
+      <stop offset=".72" stop-color="#E8D3BC"/>
+      <stop offset="1" stop-color="#F1DEC7"/>
+    </linearGradient>
+    <radialGradient id="road-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F6D48F" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#E3A55F" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#E3A55F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6F8992"/>
+      <stop offset="1" stop-color="#899B92"/>
+    </linearGradient>
+    <linearGradient id="road-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#829786"/>
+      <stop offset="1" stop-color="#657A68"/>
+    </linearGradient>
+    <linearGradient id="road-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#75845F"/>
+      <stop offset="1" stop-color="#4E674F"/>
+    </linearGradient>
+    <linearGradient id="road-path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9DDC7"/>
+      <stop offset=".48" stop-color="#D9CDB6"/>
+      <stop offset="1" stop-color="#C9BEA7"/>
+    </linearGradient>
+    <filter id="road-grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer>
+    </filter>
+    <filter id="road-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#road-sky)"/>
+  <path d="M0 126c133-42 228-46 348-10 121 36 229 34 335 3 143-43 277-42 517 10v91H0Z" fill="#E8E6DA" opacity=".45"/>
+  <path d="M0 208c160-29 280-18 396 18 129 40 239 32 362-6 142-44 281-32 442 7v53H0Z" fill="#CCD3CF" opacity=".5"/>
+  <ellipse cx="811" cy="268" rx="100" ry="76" fill="url(#road-sun)" filter="url(#road-soft)"/>
+  <circle cx="811" cy="268" r="23" fill="#D99755"/>
+  <circle cx="811" cy="268" r="17" fill="#EFC27E" opacity=".9"/>
+
+  <path d="M0 404 105 353l95 31 112-67 106 77 79-35 112 55 82-52 102 53 76-34 131 48 140-32v177H0Z" fill="url(#road-far)"/>
+  <path d="M0 429c121-30 187-7 274 18 97 28 157 21 241-13 110-45 198-49 289-17 103 36 168 39 259 5 63-24 104-24 137-17v100H0Z" fill="#526D71" opacity=".58"/>
+  <path d="M0 514c122-84 223-76 342-16 102 51 181 54 303 0 134-59 237-54 337-7 82 38 147 43 218 23v118H0Z" fill="url(#road-mid)"/>
+  <path d="M0 608c109-55 206-60 303-24 111 41 194 53 311 12 132-46 249-39 354 12 87 42 160 46 232 20v172H0Z" fill="url(#road-near)"/>
+
+  <path d="M0 680c98-36 188-25 275 17 107 52 206 56 327 7 98-39 194-43 291-6 110 42 192 41 307-7v109H0Z" fill="#3D5646" opacity=".72"/>
+  <path d="M300 800c67-120 127-182 205-245 79-64 162-93 235-121l47 16c-94 58-172 101-233 157-67 62-117 121-151 193Z" fill="#D4C8B3"/>
+  <path d="M438 800c47-101 102-167 172-225 74-61 149-92 203-117l35 19c-80 48-159 92-213 146-64 63-105 116-135 177Z" fill="url(#road-path)"/>
+  <path d="M623 289c-55 65-93 120-126 186-45 90-85 181-135 294" fill="none" stroke="#F0E2CA" stroke-width="3" opacity=".25"/>
+  <path d="M397 686c68-90 127-148 195-202" fill="none" stroke="#AD9D83" stroke-width="2.5" opacity=".45"/>
+  <path d="M481 747c48-65 92-113 149-160" fill="none" stroke="#B7A88E" stroke-width="2" opacity=".38"/>
+
+  <g fill="none" stroke="#405E4A" stroke-linecap="round">
+    <path d="M75 629c-8-29-1-56 15-78M101 643c-6-24 0-44 13-64M140 632c-11-32-3-54 14-78M193 665c-7-26 1-43 15-59M239 681c-5-20 1-37 10-51M294 710c-9-30-2-52 13-74M345 731c-4-18 2-33 10-46M741 628c5-25 1-47-11-67M782 650c8-26 4-48-7-68M837 678c5-22 1-39-8-54M902 697c7-28 3-48-8-67M965 732c5-23 1-40-7-55M1024 758c7-30 3-52-7-72M1084 735c4-21 1-37-7-51" stroke-width="3" opacity=".48"/>
+    <path d="M80 589c-17-5-26-1-36 12M144 601c-18-7-30-4-43 8M250 641c-18-6-30-1-40 10M761 597c18-7 32-4 43 8M862 638c18-8 30-4 42 7M975 681c17-6 30-1 41 9M1083 714c17-7 30-3 40 8" stroke-width="2" opacity=".38"/>
+  </g>
+  <g fill="#889C79" opacity=".6">
+    <ellipse cx="32" cy="704" rx="30" ry="12"/><ellipse cx="118" cy="728" rx="38" ry="14"/>
+    <ellipse cx="208" cy="754" rx="42" ry="16"/><ellipse cx="940" cy="748" rx="45" ry="16"/>
+    <ellipse cx="1085" cy="778" rx="48" ry="16"/><ellipse cx="811" cy="717" rx="35" ry="13"/>
+  </g>
+
+  <g>
+    <path d="M260 634v91" stroke="#5D4D3A" stroke-width="7"/>
+    <path d="M247 623h44l-7 27h-31Z" fill="#B85C38"/>
+    <path d="M252 627h32" stroke="#E8C5A0" stroke-width="3" opacity=".65"/>
+  </g>
+
+  <g fill="none" stroke="#51636A" stroke-width="2" opacity=".55">
+    <path d="M642 184c8-7 16-7 24 0M675 166c7-6 14-6 21 0M715 190c6-5 12-5 18 0"/>
+  </g>
+  <path d="M0 586c84-20 150-10 216 15 81 31 152 21 229-6" fill="none" stroke="#D3D9CD" stroke-width="5" opacity=".18"/>
+  <path d="M783 481c92-18 172-4 258 30 64 26 112 30 159 17" fill="none" stroke="#C8C8B1" stroke-width="5" opacity=".2"/>
+
+  <rect width="1200" height="800" fill="#E6D5BD" opacity=".12" filter="url(#road-grain)"/>
+</svg>

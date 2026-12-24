@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js" data-motion="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B1818">
+<meta name="description" content="2026 新年许愿书与匿名祝福墙：写一句给新年的话，封进红信封贴上墙，读别人的愿望，为喜欢的一句点亮灯笼。">
+<title>2026 新年许愿书与匿名祝福墙</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233B1818'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23C0392B'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23FDFBF7' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .hero .hero-lede {max-width:28em;line-height:1.8;text-wrap:pretty}
+#main .hero .hero-note {display:flex;align-items:center;gap:7px;line-height:1.65;color:#f7dec2}
+#main .hero .hero-note svg {flex:none}
+#main .hero .revision {transform:rotate(-1.6deg);box-shadow:0 12px 22px #390c0b40}
+#main .hero .revision div {overflow-wrap:anywhere;line-height:1.75}
+#main .hero .letter-wrap .letter {background-color:#fff8e9}
+@media(max-width:620px){#main .hero .hero-title {font-size:clamp(27px,8vw,38px)}#main .hero .revision {margin:16px 0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#wall">跳到祝福墙</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M12 2.6v2.2"/><path d="M8.4 4.8h7.2"/><ellipse cx="12" cy="11.8" rx="6" ry="6.6"/><path d="M9.3 5.6C8.1 7.6 8.1 16 9.3 18M14.7 5.6C15.9 7.6 15.9 16 14.7 18"/><path d="M8.6 18.6h6.8"/><path d="M12 19v2.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3l-1.2-1.1C6.1 15 3 12.2 3 8.8 3 6.1 5.1 4 7.8 4c1.5 0 3 .7 4.2 2 1.2-1.3 2.7-2 4.2-2C18.9 4 21 6.1 21 8.8c0 3.4-3.1 6.2-7.8 10.4z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-5"/><path d="M8 5L4 9l4 4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M20.5 4v4.2h-4.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15H3.5z"/><path d="M12 10v4"/><path d="M12 16.8v.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9.5 7V5h5v2"/><path d="M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><path d="M3 12h3l2.5-6 3.5 12 2.5-6H21"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-quill" viewBox="0 0 24 24"><path d="M4.5 19.5C10 19.5 18 15 20 4c-8.5 1-13.5 5.5-15.5 15.5z"/><path d="M4.5 19.5L11 13"/></symbol>
+  <symbol id="i-wax" viewBox="0 0 24 24"><path class="wax-blob" d="M21.02 12.00 L21.19 12.91 L20.95 13.78 L20.54 14.59 L20.15 15.38 L19.70 16.12 L19.19 16.80 L18.75 17.54 L18.41 18.41 L17.92 19.21 L17.10 19.64 L16.12 19.71 L15.24 19.83 L14.51 20.26 L13.75 20.80 L12.90 21.10 L12.00 21.10 L11.12 20.97 L10.26 20.76 L9.46 20.36 L8.72 19.91 L7.91 19.64 L6.96 19.54 L6.07 19.23 L5.50 18.50 L5.23 17.56 L4.91 16.74 L4.36 16.08 L3.77 15.41 L3.35 14.62 L3.10 13.77 L2.93 12.89 L2.98 12.00 L3.30 11.14 L3.67 10.34 L3.74 9.50 L3.62 8.53 L3.76 7.59 L4.37 6.90 L5.20 6.42 L5.91 5.91 L6.49 5.28 L7.10 4.66 L7.79 4.13 L8.53 3.63 L9.33 3.20 L10.22 3.07 L11.14 3.31 L12.00 3.54 L12.84 3.43 L13.77 3.12 L14.70 3.10 L15.50 3.54 L16.17 4.19 L16.84 4.76 L17.53 5.26 L18.18 5.82 L18.82 6.40 L19.53 6.97 L20.18 7.63 L20.46 8.50 L20.36 9.47 L20.28 10.35 L20.57 11.16 Z"/><circle class="wax-ring" cx="12" cy="12" r="4.6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wax"/></svg>
+    <span class="brand-name">许愿书<span class="brand-year">2026</span></span>
+  </div>
+  <div class="topbar-right">
+    <span class="demo-badge">2026 许愿季</span>
+    <button type="button" class="icon-btn" id="motionBtn" aria-pressed="false" title="关闭装饰动效">
+      <svg class="ic" aria-hidden="true"><use href="#i-motion"/></svg><span class="icon-btn-label">动效开</span>
+    </button>
+    <button type="button" class="icon-btn" id="resetBtn">
+      <svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span class="icon-btn-label">重置</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏：信笺 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/hero-desk-m.webp" width="900" height="1200">
+        <img src="assets/hero-desk.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="hero-veil"></span>
+      <span class="hero-glow"></span>
+      <span class="hero-year">2026</span>
+      <span class="hero-motes"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-intro">
+        <span class="vertical-rule" aria-hidden="true">一纸一印 · 封缄投递</span>
+        <div class="intro-copy">
+          <h1 class="hero-title" id="heroTitle">2026 新年许愿书<span class="hero-title-tail">与匿名祝福墙</span></h1>
+          <p class="hero-lede">班会时间，轮流在这台设备上写一封信。写完盖上印章，再一起点亮全班的心愿。</p>
+          <dl class="databar" id="heroData">
+            <div class="databar-item"><dt>墙上愿望</dt><dd><span class="num" data-stat="wishes">8</span><span class="unit">封</span></dd></div>
+            <div class="databar-item"><dt>被点亮</dt><dd><span class="num" data-stat="likes">99</span><span class="unit">次</span></dd></div>
+            <div class="databar-item"><dt>愿望主题</dt><dd><span class="num" data-stat="themes">6</span><span class="unit">类</span></dd></div>
+          </dl>
+          <p class="hero-note"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-lock"/></svg>愿望只保存在此浏览器，分享链接不会带上大家的信。</p>
+          <a class="text-link" href="#wall">先看看墙上写了什么</a>
+        </div>
+      </div>
+
+      <div class="letter-wrap">
+        <form class="letter" id="letterForm" novalidate autocomplete="off">
+          <div class="letter-head">
+            <span class="letter-no">№ <span id="nextNo">009</span></span>
+            <span class="letter-head-title">写一句给新年的话</span>
+          </div>
+
+          <label class="field-label" for="wishText">愿望正文</label>
+          <textarea id="wishText" name="wish" class="ruled-input" rows="4" spellcheck="false"
+                    placeholder="例如：愿今年能去看一次海，不是出差路过，是专门去…"
+                    aria-describedby="wishHelp wishError"></textarea>
+          <div class="field-foot">
+            <span class="hint" id="wishHelp">4–120 字，一句话就好。</span>
+            <span class="counter" id="wishCounter"><span class="num">0</span> / 120 字</span>
+          </div>
+          <p class="field-error" id="wishError" role="alert" hidden></p>
+
+          <fieldset class="theme-field">
+            <legend class="field-label">愿望主题</legend>
+            <div class="theme-chips" id="themeChips"></div>
+            <p class="field-error" id="themeError" role="alert" hidden></p>
+          </fieldset>
+
+          <div class="author-row">
+            <label class="field-label" for="authorInput">署名</label>
+            <div class="author-controls">
+              <input id="authorInput" name="author" type="text" class="line-input" spellcheck="false"
+                     placeholder="留个称呼，或点右边的「匿名」…" aria-describedby="authorError">
+              <button type="button" class="ghost-btn" id="anonBtn">匿名</button>
+            </div>
+            <p class="field-error" id="authorError" role="alert" hidden></p>
+          </div>
+
+          <div class="inspire-bar" id="inspireBar" hidden>
+            <p class="inspire-text" id="inspireText"></p>
+            <div class="inspire-actions">
+              <button type="button" class="mini-btn" id="useInspire">填入信笺</button>
+              <button type="button" class="mini-btn" id="closeInspire">收起</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden>
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-alert"/></svg><span id="formErrorText"></span>
+          </p>
+
+          <button type="submit" class="seal-btn" id="submitBtn">
+            <svg class="wax" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wax"/></svg>
+            <span class="seal-btn-text" id="submitText">封缄并投递到祝福墙</span>
+          </button>
+
+          <div class="letter-foot">
+            <button type="button" class="ghost-btn" id="inspireBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-spark"/></svg><span id="inspireBtnText">随机一句灵感</span>
+            </button>
+            <button type="button" class="ghost-btn" id="clearBtn">清空信笺</button>
+            <span class="draft-note" id="draftNote">草稿会自动保存</span>
+          </div>
+        </form>
+
+        <div class="stage" id="stage" hidden aria-live="polite">
+          <div class="stage-art" aria-hidden="true">
+            <svg viewBox="0 0 140 96" focusable="false">
+              <g class="env-group">
+                <rect class="env-body" x="26" y="34" width="88" height="54" rx="3"/>
+                <path class="env-lines" d="M26 88 L62 60 M114 88 L78 60"/>
+                <path class="env-fold" d="M26 34 L70 68 L114 34 Z"/>
+              </g>
+              <circle class="wax-drop" cx="70" cy="14" r="7"/>
+              <circle class="wax-seal" cx="70" cy="62" r="12"/>
+              <circle class="wax-seal-ring" cx="70" cy="62" r="7"/>
+            </svg>
+          </div>
+          <p class="stage-title" id="stageTitle">正在封缄这封信…</p>
+          <ol class="stage-steps" id="stageSteps">
+            <li data-step="0"><span class="stage-dot"></span>折好信笺</li>
+            <li data-step="1"><span class="stage-dot"></span>按下火漆</li>
+            <li data-step="2"><span class="stage-dot"></span>贴上祝福墙</li>
+          </ol>
+          <p class="stage-note">无需登录，写完即在墙上。</p>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <div class="result-head">
+            <span class="result-seal"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <div>
+              <h2 class="result-title" tabindex="-1">已投递到祝福墙</h2>
+              <p class="result-sub" id="resultSub">第 9 封 · 已贴上墙</p>
+            </div>
+          </div>
+          <div class="result-grid">
+            <article class="receipt" id="receipt">
+              <div class="receipt-top">
+                <span class="receipt-brand">许愿回执</span>
+                <span class="receipt-no" id="rcNo">№ 009</span>
+              </div>
+              <p class="receipt-text" id="rcText"></p>
+              <dl class="receipt-meta">
+                <div><dt>主题</dt><dd id="rcTheme"></dd></div>
+                <div><dt>字数</dt><dd><span id="rcLen"></span> 字</dd></div>
+                <div><dt>投递</dt><dd id="rcTime"></dd></div>
+                <div><dt>署名</dt><dd id="rcAuthor"></dd></div>
+              </dl>
+              <div class="receipt-foot"><span class="receipt-stamp" aria-hidden="true"><span>已投递</span></span></div>
+              <svg class="receipt-zig" viewBox="0 0 120 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L5 6 L10 0 L15 6 L20 0 L25 6 L30 0 L35 6 L40 0 L45 6 L50 0 L55 6 L60 0 L65 6 L70 0 L75 6 L80 0 L85 6 L90 0 L95 6 L100 0 L105 6 L110 0 L115 6 L120 0 Z"/></svg>
+            </article>
+            <div class="result-side">
+              <p class="result-side-label">墙上的样子</p>
+              <div class="mini-card" id="miniCard"></div>
+              <button type="button" class="ghost-btn" id="gotoWallBtn">在墙上查看这一封</button>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="solid-btn" id="saveReceiptBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg><span id="saveReceiptText">保存许愿回执图</span>
+            </button>
+            <button type="button" class="ghost-btn" id="copyWishBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-copy"/></svg>复制祝福文案
+            </button>
+            <button type="button" class="ghost-btn" id="againBtn">再写一封</button>
+          </div>
+          <p class="result-note">回执图在这台设备上生成，保存后可以直接发给想送的人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 祝福墙 -->
+  <section class="wall" id="wall" aria-labelledby="wallTitle">
+    <div class="sec-head wall-head">
+      <div class="wall-head-copy">
+        <h2 id="wallTitle">匿名祝福墙</h2>
+        <p class="sec-note">墙上共 <b class="num" id="wallCount">8</b> 封愿望 · 我写的 <b class="num" id="mineCount">0</b> 封。展开读全文，点亮后再点一次可熄灭。</p>
+      </div>
+      <figure class="wall-head-art" aria-hidden="true">
+        <img src="assets/wall-lanterns.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="按主题筛选" id="filterChips"></div>
+      <div class="toolbar-right">
+        <label class="select-label" for="sortSel">排序</label>
+        <select id="sortSel" class="select">
+          <option value="new">最新投递</option>
+          <option value="likes">最多点亮</option>
+          <option value="old">最早投递</option>
+        </select>
+        <button type="button" class="toggle-btn" id="favOnlyBtn" aria-pressed="false">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-bookmark"/></svg>只看收藏 <span class="num" id="favCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="wallEmpty" hidden>
+      <img class="empty-art" src="assets/empty-envelope.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+      <p class="empty-title">这一类还没有愿望。</p>
+      <p class="empty-note">换个主题看看，或者写第一封。</p>
+      <div class="empty-actions">
+        <button type="button" class="ghost-btn" id="clearFilterBtn">清除筛选</button>
+        <a class="text-link" href="#letterForm">去写一封</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule-divider" aria-hidden="true"><span></span><svg class="ic" viewBox="0 0 24 24"><use href="#i-wax"/></svg><span></span></div>
+
+  <!-- 愿望账本 -->
+  <section class="ledger" id="ledger" aria-labelledby="ledgerTitle">
+    <div class="sec-head">
+      <h2 id="ledgerTitle">愿望账本</h2>
+      <p class="sec-note">墙上的每一封、每一次点亮与收藏，都记在这里，随写随更新。</p>
+    </div>
+    <dl class="statline" id="statline">
+      <div><dt>墙上愿望</dt><dd><span class="num" data-stat="wishes">8</span><span class="unit">封</span></dd></div>
+      <div><dt>被点亮</dt><dd><span class="num" data-stat="likes">99</span><span class="unit">次</span></dd></div>
+      <div><dt>我的收藏</dt><dd><span class="num" data-stat="favs">0</span><span class="unit">封</span></dd></div>
+      <div><dt>我写的</dt><dd><span class="num" data-stat="mine">0</span><span class="unit">封</span></dd></div>
+    </dl>
+    <div class="ledger-grid">
+      <div class="dist">
+        <h3 class="block-title">愿望主题分布</h3>
+        <ul class="dist-list" id="distList"></ul>
+      </div>
+      <div class="tablewrap">
+        <div class="table-head">
+          <h3 class="block-title">愿望清单</h3>
+          <span class="scroll-hint" id="scrollHint" hidden><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrows"/></svg>左右滑动查看更多列</span>
+        </div>
+        <div class="table-scroll" id="tableScroll" tabindex="0" role="region" aria-label="愿望清单，可横向滚动">
+          <table class="ledger-table">
+            <caption class="sr-only">墙上的全部愿望，含自己投递的那几封</caption>
+            <thead>
+              <tr><th scope="col">编号</th><th scope="col">投递时间</th><th scope="col">主题</th><th scope="col">署名</th><th scope="col">字数</th><th scope="col">点亮</th><th scope="col">收藏</th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="ledger-actions">
+      <button type="button" class="solid-btn" id="saveOverviewBtn">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg><span id="saveOverviewText">保存祝福墙概览图</span>
+      </button>
+      <button type="button" class="ghost-btn" id="copyOverviewBtn">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-copy"/></svg>复制概览文案
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-note"><b>2026 新年许愿书 · 匿名祝福墙。</b>不需要登录，愿望、点亮、收藏与草稿都保存在这台设备的浏览器里，不会上传；换浏览器或清除站点数据后不会跟随。</p>
+  <button type="button" class="danger-btn" id="resetBtn2">
+    <svg class="ic ic-sm" aria-hidden="true"><use href="#i-trash"/></svg>重置祝福墙
+  </button>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="resetDialog" class="dialog" aria-labelledby="resetDialogTitle">
+  <h2 id="resetDialogTitle">重置祝福墙？</h2>
+  <p class="dialog-note" id="resetDialogNote"></p>
+  <ul class="dialog-list">
+    <li>清空你投递的愿望、点亮与收藏记录</li>
+    <li>清空未投递的草稿</li>
+    <li>把墙面恢复成最初的 8 封愿望</li>
+  </ul>
+  <div class="dialog-actions">
+    <button type="button" class="ghost-btn" id="resetCancel">先不重置</button>
+    <button type="button" class="danger-btn" id="resetConfirm">确认重置</button>
+  </div>
+</dialog>
+
+<dialog id="copyDialog" class="dialog" aria-labelledby="copyDialogTitle">
+  <h2 id="copyDialogTitle">手动复制文案</h2>
+  <p class="dialog-note">这台浏览器不允许网页直接写剪贴板。文案已全选，按 Ctrl+C（Mac 用 ⌘C）复制。</p>
+  <textarea id="copyArea" class="copy-area" readonly rows="5"></textarea>
+  <div class="dialog-actions">
+    <button type="button" class="ghost-btn" id="copyClose">关闭</button>
+  </div>
+</dialog>
+
+<noscript><!--NOSCRIPT:START-->
+  <div class="ns-panel">
+    <h2>匿名祝福墙</h2>
+    <p class="ns-note">当前浏览器禁用了 JavaScript，写信、点亮与收藏暂不可用。以下是墙上的 8 封愿望，可正常阅读；开启 JavaScript 后即可写下自己的一句。</p>
+    <ol class="ns-list">
+      <li class="ns-item">
+        <p class="ns-meta">№ 001 · 学业 · 夜读的阿棠 · 12 次点亮</p>
+        <p class="ns-text">愿今年答辩顺利，导师的红笔少一点，图书馆靠窗的那个位置永远留给我。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 002 · 事业 · 工位上的小满 · 9 次点亮</p>
+        <p class="ns-text">希望接手的项目能按时上线，也希望上线那天能准时下班，吃上一口热饭。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 003 · 家人 · 远嫁的阿枝 · 21 次点亮</p>
+        <p class="ns-text">愿爸妈的体检报告一切正常，愿他们学会视频通话以后，每周都舍得打给我。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 004 · 健康 · 凌晨三点的老周 · 7 次点亮</p>
+        <p class="ns-text">愿失眠的夜里少一些，愿这副膝盖还能陪我再爬一次山，山顶的风我想再吹一回。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 005 · 心意 · 匿名 · 15 次点亮</p>
+        <p class="ns-text">想把没说出口的那句谢谢补上：谢谢那年在车站替我垫付车票的人，我一直记得。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 006 · 远行 · 攒假的林一 · 6 次点亮</p>
+        <p class="ns-text">愿今年能去看一次海。不是出差路过隔着车窗看一眼，是专门去，待到日落再走。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 007 · 学业 · 写字的阿宁 · 18 次点亮</p>
+        <p class="ns-text">愿我把拖了三年的那本书写完。不求出版，只求打印一份装订好，寄给当年在自习室借我橡皮、听我讲完整本书构思的同桌。她在扉页写过「等你写完」，我想让这四个字有着落，也想让自己知道，说过的话是可以算数的。</p>
+      </li>
+      <li class="ns-item">
+        <p class="ns-meta">№ 008 · 家人 · 第七车厢的乘客 · 11 次点亮</p>
+        <p class="ns-text">愿奶奶记得按时吃药，愿我周末回家的那趟车不再改签，愿门口的灯一直为我留着。</p>
+      </li>
+    </ol>
+  </div>
+<!--NOSCRIPT:END--></noscript>
+
+<!--SEED:START-->
+<script>window.__WISHBOOK_SEED__ = {"themes":[{"id":"xueye","name":"学业"},{"id":"shiye","name":"事业"},{"id":"jiaren","name":"家人"},{"id":"jiankang","name":"健康"},{"id":"xinyi","name":"心意"},{"id":"yuanxing","name":"远行"}],"wishes":[{"id":"s1","no":1,"theme":"xueye","author":"夜读的阿棠","createdAt":"2026-12-16T21:12:00+08:00","likes":12,"text":"愿今年答辩顺利，导师的红笔少一点，图书馆靠窗的那个位置永远留给我。"},{"id":"s2","theme":"shiye","author":"工位上的小满","createdAt":"2026-12-17T09:40:00+08:00","likes":9,"text":"希望接手的项目能按时上线，也希望上线那天能准时下班，吃上一口热饭。","no":2},{"id":"s3","theme":"jiaren","author":"远嫁的阿枝","createdAt":"2026-12-17T22:05:00+08:00","likes":21,"text":"愿爸妈的体检报告一切正常，愿他们学会视频通话以后，每周都舍得打给我。","no":3},{"id":"s4","theme":"jiankang","author":"凌晨三点的老周","createdAt":"2026-12-18T03:26:00+08:00","likes":7,"text":"愿失眠的夜里少一些，愿这副膝盖还能陪我再爬一次山，山顶的风我想再吹一回。","no":4},{"id":"s5","theme":"xinyi","author":"匿名","createdAt":"2026-12-19T13:58:00+08:00","likes":15,"text":"想把没说出口的那句谢谢补上：谢谢那年在车站替我垫付车票的人，我一直记得。","no":5},{"id":"s6","theme":"yuanxing","author":"攒假的林一","createdAt":"2026-12-20T18:31:00+08:00","likes":6,"text":"愿今年能去看一次海。不是出差路过隔着车窗看一眼，是专门去，待到日落再走。","no":6},{"id":"s7","theme":"xueye","author":"写字的阿宁","createdAt":"2026-12-21T10:07:00+08:00","likes":18,"text":"愿我把拖了三年的那本书写完。不求出版，只求打印一份装订好，寄给当年在自习室借我橡皮、听我讲完整本书构思的同桌。她在扉页写过「等你写完」，我想让这四个字有着落，也想让自己知道，说过的话是可以算数的。","no":7},{"id":"s8","theme":"jiaren","author":"第七车厢的乘客","createdAt":"2026-12-22T08:15:00+08:00","likes":11,"text":"愿奶奶记得按时吃药，愿我周末回家的那趟车不再改签，愿门口的灯一直为我留着。","no":8}],"inspirations":["愿今年有一件小事，是我坚持了三百天的。","愿爸妈的白发慢一点，我的电话勤一点。","愿我把「改天约」变成具体的某一天。","愿存款和睡眠一起变多。","愿我敢在会上把不同意见说完。","愿体检单上全是「未见异常」。","愿我学会拒绝，也学会求助。","愿今年的行李箱里装的是风景，不是加班。","愿我读过的书，能变成写给别人的信。","愿厨房的灯常亮，冰箱里有菜，桌上有人。"]};</script>
+<!--SEED:END-->
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

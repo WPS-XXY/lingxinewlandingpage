@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6BF57">
+<meta name="description" content="10 款工作餐的 3D 灵感菜单盲选器：左右浏览、预算与口味筛选、随机定格、自定义增删与收藏，30 秒定下今天中午吃什么。">
+<title>「今天中午吃什么」3D 灵感菜单盲选器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5F0E6'/%3E%3Cpath d='M12 30h40c0 12-9 20-20 20S12 42 12 30z' fill='%2392400E'/%3E%3Cpath d='M28 10c-4 6 4 8 0 14M40 12c-4 6 4 8 0 12' stroke='%235B7A4B' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .hero .reason {line-height:1.55;max-width:26em}
+#main .hero .primary-row {margin-top:16px;gap:12px}
+#main .hero .browse-row {margin-top:14px}
+#main .filters .revision .walk {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:9px;font-variant-numeric:tabular-nums}
+#main .walk small {line-height:1.5;font-size:13px;color:#604528}
+#main .filters .revision button[aria-pressed=true] {background:#1d4939;color:white}
+@media(min-width:950px){#main .hero-copy #dish-title {font-size:clamp(52px,5.5vw,96px);line-height:1.15}#main .hero .primary-row .btn-primary {padding-inline:26px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30h40c0 12-9 20-20 20S12 42 12 30z" fill="currentColor"/><path d="M28 10c-4 6 4 8 0 14M40 12c-4 6 4 8 0 12" stroke="#5B7A4B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <div class="brand-text"><strong>今天中午吃什么</strong></div>
+  </div>
+  <div class="top-actions">
+    <span class="badge-local">10 款工作餐</span>
+    <button type="button" class="btn btn-text" id="btn-reset">重置菜单</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="dish-title">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>灵感菜单 · 第 <span class="num" id="dish-index">01</span> / <span class="num" id="dish-total">10</span> 款</p>
+      <h1 id="dish-title">照烧鸡腿饭</h1>
+      <p class="tagline">今天中午，就吃这个</p>
+      <div class="meta-row">
+        <span class="num meta-price" id="dish-price">¥28</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="taste-tag" id="dish-taste">咸香</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="num" id="dish-distance">步行约 320 m</span>
+      </div>
+      <p class="reason" id="dish-reason">出餐快、蛋白质够，下午连着开会也不容易犯困。</p>
+
+      <div class="primary-row">
+        <button type="button" class="btn btn-primary" id="btn-random">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          <span id="random-label">随机定格</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-fav" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span id="fav-label">收藏</span>
+        </button>
+      </div>
+
+      <div class="browse-row">
+        <button type="button" class="btn btn-icon" id="btn-prev" aria-label="上一款餐品">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="browse-hint">拖动餐盘或按 ← → 浏览</span>
+        <button type="button" class="btn btn-icon" id="btn-next" aria-label="下一款餐品">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="feedback" id="pick-feedback" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-label="餐品卡片，可按左右方向键或拖动切换">
+        <div class="cards" id="cards"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <img src="assets/illustration.jpg" width="900" height="900" alt="手绘餐碗与抹茶叶插画">
+          <p class="empty-title">当前条件下没有候选餐品</p>
+          <p class="empty-note">放宽预算、换个口味，或者清除筛选。</p>
+          <button type="button" class="btn btn-primary" id="btn-empty-clear">清除筛选</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel filters" aria-labelledby="filter-title">
+    <div class="section-head"><h2 id="filter-title">筛选工作餐</h2><span class="section-note">按步行距离、预算和口味筛选</span></div>
+    <div class="filter-inner">
+      <div class="budget-block">
+        <label for="budget">预算上限 <output id="budget-out" class="num">不限</output></label>
+        <input type="range" id="budget" min="20" max="60" step="2" value="60" aria-describedby="budget-help">
+        <span class="sr-only" id="budget-help">拖动可设置每餐价格上限，最右端为不限</span>
+      </div>
+      <div class="taste-block">
+        <span class="field-label" id="taste-label">口味</span>
+        <div class="chips" id="taste-chips" role="group" aria-labelledby="taste-label"></div>
+      </div>
+      <div class="filter-actions">
+        <label class="check-label" for="only-fav"><input type="checkbox" id="only-fav"> 只看收藏</label>
+        <button type="button" class="btn btn-text btn-clear" id="btn-clear">清除筛选</button>
+      </div>
+    </div>
+    <p class="filter-note" id="filter-note"></p>
+  </section>
+
+  <section class="panel stats" aria-labelledby="stats-title">
+    <div class="section-head"><h2 id="stats-title">此刻的候选</h2><span class="section-note" id="stats-source">来自你的选择与收藏</span></div>
+    <div class="stat-line">
+      <div class="stat"><span class="stat-label">候选餐品数</span><strong class="num" id="stat-count">10 款</strong></div>
+      <div class="stat"><span class="stat-label">筛选后均价</span><strong class="num" id="stat-avg">¥32.8</strong></div>
+      <div class="pref"><span class="stat-label">口味偏好分布</span><div class="pref-body" id="pref-bars"></div></div>
+    </div>
+  </section>
+
+  <section class="mood-band" aria-label="午间灵感">
+    <div class="mood-band-inner">
+      <p class="mood-quote">把纠结交给一顿好午饭</p>
+      <p class="mood-sub">10 款口味，左右翻翻，总有对上今天心情的那一份。</p>
+      <span class="sticker sticker-bowl" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="panel menu" aria-labelledby="menu-title">
+    <div class="section-head">
+      <div><h2 id="menu-title">我的菜单</h2><span class="section-note">常吃的留下来，不想吃的划掉</span></div>
+      <button type="button" class="btn btn-outline" id="btn-toggle-add" aria-expanded="false" aria-controls="add-form">＋ 添加餐品</button>
+    </div>
+
+    <form class="add-form" id="add-form" hidden novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="f-name">餐品名称</label><input id="f-name" name="name" type="text" maxlength="20" autocomplete="off" placeholder="例如：葱油拌面"><small class="error" id="e-name"></small></div>
+        <div class="field"><label for="f-price">价格（元）</label><input id="f-price" name="price" type="number" inputmode="numeric" min="5" max="200" autocomplete="off" placeholder="例如：26"><small class="error" id="e-price"></small></div>
+        <div class="field"><label for="f-taste">口味</label><select id="f-taste" name="taste"><option value="咸香">咸香</option><option value="清爽">清爽</option><option value="浓香">浓香</option><option value="辣口">辣口</option><option value="酸辣">酸辣</option><option value="鲜香">鲜香</option></select><small class="error" id="e-taste"></small></div>
+        <div class="field"><label for="f-distance">步行距离（米）</label><input id="f-distance" name="distance" type="number" inputmode="numeric" min="0" max="2000" autocomplete="off" placeholder="例如：300"><small class="error" id="e-distance"></small></div>
+        <div class="field field-wide"><label for="f-reason">推荐理由</label><input id="f-reason" name="reason" type="text" maxlength="60" autocomplete="off" placeholder="例如：出餐快，下午不犯困"><small class="error" id="e-reason"></small></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="btn-add">加入菜单</button>
+        <button type="button" class="btn btn-text" id="btn-cancel-add">收起</button>
+        <span class="draft-hint" id="draft-hint">没填完也会留着</span>
+      </div>
+    </form>
+
+    <p class="scroll-hint" id="scroll-hint">表格较宽，可在此区域内左右滑动查看全部列 →</p>
+    <div class="table-wrap" id="table-wrap" tabindex="0" role="region" aria-label="我的菜单表格，可局部横向滚动">
+      <table class="menu-table">
+        <thead><tr><th scope="col">餐品</th><th scope="col">价格</th><th scope="col">口味</th><th scope="col">步行距离</th><th scope="col">推荐理由</th><th scope="col">操作</th></tr></thead>
+        <tbody id="menu-body"></tbody>
+      </table>
+    </div>
+    <p class="empty-list" id="empty-list" hidden>菜单里还没有餐品，点「添加餐品」或「重置菜单」开始。</p>
+  </section>
+
+  <section class="panel result" aria-labelledby="result-title">
+    <div class="section-head"><h2 id="result-title">今天的结果</h2><span class="section-note">复制一段中文文案，约上一起吃饭的人</span></div>
+    <div class="result-grid">
+      <div class="result-card" id="result-card">
+        <div class="ticket-stamp" id="ticket-stamp" hidden aria-hidden="true"><span>就吃<br>这个</span></div>
+        <p class="eyebrow">定格结果</p>
+        <h3 id="result-name">还没有定过</h3>
+        <p class="result-meta num" id="result-meta">点一次「随机定格」就有结论了</p>
+        <p class="result-reason" id="result-reason"></p>
+        <p class="mood-note" id="mood-note" hidden></p>
+        <label for="share-text" class="field-label">分享文案</label>
+        <textarea id="share-text" rows="4" readonly>还没有可分享的结果。</textarea>
+        <div class="result-actions">
+          <button type="button" class="btn btn-outline" id="btn-copy">复制结论</button>
+          <button type="button" class="btn btn-text" id="btn-retry-pick">再来一次</button>
+        </div>
+      </div>
+      <div class="record-card">
+        <p class="eyebrow">最近的选择</p>
+        <ul id="record-list" class="record-list"><li class="record-empty">暂无记录</li></ul>
+        <p class="record-note" id="record-note">选择记录，下次打开还在</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>10 款工作餐，从咸香到清爽，总有一款对上今天的心情。</p>
+  <p>加进来的餐品、收藏和选择记录，下次打开还在。</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button type="button" id="toast-action" hidden></button></div>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">重置菜单？</h2>
+  <p>会清空新增的餐品、收藏、草稿与选择记录，恢复最初的 10 款工作餐。</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-text" id="confirm-cancel">取消</button>
+    <button type="button" class="btn btn-primary" id="confirm-ok">确认重置</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

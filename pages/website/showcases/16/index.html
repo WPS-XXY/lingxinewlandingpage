@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="云枢工程运营台：围绕异常优先级与责任人的工程异常处置台看板，支持筛选、拖动流转、详情处理与趋势分析。">
+  <title>云枢工程运营台｜工程异常处置台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230369A1'/%3E%3Ctext x='24' y='32' font-size='24' text-anchor='middle' fill='white' font-family='PingFang SC, Microsoft YaHei, sans-serif'%3E云%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .revision button small b {font-weight:650;color:#fff}
+#main .revision[data-mode="0"] button {border-left:3px solid #f8ac45}
+#main .revision[data-mode="1"] button {border-left:3px solid #45b6d1}
+#main .task-card--closed:not(.is-selected) {background:#f1f5f5;box-shadow:none;border-color:#d7e1e4}
+#main .task-card--closed:not(.is-selected) .task-card__desc {color:#506771;font-weight:400}
+#main .task-card--blocked .task-card__meta {font-weight:650}
+@media(min-width:1080px){
+ #main .hero-workspace {padding-block:12px;min-height:0}
+ #main .hero-workspace__meta {margin-top:8px}
+ #main .revision {padding-block:13px}
+ #main .revision button {padding-block:8px}
+ #main .kpi-cell {padding-block:10px}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.1 1.9c-.9.7-1.7 1.2-1.7 2.6"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-4h6v4"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 0 1 8-8h2a8 8 0 0 1 8 4z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#overview" aria-label="云枢工程运营台首页">
+        <span class="brand__mark" aria-hidden="true">云</span>
+        <span class="brand__text">
+          <strong>云枢工程运营台</strong>
+          <small>装备制造，异常推进与协作</small>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a class="is-active" href="#workspace">任务工作区</a>
+        <a href="#analysis">趋势与明细</a>
+        <a href="#projects">项目进度</a>
+        <button type="button" data-modal-open="definitions">数据口径</button>
+      </nav>
+
+      <div class="topbar__right">
+        <span class="env-tag"><i aria-hidden="true"></i>项目概览</span>
+        <span class="sync-note">数据更新 09:30</span>
+        <button type="button" class="icon-btn" data-modal-open="notifications" data-tip="通知中心：3 条未读" aria-label="通知中心，3 条未读">
+          <svg aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="icon-btn__dot" id="notifyDot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="icon-btn" data-modal-open="guide" data-tip="使用指引" aria-label="打开使用指引">
+          <svg aria-hidden="true"><use href="#i-help"/></svg>
+        </button>
+        <button type="button" class="avatar" data-tip="当前账号：运营管理岗，白班" aria-label="当前账号：运营管理岗，白班">运</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#workspace">任务工作区</a>
+      <a href="#analysis">趋势与明细</a>
+      <a href="#projects">项目进度</a>
+      <button type="button" data-modal-open="definitions">数据口径</button>
+      <button type="button" class="mobile-nav__cta" data-modal-open="newAnomaly">
+        <svg aria-hidden="true"><use href="#i-plus"/></svg>新建异常工单
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-workspace" id="overview">
+      <div class="hero-workspace__copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>项目运营 / 异常推进</p>
+        <h1>工程异常处置台</h1>
+        <p class="hero-workspace__sub">按负责人排查阻塞项，拖动工单更新进度。</p>
+        <div class="hero-workspace__meta">
+          <span><i class="live-dot" aria-hidden="true"></i>覆盖 6 个在建项目，3 条产线，5 位责任人</span>
+          <span>统计周期：2026年12月1日—12月22日</span>
+          <span class="local-demo">生产调度</span>
+        </div>
+      </div>
+      <div class="hero-workspace__actions">
+        <button type="button" class="btn btn--primary" data-modal-open="newAnomaly">
+          <svg aria-hidden="true"><use href="#i-plus"/></svg>新建异常工单
+        </button>
+        <button type="button" class="btn btn--ghost" id="exportBtn">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>导出当前明细
+        </button>
+        <p>异常状态以责任部门确认为准。</p>
+      </div>
+    </section>
+
+    <section class="kpi-strip" aria-label="全量核心指标">
+      <div class="kpi-strip__bar"><span>全量指标</span><span>较上周期</span></div>
+      <div class="kpi-strip__grid">
+        <article class="kpi-cell">
+          <div class="kpi-cell__head"><span class="kpi-cell__label">在办异常</span><span class="kpi-cell__icon" aria-hidden="true"><svg><use href="#i-alert"/></svg></span></div>
+          <div class="kpi-cell__value"><strong id="kpiOpenValue">4</strong><span>项</span></div>
+          <div class="kpi-cell__foot"><span class="delta delta--down" id="kpiOpenDelta">环比 -2 项</span><span class="kpi-cell__spark" id="sparkOpen" aria-hidden="true"></span></div>
+        </article>
+        <article class="kpi-cell kpi-cell--key">
+          <div class="kpi-cell__head"><span class="kpi-cell__label">工单闭环率</span><span class="kpi-cell__icon" aria-hidden="true"><svg><use href="#i-target"/></svg></span></div>
+          <div class="kpi-cell__value"><strong id="kpiRateValue">60.0</strong><span>%</span></div>
+          <div class="kpi-cell__foot"><span class="delta delta--up" id="kpiRateDelta">环比 +5.0 个百分点</span><span class="delta delta--neutral" id="kpiRateYoy">同比 +8.4 个百分点</span></div>
+        </article>
+        <article class="kpi-cell">
+          <div class="kpi-cell__head"><span class="kpi-cell__label">平均闭环时长</span><span class="kpi-cell__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span></div>
+          <div class="kpi-cell__value"><strong id="kpiTimeValue">18.6</strong><span>小时</span></div>
+          <div class="kpi-cell__foot"><span class="delta delta--down" id="kpiTimeDelta">环比 -1.8 小时</span><span class="kpi-cell__spark" id="sparkTime" aria-hidden="true"></span></div>
+        </article>
+        <article class="kpi-cell">
+          <div class="kpi-cell__head"><span class="kpi-cell__label">超期未闭环</span><span class="kpi-cell__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span></div>
+          <div class="kpi-cell__value"><strong id="kpiOverdueValue">1</strong><span>项</span></div>
+          <div class="kpi-cell__foot"><span class="delta delta--up" id="kpiOverdueDelta">较上周 +1 项</span><span class="kpi-cell__note" id="kpiOverdueNote">最长超期 24 小时</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="异常推进工作区">
+      <div class="workspace__mobile-bar">
+        <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterRail">
+          <svg aria-hidden="true"><use href="#i-filter"/></svg>筛选与范围
+        </button>
+        <span id="scopeSummaryMobile">当前范围 10 项，闭环率 60.0%</span>
+      </div>
+
+      <aside class="filter-rail" id="filterRail" aria-label="筛选与范围">
+        <div class="rail__head"><h2>筛选与范围</h2><button type="button" id="railReset">重置</button></div>
+        <label class="search-box rail__search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">搜索工单编号、描述、项目、部门或责任人</span>
+          <input type="search" id="searchInput" placeholder="搜索编号、描述、项目或责任人" autocomplete="off">
+          <button type="button" class="search-box__clear" id="clearSearch" aria-label="清空搜索" hidden>
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </label>
+
+        <div class="rail__group">
+          <span class="rail__label">优先级</span>
+          <div class="rail__chips" id="priorityChips" role="group" aria-label="按优先级筛选">
+            <button type="button" data-priority="all" class="is-active" aria-pressed="true">全部</button>
+            <button type="button" data-priority="高" aria-pressed="false">高</button>
+            <button type="button" data-priority="中" aria-pressed="false">中</button>
+            <button type="button" data-priority="低" aria-pressed="false">低</button>
+          </div>
+        </div>
+
+        <div class="rail__field">
+          <span>责任人</span>
+          <label class="select-wrap"><span class="sr-only">按责任人筛选</span><select id="ownerFilter"><option value="all">全部责任人</option></select><svg aria-hidden="true"><use href="#i-chevron"/></svg></label>
+        </div>
+        <div class="rail__field">
+          <span>责任部门</span>
+          <label class="select-wrap"><span class="sr-only">按责任部门筛选</span><select id="deptFilter">
+            <option value="all">全部责任部门</option>
+            <option value="设备动力部">设备动力部</option>
+            <option value="质量工艺部">质量工艺部</option>
+            <option value="制造工程部">制造工程部</option>
+            <option value="供应链管理部">供应链管理部</option>
+          </select><svg aria-hidden="true"><use href="#i-chevron"/></svg></label>
+        </div>
+
+        <div class="rail__group">
+          <span class="rail__label">截止时间</span>
+          <div class="rail__chips rail__chips--due" id="dueChips" role="group" aria-label="按截止时间筛选">
+            <button type="button" data-due="all" class="is-active" aria-pressed="true">全部</button>
+            <button type="button" data-due="week" aria-pressed="false">本周</button>
+            <button type="button" data-due="month" aria-pressed="false">本月</button>
+            <button type="button" data-due="overdue" aria-pressed="false">已逾期</button>
+          </div>
+        </div>
+
+        <div class="rail__summary" id="scopeSummary" aria-live="polite"></div>
+        <div class="rail__active" id="activeFilters" hidden></div>
+        <button type="button" class="rail__close" id="filterClose">收起筛选</button>
+      </aside>
+
+      <div class="flow">
+        <div class="flow__head">
+          <div><h2>异常推进</h2><p>拖动卡片到目标状态，或点击卡片按钮推进</p></div>
+          <div class="flow__legend" aria-label="状态颜色说明">
+            <span><i class="status-dot status-dot--blocked"></i>阻塞</span>
+            <span><i class="status-dot status-dot--processing"></i>处理中</span>
+            <span><i class="status-dot status-dot--closed"></i>已闭环</span>
+          </div>
+        </div>
+        <div class="kanban" id="kanban"></div>
+        <div class="flow__hint">左右滑动查看状态列</div>
+      </div>
+
+      <aside class="detail-panel" id="detailPanel" aria-label="当前异常详情">
+        <div class="panel__head"><h2>当前处理</h2><button type="button" id="panelFullDetail">完整详情</button></div>
+        <div class="panel__body" id="panelBody"></div>
+        <div class="panel__foot" id="panelFoot"></div>
+      </aside>
+    </section>
+
+    <section class="analysis" id="analysis">
+      <div class="analysis__head">
+        <div><h2>趋势与结构</h2><p>当前筛选范围内的异常新增、闭环与类型结构</p></div>
+        <span class="analysis__scope" id="analysisScope">当前范围 10 项，闭环率 60.0%</span>
+      </div>
+      <div class="analysis__grid">
+        <article class="chart-area chart-area--trend">
+          <div class="chart-area__head">
+            <div><h3>异常新增与闭环走势</h3><p>按日汇总新增工单与闭环数量，折线为在办存量</p></div>
+            <div class="chart-area__tools">
+              <div class="segmented" id="rangeTabs" role="tablist" aria-label="趋势时间范围">
+                <button type="button" role="tab" data-range="7" aria-selected="false">近 7 天</button>
+                <button type="button" role="tab" data-range="14" aria-selected="true">近 14 天</button>
+                <button type="button" role="tab" data-range="30" aria-selected="false">近 30 天</button>
+              </div>
+              <button type="button" class="icon-btn icon-btn--line" data-fullscreen="trend" data-tip="全屏查看趋势图" aria-label="全屏查看趋势图">
+                <svg aria-hidden="true"><use href="#i-expand"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart" id="trendChart" role="img" aria-label="异常新增与闭环趋势图"></div>
+          <div class="chart-legend">
+            <span><i class="legend-bar"></i>新增异常</span>
+            <span><i class="legend-bar legend-bar--green"></i>闭环数量</span>
+            <span><i class="legend-line legend-line--amber"></i>在办存量</span>
+            <span><i class="legend-dash"></i>存量目标 3 项</span>
+            <span class="chart-legend__hint">点击柱子可定位到日</span>
+          </div>
+        </article>
+
+        <article class="chart-area chart-area--mix">
+          <div class="chart-area__head">
+            <div><h3>异常结构分布</h3><p>按类型或责任部门查看占比与闭环情况</p></div>
+            <div class="chart-area__tools">
+              <div class="segmented" id="dimTabs" role="tablist" aria-label="分布维度">
+                <button type="button" role="tab" data-dim="type" aria-selected="true">按类型</button>
+                <button type="button" role="tab" data-dim="dept" aria-selected="false">按部门</button>
+              </div>
+              <button type="button" class="icon-btn icon-btn--line" data-fullscreen="mix" data-tip="全屏查看结构图" aria-label="全屏查看结构图">
+                <svg aria-hidden="true"><use href="#i-expand"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart chart--mix" id="mixChart" role="img" aria-label="异常类型或部门分布图"></div>
+          <div class="mix-legend" id="mixLegend"></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="link-bar" id="linkBar">
+      <span class="link-bar__icon" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>
+      <p id="linkText">当前范围：10 项异常，已闭环 6 项，闭环率 60.0%，超期 1 项。</p>
+      <button type="button" class="link-bar__clear" id="clearLink" hidden>清除联动</button>
+    </div>
+
+    <section class="table-section" id="anomalies">
+      <div class="section-head">
+        <div>
+          <h2>可排序明细表</h2>
+          <p>共 <strong id="totalCount">10</strong> 条重点记录，点击表头排序，点击行查看完整详情</p>
+        </div>
+        <div class="section-head__actions"><span class="result-count" id="resultCount">显示 10 条</span></div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="table-toolbar__left"><span class="table-toolbar__hint">宽表可左右滑动</span></div>
+        <div class="table-toolbar__right">
+          <label class="search-box table-search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">在明细表中搜索</span>
+            <input type="search" id="tableSearch" placeholder="搜索编号、描述、项目或责任人" autocomplete="off">
+            <button type="button" class="search-box__clear" id="clearTableSearch" aria-label="清空明细表搜索" hidden>
+              <svg aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+          </label>
+          <button type="button" class="btn btn--ghost btn--sm" id="exportBtnBottom">
+            <svg aria-hidden="true"><use href="#i-download"/></svg>导出当前明细
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll" id="tableScroll" tabindex="0" role="region" aria-label="异常明细表，可横向滚动">
+        <table class="anomaly-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-id" aria-sort="none"><button type="button" class="th-sort" data-sort="id">工单编号<span class="sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-desc">异常描述</th>
+              <th scope="col" class="col-type">类型</th>
+              <th scope="col" class="col-priority" aria-sort="none"><button type="button" class="th-sort" data-sort="priority">优先级<span class="sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-owner" aria-sort="none"><button type="button" class="th-sort" data-sort="owner">责任人<span class="sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-dept">责任部门</th>
+              <th scope="col" class="col-due" aria-sort="ascending"><button type="button" class="th-sort" data-sort="due">截止日<span class="sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-status" aria-sort="none"><button type="button" class="th-sort" data-sort="status">状态<span class="sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-action">操作</th>
+            </tr>
+          </thead>
+          <tbody id="anomalyTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state empty-state--standalone" id="emptyState" hidden>
+        <span class="empty-state__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
+        <h3>没有匹配的异常工单</h3>
+        <p>试试调整优先级、责任人、截止时间或清除类型联动，也可以新建一条异常工单。</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="resetFilters">清除全部筛选</button>
+      </div>
+      <div class="table-hint" id="tableHint"><svg aria-hidden="true"><use href="#i-chevron"/></svg>左右滑动查看完整表格</div>
+
+      <div class="table-foot">
+        <p id="pageInfo">第 1 / 2 页，共 10 条</p>
+        <div class="pager">
+          <button type="button" class="pager__btn" id="prevPage" aria-label="上一页"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+          <span id="pageLabel">1 / 2</span>
+          <button type="button" class="pager__btn" id="nextPage" aria-label="下一页"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower" id="projects">
+      <article class="card projects-card">
+        <div class="card__head">
+          <div><h2>重点项目进度</h2><p>点击项目可筛选该项目的异常工单</p></div>
+          <span class="mini-tag">6 个在建项目</span>
+        </div>
+        <div class="project-list" id="projectList"></div>
+      </article>
+
+      <article class="card activity-card">
+        <div class="card__head">
+          <div><h2>近期闭环动态</h2><p>责任人与部门更新记录</p></div>
+          <span class="live-tag"><i aria-hidden="true"></i>当前</span>
+        </div>
+        <div class="activity-list" id="activityList"></div>
+        <div class="mini-stats">
+          <div><strong>96<span>%</span></strong><small>30 分钟响应率</small></div>
+          <div><strong>88<span>%</span></strong><small>24 小时临时措施率</small></div>
+          <div><strong>72<span>%</span></strong><small>72 小时根因闭环率</small></div>
+        </div>
+      </article>
+    </section>
+    </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#overview">
+          <span class="brand__mark" aria-hidden="true">云</span>
+          <span class="brand__text"><strong>云枢工程运营台</strong><small>让每一个阻塞项都有闭环</small></span>
+        </a>
+        <p>面向装备制造项目与产线运营的异常推进与团队协作看板。异常状态以责任部门确认为准。</p>
+        <span class="footer__badge">版本 2.8.0</span>
+      </div>
+      <div class="footer__col">
+        <h3>工作台</h3>
+        <a href="#workspace">任务工作区</a>
+        <a href="#analysis">趋势与结构</a>
+        <a href="#anomalies">异常明细</a>
+        <a href="#projects">项目进度</a>
+        <button type="button" data-modal-open="newAnomaly">新建异常工单</button>
+      </div>
+      <div class="footer__col">
+        <h3>数据与规范</h3>
+        <button type="button" data-modal-open="definitions">数据口径说明</button>
+        <button type="button" data-modal-open="definitions">字段定义</button>
+        <button type="button" data-modal-open="changelog">更新记录</button>
+      </div>
+      <div class="footer__col">
+        <h3>支持</h3>
+        <button type="button" data-modal-open="guide">使用指引</button>
+        <button type="button" data-modal-open="feedback">问题反馈</button>
+        <button type="button" data-modal-open="reset">重置数据</button>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 云枢工程运营台　华南智造装备集团 数字化中心</p>
+      <p>数据更新：2026年12月22日 09:30，自动刷新已开启</p>
+    </div>
+  </footer>
+
+  <!-- 工单详情抽屉 -->
+  <div class="modal modal--drawer" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <aside class="drawer" role="document">
+      <div class="drawer__head">
+        <div>
+          <h2 id="detailTitle">AH-2612-018</h2>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭详情">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="drawer__body" id="detailBody"></div>
+      <div class="drawer__foot" id="detailFoot"></div>
+    </aside>
+  </div>
+
+  <!-- 新建异常 -->
+  <div class="modal" id="newAnomalyModal" role="dialog" aria-modal="true" aria-labelledby="newAnomalyTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--form" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="newAnomalyTitle">新建异常工单</h2>
+          <p>提交后进入「处理中」，并同步更新在办异常与闭环率。</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭新建窗口">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form id="newAnomalyForm" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>所属项目 <b>*</b></span>
+            <select name="project" id="projectSelect" data-autofocus required>
+              <option value="">请选择项目</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>产线 / 工段 <b>*</b></span>
+            <input type="text" name="line" placeholder="例如：涂装二线 · 烘干工段" required maxlength="30">
+          </label>
+          <label class="field">
+            <span>异常类型 <b>*</b></span>
+            <select name="type" required>
+              <option value="设备故障">设备故障</option>
+              <option value="质量偏差">质量偏差</option>
+              <option value="工艺参数">工艺参数</option>
+              <option value="物料齐套">物料齐套</option>
+              <option value="能源供给">能源供给</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>优先级 <b>*</b></span>
+            <select name="priority" required>
+              <option value="高">高：影响客户交付或停线</option>
+              <option value="中" selected>中：影响节拍或质量指标</option>
+              <option value="低">低：可在计划窗口内处理</option>
+            </select>
+          </label>
+          <label class="field field--full">
+            <span>异常描述 <b>*</b></span>
+            <textarea name="description" rows="3" minlength="8" maxlength="120" placeholder="写清现象、位置与影响，例如：涂装二线烘干室温度漂移至 165℃，面漆色差 ΔE 超差，已停线 35 分钟。" required></textarea>
+            <small class="field__count"><span id="descCount">0</span> / 120 字</small>
+          </label>
+          <label class="field">
+            <span>责任部门 <b>*</b></span>
+            <select name="department" required>
+              <option value="设备动力部">设备动力部</option>
+              <option value="质量工艺部">质量工艺部</option>
+              <option value="制造工程部">制造工程部</option>
+              <option value="供应链管理部">供应链管理部</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>责任人 <b>*</b></span>
+            <select name="owner" id="ownerSelect" required>
+              <option value="">请选择责任人</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>要求完成日期 <b>*</b></span>
+            <select name="due" required>
+              <option value="2026-12-23">2026年12月23日（周三）</option>
+              <option value="2026-12-24">2026年12月24日（周四）</option>
+              <option value="2026-12-25" selected>2026年12月25日（周五）</option>
+              <option value="2026-12-26">2026年12月26日（周六）</option>
+              <option value="2026-12-29">2026年12月29日（周二）</option>
+              <option value="2026-12-30">2026年12月30日（周三）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>影响范围</span>
+            <input type="text" name="impact" placeholder="例如：日排产减少 12 台" maxlength="60">
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-modal-close>取消</button>
+          <button type="submit" class="btn btn--primary">
+            <svg aria-hidden="true"><use href="#i-plus"/></svg>提交工单
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 全屏图表 -->
+  <div class="modal modal--chart" id="chartModal" role="dialog" aria-modal="true" aria-labelledby="chartModalTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="chart-modal" role="document">
+      <div class="chart-modal__head">
+        <div>
+          <h2 id="chartModalTitle">异常新增与闭环走势</h2>
+          <p id="chartModalSub">按周汇总新增工单与闭环数量</p>
+        </div>
+        <div class="chart-modal__tools">
+          <div class="segmented" id="fsRangeTabs" role="tablist" aria-label="全屏趋势时间范围">
+            <button type="button" role="tab" data-range="7" aria-selected="false">近 7 天</button>
+            <button type="button" role="tab" data-range="14" aria-selected="true">近 14 天</button>
+            <button type="button" role="tab" data-range="30" aria-selected="false">近 30 天</button>
+          </div>
+          <div class="segmented" id="fsDimTabs" role="tablist" aria-label="全屏分布维度">
+            <button type="button" role="tab" data-dim="type" aria-selected="true">按类型</button>
+            <button type="button" role="tab" data-dim="dept" aria-selected="false">按部门</button>
+          </div>
+          <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭全屏图表">
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chart-modal__body">
+        <div id="fullscreenChart" role="img" aria-label="全屏联动图表"></div>
+      </div>
+      <div class="mix-legend mix-legend--fs" id="fsLegend"></div>
+      <div class="chart-modal__foot">
+        <p id="fsInsight">当前视图：近 14 天，全部类型，区间新增 9 项、闭环 6 项。</p>
+        <span>点击图表可继续联动筛选</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通知中心 -->
+  <div class="modal" id="notificationsModal" role="dialog" aria-modal="true" aria-labelledby="notificationsTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--medium" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="notificationsTitle">通知中心</h2>
+          <p id="notificationsSub">3 条未读，按处理紧急度排序</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭通知中心">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="notice-list" id="noticeList">
+        <button type="button" class="notice notice--danger" data-open-record="AH-2612-014">
+          <span class="notice__icon"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <span class="notice__body"><strong>AH-2612-014 已超期 24 小时</strong><small>设备动力部需在今日 14:00 前更新临时措施，避免焊装机器人工作站连续降速。</small><em>12分钟前，异常督办</em></span>
+          <span class="notice__unread"></span>
+        </button>
+        <button type="button" class="notice notice--warn" data-open-record="AH-2612-018">
+          <span class="notice__icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <span class="notice__body"><strong>涂装二线烘干室比例阀备件预计明日到厂</strong><small>设备动力部确认备件 12月24日到厂，请提前安排停机更换窗口。</small><em>42分钟前，设备维修</em></span>
+          <span class="notice__unread"></span>
+        </button>
+        <button type="button" class="notice notice--good" data-open-record="AH-2612-010">
+          <span class="notice__icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="notice__body"><strong>本周闭环率较上周提升 5.0 个百分点</strong><small>电池包线激光焊接工装定位偏差已完成根因闭环，经验已沉淀至工艺案例库。</small><em>1小时前，周报摘要</em></span>
+          <span class="notice__unread"></span>
+        </button>
+      </div>
+      <div class="modal__foot modal__foot--between">
+        <p class="modal__hint">通知来自异常督办、设备维修与周报摘要。</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="markAllRead">全部标为已读</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用指引 -->
+  <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--medium" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="guideTitle">使用指引</h2>
+          <p>四步完成一次异常闭环</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭使用指引">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <ol class="guide-list">
+        <li>
+          <span class="guide-list__num">第一步</span>
+          <div><strong>先看指标，再看结构</strong><p>顶部四格展示在办异常、闭环率、平均闭环时长与超期未闭环；红黄绿只表示异常状态，不表示指标好坏。</p></div>
+        </li>
+        <li>
+          <span class="guide-list__num">第二步</span>
+          <div><strong>用筛选收窄范围</strong><p>左侧按优先级、责任人、责任部门与截止时间筛选；中部看板按阻塞、处理中、已闭环分列展示。</p></div>
+        </li>
+        <li>
+          <span class="guide-list__num">第三步</span>
+          <div><strong>拖动或点选推进闭环</strong><p>把卡片拖到目标状态列，或点击卡片上的推进按钮；右侧面板可查看影响范围、临时措施，并更换责任人。</p></div>
+        </li>
+        <li>
+          <span class="guide-list__num">第四步</span>
+          <div><strong>导出并同步例会</strong><p>导出当前筛选结果，带部门、截止日与状态进入项目例会；超期项按最长超期时长排序跟进。</p></div>
+        </li>
+      </ol>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--primary" data-modal-close>知道了，开始使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据口径 -->
+  <div class="modal" id="definitionsModal" role="dialog" aria-modal="true" aria-labelledby="definitionsTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--medium" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="definitionsTitle">数据口径与字段说明</h2>
+          <p>统一指标定义，避免例会口径不一致</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭数据口径">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="definition-list">
+        <div><strong>工单闭环率</strong><p>已闭环工单数 ÷ 工单总数。状态切换为「已闭环」后立即重算，保留一位小数。</p></div>
+        <div><strong>在办异常</strong><p>状态为「阻塞」或「处理中」的工单数量，不含已闭环。</p></div>
+        <div><strong>责任人</strong><p>负责推进异常闭环的具体人员。更换责任人时，责任部门同步更新，并记录到工单时间线。</p></div>
+        <div><strong>超期未闭环</strong><p>要求完成日期早于 2026年12月22日，且状态仍为「阻塞」或「处理中」的工单。</p></div>
+        <div><strong>平均闭环时长</strong><p>近 30 天已闭环工单从创建到闭环的自然小时均值，按四舍五入保留一位小数。</p></div>
+        <div><strong>数据来源</strong><p>制造执行系统、质量管理系统的异常工单，设备点检系统的维修记录，以及项目周报中的里程碑状态。</p></div>
+        <div><strong>统计范围</strong><p>当前看板覆盖 6 个在建项目、3 条产线与 5 位责任人，统计周期为 2026年12月1日至12月22日。</p></div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--primary" data-modal-close>我已了解</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 更新记录 -->
+  <div class="modal" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--medium" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="changelogTitle">更新记录</h2>
+          <p>最近三次功能与口径调整</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭更新记录">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="changelog">
+        <article><span class="changelog__date">2026年12月22日</span><div><strong>新增任务工作区与责任人协作</strong><p>首屏改为左侧筛选、中部状态流转、右侧异常详情；支持拖动或点选推进状态，并新增责任人与更换责任人。</p></div></article>
+        <article><span class="changelog__date">2026年12月18日</span><div><strong>异常明细支持按项目筛选</strong><p>在重点项目进度中点击项目，可直接筛选该项目的异常工单，并保留状态与关键词条件。</p></div></article>
+        <article><span class="changelog__date">2026年12月9日</span><div><strong>闭环率改为实时重算</strong><p>工单状态切换后，在办异常、闭环率、超期未闭环与图表同步刷新，不再依赖小时级同步。</p></div></article>
+        <article><span class="changelog__date">2026年11月26日</span><div><strong>新增类型与部门联动</strong><p>类型环图、部门条形图与趋势图共享筛选条件，支持全屏查看与周定位。</p></div></article>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--primary" data-modal-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 问题反馈 -->
+  <div class="modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--medium" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="feedbackTitle">问题反馈</h2>
+          <p>描述你遇到的问题，数字化中心会在 1 个工作日内响应</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭问题反馈">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form id="feedbackForm" novalidate>
+        <label class="field">
+          <span>反馈类型</span>
+          <select name="category">
+            <option>数据口径问题</option>
+            <option>页面显示异常</option>
+            <option>功能建议</option>
+            <option>其他</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>问题描述 <b>*</b></span>
+          <textarea name="message" rows="4" minlength="10" maxlength="300" placeholder="请写清页面位置、操作步骤与期望结果，例如：在手机上打开异常明细后，筛选条件无法清除。" required></textarea>
+        </label>
+        <p class="form-error" id="feedbackError" role="alert" hidden></p>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-modal-close>取消</button>
+          <button type="submit" class="btn btn--primary">提交反馈</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 重置确认 -->
+  <div class="modal" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--small" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="resetTitle">重置数据？</h2>
+          <p>将清空本次新增的工单与状态变更，恢复到初始 10 条记录。此操作不可撤销。</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭重置确认">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-modal-close>取消</button>
+        <button type="button" class="btn btn--danger" id="confirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 更换责任人 -->
+  <div class="modal" id="assignModal" role="dialog" aria-modal="true" aria-labelledby="assignTitle" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--small" role="document">
+      <div class="modal__head">
+        <div>
+          <h2 id="assignTitle">更换责任人</h2>
+          <p>责任人变更后会同步责任部门，并记录到工单时间线。</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--line" data-modal-close aria-label="关闭更换责任人">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form id="assignForm" novalidate>
+        <label class="field">
+          <span>责任人 <b>*</b></span>
+          <select id="assignOwner" data-autofocus required></select>
+        </label>
+        <p class="form-error" id="assignError" role="alert" hidden></p>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-modal-close>取消</button>
+          <button type="submit" class="btn btn--primary">确认更换</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

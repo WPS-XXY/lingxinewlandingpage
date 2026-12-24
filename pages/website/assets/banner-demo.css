@@ -1,0 +1,81 @@
+#wbCarousel .web-banner-visual{overflow:visible;margin:0;align-self:center;background:radial-gradient(#8494aa20 .8px,transparent 1px) center/10px 10px;border-radius:12px}
+.dual-demo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));width:554px;height:176px;display:grid;grid-template-columns:228px 38px 268px;align-items:center;padding:0 10px;line-height:1.35;font-size:12px;color:#30343a;font-variant-numeric:tabular-nums}
+.dual-demo section{position:relative;height:150px;overflow:hidden;background:white;border:1px solid #26293219;border-radius:12px;box-shadow:0 4px 12px #2429320c}
+.dual-demo header{display:flex;align-items:center;gap:6px;height:35px;padding:0 10px;font-weight:600;border-bottom:1px solid #ededed}
+.dual-demo header img{width:16px;height:16px}
+.dual-demo em{line-height:18px;font-size:11px;font-style:normal;font-weight:400;margin-left:auto}
+.dual-demo header em:not(:empty){background:#f4f5f6;padding:0 7px;line-height:19px;font-size:10px;border-radius:6px}
+.dual-demo .transfer{font-size:25px;text-align:center;color:#949da9;font-weight:400}
+.dual-demo .cells{display:grid;grid-template-columns:20px 62px 75px 1fr;position:relative;font-size:11px;text-align:center}
+.dual-demo .cells span{line-height:18px;border:solid #e8ecea;border-width:0 1px 1px 0}
+.dual-demo .cells span:is(:nth-child(-n+4),:nth-child(4n+1)){background:#eff5f1;color:#498265}
+.dual-demo:not([data-step="0"]) .cells:after{content:'';position:absolute;inset:19px 1px 3px 20px;border:2px solid #18a16b;background:#10a66010;animation:selectCells .65s both}
+@keyframes selectCells{from{clip-path:inset(0 80% 80% 0)}to{clip-path:inset(0)}}
+.dual-demo .numbers{display:flex;gap:46px;padding:9px 12px 0;font-size:11px;color:#6b7280}
+.dual-demo strong{display:block;font-size:19px;color:#1d2737}
+.dual-demo[data-step="5"] .cells span:nth-last-child(-n+4){background:#c9f1df;font-weight:600}
+.dual-demo .wb-bars{height:56px;margin:0 12px;display:flex;align-items:end;background:repeating-linear-gradient(0deg,transparent 0 18px,#edf1f7 18px 19px)}
+.wb-bars div{flex:1;display:flex;align-items:end;flex-wrap:wrap;justify-content:center;gap:2px;color:#667085;font-size:10px;text-align:center}
+.wb-bars i{width:13px;background:#3468c5;border-radius:2px 2px 0 0;transform-origin:bottom}
+.wb-bars i+i{background:#29a390}
+.wb-bars span{width:100%}
+.dual-demo[data-step="2"] .wb-bars i{animation:wbRise .55s both}
+.dual-demo[data-step="5"] .wb-bars div:not(:last-child){opacity:.36}
+.dual-demo .numbers div:before{content:"";display:inline-block;width:7px;height:7px;background:#3468c5;border-radius:2px;margin-right:4px}
+.dual-demo .numbers div+div:before{background:#29a390}
+@keyframes wbRise{from{transform:scaleY(.1)}}
+.dual-demo aside{position:absolute;inset:32px 8px auto auto;background:white;padding:3px 12px;line-height:24px;border:1px solid #eee;border-radius:8px;box-shadow:0 3px 10px #0002}
+.wb-paper{padding:10px 14px;line-height:20px;font:12px/1.65 Georgia,"Songti SC",serif}
+.wb-paper p{margin:6px 0 0;border-bottom:1px solid #e5e7ec;padding:0 6px;width:max-content}
+.dual-demo:not([data-step="0"]) .wb-paper p{background:#ffedaa;animation:selectCells .45s both}
+.wb-lesson{background:repeating-linear-gradient(0deg,#ad894912 0 1px,transparent 1px 22px),#fffaf0;text-align:center;height:115px;color:#433325;padding:10px 8px 0}
+.wb-lesson b{display:block;font:600 18px/1.4 "Songti SC",serif;letter-spacing:2px}
+.wb-lesson i{font-style:normal;position:relative}
+.dual-demo:is([data-step="3"],[data-step="4"],[data-step="5"]) .wb-lesson i:after{content:"";position:absolute;inset:-2px -1px -1px -3px;border:1.5px solid #c14a32;transform:rotate(-13deg);border-radius:55% 42%;animation:selectCells .4s both}
+.wb-lesson div{margin:4px auto 2px;max-width:196px;height:37px;display:grid;place-items:center;color:#835644}
+.wb-lesson span{display:inline-block;border-radius:6px;padding:3px 15px;background:#f3e8d6;margin:0 4px;font-size:11px}
+.dual-demo:is([data-step="3"],[data-step="4"]) .wb-lesson span:first-of-type,.dual-demo[data-step="5"] .wb-lesson span:last-child{background:#ac422b;color:#fff}
+.dual-demo[data-scene="2"] > div:first-child header em{background:#2067dc;color:white;padding:0 9px}
+.dual-demo .wb-dali{background:linear-gradient(0deg,#092b36a1,transparent),url(../showcases/21/assets/img/day1-old-town.jpg) center/cover;height:88px;padding:0 12px 8px;display:flex;justify-content:end;flex-direction:column;font:600 18px/1.5 "Songti SC",serif;color:white}
+.wb-dali small{font:11px/1.5 system-ui}
+.dual-demo footer{text-align:center;font-size:11px;line-height:24px;color:#266653}
+.wb-route{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px}
+.wb-route .wb-dali{height:98px;border-radius:6px;font-size:15px;padding:8px}
+.wb-route>div+div div{padding:0 8px;line-height:24px;color:#626b6b;border-radius:5px}
+.dual-demo:not([data-step="5"]) .wb-route>div+div div:first-child,.dual-demo[data-step="5"] .wb-route>div+div div:nth-child(2){color:#176254;background:#e0f0e9;font-weight:600}
+.dual-demo[data-step="5"] .wb-route .wb-dali{background-image:linear-gradient(0deg,#092b36a1,transparent),url(../showcases/21/assets/img/day2-xizhou.jpg);animation:selectCells .45s both}
+#wbExample{border:0;background:transparent;color:#434b55;font-size:13px;font-weight:500;line-height:36px;white-space:nowrap;padding:0;cursor:pointer}
+#wbExample:hover{text-decoration:underline;text-underline-offset:4px}
+#wbDots .wb-dot{height:21px;margin:-9px 0;background:transparent;overflow:visible}
+#wbDots .wb-dot:before,#wbCarousel #wbDots .wb-dot.active:after{content:"";position:absolute;inset:9px 0;border-radius:3px}
+#wbDots .wb-dot:before{background:#ddd}
+#wbDots .wb-dot:focus-visible{outline:2px solid #2468cd}
+@media(max-width:700px){
+  #wbCarousel .web-banner-visual{justify-self:center;height:156px}
+  #wbCarousel .web-banner-card{grid-template-rows:1fr 156px;gap:4px;padding:16px 18px 9px}
+  #wbCarousel .web-banner-head{gap:4px;margin-bottom:6px}
+  #wbCarousel .web-banner-desc{margin-bottom:12px}
+  #wbCarousel .web-banner-actions{gap:9px}
+  #wbCarousel .web-banner-cta{padding:0 11px}
+}
+.dual-demo .pointer{position:absolute;top:0;left:0;width:14px;height:19px;transition:transform .45s ease;filter:drop-shadow(0 1px 1px #fff)}
+.dual-demo .pointer:after{content:'';display:block;height:100%;background:#151515;clip-path:polygon(0 0,100% 63%,60% 63%,80% 93%,61% 100%,42% 69%,14% 92%)}
+.dual-demo[data-step="5"] .pointer{opacity:0;transition:transform .3s,opacity .3s .4s}
+.dual-demo:is([data-step="3"],[data-step="4"],[data-step="5"]) .transfer{color:#29795e;animation:transferData .6s}
+@keyframes transferData{from{translate:-6px;opacity:.3}to{translate:0}}
+@media(prefers-reduced-motion:reduce){.dual-demo *,.dual-demo .cells:after{animation:none!important;transition:none!important}}
+#wbCarousel .wb-dot.active:after{content:'';position:absolute;inset:0;background:#292929;transform-origin:left;transform:scaleX(var(--played,0))}
+
+@media(min-width:701px){
+  #wbCarousel .web-banner-visual{height:218px}
+  @container (max-width:425px){#wbCarousel .web-banner-desc{min-height:42px}}
+}
+.demo-feedback{
+  position:absolute;top:calc(50% + 75px * var(--scale,1) + 8px);left:50%;display:flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:10px;background:#fffffff5;white-space:nowrap;
+  color:#252930;font-size:12px;line-height:16px;box-shadow:0 2px 9px #26314214;
+  opacity:0;transform:translate(-50%,2px);transition:opacity .18s,transform .18s;
+}
+.demo-feedback.visible{opacity:1;transform:translate(-50%,0)}
+.demo-feedback img{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.demo-feedback{display:none}}

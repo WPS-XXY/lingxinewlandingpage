@@ -1,0 +1,54 @@
+/* 以转化漏斗为最大图形，跟进名单与目标达成分区对读。 */
+@media screen {
+
+body .app-shell .sidebar,body .app-shell .target-focus{background:#231c42}
+
+#mainContent .revision{background:#e4ddff;color:#352657;border-radius:14px;padding:18px}
+
+#mainContent .revision select{background:#453570}
+
+#mainContent .revision button{background:#faf8ff;border:0;border-bottom:3px solid #7965c7;padding:14px}
+
+#mainContent .revision small{color:#604f83}
+
+#mainContent .focus-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+
+#mainContent .funnel-focus{border:0;background:#fffcf6;padding:24px}
+
+#mainContent .funnel-row{min-height:44px}
+
+#mainContent .funnel-row :is(.funnel-bar,.bar-fill){background:#8069bf}
+
+#mainContent .target-rate strong{font-size:clamp(42px,5vw,80px)}
+
+#mainContent .stage-filter .active{background:#352657}
+
+@media(max-width:960px){#mainContent .focus-grid{grid-template-columns:1fr}
+}
+
+
+}
+
+@media screen{
+#mainContent .page-intro{border-color:#5b4685}
+
+#mainContent .funnel-bar-track{height:28px}
+
+#mainContent .funnel-bar-track i{background:#61509c!important;border-radius:0;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+
+#mainContent .funnel-row:nth-child(2) i{background:#7b64c3!important}
+
+#mainContent .funnel-row:nth-child(3) i{background:#a187db!important}
+
+#mainContent .funnel-row:last-child i{background:#c88636!important}
+
+#mainContent .target-focus{background:linear-gradient(145deg,#31234f,#201933)}
+
+#mainContent .target-focus #focusProgressBar{height:11px;background:#edc777}
+
+#mainContent .target-focus #focusNote{color:#e0d8fc}
+}
+
+@media screen{
+html:root{--navy:#31234f;--navy-2:#493469;--teal:#624396;--teal-soft:#f5efff}
+}

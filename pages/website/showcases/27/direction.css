@@ -1,0 +1,36 @@
+/* 报修入口改成独立服务台，工单队列和受理统计在右侧上下对齐。 */
+@media screen {
+
+body #main .form-panel{border-top:0;overflow:hidden}
+
+#main .form-panel .panel-head{background:#142f59;color:#fff;padding:24px}
+
+#main .form-panel .panel-head :is(h1,h2,p){color:white}
+
+#main .form-panel .revision{background:#dbe9ff;color:#1e4067;border:none;margin:0;padding:20px 24px}
+
+#main .revision select{width:100%}
+
+#main .revision button{background:#235db4;color:white}
+
+#main .queue-panel .panel-head{border-bottom:3px solid #18487e}
+
+@media(min-width:1100px){body #main.layout{display:grid;grid-template-columns:35% minmax(0,1fr);gap:18px;align-items:start}
+
+#main .form-panel{grid-area:1/1/3/2}
+
+#main .queue-panel{grid-area:1/2}
+
+#main .stats-panel{grid-area:2/2;position:static}
+
+#main .stats-panel .stat-grid{grid-template-columns:repeat(4,1fr)}
+
+#main .panel{min-width:0;max-height:none}
+}
+
+
+}
+
+@media screen{
+html:root{--accent:#235db4;--accent-ink:#194885;--accent-soft:#dbe9ff;--accent-softer:#f0f6ff}
+}

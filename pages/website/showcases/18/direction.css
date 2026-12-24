@@ -1,0 +1,26 @@
+/* 月度简报用跨栏大标题开场，左页办公静物，右页摘要与结论。 */
+@media screen {
+
+#main .hero{background:#f8f6ef;border-top:6px solid #223877}
+
+#main .hero .revision{background:#203776;color:white;border:0;padding:18px 22px}
+
+#main .revision textarea{color:#fff}
+
+#main .hero .hero-visual{border-radius:0;box-shadow:none;overflow:hidden}
+
+#main .hero .hero-visual img{filter:saturate(.74);object-fit:cover}
+
+#main .hero-copy h1{font-size:clamp(32px,4.6vw,78px);line-height:1.18;letter-spacing:-.05em}
+
+@media(min-width:1000px){#main .hero-grid{display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;align-items:center}
+
+#main .hero-visual{grid-area:1/1;height:78svh}
+
+#main .hero-copy{grid-area:1/2;padding:16px 0}
+
+#main .hero-visual img{height:100%}
+}
+
+
+}

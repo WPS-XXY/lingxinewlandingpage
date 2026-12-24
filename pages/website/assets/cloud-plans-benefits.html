@@ -1,0 +1,225 @@
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPS 灵犀 · 云服务套餐权益原型</title>
+<style>
+  :root { color-scheme:light; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:#15171a; background:#f7f7f7; }
+  * { box-sizing:border-box; }
+  body, h1, h2, h3, p, ul { margin:0; }
+  button { font:inherit; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+  .symbols { position:absolute; width:0; height:0; overflow:hidden; }
+  .plans { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; max-width:1100px; margin:auto; padding:44px 12px 12px; }
+  .plan { min-width:0; padding:20px 18px 22px; background:#fff; border:1px solid transparent; border-radius:20px; }
+  .free { background:#f2f2f2; }
+  .pro { border-color:#88a7cc; }
+  .ultra { border-color:#575757; }
+  .plan h2 { display:flex; align-items:center; gap:7px; font-size:16px; font-weight:650; line-height:24px; }
+  .emblem { width:17px; height:17px; flex:none; }
+  .summary { min-height:150px; }
+  .price { display:flex; align-items:baseline; gap:5px; margin-top:14px; white-space:nowrap; }
+  .price strong { font-size:28px; font-weight:700; letter-spacing:-.03em; line-height:38px; }
+  .free .price strong { font-size:26px; }
+  .price span, .renewal { color:#666; font-size:12px; line-height:18px; }
+  .renewal { margin-top:3px; }
+  .allowance { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 6px; margin-top:6px; font-size:12px; line-height:19px; }
+  .free .allowance { margin-top:25px; }
+  .ratio { color:#666; white-space:nowrap; font-size:10px; }
+  .ratio mark { color:#2164df; background:none; margin-right:3px; }
+  .action { width:100%; min-height:43px; border:0; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:5px; padding:4px 8px; text-align:center; font-size:14px; font-weight:650; line-height:19px; }
+  .free .action { color:#767676; font-size:11px; font-weight:400; }
+  .current { background:#f7f7f7; }
+  .upgrade { color:#fff; background:radial-gradient(ellipse at 50% 140%,#44b8f1 0%,transparent 75%),#2164df; cursor:pointer; }
+  .upgrade:hover { filter:brightness(1.09); }
+  .ultra .upgrade { background:radial-gradient(ellipse at 50% 150%,#5a5a5a,transparent 72%),#0d0d0d; }
+  .action small { display:block; font-size:9px; font-weight:400; line-height:12px; color:#fff; }
+  .persona { margin-top:18px; min-height:39px; }
+  .plan h3 { font-size:12px; font-weight:650; line-height:18px; }
+  .persona p { margin-top:3px; color:#656565; font-size:11px; line-height:17px; }
+  .benefits, .development, .limits { margin-top:15px; }
+  .items { list-style:none; padding:0; margin-top:8px; display:grid; gap:7px; }
+  .items li { min-width:0; min-height:20px; display:flex; align-items:flex-start; gap:5px; color:#555; font-size:12px; line-height:20px; }
+  .free .items li { color:#27292b; }
+  .items strong { color:#15171a; font-weight:650; }
+  .icon { width:13px; height:13px; flex:none; margin-top:3px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+  .with-info { min-width:0; }
+  .gift-value { white-space:nowrap; }
+  .info { display:inline-grid; place-items:center; width:19px; height:19px; padding:2px; margin-left:2px; border:0; border-radius:4px; background:transparent; color:#5f6368; vertical-align:middle; cursor:help; }
+  .info .icon { margin:0; width:12px; height:12px; }
+  .info:hover, .info[aria-expanded=true] { color:#2164df; background:#e9f1ff; }
+  button:focus-visible { outline:2px solid #2164df; outline-offset:2px; }
+  .tooltip { position:fixed; z-index:2; width:max-content; max-width:min(260px,calc(100vw - 24px)); padding:9px 12px; background:#24272c; color:#fff; border-radius:8px; box-shadow:0 4px 14px #0002; font-size:12px; line-height:19px; white-space:pre-line; overflow-wrap:anywhere; }
+  .tooltip[hidden] { display:none; }
+  dialog { width:min(340px,calc(100% - 32px)); padding:20px; border:0; border-radius:16px; color:inherit; }
+  dialog::backdrop { background:#15171a55; }
+  dialog p { margin:10px 0 16px; font-size:14px; line-height:22px; }
+  dialog button { padding:7px 16px; border:1px solid #2164df; border-radius:999px; color:#2164df; background:#fff; cursor:pointer; }
+  .footnote { max-width:1100px; margin:2px auto 28px; padding:0 12px; color:#8a8d91; font-size:11px; line-height:17px; }
+  @media(max-width:850px) { .plans { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:470px) { .plans { grid-template-columns:minmax(0,1fr); } .summary { min-height:126px; } }
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c.4 6 3.8 9.5 10 10-6.2.5-9.6 4-10 10-.4-6-3.8-9.5-10-10 6.2-.5 9.6-4 10-10Z"></path></symbol>
+  <symbol id="model" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4.3" ry="9.5" transform="rotate(45 12 12)"></ellipse><ellipse cx="12" cy="12" rx="4.3" ry="9.5" transform="rotate(-45 12 12)"></ellipse><circle cx="12" cy="12" r="1"></circle></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6.5 19a4.5 4.5 0 1 1 .8-8.9 5.5 5.5 0 0 1 10.5 1.8A3.6 3.6 0 1 1 18 19Z"></path></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></symbol>
+  <symbol id="addon" viewBox="0 0 24 24"><path d="M5 3h10l3 3v14H5zM5 8h13m2 1 2 2v10h-2M12 10l-2.5 4h3L11 18"></path></symbol>
+  <symbol id="unavailable" viewBox="0 0 24 24"><path d="m3 3 18 18M8 7l4-4s4 4 6 8M18 17a6.5 6.5 0 1 1-12-5l1-2"></path></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18m-12 8 6-5m-4 0h4v4"></path></symbol>
+  <symbol id="app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18m-12 5h6m-3-3v6"></path></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zm2 4v8h14v-8M12 9v12m0-12H8.5a2.5 2.5 0 1 1 2.2-3.7L12 9Zm0 0h3.5a2.5 2.5 0 1 0-2.2-3.7L12 9Z"></path></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8v.1"></path></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0 22.4 6v12L12 24 1.6 18V6Z"></path><path fill="var(--shine)" d="m12 4 2.7 5.3L20 12l-5.3 2.7L12 20l-2.7-5.3L4 12l5.3-2.7Z"></path><path fill="white" opacity=".48" d="m12 4 2.7 5.3L20 12l-8-.6L4 12l5.3-2.7Z"></path></symbol>
+</svg>
+<main class="plans" aria-label="灵犀个人套餐">
+  <h1 class="sr-only">灵犀个人套餐 · 云服务权益</h1>
+
+      <article class="plan free" aria-labelledby="plan-free">
+        <div class="summary">
+          <h2 id="plan-free">体验版</h2>
+          <p class="price"><strong>免费</strong></p>
+          
+          <p class="allowance"><strong>部分高级功能限时免费体验</strong>
+          </p>
+        </div>
+        <p class="action">体验版已发放800智点</p>
+        <section class="persona"><h3>体验 AI 能力</h3><p>偶尔问答与简单文档生成</p></section>
+        <section class="benefits"><h3>套餐权益</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#spark"></use></svg><span class="with-info">每月 <strong>800</strong> 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#model"></use></svg><span class="with-info">Pro、Max模式限时体验</span></li><li><svg class="icon" aria-hidden="true"><use href="#cloud"></use></svg><span class="with-info">1G 云空间</span></li></ul></section>
+        <section class="development"><h3>网站制作与开发</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#web"></use></svg><span class="with-info">发布网站不限数量<button type="button" class="info" data-tip="web" aria-label="了解发布网站" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#app"></use></svg><span class="with-info">可为 <strong>3 个网站</strong>开通云服务<button type="button" class="info" data-tip="apps-free" aria-label="了解开通云服务" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#gift"></use></svg><span class="with-info">每月赠送 <strong>400 点</strong>云服务智点<span class="gift-value">（价值5元）<button type="button" class="info" data-tip="gift-free" aria-label="了解赠送云服务智点" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></span></li></ul></section>
+      </article>
+      <article class="plan standard" aria-labelledby="plan-standard">
+        <div class="summary">
+          <h2 id="plan-standard"><svg class="emblem" aria-hidden="true" style="color:#d8eaff;--shine:#3287ff"><use href="#gem"></use></svg>标准版</h2>
+          <p class="price"><strong>¥ 58</strong><span>/ 月</span></p>
+          <p class="renewal">次月扣款，可随时取消</p>
+          <p class="allowance"><strong>每月可获 5,000 智点</strong>
+          </p>
+        </div>
+        <p class="action current">✓ 2027.01.10 到期</p>
+        <section class="persona"><h3>个人效率工具</h3><p>日常写作、备课、编程和办公</p></section>
+        <section class="benefits"><h3>套餐权益</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#spark"></use></svg><span class="with-info">每月 <strong>5,000</strong> 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg><span class="with-info">每日签到送 100 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#model"></use></svg><span class="with-info">全模型任选，优先体验新模型 <button type="button" class="info" data-tip="models" aria-label="了解可用模型" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#cloud"></use></svg><span class="with-info">1T 云空间 <button type="button" class="info" data-tip="storage" aria-label="了解云空间" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#addon"></use></svg><span class="with-info">可购买智点加量包</span></li></ul></section>
+        <section class="development"><h3>网站制作与开发</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#web"></use></svg><span class="with-info">发布网站不限数量<button type="button" class="info" data-tip="web" aria-label="了解发布网站" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#app"></use></svg><span class="with-info">开通云服务的网站不限数量<button type="button" class="info" data-tip="apps" aria-label="了解开通云服务" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#gift"></use></svg><span class="with-info">每月赠送 <strong>5,000 点</strong>云服务智点<span class="gift-value">（价值58元）<button type="button" class="info" data-tip="gift-standard" aria-label="了解赠送云服务智点" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></span></li></ul></section>
+        
+      </article>
+      <article class="plan pro" aria-labelledby="plan-pro">
+        <div class="summary">
+          <h2 id="plan-pro"><svg class="emblem" aria-hidden="true" style="color:#082449;--shine:#168bff"><use href="#gem"></use></svg>进阶版</h2>
+          <p class="price"><strong>¥ 158</strong><span>/ 月</span></p>
+          <p class="renewal">次月扣款，可随时取消</p>
+          <p class="allowance"><strong>每月可获 14,000 智点</strong>
+          <span class="ratio"><mark aria-hidden="true">⌁</mark>标准版 2.8 倍</span></p>
+        </div>
+        <button type="button" class="action upgrade" data-upgrade="进阶版"><span>升级进阶版<small>旧套餐剩余权益自动退款</small></span></button>
+        <section class="persona"><h3>高频生产力工具</h3><p>高频开发、研究、教学及创作</p></section>
+        <section class="benefits"><h3>套餐权益</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#spark"></use></svg><span class="with-info">每月 <strong>14,000</strong> 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg><span class="with-info">每日签到送 100 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#model"></use></svg><span class="with-info">全模型任选，优先体验新模型 <button type="button" class="info" data-tip="models" aria-label="了解可用模型" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#cloud"></use></svg><span class="with-info">1T 云空间 <button type="button" class="info" data-tip="storage" aria-label="了解云空间" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#addon"></use></svg><span class="with-info">可购买智点加量包</span></li></ul></section>
+        <section class="development"><h3>网站制作与开发</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#web"></use></svg><span class="with-info">发布网站不限数量<button type="button" class="info" data-tip="web" aria-label="了解发布网站" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#app"></use></svg><span class="with-info">开通云服务的网站不限数量<button type="button" class="info" data-tip="apps" aria-label="了解开通云服务" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#gift"></use></svg><span class="with-info">每月赠送 <strong>14,000 点</strong>云服务智点<span class="gift-value">（价值158元）<button type="button" class="info" data-tip="gift-pro" aria-label="了解赠送云服务智点" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></span></li></ul></section>
+        
+      </article>
+      <article class="plan ultra" aria-labelledby="plan-ultra">
+        <div class="summary">
+          <h2 id="plan-ultra"><svg class="emblem" aria-hidden="true" style="color:#281b10;--shine:#f8a11c"><use href="#gem"></use></svg>旗舰版</h2>
+          <p class="price"><strong>¥ 498</strong><span>/ 月</span></p>
+          <p class="renewal">次月扣款，可随时取消</p>
+          <p class="allowance"><strong>每月可获 48,000 智点</strong>
+          <span class="ratio"><mark aria-hidden="true">⌁</mark>标准版 9.6 倍</span></p>
+        </div>
+        <button type="button" class="action upgrade" data-upgrade="旗舰版"><span>升级旗舰版<small>旧套餐剩余权益自动退款</small></span></button>
+        <section class="persona"><h3>重度专业使用</h3><p>复杂项目、长任务与重度使用</p></section>
+        <section class="benefits"><h3>套餐权益</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#spark"></use></svg><span class="with-info">每月 <strong>48,000</strong> 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg><span class="with-info">每日签到送 100 智点</span></li><li><svg class="icon" aria-hidden="true"><use href="#model"></use></svg><span class="with-info">全模型任选，优先体验新模型 <button type="button" class="info" data-tip="models" aria-label="了解可用模型" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#cloud"></use></svg><span class="with-info">1T 云空间 <button type="button" class="info" data-tip="storage" aria-label="了解云空间" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#addon"></use></svg><span class="with-info">可购买智点加量包</span></li></ul></section>
+        <section class="development"><h3>网站制作与开发</h3><ul class="items"><li><svg class="icon" aria-hidden="true"><use href="#web"></use></svg><span class="with-info">发布网站不限数量<button type="button" class="info" data-tip="web" aria-label="了解发布网站" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#app"></use></svg><span class="with-info">开通云服务的网站不限数量<button type="button" class="info" data-tip="apps" aria-label="了解开通云服务" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></li><li><svg class="icon" aria-hidden="true"><use href="#gift"></use></svg><span class="with-info">每月赠送 <strong>48,000 点</strong>云服务智点<span class="gift-value">（价值498元）<button type="button" class="info" data-tip="gift-ultra" aria-label="了解赠送云服务智点" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#info"></use></svg></button></span></span></li></ul></section>
+        
+      </article></main>
+<p class="footnote">* 云服务支撑人数为估算值。估算口径：按火山引擎云服务定价测算，以图文类网站（论坛、社区、内容站等）为基准，人均每天约 30* 次访问请求；支撑人数 ≈ 每月赠送云服务智点 ÷（人均日请求数 × 单次请求平均智点消耗 × 30 天）。实际承载以网站真实资源消耗为准，实时聊天、音视频、大文件传输等高消耗场景可支撑的人数可能低于估算值。</p>
+<div class="tooltip" id="benefit-tooltip" role="tooltip" hidden=""></div>
+<dialog id="upgrade-preview" aria-labelledby="upgrade-heading">
+  <h2 id="upgrade-heading"></h2>
+  <p>这是交互原型，不会提交订单或扣款。</p>
+  <form method="dialog"><button autofocus="">返回</button></form>
+</dialog>
+<script>
+(() => {
+  const plans = [
+    {key:'free', name:'体验版', persona:'体验 AI 能力', audience:'偶尔问答与简单文档生成', gift:400, value:5},
+    {key:'standard', name:'标准版', persona:'个人效率工具', audience:'日常写作、备课、编程和办公', monthly:'5,000', gift:5000, value:58, gem:['#d8eaff','#3287ff']},
+    {key:'pro', name:'进阶版', persona:'高频生产力工具', audience:'高频开发、研究、教学及创作', monthly:'14,000', gift:14000, value:158, ratio:'2.8', gem:['#082449','#168bff']},
+    {key:'ultra', name:'旗舰版', persona:'重度专业使用', audience:'复杂项目、长任务与重度使用', monthly:'48,000', gift:48000, value:498, ratio:'9.6', gem:['#281b10','#f8a11c']},
+  ];
+  const tipText = {
+    'web':'发布后生成专属链接，他人可通过链接直接访问。',
+    'apps':'将网站从静态展示升级为互动站点，支持数据存储、文件上传及账号登录。',
+    'apps-free':'将网站从静态展示升级为互动站点，支持数据存储、文件上传及账号登录。最多同时开通 3 个，关闭后可释放名额。',
+    'models':'优先体验新接入的模型，具体可用模型以产品内展示为准。',
+    'storage':'当前该权益适用于 WPS 个人账号。',
+    'gift-free':'用于云服务网站的日常运行，大约够每天 100 人访问（如留言板、问卷）。用完后暂停访问但数据保留，下月自动恢复，升级可获更多额度。',
+    'gift-standard':'用于云服务网站的日常运行，大约够每天 1,000 人访问（如班级论坛、活动报名站）。用完后自动使用账户智点，网站不中断。',
+    'gift-pro':'用于云服务网站的日常运行，大约够每天 3,500 人访问（如中型社区、内容站）。用完后自动使用账户智点，网站不中断。',
+    'gift-ultra':'用于云服务网站的日常运行，大约够每天 1.2 万人访问（如高频社区、大型活动站）。用完后自动使用账户智点，网站不中断。',
+  };
+  const format = new Intl.NumberFormat('zh-CN');
+  const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"></use></svg>`;
+  const info = (kind, label) => `<button type="button" class="info" data-tip="${kind}" aria-label="${label}" aria-expanded="false">${icon('info')}</button>`;
+  const row = (name, text) => `<li>${icon(name)}<span class="with-info">${text}</span></li>`;
+  
+  const tip = document.querySelector('#benefit-tooltip');
+  let active;
+  let timer;
+  function place() {
+    if (!active) return;
+    const anchor = active.getBoundingClientRect();
+    if (anchor.bottom < 0 || anchor.top > innerHeight || anchor.right < 0 || anchor.left > innerWidth) { hide(); return; }
+    const {width,height} = tip.getBoundingClientRect();
+    const left = Math.min(innerWidth - width - 12, Math.max(12, anchor.left + (anchor.width - width) / 2));
+    const above = anchor.top - height - 7;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${above >= 8 ? above : Math.min(anchor.bottom + 7, innerHeight - height - 8)}px`;
+  }
+  function hide() {
+    clearTimeout(timer);
+    if (!active) return;
+    active.removeAttribute('aria-describedby');
+    active.setAttribute('aria-expanded','false');
+    active = null;
+    tip.hidden = true;
+  }
+  function show(button) {
+    clearTimeout(timer);
+    if (active && active !== button) hide();
+    active = button;
+    tip.textContent = tipText[button.dataset.tip];
+    tip.hidden = false;
+    button.setAttribute('aria-describedby',tip.id);
+    button.setAttribute('aria-expanded','true');
+    place();
+  }
+  const scheduleHide = () => { clearTimeout(timer); timer = setTimeout(hide,160); };
+  for (const button of document.querySelectorAll('.info')) {
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') show(button); });
+    button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && document.activeElement !== button) scheduleHide(); });
+    button.addEventListener('focus', () => show(button));
+    button.addEventListener('blur', () => { if (active === button) scheduleHide(); });
+    button.addEventListener('click', () => show(button));
+  }
+  tip.addEventListener('pointerenter', () => clearTimeout(timer));
+  tip.addEventListener('pointerleave', () => { if (document.activeElement !== active) scheduleHide(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+  // 事件委托：卡片 DOM 可能被运行时替换，绑定在 document 上保证始终有效
+  const findInfo = event => event.target.closest && event.target.closest('.info');
+  document.addEventListener('pointerover', event => { const b = findInfo(event); if (b) show(b); });
+  document.addEventListener('pointerout', event => { if (findInfo(event)) scheduleHide(); });
+  document.addEventListener('click', event => { const b = findInfo(event); if (b) show(b); });
+  document.addEventListener('focusin', event => { const b = findInfo(event); if (b) show(b); });
+  document.addEventListener('pointerdown', event => {
+    if (active && !active.contains(event.target) && !tip.contains(event.target)) hide();
+  });
+  window.addEventListener('resize',place);
+  window.addEventListener('scroll',place,{passive:true});
+  const upgrade = document.querySelector('#upgrade-preview');
+  document.querySelectorAll('[data-upgrade]').forEach(button => button.addEventListener('click', () => {
+    upgrade.querySelector('h2').textContent = `升级${button.dataset.upgrade}`;
+    upgrade.showModal();
+  }));
+})();
+</script>
+</body></html>

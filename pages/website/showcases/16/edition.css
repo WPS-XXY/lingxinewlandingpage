@@ -1,0 +1,6 @@
+
+.hero-workspace{border-bottom:1px solid #b4c7ce;padding-bottom:14px}.hero-workspace h1{font-weight:780}.kpi-strip{border-radius:4px;box-shadow:none}
+.kanban__col{background:#eff2f5;border-top:4px solid #b45530;padding-top:8px}.kanban__col:nth-child(2){background:#e4eff6;border-color:#32779a}.kanban__col:nth-child(3){background:#e6f0e8;border-color:#45876d}.kanban__col:nth-child(4){border-color:#718392}.workspace .filter-rail{border-radius:5px}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

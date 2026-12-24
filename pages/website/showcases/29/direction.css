@@ -1,0 +1,47 @@
+/* 极光下用金色星轨衬托松针，树与换装盘错开，十色始终可选。 */
+@media screen {
+
+body #wardrobe{background:linear-gradient(145deg,#142541ed,#090d1de0);border:1px solid #f6da9a52;backdrop-filter:blur(18px)}
+
+@media(min-width:1000px) and (min-height:660px){
+body #wardrobe{bottom:50%;transform:translateY(50%);right:4%;width:clamp(280px,25vw,375px);padding:24px 14px 12px}
+
+#wardrobe #colors{row-gap:12px;margin-block:20px}
+
+#wardrobe #colors i{width:24px;height:24px}
+
+body footer,body #tip{left:0;right:auto;width:70%}
+
+body header h1{font-size:30px}
+
+}
+
+
+}
+
+@media screen{
+@media(min-width:1000px) and (min-height:660px){body #tip{bottom:calc(3% + 47px);color:white;background:radial-gradient(ellipse,#00192e8f,transparent 69%)}
+}
+}
+
+/* 彩色玻璃球和细金环。把可操作的颜色留在画面里。 */
+@media screen{
+  #wardrobe #colors i{position:relative;isolation:isolate}
+  #colors i:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 31% 24%,#ffffffe6,transparent 20%),radial-gradient(circle at 50% 35%,transparent 36%,#0005 84%,#fff6);box-shadow:inset 0 0 0 1px #fff4}
+  #wardrobe #colors [aria-pressed=true] i{box-shadow:0 0 18px #ffeac688;outline-color:#ffda88}
+  @media(min-width:1000px) and (min-height:660px){
+    body #wardrobe{width:clamp(292px,27vw,388px);right:3.6%;padding:25px 16px 15px;background:linear-gradient(140deg,#192844e8,#090e20d9);box-shadow:0 20px 64px #0005,inset 0 1px #fff2}
+    #wardrobe strong{display:flex;align-items:center;gap:15px;font-size:15px;letter-spacing:.16em}
+    #wardrobe strong:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e5c28880,transparent)}
+    #wardrobe #colors{row-gap:18px;margin-block:26px}
+    #wardrobe #colors button{font-size:13px;gap:12px}
+    #wardrobe #colors i{width:27px;height:27px}
+    body footer,body #tip{width:68%}
+    body #tip{bottom:calc(3% + 55px)}
+    body footer button{backdrop-filter:blur(10px)}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes setBauble{50%{transform:scale(1.22)}}
+    #wardrobe #colors [aria-pressed=true] i{animation:setBauble .52s ease-out}
+  }
+}

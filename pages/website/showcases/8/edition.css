@@ -1,0 +1,10 @@
+
+.hero{background:linear-gradient(#041f20a8,#082d2bb8),url(assets/cover26.png) center 52%/cover;padding-block:clamp(34px,5vw,68px)}.academy-halo,.hero:before,.hero:after{display:none}.hero #hero-title,.hero #hero-title span,.hero .hero-subtitle,.hero .search-feedback,.hero .quick-searches,.hero .quick-searches button{color:#fff6de;text-shadow:0 1px 3px #001916}.hero #hero-title{font:600 clamp(32px,3.4vw,48px) "Songti SC",serif;letter-spacing:3px}.hero .search-submit{background:#17614c}.hero .subject-card{background:#fffaf0;border-radius:5px}.library h2{color:#174c40}.hero .quick-searches button{background:#061b19b3}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}:root{--academy:#934322;--academy-deep:#6e2b16;--academy-light:#f7e6d5;--line-blue:#d5ad8d}
+body .hero{background:linear-gradient(#53271560,#2e1408ac),url(assets/cover26.png) center 54%/cover;background-blend-mode:normal,luminosity;background-color:#9c6844}
+.hero .hero-copy .subject33,.hero .quick-searches button{background:#351a10bd}
+.hero .hero-copy .search-submit{background:#9e461e}.hero .revision button:first-child{background:#53342a}
+.hero .hero-copy .revision button:nth-child(2){background:#963918}
+.library h2{color:#562917}

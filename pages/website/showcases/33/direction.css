@@ -1,0 +1,64 @@
+/* 菜单与首页缩略图共用同一张餐桌。 */
+@media screen{
+  :root{--saffron:#f6bf57;--pine:#143e31;--gutter:clamp(24px,5.4vw,110px)}
+  html body{background:#fff9ed;color:#332615}
+  body .topbar,#main .hero{background:var(--saffron);max-width:none;margin:0;padding-inline:var(--gutter)}
+  body .topbar{border-bottom:1px solid #65391126;min-height:64px;color:var(--pine)}
+  .brand-mark,#btn-reset{color:var(--pine)}
+  .badge-local{background:#ffdf93;color:#4a381c;border:0}
+  #main .hero{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,58fr);gap:4%;padding:24px 0 38px var(--gutter);min-height:clamp(550px,calc(100svh - 64px),970px)}
+  #main .hero-visual{margin:0;isolation:isolate;display:grid;align-items:center;grid-template-columns:minmax(0,1fr);width:100%;height:clamp(475px,min(81svh,51vw),900px);background:var(--pine);border-radius:100vmax 0 0 100vmax;overflow:hidden}
+  #main .stage{scale:none;width:100%;height:100%;--card:clamp(305px,min(39vw,62svh),730px);filter:none}
+  #main .hero .dish-card{--card:inherit;border-radius:50%;border:clamp(5px,.72vw,12px) solid #fff5dd;box-shadow:0 16px 34px #0b241d66}
+  #main .dish-card img{transform:scale(1.08)}
+  #main .card-name{opacity:0}
+  #main .hero-copy{width:100%;align-self:center;color:#362610}
+  #main .hero #dish-title{font:700 clamp(38px,5.1vw,100px)/1.16 "Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--pine);letter-spacing:-.045em;overflow-wrap:anywhere;margin-block:20px 6px}
+  #main .hero :is(.kicker,.meta-row,.tagline,.browse-hint){color:#543a1d}
+  #main .hero .kicker{font-weight:600;letter-spacing:.07em}
+  #main .hero .meta-price{color:#813116;font-size:20px}
+  #main .hero .meta-sep{color:#785223}
+  #main .hero .taste-tag{background:#fdf0c8;color:var(--pine);border:none}
+  #main .reason{font-size:clamp(16px,1.23vw,22px);line-height:1.65;min-height:3.3em;margin-top:16px}
+  #main .primary-row{margin-top:16px}
+  #main #btn-random,#main .revision button[aria-pressed=true]{background:#a83212;color:white}
+  #main #btn-random:hover{background:#8c280d}
+  #main #btn-fav{border-color:#723b1c75;color:#5e2e11}
+  #main .browse-row{margin-top:24px}
+  #main .browse-row .btn{background:transparent;border-color:#69400870;color:var(--pine)}
+  #main .browse-row .btn:hover{background:#ffe1a3}
+  #main .feedback:empty{display:none}
+  #main .filters {border-top:0}
+  #main .revision{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0 0 16px;border:0;border-bottom:1px solid var(--line)}
+  #main .revision b{margin:0 12px 0 0}
+  #main .revision button{min-height:44px;border-radius:24px}
+  #main .revision .walk{margin:0 0 0 auto;padding:0;border:0}
+  @media(max-width:1100px){
+    #main .revision .walk{width:100%}
+    #main .hero .meta-row{gap:6px}
+  }
+  @media(max-width:820px){
+    :root{--gutter:clamp(16px,5vw,38px)}
+    body .topbar{min-height:56px;padding-block:6px}
+    #main .hero{display:flex;flex-direction:column;min-height:0;gap:16px;padding:18px 0 22px}
+    #main .hero-visual{order:-1;margin-left:auto;width:96%;height:clamp(230px,68vw,375px)}
+    #main .hero-visual .stage{--card:clamp(185px,55vw,300px)}
+    #main .hero-copy{padding-inline:var(--gutter)}
+    #main .hero #dish-title{font-size:clamp(33px,9vw,54px);margin:8px 0 0}
+    #main .hero .tagline{font-size:14px}
+    #main .hero .meta-row,#main .hero .reason,#main .browse-row{margin-top:10px}
+    #main .hero .reason{min-height:3em;font-size:15px;line-height:1.5}
+    #main .primary-row{margin-top:8px}
+    #main .browse-row{width:100%;justify-content:space-between}
+    #main .revision{gap:4px}
+    #main .revision button{padding-inline:9px}
+    #main .revision b{margin:0}
+    #main .revision .walk small{display:block;margin-top:6px}
+    #main .filters .section-head{flex-wrap:wrap;gap:4px}
+  }
+  @media(max-width:440px){
+    .brand{gap:3px}.brand-text strong{font-size:14px}
+    .top-actions .badge-local{font-size:11px;padding-inline:5px}
+    #main .hero .primary-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+  }
+}

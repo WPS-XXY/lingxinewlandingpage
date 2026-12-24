@@ -1,0 +1,5 @@
+
+body{background:#eae7e1}.metrics{background:#fffefb}.metrics .metric-money{border-top:3px solid #882f33}.editor,.preview{border-radius:4px}.preview{background:#fffcf6;border:0;box-shadow:0 8px 30px #38220714}.doc-head{border-top:5px solid #8b302b;padding-top:20px}#pvGross,#mNet{color:#852820;font-family:Georgia,serif;font-size:25px}.pv-lines li{padding-block:9px}.editor th{background:#39302f;color:white}.editor .is-checked{background:#f6eee5}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

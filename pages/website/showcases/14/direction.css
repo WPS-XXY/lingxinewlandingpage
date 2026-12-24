@@ -1,0 +1,47 @@
+/* 横向比较门店增减额，差额条共用零线。 */
+@media screen {
+  html body {background:#f7f5f0}
+  body #overview .revision {background:#49251e;color:white;border:0;border-radius:10px;padding:12px;gap:10px;margin:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+  #overview .revision strong {padding:3px 12px;font-weight:500;line-height:1.4;color:#ffe2c7}
+  #overview .revision strong b {color:#fff1d9}
+  #overview .revision button {border-radius:5px;background:#fff9ed;color:#562d22;padding:10px 16px 14px;position:relative}
+  #overview .revision button:hover {text-decoration:none;background:#ffebc8}
+  #overview .revision button:focus-visible {outline-color:#ffd38e}
+  #overview .revision button:before {content:"";position:absolute;bottom:14px;height:8px;left:16px;right:16px;background:#eee6d8}
+  #overview .revision button:after {bottom:11px;height:14px}
+  #overview .revision b {font:700 clamp(20px,1.8vw,30px)/1.3 system-ui;letter-spacing:-.02em}
+  #overview .revision i {position:relative;height:8px;margin-top:7px}
+  #overview .kpi-grid {gap:0;box-shadow:none;border-radius:10px}
+  #overview .kpi-card {border-radius:0;box-shadow:none}
+  #overview .kpi-card:first-child {background:#ffead5}
+  #overview .kpi-card:first-child :is(div,span,p,strong,small) {color:#6c331e}
+  #overview .kpi-card:first-child .kpi-value {color:#863617}
+  #overview #checkOrders {margin:10px 0}
+  #mainContent .chart-grid {margin-top:12px}
+  #mainContent .chart-grid .panel {min-width:0}
+  #mainContent .page-heading {margin-bottom:16px}
+  @media(min-width:1221px) {
+    #mainContent .page-heading {grid-template-columns:1fr auto;gap:6px 14px}
+    #mainContent .heading-signal {margin:0;border:none;padding:0;flex-wrap:wrap}
+    #mainContent .heading-actions {grid-area:1/2/3/3}
+    #mainContent .heading-controls {justify-content:flex-end;flex-wrap:wrap}
+  }
+  @media(max-width:850px) {
+    body #overview .revision {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+    #overview .revision strong {padding:4px}
+    #overview .revision button {padding-inline:10px}
+    #overview .revision button:before {left:10px;right:10px}
+  }
+}
+@media screen {
+  #overview .kpi-grid .kpi-card {min-height:0;padding-block:13px}
+  #overview .kpi-spark {width:max-content;min-width:106px;flex-basis:auto}
+  #overview .sparkline {margin-left:auto}
+  #overview .kpi-bottom {margin-top:6px;min-height:0;align-items:center;flex-wrap:wrap}
+  #overview .kpi-card {display:flex;flex-direction:column}
+  #overview .kpi-card .kpi-value {flex:1}
+  #overview #storeSelect {border:0}
+  @media(min-width:1221px){
+    #overview .kpi-spark {position:absolute;top:37px;right:18px}
+  }
+}

@@ -1,0 +1,132 @@
+/* 满意度调查改成一页一问的问卷纸，进度移到题目上方。 */
+@media screen {
+
+html body{background:radial-gradient(ellipse at 15% 12%,#ffe9d4,transparent 50%),#f7f2ea}
+
+#main .survey-layout{max-width:880px;display:flex;flex-direction:column;gap:0;margin:auto;padding-block:0}
+
+#main .survey-layout[hidden]{display:none}
+
+#main .brief{position:static;width:100%;border-radius:18px 18px 0 0;background:#48233e;padding:20px 28px}
+
+#main .stage{width:100%;max-width:none}
+
+#main .focus-card{border-radius:0 0 18px 18px;box-shadow:0 10px 24px #613b2612}
+
+#main .revision{border:0;border-radius:12px;background:#fcf0e7;color:#522239}
+
+#main .mood-btn{border-radius:12px;background:#fffcf6}
+
+#main .mood-btn[aria-checked=true]{background:#ffe6bc;box-shadow:inset 0 -4px #ac412c}
+
+#main #nextBtn{background:#873957}
+
+@media(min-width:880px){body #main{padding-top:20px}
+
+#main .brief-title{font-size:28px}
+#main .brief-meta{margin-top:8px}
+
+#main .brief-purpose{margin-top:5px}
+
+#main .steps{display:flex;gap:4px;margin:10px 0 0;padding:0}
+
+#main .step-btn{padding:6px;width:auto;gap:5px;font-size:13px}
+
+#main .step-state{display:none}
+
+#main .brief-foot{position:absolute;right:24px;top:0;border:0}
+
+#main .brief{position:relative;top:auto}
+
+#main .card-body{padding:20px 30px}
+}
+
+@media(max-width:700px){#main .brief{padding:14px}
+}
+
+
+}
+
+@media screen{
+#main .focus-card{max-width:none}
+#main .brief .steps{flex-direction:row;flex-wrap:wrap}
+#main .step-btn{white-space:nowrap}
+#main .brief .brief-foot{position:static;display:flex;margin:6px 0 0;padding-top:5px}
+#main .brief{padding-block:14px}
+}
+
+@media screen{
+@media(min-width:900px){#main .brief{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:18px 28px}
+
+#main .brief-purpose{grid-column:1/-1;line-height:1.45;margin:0;font-size:14px}
+
+#main .brief-meta{grid-column:2;grid-row:1;margin:0}
+
+#main .brief-foot{border:0;margin:0;padding:0;gap:16px}
+
+#main .brief .steps{margin:0}
+
+#main .brief .step-btn{padding:5px}
+
+#main .q-body{margin-top:12px}
+
+#main .focus-card .revision{padding:12px}
+
+#main .focus-card textarea{min-height:70px}
+}
+}
+
+@media screen{
+html:root{--primary:#873957;--primary-border:#e2c5ce;--primary-hover:#6e2640;--primary-active:#522239;--primary-soft:#f8e7ed}
+
+@media(min-width:900px){#main .brief{grid-template-columns:auto auto}
+#main .brief-meta{justify-content:flex-end}
+#main .brief .steps{gap:1px;flex-wrap:nowrap}
+#main .brief .step-btn{padding:4px 3px;gap:3px;font-size:12px}
+#main .brief .brief-foot{white-space:nowrap;justify-content:end}
+}
+}
+@media screen {
+  body .topbar {background:#fffaf6;border-color:#ebdfd9}
+  #main .brief-purpose {text-wrap:pretty;color:#f4e7ee}
+  #main .mood-scale {display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #main .mood-btn {max-width:none;border:1px solid #e3d7d3;background:#fffcf9;gap:5px;min-width:0}
+  #main .mood-btn[aria-checked=true] {background:#fff0e2;border-color:#913960;box-shadow:inset 0 -3px #913960}
+  #main .mood-btn:hover {background:#fff4ea;border-color:#b67690}
+  #main .mood-face {display:block;filter:none;line-height:0}
+  #main .mood-face svg {width:44px;height:44px}
+  #main .mood-cap {color:#775464}
+  #main .mood-label {font-size:13px;color:#392638}
+  #main .card-foot {padding-top:12px}
+  #main .q-nav {margin-top:16px}
+  @media(min-width:900px){
+    #main .survey-layout {max-width:940px}
+    #main .brief {grid-template-columns:1fr auto;gap:10px}
+    #main .brief .brief-foot {margin:0}
+    #main .brief .steps {gap:10px}
+    #main .brief .step-btn {font-size:13px}
+  }
+  @media(max-width:600px){
+    #main .mood-scale {gap:4px}
+    #main .mood-btn {padding:6px 0;min-height:90px}
+    #main .mood-face svg {width:32px;height:32px}
+    #main .mood-label {font-size:11px}
+    #main .brief .steps {display:flex;gap:5px;flex-wrap:wrap}
+    #main .brief .step-btn {padding:3px;font-size:12px}
+  }
+}
+@media screen and (max-width:680px){
+  #main .brief .steps {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:12px;padding:0}
+  #main .brief .step-btn {display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0;gap:4px;width:100%;font-size:11px;line-height:1.3}
+  #main .brief .step-state {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #main .brief-meta {margin-top:8px;gap:4px}
+  #main .brief-meta li {padding:3px 6px;font-size:11px}
+  #main .brief-purpose {font-size:13px;line-height:1.55}
+  #main .brief {padding:13px}
+  #main .brief .brief-foot {margin-top:8px}
+  #main .focus-card .card-body {padding:14px}
+  #main .q-body {margin-top:10px}
+  #main .q-title {font-size:18px}
+  #main .revision {padding:10px;margin-block:10px}
+  #main .revision textarea {min-height:66px;height:66px}
+}

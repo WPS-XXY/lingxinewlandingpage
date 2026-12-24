@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>灵犀 · 智点详情（云服务赠额）高保真 Demo</title>
+  <style>
+    :root {
+      --text: #0d0d0d;
+      --t2: rgba(13, 13, 13, 0.66);
+      --t3: #97948a;
+      --line: rgba(13, 13, 13, 0.08);
+      --line2: rgba(13, 13, 13, 0.12);
+      --hover: rgba(13, 13, 13, 0.05);
+      --blue: #1f69e0;
+      --cream: #ebe6dc;
+      --shell: #f7f4ee;
+      --card: #faf8f4;
+      --font: "PingFang SC", "MiSans", "Microsoft YaHei", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cream);
+      font-family: var(--font);
+      color: var(--text);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+
+    .demo-back {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--t2);
+      background: #fff;
+      border: 1px solid var(--line2);
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .demo-back:hover { color: var(--blue); border-color: rgba(31, 105, 224, 0.35); }
+
+  .scene {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .settings-win {
+      width: min(1080px, 100%);
+      height: min(720px, calc(100vh - 96px));
+      background: var(--shell);
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chrome {
+      height: 44px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      background: var(--shell);
+      border-bottom: 1px solid var(--line);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 0.5px solid rgba(0, 0, 0, 0.12); }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .chrome-title { margin-left: 8px; font-size: 13px; color: var(--t3); }
+
+    .settings-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+
+    .nav {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 16px 10px;
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+    }
+    .nav h3 {
+      margin: 0 0 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ni {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--t2);
+    }
+    .ni:hover { background: var(--hover); color: var(--text); }
+    .ni.on {
+      background: rgba(13, 13, 13, 0.07);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 24px;
+      overflow-y: auto;
+      background: #fff;
+    }
+
+    .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .hd h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; }
+    .hd p { margin: 4px 0 0; font-size: 13px; color: var(--t3); }
+
+    .balance-label { font-size: 13px; color: var(--t2); margin-bottom: 6px; }
+    .balance-num { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 18px; }
+    .balance-hint {
+      font-size: 12px;
+      color: var(--t3);
+      margin: -10px 0 16px;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 900px) {
+      .packs { grid-template-columns: 1fr; }
+    }
+
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pack.highlight {
+      border-color: rgba(31, 105, 224, 0.22);
+      background: linear-gradient(180deg, #f8fbff 0%, var(--card) 100%);
+    }
+    .pack-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pack-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .info-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--line2);
+      color: var(--t3);
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .info-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .pack-sub { font-size: 12px; color: var(--t3); margin-bottom: 8px; }
+    .pack-nums { font-size: 14px; font-weight: 600; margin-top: auto; }
+    .pack-nums span { color: var(--t2); font-weight: 400; }
+
+    .bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(13, 13, 13, 0.08);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: #0d0d0d;
+    }
+    .bar.blue i { background: var(--blue); }
+
+    .ledger-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ledger-hd h2 { margin: 0; font-size: 15px; font-weight: 600; }
+
+    .filters {
+      display: inline-flex;
+      padding: 3px;
+      background: rgba(13, 13, 13, 0.05);
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .filters button {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--t2);
+    }
+    .filters button.on {
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--t2);
+    }
+    .chip.on {
+      border-color: rgba(31, 105, 224, 0.35);
+      background: rgba(31, 105, 224, 0.08);
+      color: var(--blue);
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t3);
+      padding: 12px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--line);
+    }
+    thead th:last-child { text-align: right; }
+    tbody td {
+      padding: 14px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: rgba(13, 13, 13, 0.02); }
+    tbody tr.hidden { display: none; }
+
+    .task-title { font-weight: 500; line-height: 1.45; color: var(--text); }
+    .task-id { margin-top: 4px; font-size: 12px; color: #b5b2a8; font-variant-numeric: tabular-nums; }
+    .col-time { color: var(--t2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .col-src { color: var(--t2); }
+    .col-change {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .col-change .delta { font-size: 14px; }
+    .col-change .delta.neg { color: var(--text); }
+    .col-change .delta.pos { color: #0d8a4b; }
+    .col-change .delta.zero { color: var(--t3); font-weight: 500; }
+    .col-change .pack-tag {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--t3);
+    }
+    .col-change .pack-tag.cloud { color: #5b7fc4; }
+    .col-change .pack-tag.account { color: var(--t2); }
+
+    .tooltip-layer {
+      position: fixed;
+      z-index: 100;
+      max-width: 280px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line2);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .tooltip-layer.show { opacity: 1; }
+
+    .demo-note {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 40;
+      max-width: 320px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--t2);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+  <a class="demo-back" href="index.html#website">← Demo 入口</a>
+  <a class="demo-back" href="cloud-console.html" style="left: 120px">云服务控制台</a>
+
+  <div class="scene">
+    <div class="settings-win" role="dialog" aria-labelledby="points-title">
+      <div class="chrome">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot y" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="chrome-title">设置</span>
+      </div>
+      <div class="settings-body">
+        <nav class="nav" aria-label="设置导航">
+          <h3>设置</h3>
+          <button type="button" class="ni">通用设置</button>
+          <button type="button" class="ni">账户与订阅</button>
+          <button type="button" class="ni on" id="navPoints">智点详情</button>
+          <button type="button" class="ni">记忆</button>
+          <button type="button" class="ni">个性化</button>
+          <button type="button" class="ni">WithEcho</button>
+          <button type="button" class="ni">手机遥控器</button>
+          <button type="button" class="ni">连接器</button>
+          <button type="button" class="ni">频道</button>
+          <button type="button" class="ni">桌宠</button>
+          <button type="button" class="ni">提交反馈</button>
+          <button type="button" class="ni">关于</button>
+        </nav>
+
+        <main class="main">
+          <header class="hd">
+            <hgroup>
+              <h1 id="points-title">智点详情</h1>
+              <p>可用额度、获得与消耗明细</p>
+            </hgroup>
+          </header>
+
+          <p class="balance-label">当前智点余额</p>
+          <p class="balance-num" id="balanceTotal">45,480</p>
+          <p class="balance-hint">大字为可用于对话与任务的账户智点；云服务套餐赠额见下方「云服务赠额」卡，消耗记入变动明细但不计入大字余额。</p>
+
+          <div class="packs">
+            <article class="pack">
+              <div class="pack-top">
+                <span class="pack-title">
+                  灵犀标准版
+                  <button type="button" class="info-btn" data-tip="std" aria-label="说明">i</button>
+                </span>
+              </div>
+              <p class="pack-sub">2026/12/30 更新权益</p>
+              <p class="pack-nums">0 <span>/ 5,000</span></p>
+              <div class="bar"><i style="width:0%"></i></div>
+            </article>
+
+            <article class="pack">
+              <div class="pack-top">
+                <span class="pack-title">
+                  活动赠送
+                  <button type="button" class="info-btn" data-tip="gift" aria-label="说明">i</button>
+                </span>
+              </div>
+              <p class="pack-sub">含签到、活动等累计</p>
+              <p class="pack-nums" id="packActivity">45,480 <span>/ 50,200</span></p>
+              <div class="bar"><i style="width:90.6%"></i></div>
+            </article>
+
+            <article class="pack highlight">
+              <div class="pack-top">
+                <span class="pack-title">
+                  云服务赠额
+                  <button type="button" class="info-btn" data-tip="cloud-gift" aria-label="说明">i</button>
+                </span>
+              </div>
+              <p class="pack-sub">本月标准版 · 用尽后扣账户智点</p>
+              <p class="pack-nums" id="packCloud">4,885 <span>/ 5,000</span></p>
+              <div class="bar blue"><i id="cloudBar" style="width:2.3%"></i></div>
+            </article>
+          </div>
+
+          <div class="ledger-hd">
+            <h2>智点变动明细</h2>
+            <div class="filters" role="tablist" aria-label="变动类型">
+              <button type="button" class="on" data-filter="all" role="tab" aria-selected="true">全部</button>
+              <button type="button" data-filter="gain" role="tab">获得</button>
+              <button type="button" data-filter="spend" role="tab">消耗</button>
+            </div>
+          </div>
+
+          <div class="chip-row" role="tablist" aria-label="归属筛选">
+            <button type="button" class="chip on" data-pack="all">全部归属</button>
+            <button type="button" class="chip" data-pack="cloud-gift">云服务赠额</button>
+            <button type="button" class="chip" data-pack="account">账户智点</button>
+            <button type="button" class="chip" data-pack="activity">活动赠送</button>
+            <button type="button" class="chip" data-pack="cloud-only">仅云服务任务</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:38%">任务</th>
+                  <th style="width:22%">来源</th>
+                  <th style="width:18%">时间</th>
+                  <th style="width:22%">智点变化</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip-layer" id="tooltip" role="tooltip"></div>
+  
+
+  <script>
+    const tips = {
+      std: '灵犀标准版套餐每月刷新智点，优先用于对话与任务消耗。',
+      gift: '通过签到、活动等获得的智点，计入上方账户余额。',
+      'cloud-gift':
+        '仅用于已开通云服务的网页应用运行消耗，不可用于对话与模型。每月随套餐刷新，不结转。用完后自动使用账户智点，网站不中断。',
+    };
+
+    const rows = [
+      {
+        task: '仔细看看这个在移动端的每一个界面…',
+        id: '12324101234567890',
+        src: '灵犀客户端',
+        time: '2026-12-17 20:54',
+        delta: -134,
+        pack: 'activity',
+        kind: 'spend',
+        cloud: false,
+      },
+      {
+        task: '年会活动报名页 云服务运行',
+        id: '12324018888888881',
+        src: '云服务 · 数据库算力',
+        time: '2026-12-17 20:12',
+        delta: -45,
+        pack: 'cloud-gift',
+        packLabel: '云服务赠额',
+        kind: 'spend',
+        cloud: true,
+      },
+      {
+        task: '年会活动报名页 云服务运行',
+        id: '12324018888888882',
+        src: '云服务 · 数据库算力',
+        time: '2026-12-17 19:47',
+        delta: -70,
+        pack: 'account',
+        packLabel: '账户智点',
+        kind: 'spend',
+        cloud: true,
+      },
+      {
+        task: '这些内页你都没有做移动端的适配',
+        id: '12324095555555551',
+        src: '灵犀客户端',
+        time: '2026-12-17 19:30',
+        delta: -642,
+        pack: 'activity',
+        kind: 'spend',
+        cloud: false,
+      },
+      {
+        task: '继续前两个任务',
+        id: '12323969648558310',
+        src: '灵犀客户端',
+        time: '2026-12-17 19:47',
+        delta: -411,
+        pack: 'activity',
+        kind: 'spend',
+        cloud: false,
+      },
+      {
+        task: '每日签到',
+        id: '12324019999999991',
+        src: '灵犀客户端',
+        time: '2026-12-17 08:00',
+        delta: 100,
+        pack: 'activity',
+        packLabel: '活动赠送',
+        kind: 'gain',
+        cloud: false,
+      },
+      {
+        task: '云服务赠额月度发放',
+        id: '12324010000000001',
+        src: '套餐权益',
+        time: '2026-12-01 00:05',
+        delta: 5000,
+        pack: 'cloud-gift',
+        packLabel: '云服务赠额',
+        kind: 'gain',
+        cloud: true,
+      },
+      {
+        task: '班级论坛 云服务运行',
+        id: '12324017777777771',
+        src: '云服务 · 文件存储',
+        time: '2026-12-16 22:00',
+        delta: -12,
+        pack: 'cloud-gift',
+        packLabel: '云服务赠额',
+        kind: 'spend',
+        cloud: true,
+      },
+      {
+        task: '右上角的关闭按钮也没有做好',
+        id: '12323980000000002',
+        src: '灵犀客户端',
+        time: '2026-12-17 18:20',
+        delta: 0,
+        pack: 'activity',
+        kind: 'spend',
+        cloud: false,
+      },
+    ];
+
+    const body = document.getElementById('ledgerBody');
+    let filterKind = 'all';
+    let filterPack = 'all';
+
+    function renderRow(r) {
+      const tr = document.createElement('tr');
+      tr.dataset.kind = r.kind;
+      tr.dataset.pack = r.pack;
+      tr.dataset.cloud = r.cloud ? '1' : '0';
+
+      const deltaClass = r.delta > 0 ? 'pos' : r.delta < 0 ? 'neg' : 'zero';
+      const deltaText = r.delta > 0 ? `+${r.delta.toLocaleString('zh-CN')}` : r.delta.toLocaleString('zh-CN');
+      const tagClass =
+        r.pack === 'cloud-gift' ? 'pack-tag cloud' : r.packLabel ? 'pack-tag account' : 'pack-tag';
+      const tag = r.packLabel ? `<div class="${tagClass}">${r.packLabel}</div>` : '';
+
+      tr.innerHTML = `
+        <td>
+          <div class="task-title">${r.task}</div>
+          <div class="task-id">${r.id}</div>
+        </td>
+        <td class="col-src">${r.src}</td>
+        <td class="col-time">${r.time}</td>
+        <td class="col-change">
+          <div class="delta ${deltaClass}">${deltaText}</div>
+          ${tag}
+        </td>`;
+      return tr;
+    }
+
+    function applyFilters() {
+      body.querySelectorAll('tr').forEach((tr) => {
+        const kind = tr.dataset.kind;
+        const pack = tr.dataset.pack;
+        const cloud = tr.dataset.cloud === '1';
+        let show = true;
+        if (filterKind === 'gain' && kind !== 'gain') show = false;
+        if (filterKind === 'spend' && kind !== 'spend') show = false;
+        if (filterPack === 'cloud-gift' && pack !== 'cloud-gift') show = false;
+        if (filterPack === 'account' && pack !== 'account') show = false;
+        if (filterPack === 'activity' && pack !== 'activity') show = false;
+        if (filterPack === 'cloud-only' && !cloud) show = false;
+        tr.classList.toggle('hidden', !show);
+      });
+    }
+
+    rows.forEach((r) => body.appendChild(renderRow(r)));
+
+    document.querySelectorAll('.filters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach((b) => {
+          b.classList.toggle('on', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        filterKind = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.chip-row .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip-row .chip').forEach((c) => c.classList.toggle('on', c === chip));
+        filterPack = chip.dataset.pack;
+        applyFilters();
+      });
+    });
+
+    const tipEl = document.getElementById('tooltip');
+    document.querySelectorAll('.info-btn').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        const key = btn.dataset.tip;
+        tipEl.textContent = tips[key] || '';
+        tipEl.classList.add('show');
+        const rect = btn.getBoundingClientRect();
+        tipEl.style.left = `${Math.min(window.innerWidth - 300, rect.left)}px`;
+        tipEl.style.top = `${rect.bottom + 8}px`;
+      });
+      btn.addEventListener('mouseleave', () => tipEl.classList.remove('show'));
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('from') === 'cloud') {
+      document.querySelector('.chip[data-pack="cloud-only"]').click();
+    }
+  </script>
+<script>
+(() => {
+ const main = document.querySelector('.main');
+ const button = document.querySelector('[data-tip="gift"]');
+ button.setAttribute('aria-label', '查看活动赠送明细');
+ const detail = document.createElement('section');
+ detail.className = 'main'; detail.style.display = 'none';
+ detail.innerHTML = `<header class="hd"><h1><button type="button" id="giftBack" aria-label="返回智点详情">←</button> 活动赠送智点详情</h1></header>
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2>明细</h2><div role="tablist" aria-label="有效状态"><button type="button" role="tab" data-gift-state="active">生效中</button> <button type="button" role="tab" data-gift-state="expired">已过期</button></div></div>
+ <table><thead><tr><th>获得</th><th>生效时间</th><th>到期时间</th><th>已用/总量</th></tr></thead><tbody id="giftRows"></tbody></table>`;
+ main.after(detail);
+ const render = status => {
+   detail.querySelectorAll('[data-gift-state]').forEach(b => {b.setAttribute('aria-selected', String(b.dataset.giftState === status));b.style.fontWeight = b.dataset.giftState === status ? '700' : '400';});
+   const rows = status === 'active'
+     ? [['任务奖励','2026-12-17 09:34','2027-01-17 09:34','0/200'],['智点赠送','2026-12-16 23:27','2027-01-16 23:27','4,720/50,000']]
+     : [['任务奖励','2026-11-15 10:47','2026-12-15 10:47','200/200'],['体验版每月智点','2026-11-14 11:32','2026-12-14 11:32','800/800']];
+   detail.querySelector('#giftRows').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ };
+ button.addEventListener('click', () => {main.style.display='none';detail.style.display='block';document.querySelector('#tooltip')?.classList.remove('show');render('active');detail.querySelector('#giftBack').focus();});
+ detail.querySelector('#giftBack').onclick=()=>{detail.style.display='none';main.style.display='';button.focus();};
+ detail.querySelectorAll('[data-gift-state]').forEach(b=>b.onclick=()=>render(b.dataset.giftState));
+})();
+</script>
+<script src="../embedded.js"></script>
+</body>
+</html>

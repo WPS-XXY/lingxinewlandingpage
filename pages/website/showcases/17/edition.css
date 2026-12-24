@@ -1,0 +1,8 @@
+
+#mapPanel{background:radial-gradient(ellipse at 60% 45%,#e0f0ff,#f5fafc 80%);border:1px solid #bcd4e8}
+#chinaMap path{stroke:#7794af;stroke-width:1.4}#chinaMap circle{filter:drop-shadow(0 3px 5px #14345230)}.rank-panel,.kpi-panel{box-shadow:none}.expandMap{cursor:pointer;background:#174370;color:white;border:0;padding:5px 12px;font-size:12px;border-radius:4px;margin:4px 10px}
+@media(min-width:850px){.overview-grid:has(.wideMap){grid-template-columns:1fr!important}.overview-grid:has(.wideMap)>:not(#mapPanel){display:none}#mapPanel.wideMap{height:76vh;grid-column:1/-1}}
+@media(max-width:849px){.expandMap{display:none}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

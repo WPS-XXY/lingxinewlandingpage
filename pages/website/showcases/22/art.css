@@ -1,0 +1,51 @@
+.site-header{background:#102e27;color:#fffbeb;border-bottom:1px solid #ffffff36}
+.site-header .btn-cyan{background:#efe9d6;color:#16352a;border-radius:2px}
+.site-header .brand-mark{background:repeating-linear-gradient(90deg,#e2c397 0 3px,transparent 3px 6px);border-radius:0;transform:skew(-16deg)}
+.hero .spread{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;flex:none;background:#0b241e}
+.hero .gallery{position:absolute;inset:0;height:auto;z-index:-1}
+.hero .gallery img{object-position:60% 45%}
+.gallery:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#051d18f5,#07251fbc 23%,#102b2322 62%,transparent),linear-gradient(0deg,#051f1bd9,transparent 29%)}
+.hero .foreword{background:none;display:block;padding:clamp(42px,6vh,94px) 0 126px 6vw;min-height:calc(100svh - var(--header-h));width:45%;pointer-events:none}
+.hero .foreword a{pointer-events:auto;display:inline-block;margin:24px 22px 0 0}
+.foreword>p:first-child{display:flex;align-items:center;color:#f2d9ac;letter-spacing:.24em;font-size:13px}
+.foreword>p:first-child:before{content:'';width:40px;background:currentColor;height:1px;margin-right:16px}
+.spread #reportTitle{margin:4vh 0 3vh;color:#fff9ec;font:600 clamp(46px,5.55vw,112px)/1.24 'Songti SC','STSong',serif;white-space:nowrap;letter-spacing:.04em}
+.spread #reportTitle em{font:normal clamp(110px,14vw,290px)/1 Georgia,serif;letter-spacing:-.07em;color:#ffe8b9;margin-left:-.04em;margin-bottom:12px}
+.hero .foreword .summary{border:none;padding:0;font-size:clamp(15px,1.35vw,23px);color:#fff9ec}
+.hero .foreword a:first-of-type{background:#fff8e6;color:#122f26;border:0;padding:12px 22px}
+.gallery figcaption{z-index:2;left:52%;background:none;padding:0 5vw 36px 0}
+.gallery .folio{right:5vw;top:6vh;padding:7px 14px;background:#0e2d26c9}
+.gallery figcaption button{width:44px;height:44px;font-size:19px}
+.hero .foreword .revision{position:absolute;bottom:25px;left:6vw;width:39vw;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:0;border-top:1px solid #ffffff60;margin:0;padding:14px 0 0}
+.foreword .revision div{display:flex;gap:9px;align-items:center;font-size:12px;color:#eee5cf;margin:0}
+.foreword .revision div b{font:24px Georgia;color:white}
+.foreword .revision div i{height:3px;max-width:4vw;flex-shrink:1}
+.foreword .revision strong{font-size:14px;flex-basis:100%;margin:0;color:#f9dfae!important;letter-spacing:.08em}
+@media(max-width:900px){
+.hero .foreword{width:100%;padding:40px 6vw 235px;min-height:calc(100svh - var(--header-h))}
+.hero .gallery img{object-position:72% center}
+.gallery:before{background:linear-gradient(160deg,#051f1af5,#05241bb5 33%,#0b26181f 59%,#051d18f7 83%)}
+.spread #reportTitle{font-size:10vw;margin:24px 0 18px}.spread #reportTitle em{font-size:min(26vw,144px)}
+.hero .foreword .summary{font-size:14px;text-shadow:0 1px 5px #061c13}
+.gallery figcaption{left:6vw;right:6vw;padding:0;bottom:126px;gap:6px}.gallery figcaption button{width:38px;height:38px;flex:none}
+.gallery b{font-size:17px}.gallery span{font-size:12px}.gallery .folio{top:36px;font-size:12px}
+.hero .foreword .revision{width:88vw;gap:10px;bottom:24px}.foreword .revision div i{display:none}.foreword .revision div b{font-size:20px}.foreword .revision strong{font-size:13px}
+}
+.hero .foreword .revision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.foreword .revision div{white-space:nowrap;min-width:0;gap:7px;justify-content:start}
+.foreword .revision div i{flex:0 1 auto;max-width:5vw}
+.foreword .revision strong{grid-column:1/-1;margin-top:3px;font-size:14px}
+.hero .foreword{padding-bottom:156px}
+@media(max-width:1100px){.foreword .revision div i{display:none}}
+@media(max-width:900px){.hero .foreword{padding-bottom:260px}.hero .gallery figcaption{bottom:145px}.hero .gallery img{object-position:92% center}}
+@media(max-width:410px){.foreword .revision div{font-size:11px;gap:4px}.foreword .revision div b{font-size:17px}.foreword .revision strong{letter-spacing:0;font-size:12px}}
+@media(max-width:600px){.hero .gallery img{object-position:84% center}.gallery:before{background:linear-gradient(160deg,#051f1af5,#05241bb5 40%,#0b26181f 60%,#051d18f7 83%)}}
+:root{--cyan:#edca8c;--cyan-light:#ffe4b9;--line:#d9d8ca;--line-strong:#c2c9bc}
+.hero .kpi-band{background:#f3efe4;border-bottom:1px solid #ccc5b1}
+.kpi-band .kpi-label,.kpi-band .kpi-period{letter-spacing:.08em}
+.section-head h2{font-family:"Songti SC",serif;letter-spacing:.03em}
+.section .kicker{color:#805323}
+.bar-fill:not(.is-key),.sw-last{background:#b1c6bb}
+.bar-fill.is-key{background:#b68032}
+.ev-seg.seg-b,.ev-funnel-row:nth-child(2) .ev-funnel-bar,.seg-b,.sw-b{background:#457560}
+.ev-funnel-row:nth-child(3) .ev-funnel-bar,.sw-d,.ev-seg.seg-d{background:#a5bfb0}

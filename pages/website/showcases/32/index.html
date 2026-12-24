@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="color-scheme" content="dark">
+  <title>雨夜电台 · 深夜乐评与情绪收藏</title>
+  <meta name="description" content="雨夜电台：按此刻的心情挑一句乐评，收藏、写下来，或做成金句卡分享。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="雨夜电台 · 深夜乐评与情绪收藏">
+  <meta property="og:description" content="雨夜电台：按此刻的心情挑一句乐评，收藏、写下来，或做成金句卡分享。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .film-frame .rain {opacity:.64;mask-image:linear-gradient(120deg,#000 0%,#000a 48%,#0006)}
+#main #stage-quote-text,.night33 strong {text-wrap:pretty;overflow-wrap:anywhere;line-height:1.62;letter-spacing:.015em}
+#main .quote-meta {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;color:#e3d5bc;line-height:1.65}
+#main .quote-meta>* {white-space:normal;overflow-wrap:anywhere}
+#main .stage-quote {border-left:2px solid #d59b61;padding-left:18px}
+@media(max-width:620px){
+ #main .hero .chips {gap:6px;margin:10px 0}
+ #main .hero .chips button {padding:7px 12px;min-height:38px}
+ #main .stage-quote {padding-left:12px}
+ #main .hero-inner .film-photo {max-height:22vh}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="13" fill="#0A0E17" stroke="#F3EFE6" stroke-opacity=".3"/>
+          <circle cx="16" cy="16" r="9.5" fill="none" stroke="#F3EFE6" stroke-opacity=".14"/>
+          <circle cx="16" cy="16" r="4.2" fill="#F97316"/>
+        </svg>
+        <span class="brand-name">雨夜电台</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a class="nav-link" href="#library">金句库</a>
+        <a class="nav-link" href="#favorites">我的收藏<span class="nav-badge"><span id="nav-fav-count">0</span><span class="sr-only"> 条</span></span></a>
+        <a class="nav-link" href="#write">写一句</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ================= 首屏：当前这一格金句 ================= -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="page-kind">雨夜电台 · 深夜乐评与情绪收藏</p>
+          <h1 id="page-title">雨声里的深夜电台</h1>
+          <p class="lede">按心情挑乐评，收藏、写下，或做成金句卡分享。</p>
+
+          <div class="chips js-only" id="chips" role="group" aria-label="情绪筛选"></div>
+
+          <div class="stage" id="stage">
+            <div class="stage-head">
+              <p class="frame-counter">
+                <span class="frame-label">当前范围</span>
+                <span class="num" id="frame-no">01</span><span class="frame-sep" aria-hidden="true">/</span><span class="num" id="frame-total">10</span>
+                <span class="frame-unit">格</span>
+              </p>
+              <span class="mood-tag" id="stage-mood">治愈</span>
+            </div>
+
+            <figure class="stage-quote" tabindex="-1">
+              <blockquote>
+                <p class="quote-text" id="stage-quote-text">「雨把整条街洗成慢板，我在这头等一班不会来的车。」</p>
+              </blockquote>
+              <figcaption class="quote-meta">
+                <span class="meta-song" id="stage-song">《末班车不靠站》</span>
+                <span class="meta-artist" id="stage-artist">北纬三十度乐队</span>
+                <span class="meta-year" id="stage-year">1998 年</span>
+              </figcaption>
+            </figure>
+
+            <div class="stage-actions js-only">
+              <button type="button" class="btn btn-ghost" id="btn-prev">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+                <span>上一句</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-next">
+                <span>换一句</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-random">随机一句</button>
+              <button type="button" class="btn btn-fav" id="btn-fav" aria-pressed="false">
+                <svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+                <span id="btn-fav-text">收藏这句</span>
+              </button>
+            </div>
+
+            <div class="stage-share js-only">
+              <button type="button" class="btn btn-quiet" id="btn-copy">复制金句</button>
+              <button type="button" class="btn btn-quiet" id="btn-card">保存金句卡</button>
+              <span class="stage-busy" id="stage-busy" aria-hidden="true"></span>
+            </div>
+
+            <div class="share-result" id="share-result" role="status" aria-live="polite" hidden>
+              <p class="share-result-title" id="share-result-title"></p>
+              <img class="share-preview" id="share-preview" width="1080" height="1350" alt="刚生成的金句卡预览" hidden>
+              <p class="share-result-text" id="share-result-text"></p>
+              <p class="share-result-note" id="share-result-note"></p>
+              <label class="share-fallback-label" id="share-fallback-label" for="share-fallback" hidden>手动复制下面这段文字：</label>
+              <textarea class="share-fallback" id="share-fallback" rows="4" readonly hidden></textarea>
+              <button type="button" class="btn btn-quiet" id="btn-share-retry" hidden>重试</button>
+            </div>
+
+            <p class="stage-status" id="stage-status" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn-quiet" id="btn-stage-retry" hidden>重试</button>
+            <p class="no-js-note">当前未启用 JavaScript：上面是第 1 条乐评，切换、收藏与筛选需要启用 JavaScript 才能使用。</p>
+          </div>
+        </div>
+
+        <figure class="film-frame" id="film-frame">
+          <div class="film-edge" aria-hidden="true"></div>
+          <div class="film-photo">
+            <img class="film-img" id="film-img" data-still="heal"
+                 src="./assets/img/still-heal-1200.webp"
+                 srcset="./assets/img/still-heal-800.webp 800w, ./assets/img/still-heal-1200.webp 1200w"
+                 sizes="(max-width: 899px) calc(100vw - 32px), 520px"
+                 width="1200" height="900"
+                 alt="雨夜街景：一盏暖橘色路灯照着湿漉漉的路面，远处有一座空的公交站亭，画面中没有人物"
+                 fetchpriority="high" decoding="async">
+            <div class="rain" aria-hidden="true"><span class="rain-layer rain-far"></span><span class="rain-layer rain-near"></span></div>
+            <span class="film-code" id="film-code" aria-hidden="true">01A</span>
+          </div>
+          <div class="film-edge" aria-hidden="true"></div>
+          <figcaption class="film-cap">胶片剧照 · <span id="film-mood">治愈</span></figcaption>
+        </figure>
+
+        <div class="vinyl-row">
+          <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="vinyl-disc" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#222A3C"/>
+                <stop offset="0.55" stop-color="#0B0F18"/>
+                <stop offset="1" stop-color="#141A28"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="url(#vinyl-disc)"/>
+            <g fill="none" stroke="#F3EFE6" stroke-opacity="0.08">
+              <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="87"/><circle cx="100" cy="100" r="82"/>
+              <circle cx="100" cy="100" r="77"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="67"/>
+              <circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="57"/><circle cx="100" cy="100" r="52"/>
+            </g>
+            <path d="M29.7 61.8A80 80 0 0 1 135.1 28.1" fill="none" stroke="#F97316" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M170.3 138.2A80 80 0 0 1 64.9 171.9" fill="none" stroke="#F3EFE6" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"/>
+            <g class="vinyl-spin">
+              <circle cx="100" cy="100" r="40" fill="#F97316"/>
+              <circle cx="100" cy="100" r="34" fill="none" stroke="#7C2D12" stroke-opacity=".45"/>
+              <text class="vinyl-no" x="100" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">01</text>
+              <text class="vinyl-side" x="100" y="119" text-anchor="middle" font-size="9.5" fill="#111827" fill-opacity=".78">雨夜电台</text>
+              <circle cx="100" cy="100" r="3.2" fill="#111827"/>
+              <circle cx="100" cy="14" r="2.2" fill="#F3EFE6" fill-opacity=".5"/>
+            </g>
+          </svg>
+          <div class="vinyl-side-info">
+            <p class="vinyl-note"><strong>视觉唱片</strong>随心情切换封面与乐评。</p>
+            <button type="button" class="btn btn-quiet js-only" id="btn-spin">暂停动效</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 金句库：情绪筛选结果 ================= -->
+    <section class="section" id="library" aria-labelledby="library-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker">先挑一种情绪</p>
+          <h2 id="library-title">金句库</h2>
+          <p class="section-sub">
+            当前筛选：<span id="library-filter">全部</span> · <span class="num" id="library-count">10</span>&nbsp;条<span id="library-clear-wrap" hidden> · <button type="button" class="link-btn js-only" id="library-clear">显示全部</button></span>
+          </p>
+        </header>
+        <ol class="quote-list" id="quote-list">
+          <noscript>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《末班车不靠站》<span class="item-artist">北纬三十度乐队 · 1998 年 · 治愈</span></h3><p class="item-quote">「雨把整条街洗成慢板，我在这头等一班不会来的车。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《雨伞借你一半》<span class="item-artist">沈未央 · 2003 年 · 温柔</span></h3><p class="item-quote">「你把伞往我这边偏的那三厘米，比副歌还长。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《旧磁带B面》<span class="item-artist">白噪音小组 · 1995 年 · 怀旧</span></h3><p class="item-quote">「B面没有主打歌，可我记得每一句。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《便利店的光》<span class="item-artist">陆停云 · 2011 年 · 治愈</span></h3><p class="item-quote">「前奏一响，凌晨两点的便利店都跟着低了八度。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《一个人的合唱》<span class="item-artist">黎川 · 2007 年 · 孤独</span></h3><p class="item-quote">「副歌是空的，我把自己唱成了和声。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《晒不干的衬衫》<span class="item-artist">南方候鸟 · 2015 年 · 怀旧</span></h3><p class="item-quote">「梅雨季把夏天泡软了，连鼓点都带着潮气。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《灯下黑》<span class="item-artist">陈默然 · 2019 年 · 孤独</span></h3><p class="item-quote">「伴奏越满，我越听见自己没唱出来的那一句。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《把话说完》<span class="item-artist">温言 · 2021 年 · 释然</span></h3><p class="item-quote">「没说出口的那半句，后来成了尾奏里的一声轻叹。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《给明天的便当》<span class="item-artist">小满乐队 · 2013 年 · 温柔</span></h3><p class="item-quote">「把今天剩下的好天气，谱成明天路上哼的调子。」</p></div></li>
+            <li class="quote-item"><div class="item-body"><h3 class="item-song">《雨停之前》<span class="item-artist">顾青禾 · 2024 年 · 治愈</span></h3><p class="item-quote">「不用等雨停，伞已经开了，歌也刚好唱到第二段。」</p></div></li>
+          </noscript>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 我的收藏：数量、情绪分布、列表 ================= -->
+    <section class="section" id="favorites" aria-labelledby="favorites-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker">把说中心事的留下</p>
+          <h2 id="favorites-title" tabindex="-1">我的收藏</h2>
+          <p class="section-sub">收藏只保存在这台设备的浏览器里，不会上传。</p>
+        </header>
+
+        <div class="stats">
+          <dl class="stat-row">
+            <div class="stat">
+              <dt>收藏</dt>
+              <dd><span class="num num-lg" id="stat-fav">0</span><span class="unit">条</span></dd>
+            </div>
+            <div class="stat">
+              <dt>已读</dt>
+              <dd><span class="num num-lg" id="stat-read">1</span><span class="unit">/ <span class="num" id="stat-total">10</span> 格</span></dd>
+            </div>
+            <div class="stat">
+              <dt>我写的</dt>
+              <dd><span class="num num-lg" id="stat-local">0</span><span class="unit">条</span></dd>
+            </div>
+          </dl>
+
+          <div class="mood-dist">
+            <h3 id="dist-title">情绪标签分布</h3>
+            <p class="dist-note">按金句库统计（内置 10 条 + 我写的 <span class="num" id="dist-local">0</span> 条）；暖色段是已收藏的部分。</p>
+            <ul class="dist-list" id="dist-list" aria-labelledby="dist-title"></ul>
+          </div>
+        </div>
+
+        <div class="fav-wrap">
+          <ul class="fav-list" id="fav-list"></ul>
+          <p class="empty" id="fav-empty">还没有收藏。在首屏点「收藏这句」，或在金句库里点「收藏」，句子会出现在这里。</p>
+        </div>
+
+        <div class="section-foot">
+          <button type="button" class="btn btn-danger-ghost js-only" id="btn-clear-fav">清空收藏</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 写一句：草稿、提交、我的记录 ================= -->
+    <section class="section" id="write" aria-labelledby="write-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker">都不像，就写你自己的</p>
+          <h2 id="write-title">写一句</h2>
+          <p class="section-sub">写下的乐评只存在这台设备上，会进入本机金句库，可以收藏、切换和筛选。</p>
+        </header>
+
+        <div class="write-grid">
+          <form class="write-form js-only" id="write-form" novalidate>
+            <div class="field">
+              <label for="f-song">歌曲名<span class="req" aria-hidden="true">（必填）</span></label>
+              <input id="f-song" name="song" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="err-song" placeholder="例如：末班车不靠站…">
+              <p class="field-error" id="err-song" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-mood">情绪<span class="req" aria-hidden="true">（必填）</span></label>
+              <select id="f-mood" name="mood">
+                <option value="治愈">治愈</option>
+                <option value="怀旧">怀旧</option>
+                <option value="孤独">孤独</option>
+                <option value="温柔">温柔</option>
+                <option value="释然">释然</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-quote">乐评金句<span class="req" aria-hidden="true">（必填）</span></label>
+              <textarea id="f-quote" name="quote" rows="3" maxlength="60" aria-describedby="f-quote-count err-quote" placeholder="一句就够，例如：前奏一响，整条街的灯都低了八度。"></textarea>
+              <p class="field-hint"><span class="num" id="f-quote-count">0</span>&nbsp;/&nbsp;60&nbsp;字</p>
+              <p class="field-error" id="err-quote" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-author">署名（选填）</label>
+              <input id="f-author" name="author" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="例如：夜班听众…">
+            </div>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary" id="btn-submit">保存到本机</button>
+              <button type="button" class="btn btn-quiet" id="btn-clear-draft">清空草稿</button>
+            </div>
+            <p class="draft-status" id="draft-status">草稿会自动保存在这台设备上。</p>
+
+            <div class="form-error" id="form-error" role="alert" hidden>
+              <p id="form-error-text"></p>
+              <button type="button" class="btn btn-quiet" id="btn-retry">重试</button>
+            </div>
+          </form>
+          <p class="no-js-note">当前未启用 JavaScript：写一句需要启用 JavaScript 才能保存。</p>
+
+          <figure class="write-figure">
+            <div class="photo-box">
+              <img src="./assets/img/radio-window.webp" width="900" height="675" loading="lazy" decoding="async"
+                   alt="雨夜的窗台上放着一台老式收音机，玻璃上挂着雨痕，机身透出暖橘色的光">
+            </div>
+            <figcaption class="figure-cap">窗边的收音机</figcaption>
+          </figure>
+        </div>
+
+        <div class="records">
+          <h3 id="records-title">我的记录</h3>
+          <ul class="record-list" id="record-list" aria-labelledby="records-title"></ul>
+          <p class="empty" id="record-empty">还没有记录。写下第一句，它会出现在这里。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 片尾：背景大图 + 清空数据入口 ================= -->
+  <footer class="site-footer">
+    <div class="end-band">
+      <img class="end-band-img" src="./assets/img/band-rain.webp" width="1600" height="686" loading="lazy" decoding="async" alt="">
+      <div class="end-band-text">
+        <p class="end-kicker">片尾</p>
+        <p class="end-line">雨还在下，歌还没唱完。</p>
+      </div>
+    </div>
+
+    <div class="wrap footer-inner">
+      <div class="footer-actions">
+        <button type="button" class="btn btn-danger-ghost js-only" id="btn-reset">清空我的数据</button>
+        <p class="footer-note">会清空收藏、已读、草稿、你写的乐评和当前筛选，恢复到初始内容。</p>
+      </div>
+      <p class="copyright">雨夜电台 · 把深夜的情绪，存成一句乐评。</p>
+    </div>
+  </footer>
+
+  <!-- ================= 确认弹窗 ================= -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1" id="modal-panel">
+      <h2 id="modal-title">清空我的数据？</h2>
+      <p id="modal-desc">会清空这台设备上的收藏、已读、草稿、你写的乐评和当前筛选，恢复到初始内容。这个操作不能撤销。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-modal-close>取消</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="btn btn-quiet toast-action" id="toast-action" hidden></button>
+  </div>
+
+  <script src="./assets/js/data.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+<script defer src="revision.js"></script></body>
+</html>

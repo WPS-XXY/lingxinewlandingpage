@@ -1,0 +1,29 @@
+/* 年终奖测算改成左右对账，滑杆与两种方案共用一张横向凭单。 */
+@media screen {
+
+body #top{background:#f2f6fa}
+
+body #top .revision{background:#102b50;color:#fff;gap:0;padding:0;overflow:hidden;border-radius:0}
+
+#top .revision>div{padding:clamp(20px,3vw,54px);min-width:0}
+
+#top .revision>div:first-child{background:linear-gradient(90deg,#052546,#10375ad9),url(assets/hero-desk.png) center/cover}
+
+#top .revision>div:last-child{background:#fbebce;color:#222d3f;border-left:2px dashed #bc995a;display:flex;flex-direction:column;justify-content:center}
+
+#top .revision>div:last-child b{color:#143e72}
+
+#top .revision i{height:15px;background:#23619c;border-radius:0 20px 20px 0}
+
+#top .revision i:last-of-type{background:#bc6e34}
+
+#top .revision h1{font:700 clamp(24px,2.8vw,48px)/1.4 system-ui}
+
+#top .revision strong{font:500 clamp(32px,3.6vw,60px)/1.25 Georgia}
+
+#top .revision .row33{flex-wrap:wrap}
+
+#top .stats-inner{border-block:1px solid #cad4e0;border-radius:0}
+
+
+}

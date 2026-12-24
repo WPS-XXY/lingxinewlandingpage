@@ -1,0 +1,6 @@
+
+.hero{background:radial-gradient(ellipse at 75% 40%,#dfa54b4a,transparent 53%)}.hero-copy #dish-title{font-family:"Songti SC",serif;color:#61250e;letter-spacing:-.045em}.hero-visual .stage{filter:drop-shadow(0 14px 14px #62331718)}.filters{border-top:2px solid #8b3e19}.hero-copy #btn-next,.hero-copy #btn-prev{border-radius:50%;background:#fffbef}.hero-copy #btn-next:hover,.hero-copy #btn-prev:hover{background:#edc685}
+@media(min-width:980px){.hero-visual .stage{scale:1.08}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

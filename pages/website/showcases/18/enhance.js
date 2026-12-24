@@ -1,0 +1,1 @@
+(()=>{document.querySelector('.hero-copy').insertAdjacentHTML('beforeend','<nav id="reportLinks"><a href="#delivery">13 项交付</a><a href="#risks">3 项待解决</a><a href="#plan">十二月计划 ↘</a></nav>')})()

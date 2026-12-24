@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日工作日志复盘工具</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#f6f7f1;--paper:#fffefa;--ink:#263e32;--sub:#687669;--line:#dfe5d9;--accent:#267452}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+.brand{font-weight:bold;color:var(--accent);letter-spacing:.08em}
+h1{margin:16px 0 24px}
+.layout{grid-template-columns:1.6fr 1fr;align-items:start}
+#list label{display:flex;gap:10px;align-items:center;padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+input[type=checkbox]{width:19px;height:19px;flex:none}
+input:checked+span{text-decoration:line-through;color:#85958b}
+form{display:flex;gap:8px;margin-top:12px}
+form input{flex:1}
+#progress{width:118px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+#progress b{display:grid;place-items:center;border-radius:50%;width:84%;height:84%;background:var(--paper);font-size:24px}
+.summary{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+#clock{font-size:36px;letter-spacing:.03em}
+.focus{background:#ecf4df}
+textarea{background:repeating-linear-gradient(transparent 0 31px,#e7ebdf 31px 32px);border:0;line-height:32px;padding:0}
+@media(max-width:810px){.layout{grid-template-columns:1fr}#progress{width:80px}#progress b{font-size:17px}.summary{gap:12px}h1{margin-bottom:16px}#list label{padding:9px 0}}
+</style>
+<main>
+<header><span class="brand">✓　每日工作日志</span><small>日程与复盘</small></header>
+<h1 id="today"></h1>
+<div class="grid layout">
+<div class="grid">
+<section class="panel"><h2>今日待办</h2><div id="list"></div>
+<form><input aria-label="新任务" placeholder="写下下一件要做的事" maxlength="120" required><button class="primary">＋ 添加</button></form></section>
+<section class="panel focus row"><div><small>专注计时</small><div id="clock">25:00</div></div><div><button class="primary" id="start">开始专注</button> <button id="reset">重置</button></div></section>
+</div>
+<div class="grid">
+<section class="panel"><h2>完成进度</h2><div class="summary"><div id="progress"><b></b></div><p id="done"></p></div></section>
+<section class="panel"><h2>下班前，回顾一下今天</h2><textarea aria-label="复盘记录" rows="7" placeholder="今天做成了什么？明天先做哪件事？"></textarea><small id="saved">复盘记录保存在当前浏览器</small></section>
+</div></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const date=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long',year:'numeric'});
+$('today').textContent=date;
+const key='lingxi:log:'+date;
+const log=JSON.parse(localStorage.getItem(key))||{tasks:[['整理本周用户反馈',true],['确认产品评审时间',true],['跟进新版本验收',false],['更新项目排期',false],['汇总会议行动项',false]],note:''};
+function save(){localStorage.setItem(key,JSON.stringify(log))}
+function render(){
+  $('list').replaceChildren();
+  log.tasks.forEach(task=>{
+    const label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');
+    box.type='checkbox';box.checked=task[1];text.textContent=task[0];
+    box.onchange=()=>{task[1]=box.checked;save();progress()};
+    label.append(box,text);$('list').append(label);
+  });
+  progress();
+}
+function progress(){
+  const n=log.tasks.filter(task=>task[1]).length,total=log.tasks.length;
+  const percent=Math.round(n/total*100)+'%';
+  $('progress').style.background='conic-gradient(#409969 '+percent+',#e0edda 0)';
+  $('progress').firstChild.textContent=percent;
+  $('done').textContent='已完成 '+n+' 项　待办 '+(total-n)+' 项';
+}
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  const text=e.target.elements[0].value.trim();
+  if(text){log.tasks.push([text,false]);save();render();e.target.reset()}
+};
+const note=document.querySelector('textarea');
+note.value=log.note;
+note.oninput=()=>{log.note=note.value;save();$('saved').textContent='已保存到当前浏览器'};
+let left=1500,deadline=0,timer;
+function tick(){
+  if(deadline)left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  if(!left){deadline=0;clearInterval(timer)}
+  $('clock').textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':');
+  $('start').textContent=deadline?'暂停':left===1500?'开始专注':left?'继续':'重新开始';
+}
+$('start').onclick=()=>{
+  if(deadline){deadline=0;clearInterval(timer)}
+  else{deadline=Date.now()+(left||1500)*1000;timer=setInterval(tick,500)}
+  tick();
+};
+$('reset').onclick=()=>{clearInterval(timer);deadline=0;left=1500;tick()};
+render();
+</script>
+</html>

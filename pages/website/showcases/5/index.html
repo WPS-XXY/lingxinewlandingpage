@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云衡科技 · 项目服务报价</title>
+<meta name="description" content="云衡科技售前团队的 IT 项目项目服务报价：编辑行项单价与折扣、切换增值税率，实时核算未税金额、税额、总价与利润率，并生成客户版报价单。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+.preview .pv-total {background:#faf0e9;padding:10px 12px;align-items:center}
+.preview .pv-total small,#previewModal tfoot small {font-size:12px;font-weight:400;color:#724d3e}
+.preview .pv-total small {display:block;margin-top:2px}
+.preview .pv-total dd {font-weight:700;color:#891e32;font-variant-numeric:tabular-nums}
+.editor .line-table :is(input,td) {font-variant-numeric:tabular-nums}
+@media screen and (min-width:1000px){
+ body .workspace .preview-paper {max-height:calc(100vh - 145px);overflow-y:auto}
+ body .workspace .preview-body {padding-block:16px}
+ .workspace .preview .pv-line {padding-block:6px}
+ body .revision {padding-block:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">衡</span>
+      <div class="brand-text">
+        <strong>云衡科技</strong>
+        <span>项目服务报价</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="meta-doc">单据编号<b id="docNo">—</b></span>
+      <span class="meta-date" id="docDate">—</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-ghost" id="btnUndo" type="button" disabled>撤销</button>
+      <button class="btn-wine" id="btnPreviewTop" type="button">预览客户报价</button>
+    </div>
+  </div>
+</header>
+
+<section class="metrics" aria-label="报价指标">
+  <div class="metric metric-ring">
+    <svg class="ring" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <circle class="ring-track" cx="20" cy="20" r="16"></circle>
+      <circle class="ring-bar" id="ringBar" cx="20" cy="20" r="16"></circle>
+    </svg>
+    <div class="metric-ring-text">
+      <span class="metric-label">报价进度</span>
+      <span class="metric-value"><b id="mRate">0%</b><i><span id="mCount">0</span> / <span id="mTotal">13</span> 项</i></span>
+    </div>
+  </div>
+
+  <div class="metric">
+    <span class="metric-label">预警待确认</span>
+    <span class="metric-value"><b id="mWarn" class="num-wine">3</b><i>项</i></span>
+  </div>
+
+  <div class="metric metric-money">
+    <span class="metric-label">未税金额 / 内部利润率</span>
+    <span class="metric-value"><b id="mNet">¥0.00</b><i id="mMargin">—</i></span>
+  </div>
+
+  <div class="metric metric-stack">
+    <span class="metric-label">分类占比（按未税金额）</span>
+    <div class="stack-bar" id="stackBar"><span class="stack-empty">勾选行项后显示构成</span></div>
+    <ul class="stack-legend" id="stackLegend"></ul>
+  </div>
+</section>
+
+<main class="workspace">
+  <section class="editor" aria-label="行项编辑">
+    <div class="editor-head">
+      <h2>行项编辑</h2>
+      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="按分类筛选">
+        <button class="cat-tab is-on" data-cat="all" type="button" role="tab" aria-selected="true">全部</button>
+        <button class="cat-tab" data-cat="design" type="button" role="tab" aria-selected="false">设计服务</button>
+        <button class="cat-tab" data-cat="dev" type="button" role="tab" aria-selected="false">开发实施</button>
+        <button class="cat-tab" data-cat="cloud" type="button" role="tab" aria-selected="false">云与部署</button>
+        <button class="cat-tab" data-cat="train" type="button" role="tab" aria-selected="false">培训与支持</button>
+      </div>
+    </div>
+
+    <div class="table-scroll" id="tableScroll" tabindex="0" aria-label="行项表格，可左右滚动">
+      <table class="line-table">
+        <thead>
+          <tr>
+            <th class="th-check"><span class="sr-only">纳入报价</span></th>
+            <th class="th-no">编号</th>
+            <th>服务名称与规格</th>
+            <th class="th-num">单价（¥）</th>
+            <th class="th-num">折扣（%）</th>
+            <th class="th-qty">数量</th>
+            <th class="th-num">未税金额（¥）</th>
+          </tr>
+        </thead>
+        <tbody id="lineBody"><!-- JS 渲染 --></tbody>
+      </table>
+    </div>
+    <p class="scroll-hint" id="scrollHint" hidden>左右滑动表格查看完整列</p>
+
+    <div class="editor-foot">
+      <button class="btn-ghost" id="btnAddRow" type="button">新增自定义行项</button>
+      <button class="btn-ghost" id="btnClear" type="button">清空已选</button>
+      <div class="editor-params">
+        <span class="param-label">增值税税率</span>
+        <div class="tax-switch" role="radiogroup" aria-label="增值税税率">
+          <button class="tax-opt is-on" data-tax="0.06" type="button" role="radio" aria-checked="true"><b>6%</b><i>现代服务业</i></button>
+          <button class="tax-opt" data-tax="0.13" type="button" role="radio" aria-checked="false"><b>13%</b><i>货物销售类</i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="preview" aria-label="报价预览">
+    <div class="preview-paper">
+      <div class="preview-body">
+      <header class="pv-head">
+        <div class="pv-company">
+          <strong>云衡科技有限公司</strong>
+          <span>服务报价单</span>
+        </div>
+        <div class="pv-meta">
+          <p><span>编号</span><b id="pvNo">—</b></p>
+          <p><span>日期</span><b id="pvDate">—</b></p>
+        </div>
+      </header>
+
+      <div class="pv-parties-row">
+        <div class="pv-parties">
+          <p><span>甲方</span><b>杭州恒瑞信息技术有限公司</b></p>
+          <p><span>乙方</span><b>云衡科技有限公司</b></p>
+          <p><span>项目</span><b>企业数字化平台建设项目</b></p>
+        </div>
+        <div class="pv-stamp" aria-hidden="true"></div>
+      </div>
+
+      <ol class="pv-lines" id="pvLines">
+        <li class="pv-empty">勾选左侧行项，开始生成报价</li>
+      </ol>
+
+      <dl class="pv-sum">
+        <div><dt>未税合计</dt><dd id="pvNet">¥0.00</dd></div>
+        <div><dt>增值税 <span id="pvTaxPct">6</span>%</dt><dd id="pvTax">¥0.00</dd></div>
+        <div class="pv-total"><dt>价税合计<small>报价日起 30 天内有效</small></dt><dd id="pvGross">¥0.00</dd></div>
+      </dl>
+      <p class="pv-cap"><span>大写</span><b id="pvCap">零元整</b></p>
+      </div>
+    </div>
+
+    <div class="preview-actions">
+      <button class="btn-ghost" id="btnPrintDirect" type="button" disabled>打印报价单</button>
+      <button class="btn-wine" id="btnPreview" type="button" disabled>全屏预览客户版</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>云衡科技有限公司</strong>
+      <span>服务交付事业部，售前报价</span>
+    </div>
+    <ul class="footer-info">
+      <li>地址：广东省珠海市香洲区科技大道 88 号云衡大厦 12 层</li>
+      <li>售前咨询：0756-888 6666（工作日 9:00–18:00）</li>
+      <li>增值税一般纳税人，可开具增值税专用发票</li>
+    </ul>
+    <p class="footer-note">打印仅输出客户版单据正文，不含成本与利润率；正式合同以双方盖章版本为准。</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <div class="mobile-bar-info">
+    <b id="mobileCount">已纳入 0 项</b>
+    <span id="mobileSum">¥0.00</span>
+  </div>
+  <button class="btn-wine" id="mobileOpen" type="button">查看报价预览</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 客户版正式报价单（打印目标） -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="客户版报价单预览" hidden>
+  <div class="modal-mask" id="modalMask"></div>
+  <div class="modal-body">
+    <div class="modal-toolbar no-print">
+      <span class="modal-tip">A4 纵向，打印时仅输出本单据正文</span>
+      <div class="modal-btns">
+        <button class="btn-ghost" id="btnPrint" type="button">打印 / 导出</button>
+        <button class="btn-wine" id="btnModalClose" type="button">关闭预览</button>
+      </div>
+    </div>
+
+    <div class="doc-sheet" id="docSheet">
+      <div class="doc-frame">
+        <header class="doc-head">
+          <div class="doc-company">
+            <strong>云衡科技有限公司</strong>
+            <span>服务报价单</span>
+          </div>
+          <div class="doc-meta">
+            <p><span>单据编号</span><b id="docNo2">—</b></p>
+            <p><span>报价日期</span><b id="docDate2">—</b></p>
+            <p><span>有效期</span><b>自报价日起 30 个自然日</b></p>
+          </div>
+        </header>
+
+        <div class="doc-parties">
+          <p><span>甲方（客户）</span><b>杭州恒瑞信息技术有限公司</b></p>
+          <p><span>乙方（服务方）</span><b>云衡科技有限公司</b></p>
+          <p><span>项目名称</span><b>企业数字化平台建设项目</b></p>
+          <p><span>联系人</span><b>售前顾问 王工 137 0000 8888</b></p>
+        </div>
+
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th class="c-idx">序号</th>
+              <th class="c-no">编号</th>
+              <th class="c-name">服务名称及规格</th>
+              <th class="c-unit">单位</th>
+              <th class="c-num">单价（¥）</th>
+              <th class="c-num">折扣</th>
+              <th class="c-qty">数量</th>
+              <th class="c-num">金额（¥）</th>
+            </tr>
+          </thead>
+          <tbody id="docRows"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="7">合计（未含税）</td>
+              <td class="c-num" id="docNet">¥0.00</td>
+            </tr>
+            <tr>
+              <td colspan="7">增值税税率 / 税额</td>
+              <td class="c-num" id="docTax">6% / ¥0.00</td>
+            </tr>
+            <tr>
+              <td colspan="7">价税合计　<small>报价日起 30 天内有效</small></td>
+              <td class="c-num c-wine" id="docGross">¥0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="doc-cap-total">
+          <span>价税合计（大写）</span>
+          <b id="docCap">零元整</b>
+        </div>
+
+        <div class="doc-terms">
+          <h4>报价说明</h4>
+          <ol>
+            <li>本报价单所列单价均为人民币含税价，按所选增值税税率核算税额，有效期自报价日起 30 个自然日。</li>
+            <li>付款方式：合同签订后 5 个工作日内支付合同总额 50%，项目验收合格后 10 个工作日内支付剩余 50%。</li>
+            <li>交付周期：自合同生效及甲方确认需求规格之日起，按清单所列工作量顺延排期，具体里程碑以项目计划书为准。</li>
+            <li>超出报价范围的新增需求，双方另行书面确认工作量与费用后实施；源代码及文档按合同约定随尾款结清交付。</li>
+          </ol>
+        </div>
+
+        <div class="doc-sign">
+          <div><span>乙方（盖章）</span><i>云衡科技有限公司</i><em>日期：______年____月____日</em></div>
+          <div><span>甲方（盖章）</span><i>&nbsp;</i><em>日期：______年____月____日</em></div>
+        </div>
+
+        <div class="doc-stamp" aria-hidden="true"></div>
+
+        <p class="doc-foot-note">本单据由项目服务报价生成；核价由售前部完成，制单日期同报价日期。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

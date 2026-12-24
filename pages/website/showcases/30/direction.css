@@ -1,0 +1,52 @@
+/* 把礼券机置于放射状舞台，奖池排在左手边，操作台紧贴机器。 */
+@media screen {
+
+html body .bg-scene{background:radial-gradient(ellipse at 65% 55%,#ffab61,#ac183c 58%,#481329)}
+
+body .stage-col{background:radial-gradient(ellipse,#ffda81a6,transparent 64%),repeating-conic-gradient(from 0deg,#ffe5ab19 0deg 9deg,transparent 9deg 18deg);border-radius:50%}
+
+body .side-col .panel{border:0;border-radius:5px;box-shadow:0 7px #60152442}
+
+body .side-col .stats-strip{background:#ffe49d}
+
+body .stage-col .console{background:#571229;border:2px solid #ffce87}
+
+@media(min-width:960px){body:not(.party33) .layout{grid-template-columns:32% minmax(0,1fr);gap:4%}
+
+.layout .stage-col{grid-area:1/2}
+
+.layout .side-col{grid-area:1/1}
+
+body:not(.party33) .machine-wrap{width:min(96%,49vh)}
+
+body:not(.party33) .console{width:min(100%,460px);margin-top:4px}
+}
+
+
+}
+
+/* 奖池和操作台共用一个舞台。将大屏入口让到侧边，留出机器的高度。 */
+@media screen{
+  body:not(.party33) .stage-col{position:relative;isolation:isolate;background:none}
+  body:not(.party33) .stage-col:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+    mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);
+    background:radial-gradient(ellipse,#ffdc94c2,transparent 65%),repeating-conic-gradient(#ffeda42e 0deg 8deg,transparent 8deg 16deg)}
+  body .machine-wrap{filter:drop-shadow(0 16px 12px #70162648)}
+  body .side-col .panel{border-radius:12px;box-shadow:0 5px #80163166,inset 0 0 0 2px #ffdbac}
+  body .side-col .stats-strip{background:linear-gradient(115deg,#ffedaf,#ffd588);color:#5e1124}
+  @media(min-width:1000px){
+    body:not(.party33) .layout{max-width:1400px;grid-template-columns:34% 1fr;padding:16px 4% 28px;gap:3%}
+    body:not(.party33) .topbar{max-width:1400px;padding-inline:4%}
+    body:not(.party33) .stage-col .revision{position:absolute;right:0;top:0;z-index:1}
+    body:not(.party33) .stage-col .revision button{font-size:12px;padding:8px 10px}
+    body:not(.party33) .stage-col .rail{max-width:100px}
+    body:not(.party33) .machine-wrap{width:clamp(330px,min(55svh,calc((100svh - 212px)*.74),34vw),500px)}
+    body:not(.party33) .console{width:clamp(335px,54svh,490px);margin-top:4px}
+    body:not(.party33) .pool-row{padding-block:6px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes fairground{to{rotate:32deg}}
+    body:not(.party33) .stage-col:before{animation:fairground 18s linear infinite}
+  }
+}
+@media screen{body:not(.party33) .layout{overflow-x:clip}}

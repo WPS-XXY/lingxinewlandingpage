@@ -1,0 +1,6 @@
+
+.hero.container{position:relative;border-radius:4px;overflow:hidden}.hero-img{object-fit:cover;object-position:50% 53%}.room-list .room-pick{border-radius:5px;box-shadow:none}.room-list .room-pick img{border-radius:3px;object-fit:cover}.room-pick[aria-pressed=true]{box-shadow:inset 4px 0 #19574d}.schedule{border-top:3px solid #19574d}
+@media(min-width:1000px){.hero.container{height:clamp(180px,23vh,255px)}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

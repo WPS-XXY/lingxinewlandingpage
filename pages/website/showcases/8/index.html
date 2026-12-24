@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="青藤书院教研资料库，支持中文资料检索、年级学科题型筛选、收藏、最近阅读、随堂练习与真实学习统计。">
+  <meta name="theme-color" content="#f3eee4">
+  <title>青藤书院｜精品课件与真题，随搜随用</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+@media screen and (min-width:950px){
+ body #top .hero {min-height:0}
+ body #top .hero .hero-stage {padding-block:24px}
+ body #top .hero .subject-orbit {gap:12px;grid-template-columns:1fr 1fr;transform:none}
+ body #top .hero .subject-orbit .subject-card {display:grid;grid-template-columns:38% 1fr;gap:10px;align-items:center;padding:10px}
+ body #top .hero .subject-orbit .subject-card img {height:100px;object-fit:cover;width:100%}
+ body #top .hero .subject-orbit .subject-card strong {font-size:16px}
+ body #top .library {padding-top:24px}
+ #library .section-heading {margin-bottom:18px}
+ #library .resource-grid {gap:14px}
+}
+
+@media screen and (min-width:950px) {
+ body #top .hero .hero-stage {padding-block:16px}
+ #top .hero-copy #hero-title{font-size:clamp(29px,2.85vw,46px);line-height:1.17}
+ #top .hero-copy .hero-subtitle {margin:5px 0}
+ #top .hero-copy .search-form{margin-top:12px}
+ #top .hero-copy .search-box{height:48px}
+ #top .hero-copy .search-feedback{margin:5px 0 0}
+ #top .hero-copy .revision{margin:6px 0 0;padding:0}
+ #top .hero-copy .revision button{padding:7px 10px;line-height:1.4}
+ #top .hero-copy .quick-searches button{min-height:34px}
+ body #top .library{padding:0}
+ #library .library-inner{padding-block:18px}
+ #library .section-heading>div{display:flex;align-items:center;gap:18px}
+ #library .section-heading .section-kicker{display:none}
+ #library .section-heading :is(h2,p){margin:0}
+ #library .section-heading h2{font-size:23px}
+ #library .section-heading{margin-bottom:12px}
+ #library .results-area{display:flex;flex-wrap:wrap;align-items:center;gap:9px 15px}
+ #library .results-area :is(.view-tabs,.type-filters,.results-meta){margin:0;min-width:0}
+ #library .results-meta{flex-basis:100%}
+ #library .resource-grid:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-self:start}
+ #library .resource-card{background:#fffefb;border:1px solid #ded7cb;min-width:0}
+ #library .resource-open{padding:15px 18px}
+ #library .resource-title{font-size:18px;line-height:1.48}
+ #library .library-layout{align-items:start}
+}
+
+@media screen and (max-width:949px){
+ body #top .hero{min-height:0;padding-block:0}
+ body #top .hero .hero-stage{padding-block:23px;gap:12px;min-height:0}
+ #top .hero-copy #hero-title{font-size:clamp(22px,6vw,32px);line-height:1.3;letter-spacing:0}
+ #top .hero-copy #hero-title span{display:inline;font-size:inherit}
+ #top .hero-copy .hero-subtitle{margin:6px 0;font-size:13px}
+ #top .hero-copy .search-form{margin-top:12px}
+ #top .hero-copy .search-box{height:46px}
+ #top .hero-copy .search-feedback{margin-top:5px}
+ #top .hero-copy .revision{margin-top:6px;padding:0}
+ #top .hero-copy .revision button{padding:7px 10px;line-height:1.4}
+ #top .hero .subject-orbit .subject-card img{height:55px;object-fit:contain}
+ #top .hero .subject-orbit .subject-card{padding:5px 2px}
+ #library .section-heading{margin-bottom:10px}
+ #library .library-inner{padding-top:14px}
+ #library .resource-open{padding-block:14px}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#library">跳到资料检索</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="青藤书院首页">
+        <img src="./assets/mark.svg" alt="" width="40" height="40">
+        <span class="brand-type" translate="no"><strong>青藤书院</strong><small>教研资料库</small></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#library">资料库</a>
+        <a href="#learning-panel">学习记录</a>
+        <span class="collection-status"><i aria-hidden="true"></i><span data-resource-count>12</span> 份教研资料</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="academy-halo" aria-hidden="true"></div>
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <h1 id="hero-title">青藤书院<span><i aria-hidden="true" style="font-style:normal"> · </i>教研藏书室</span></h1>
+          <p class="hero-subtitle">按学科、考点或年份，找一份备课资料</p>
+          <form class="search-box" id="search-form" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <label class="sr-only" for="search-input">搜索教研资料</label>
+            <input id="search-input" name="资料关键词" type="search" placeholder="搜索函数课件、考研英语、作文素材…" autocomplete="off" spellcheck="false" aria-controls="resource-grid">
+            <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索词" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="search-submit" type="submit"><span class="search-label-full">搜索资料</span><span class="search-label-short">搜索</span></button>
+          </form>
+          <p class="search-feedback" id="search-feedback" aria-live="polite">输入关键词，实时查找 12 份资料</p>
+          <div class="quick-searches" aria-label="常用检索词">
+            <span>常用检索</span>
+            <button type="button" data-query="函数与导数">函数与导数</button>
+            <button type="button" data-query="考研英语">考研英语</button>
+            <button type="button" data-query="作文素材">作文素材</button>
+          </div>
+        </div>
+
+        <div class="subject-orbit" aria-label="资源合集快捷筛选">
+          <button class="subject-card subject-math" type="button" data-category="math" aria-pressed="false">
+            <img src="./assets/icons/math.webp" alt="" width="900" height="900" fetchpriority="high">
+            <span class="subject-info"><strong>数学几何</strong><small><i aria-hidden="true"></i><span data-category-count="math">3</span> 份资料</small></span>
+          </button>
+          <button class="subject-card subject-english" type="button" data-category="english" aria-pressed="false">
+            <img src="./assets/icons/english.webp" alt="" width="900" height="900" fetchpriority="high">
+            <span class="subject-info"><strong>英语词典</strong><small><i aria-hidden="true"></i><span data-category-count="english">3</span> 份资料</small></span>
+          </button>
+          <button class="subject-card subject-courseware" type="button" data-category="courseware" aria-pressed="false">
+            <img src="./assets/icons/courseware.webp" alt="" width="900" height="900" fetchpriority="high">
+            <span class="subject-info"><strong>投影课件</strong><small><i aria-hidden="true"></i><span data-category-count="courseware">3</span> 份资料</small></span>
+          </button>
+          <button class="subject-card subject-writing" type="button" data-category="writing" aria-pressed="false">
+            <img src="./assets/icons/writing.webp" alt="" width="900" height="900" fetchpriority="high">
+            <span class="subject-info"><strong>钢笔作文</strong><small><i aria-hidden="true"></i><span data-category-count="writing">3</span> 份资料</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="library-inner">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">教研资料库 · 检索、阅读与练习</p>
+            <h2 id="library-title">资料检索</h2>
+            <p>预览、阅读或首次作答后，学习记录同步更新。</p>
+          </div>
+        </div>
+
+        <div class="library-layout">
+          <aside class="library-sidebar" aria-label="资料筛选与学习记录">
+            <section class="filter-panel" aria-labelledby="filter-title">
+              <div class="filter-heading">
+                <h3 id="filter-title">筛选资料</h3>
+                <span id="active-filter-count">0 项</span>
+              </div>
+              <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-fields">
+                <span>筛选资料</span><span><b id="mobile-filter-count">0 项</b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <div class="filter-fields" id="filter-fields">
+                <label class="filter-field" for="grade-filter"><span>年级</span><select id="grade-filter" name="年级"><option value="all">全部年级</option><option value="初二">初二</option><option value="初三">初三</option><option value="高一">高一</option><option value="高三">高三</option><option value="考研">考研</option></select></label>
+                <label class="filter-field" for="subject-filter"><span>学科</span><select id="subject-filter" name="学科"><option value="all">全部学科</option><option value="数学">数学</option><option value="英语">英语</option><option value="语文">语文</option><option value="物理">物理</option><option value="生物">生物</option></select></label>
+                <label class="filter-field" for="question-filter"><span>题型</span><select id="question-filter" name="题型"><option value="all">全部题型</option><option value="选择题">选择题</option><option value="填空题">填空题</option><option value="解答题">解答题</option><option value="词汇题">词汇题</option><option value="写作题">写作题</option><option value="实验探究">实验探究</option><option value="概念理解">概念理解</option></select></label>
+                <button class="reset-filters" id="reset-filters" type="button" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7m1-7V3m0 5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>清空全部筛选
+                </button>
+              </div>
+            </section>
+
+            <section class="learning-panel" id="learning-panel" aria-labelledby="learning-title">
+              <div class="learning-heading"><h3 id="learning-title">学习记录</h3><span>自动保存</span></div>
+              <p class="learning-caption">阅读与首次作答自动记录，下载不计入掌握度。</p>
+              <dl class="stats-list">
+                <div><dt>答题正确率</dt><dd><strong id="accuracy-value">—</strong><small id="accuracy-note">0 / 24 题已答</small></dd></div>
+                <div><dt>掌握度</dt><dd><strong id="mastery-value">0%</strong><small>首次答对题数 / 24 题</small></dd></div>
+                <div><dt>连续学习</dt><dd><strong id="streak-value">0 天</strong><small>按实际活跃日期计算</small></dd></div>
+              </dl>
+              <div class="mastery-progress" id="mastery-progress" role="progressbar" aria-label="掌握度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mastery-bar"></span></div>
+              <p class="reading-progress">阅读清单<strong id="read-count">0 / 61 页</strong></p>
+              <div class="feedback-section">
+                <h4>答题反馈</h4>
+                <p>按学科展示首次作答正确率</p>
+                <div class="feedback-chart" id="feedback-chart"></div>
+              </div>
+            </section>
+          </aside>
+
+          <section class="results-area" aria-label="资料搜索结果">
+            <div class="view-tabs" role="group" aria-label="资料视图">
+              <button type="button" data-view="all" class="active" aria-pressed="true">全部资料 <span id="all-count">12</span></button>
+              <button type="button" data-view="favorites" aria-pressed="false">我的收藏 <span id="favorite-count">0</span></button>
+              <button type="button" data-view="recent" aria-pressed="false">最近阅读 <span id="recent-count">0</span></button>
+            </div>
+            <div class="type-filters" role="group" aria-label="按资料类型筛选">
+              <button type="button" class="active" data-type="all" aria-pressed="true">全部类型</button>
+              <button type="button" data-type="exam" aria-pressed="false">试卷真题</button>
+              <button type="button" data-type="lecture" aria-pressed="false">互动课件</button>
+              <button type="button" data-type="handout" aria-pressed="false">教辅资料</button>
+              <button type="button" data-type="material" aria-pressed="false">写作素材</button>
+            </div>
+            <div class="results-meta">
+              <p id="result-count" aria-live="polite">共 12 份资料</p>
+              <span id="result-note">按最近更新排序</span>
+            </div>
+            <div class="resource-grid" id="resource-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 9h20l8 8v22H10V9Z" stroke="currentColor" stroke-width="1.5"/><path d="M30 9v9h8M16 25h14M16 31h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <h3 id="empty-title">暂时没有匹配资料</h3>
+              <p id="empty-description">试试「导数」「考研」「作文」，或清空当前筛选。</p>
+              <button type="button" id="empty-reset">查看全部资料</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p><strong>青藤书院</strong> · 把好用的教研资料放在一起</p>
+      <p>资料内容适用于备课与自学，学习记录仅用于个人学习管理，不上传个人数据。</p>
+    </div>
+    <a href="#top">回到顶部<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </footer>
+
+  <dialog class="resource-dialog" id="resource-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div class="dialog-heading">
+          <span class="subject-tag" id="dialog-subject"></span>
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-summary"></p>
+          <div class="dialog-meta" id="dialog-meta"></div>
+        </div>
+        <div class="dialog-actions">
+          <button class="favorite-toggle" id="dialog-favorite" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11v16L12 17l-5.5 3.5v-16Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>收藏</span>
+          </button>
+          <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭资料预览">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="dialog-modebar" role="group" aria-label="资料预览与随堂练习">
+        <button type="button" id="preview-mode" class="active" data-dialog-mode="preview" aria-pressed="true">资料预览</button>
+        <button type="button" id="practice-mode" data-dialog-mode="practice" aria-pressed="false">随堂练习 <span>2 题</span></button>
+      </div>
+      <div class="dialog-content" id="preview-view">
+        <aside class="toc-panel">
+          <div class="panel-label">内容目录<span id="toc-count"></span></div>
+          <nav class="dialog-toc" id="dialog-toc" aria-label="资料内容目录"></nav>
+        </aside>
+        <section class="preview-panel" aria-label="资料内容节选">
+          <div class="preview-toolbar">
+            <span id="preview-position"></span>
+            <div class="preview-actions">
+              <button type="button" id="mark-read" aria-pressed="false">标记本页已读</button>
+              <div class="page-controls">
+                <button type="button" id="prev-page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 7-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>上一页</button>
+                <button type="button" id="next-page">下一页<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 7 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <article class="preview-page" id="preview-page" aria-live="polite"></article>
+        </section>
+      </div>
+      <section class="practice-view" id="practice-view" aria-label="随堂练习" hidden>
+        <div class="practice-intro"><h3>读完再练两题</h3><p>每题仅首次提交计入统计；提交后可查看答案与解析。</p></div>
+        <div id="practice-questions"></div>
+      </section>
+      <footer class="dialog-footer">
+        <p><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z" stroke="currentColor" stroke-width="1.5"/><path d="M15 3v5h4M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="download-note"></span></p>
+        <a class="download-link" id="download-link" href="#" download>下载原文件<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./resources.js"></script>
+  <script src="./learning-data.js"></script>
+  <script src="./app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

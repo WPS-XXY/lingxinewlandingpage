@@ -1,0 +1,10 @@
+
+body{background:#e9eff5}.topbar{background:#101e36}.page-head{border-bottom:1px solid #bac7d6;padding-bottom:18px}.page-head h1{letter-spacing:-.04em}
+#kpis{gap:0;background:white;border:1px solid #cdd9e3;border-radius:10px;overflow:hidden}
+#kpis .kpi{border:none;border-radius:0;border-right:1px solid #dfebf3;box-shadow:none}
+#kpis .kpi[aria-pressed=true],#kpis .kpi.is-active{background:#dce8ff;box-shadow:inset 0 -4px #2554c5}
+.kpi__value{font-variant-numeric:tabular-nums}.card{box-shadow:none;border-radius:8px}
+.detailJump{padding:6px 14px;background:#193c71;color:white;border-radius:4px;cursor:pointer;margin:6px 0}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

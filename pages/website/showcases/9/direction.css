@@ -1,0 +1,28 @@
+/* 水墨长卷铺满左侧，右侧并置课文讲解、朗读与测验。 */
+@media screen {
+
+#top .hero-art{height:82%;mask-image:linear-gradient(transparent,#000 44%);bottom:0}
+
+#top .hero-art img{object-position:60% bottom}
+
+#top .hero-copy{padding-top:5vh}
+
+#top .revision{background:#fff8e7f5;border-left:4px solid #913628;box-shadow:0 10px 24px #3028181a}
+
+#top .hero-interactive{background:#173d34}
+
+@media(min-width:1000px){body #top{grid-template-columns:64% 36%;min-height:calc(100svh - 62px)}
+
+#top .hero-copy h1 span:first-child{font-size:clamp(72px,8vw,128px)}
+
+#top .interactive-inner{padding-block:22px;gap:14px}
+
+#top .hero-interactive{padding:18px 3vw}
+
+#top .learning-stats{margin-top:15px}
+
+#top .lecture-card{margin-top:16px}
+}
+
+
+}

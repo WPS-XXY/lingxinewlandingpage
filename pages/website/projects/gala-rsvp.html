@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年会活动报名与签到</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#041638;--ink:#fff;--sub:#c0d3f3;--accent:#fac977;--paper:#0b2d62;--line:#385789}
+body{min-height:100vh;background:radial-gradient(ellipse at 48% 25%,#064ca3 0,transparent 62%),linear-gradient(125deg,#021532,#09265b 70%,#021639)}
+main{position:relative}
+header{border-bottom:1px solid #ffffff32;padding-bottom:18px;letter-spacing:.13em}
+.gold,header b{color:#ffda8c}
+.hero{display:grid;grid-template-columns:1.42fr 1fr;align-items:center;gap:6%;padding:4% 0 7%}
+h1{font:bold clamp(42px,6.4vw,92px)/.96 Georgia,serif;letter-spacing:-.048em;margin:24px 0;color:#fff6e5}
+h1 i{color:#ffcf72}
+#lights{position:absolute;top:0;width:100%;height:660px;left:0;pointer-events:none}
+h2{font-size:clamp(20px,2.5vw,28px);font-weight:500;margin-bottom:6px}
+.intro p{margin-top:22px;line-height:1.9}
+.panel{background:#08224cdb;border-color:#f5ca8659;padding:clamp(20px,3vw,40px);box-shadow:0 25px 55px #0002;backdrop-filter:blur(12px)}
+nav{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px;gap:24px}
+nav button{border:none;border-radius:0;padding:0 0 10px;background:none;font-size:17px;color:#adc8e6}
+nav [aria-pressed=true]{color:var(--accent);border-bottom:2px solid}
+input,.primary{display:block;width:100%;padding:11px;margin:5px 0 14px;background:#f7fafc;color:#0a234f}
+.primary{background:linear-gradient(110deg,#ffe3a3,#edb54d);margin-top:22px}
+#message{color:#ffda8c;font-size:16px;margin-bottom:10px}
+aside{border-top:1px solid #fcd28959;padding:25px 0}
+ol{list-style:none;padding:0;grid-template-columns:repeat(4,1fr)}
+li{padding:10px 0 10px 16px;border-left:1px solid #ffffff40}
+time{color:#ffcf72;font:22px Georgia;display:block;margin-bottom:8px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px;padding-bottom:30px}.intro p{margin-top:10px}h1{font-size:clamp(42px,9vw,64px);margin:14px 0}ol{grid-template-columns:1fr 1fr}header{font-size:12px;margin-bottom:6px}}
+</style>
+<svg id="lights" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="silk"><stop stop-color="#f3ac4a"/><stop offset=".36" stop-color="#fff3b9"/><stop offset=".67" stop-color="#468def"/><stop offset="1" stop-color="#ffc264"/></linearGradient></defs>
+<g id="ribbons" stroke="url(#silk)" fill="none" opacity=".42"></g>
+<g id="stars" fill="#ffdf99"></g>
+</svg>
+<main>
+<header><b>✧　星河科技</b><span>年度盛典　·　2026</span></header>
+<div class="hero">
+<section class="intro">
+<b class="gold">2027　/　01　/　15　　周五</b>
+<h1>Annual<br>Company <i>Gala</i></h1>
+<h2>星光相聚，与你共赴新程</h2>
+<p>海湾国际会议中心 · 三层星海厅<br>17:30 入场　　18:30 开幕</p>
+</section>
+<section class="panel">
+<nav><button aria-pressed="true">年会报名</button><button aria-pressed="false">现场签到</button></nav>
+<form id="register">
+<label>姓名<input name="person" placeholder="请输入姓名" required pattern=".*\S.*" maxlength="30"></label>
+<label>所在部门<input name="department" placeholder="请输入部门名称" required pattern=".*\S.*" maxlength="40"></label>
+<button class="primary">确认报名</button>
+</form>
+<form id="checkin" hidden>
+<label>报名编号<input name="code" placeholder="6 位数字" inputmode="numeric" pattern="[0-9]{6}" required></label>
+<button class="primary">确认签到</button>
+</form>
+<p role="status" id="message"></p>
+<small>报名信息保存在此浏览器，请在同一浏览器完成签到。</small>
+</section></div>
+<aside><h2>当晚流程</h2>
+<ol class="grid"><li><time>17:30</time>签到 · 合影留念</li><li><time>18:30</time>开场 · 年度回顾</li><li><time>19:00</time>颁奖 · 团队致敬</li><li><time>19:40</time>晚宴 · 乐队演出</li></ol>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id);
+for(let n=0;n<28;n++)$('ribbons').insertAdjacentHTML('beforeend','<path d="M-50 '+(526+n*5)+' C390 '+(820-n*9)+' 780 '+(250+n*14)+' 1500 '+(70+n*3)+'" stroke-width=".8"/>');
+for(let i=0;i<210;i++)$('stars').insertAdjacentHTML('beforeend','<circle cx="'+Math.random()*1440+'" cy="'+Math.random()*660+'" r="'+Math.random()*2+'" opacity="'+Math.random()+'"/>');
+const buttons=document.querySelectorAll('nav button');
+buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  $('register').hidden=!!i;
+  $('checkin').hidden=!i;
+  $('message').textContent='';
+});
+const prefix='lingxi:gala:2026:';
+$('register').onsubmit=e=>{
+  e.preventDefault();
+  const form=e.target.elements;
+  let code;
+  do { code=String(100000+Math.floor(Math.random()*900000)); } while(localStorage.getItem(prefix+code));
+  localStorage.setItem(prefix+code,JSON.stringify({person:form.person.value.trim(),department:form.department.value.trim()}));
+  $('message').textContent='报名成功，请保留编号 '+code;
+  $('checkin').elements.code.value=code;
+  e.target.reset();
+};
+$('checkin').onsubmit=e=>{
+  e.preventDefault();
+  const key=prefix+e.target.elements.code.value;
+  const record=JSON.parse(localStorage.getItem(key));
+  if(!record){$('message').textContent='未找到此编号，请检查报名信息。';return}
+  $('message').textContent=record.person+(record.checked?'，你已签到。':'，签到成功，欢迎入场！');
+  localStorage.setItem(key,JSON.stringify({...record,checked:true}));
+};
+</script>
+</html>

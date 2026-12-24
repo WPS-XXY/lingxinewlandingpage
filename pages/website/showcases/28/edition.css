@@ -1,0 +1,7 @@
+
+.hero.container{padding-top:28px;padding-bottom:28px}.hero .hero-photo{border-radius:80px 4px 4px 4px;overflow:hidden}.hero-photo img{object-fit:cover;object-position:50% 55%}.hero-copy #page-title{font-family:"Songti SC",serif;letter-spacing:-.035em}.hero-availability strong{font:italic 26px Georgia;color:#963a18}
+@media(min-width:930px){.hero.container{grid-template-columns:37% 59%;gap:4%}.hero .hero-photo{aspect-ratio:1.68}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+

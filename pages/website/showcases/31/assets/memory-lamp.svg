@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="暮光里的书桌、台灯、打开的笔记本和一杯热茶">
+  <defs>
+    <linearGradient id="lamp-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F3B36"/>
+      <stop offset=".55" stop-color="#315146"/>
+      <stop offset="1" stop-color="#28443D"/>
+    </linearGradient>
+    <linearGradient id="lamp-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E8791"/>
+      <stop offset=".6" stop-color="#9AABB0"/>
+      <stop offset="1" stop-color="#D8C1A8"/>
+    </linearGradient>
+    <radialGradient id="lamp-glow" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#F8D18B" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#E6B475" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#E6B475" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lamp-desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A4935"/>
+      <stop offset=".45" stop-color="#51382B"/>
+      <stop offset="1" stop-color="#33241F"/>
+    </linearGradient>
+    <linearGradient id="lamp-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF5"/>
+      <stop offset=".7" stop-color="#F3E8D4"/>
+      <stop offset="1" stop-color="#D8C7AC"/>
+    </linearGradient>
+    <linearGradient id="lamp-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E2AA69"/>
+      <stop offset=".7" stop-color="#B85C38"/>
+      <stop offset="1" stop-color="#8F3F2A"/>
+    </linearGradient>
+    <linearGradient id="lamp-cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D28B64"/>
+      <stop offset=".6" stop-color="#A75A3D"/>
+      <stop offset="1" stop-color="#6E362C"/>
+    </linearGradient>
+    <linearGradient id="lamp-vase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#45605A"/>
+      <stop offset="1" stop-color="#152B2B"/>
+    </linearGradient>
+    <linearGradient id="lamp-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9B270"/>
+      <stop offset=".5" stop-color="#A98045"/>
+      <stop offset="1" stop-color="#654A2C"/>
+    </linearGradient>
+    <filter id="lamp-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="lamp-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="lamp-grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#lamp-wall)"/>
+  <ellipse cx="335" cy="380" rx="430" ry="350" fill="url(#lamp-glow)" filter="url(#lamp-soft)"/>
+
+  <g aria-hidden="true">
+    <rect x="760" y="35" width="390" height="470" fill="#B9B9A8"/>
+    <rect x="782" y="57" width="346" height="426" fill="url(#lamp-sky)"/>
+    <path d="M782 352 842 325l72 15 60-28 73 22 81-16v165H782Z" fill="#3C5558"/>
+    <path d="M794 347h58v-24h42v30h26v-18h48v31h37v-20h56v38h43v-24h24v56H794Z" fill="#263F41" opacity=".82"/>
+    <g fill="#D9A565" opacity=".8">
+      <rect x="831" y="350" width="10" height="12"/><rect x="912" y="364" width="8" height="9"/>
+      <rect x="1001" y="348" width="8" height="11"/><rect x="1072" y="377" width="9" height="8"/>
+    </g>
+    <path d="M782 57v426M956 57v426M782 230h346" fill="none" stroke="#4D4E45" stroke-width="13"/>
+    <path d="M960 57v426" stroke="#E8E4D4" stroke-width="3" opacity=".35"/>
+    <path d="M782 230h346" stroke="#E8E4D4" stroke-width="2" opacity=".22"/>
+  </g>
+
+  <path d="M0 477h1200v323H0Z" fill="url(#lamp-desk)"/>
+  <path d="M0 477h1200v22H0Z" fill="#9B7654" opacity=".22"/>
+  <path d="M0 690h1200v110H0Z" fill="#241A17" opacity=".45"/>
+  <g fill="none" stroke="#C18A58" stroke-width="1.4" opacity=".14">
+    <path d="M0 535c190-18 320 14 470 5s270-27 410-6 220 13 320 2"/>
+    <path d="M0 586c160-14 280 13 430 4s310-25 470-6 210 12 300 0"/>
+    <path d="M0 630c180-8 280 10 440 1s260-20 420-7 230 15 340 3"/>
+  </g>
+  <ellipse cx="344" cy="523" rx="180" ry="56" fill="#F0C87F" opacity=".17" filter="url(#lamp-soft)"/>
+
+  <g>
+    <ellipse cx="330" cy="491" rx="92" ry="22" fill="#171A16" opacity=".55" filter="url(#lamp-shadow)"/>
+    <ellipse cx="330" cy="484" rx="81" ry="18" fill="url(#lamp-gold)"/>
+    <ellipse cx="330" cy="477" rx="68" ry="12" fill="#C7A25F" opacity=".8"/>
+    <rect x="320" y="289" width="20" height="190" rx="4" fill="url(#lamp-gold)"/>
+    <path d="M322 296h9v185h-9Z" fill="#F0CB8E" opacity=".28"/>
+    <path d="M143 164h374l-66 131H209Z" fill="url(#lamp-shade)"/>
+    <path d="M143 164h374l-9 21H152Z" fill="#F6C985" opacity=".75"/>
+    <path d="M209 295h242l-17 19H226Z" fill="#7D3827" opacity=".8"/>
+    <path d="M219 295h202l-25 54H244Z" fill="#F8D798" opacity=".45"/>
+  </g>
+
+  <g>
+    <path d="M72 563c0-32 77-53 188-53s187 20 187 49l-19 135c-7 31-74 49-170 49s-164-17-170-49Z" fill="#1A1B17" opacity=".38" filter="url(#lamp-shadow)"/>
+    <path d="M73 552c0-34 77-55 187-55s186 21 186 55l-15 91c-3 25-72 41-171 41s-169-16-172-41Z" fill="#D6C5A9"/>
+    <path d="M89 549c18-25 84-40 171-40s153 15 172 40l-12 50c-17 21-79 32-160 32s-144-11-161-32Z" fill="url(#lamp-paper)"/>
+    <path d="M259 543c-24 29-23 102 0 126 25-24 26-97 0-126Z" fill="#BCA78C" opacity=".55"/>
+    <path d="M97 546c33-16 91-23 156-20M104 556c43-13 89-17 137-16M299 540c43 0 83 7 111 19M299 552c42 1 79 8 106 17" fill="none" stroke="#A48E73" stroke-width="2" opacity=".5"/>
+    <path d="M97 616c38 11 93 16 155 16s120-6 158-18" fill="none" stroke="#AD9679" stroke-width="2" opacity=".35"/>
+    <path d="M348 597c32 19 75 29 124 29 60 0 111-13 145-33l-9 34c-33 19-80 30-138 30-55 0-101-11-132-28Z" fill="#E9D9BF" opacity=".7"/>
+  </g>
+
+  <g>
+    <path d="M525 670l177-67 212 40 145 75-262 54Z" fill="#171713" opacity=".26" filter="url(#lamp-shadow)"/>
+    <path d="M574 637l175-57 213 42-172 67Z" fill="#E5D7BF"/>
+    <path d="M790 689l172-67 156 54-188 69Z" fill="url(#lamp-paper)"/>
+    <path d="M574 637l172 62-152 62-83-44Z" fill="#F8F0DF"/>
+    <path d="M599 650l114 42-72 29-75-40Z" fill="#D8C8AF" opacity=".46"/>
+    <path d="M815 665c33-11 67-14 105-4" fill="none" stroke="#BAA78D" stroke-width="2" opacity=".55"/>
+  </g>
+
+  <g>
+    <ellipse cx="879" cy="648" rx="86" ry="22" fill="#171713" opacity=".42" filter="url(#lamp-shadow)"/>
+    <path d="M797 531h162l-10 84c-3 26-31 41-71 41s-69-15-72-41Z" fill="url(#lamp-cup)"/>
+    <ellipse cx="878" cy="532" rx="81" ry="25" fill="#DDA581"/>
+    <ellipse cx="878" cy="530" rx="69" ry="17" fill="#693A2D"/>
+    <path d="M958 552c43-10 61 17 57 39-4 24-26 35-50 31l3-19c16 2 29-5 29-17 0-13-13-19-37-12Z" fill="#8F4C35"/>
+    <path d="M816 554c13 10 42 17 65 17s54-7 66-18" fill="none" stroke="#F3C39D" stroke-width="2.5" opacity=".4"/>
+  </g>
+
+  <g>
+    <path d="M1021 625c-20-57-13-118 15-155l13 5c-22 39-24 96-7 145Z" fill="url(#lamp-vase)"/>
+    <path d="M1021 470c-10 10-20 25-22 42l-18 96c-4 22 13 34 44 35 33 1 52-10 49-33l-14-98c-2-18-15-34-27-42Z" fill="url(#lamp-vase)"/>
+    <path d="M1010 466h38l-5 17h-29Z" fill="#213A38"/>
+    <path d="M1030 447c-4-52 12-94 49-127M1027 470c-27-60-69-79-113-79M1034 453c42-29 82-26 119 9M1028 446c-18-58-3-104 38-139" fill="none" stroke="#7D8467" stroke-width="5"/>
+    <g fill="#A3A27C">
+      <ellipse cx="958" cy="398" rx="18" ry="9" transform="rotate(35 958 398)"/>
+      <ellipse cx="988" cy="414" rx="24" ry="9" transform="rotate(15 988 414)"/>
+      <ellipse cx="1069" cy="389" rx="25" ry="10" transform="rotate(-28 1069 389)"/>
+      <ellipse cx="1107" cy="416" rx="20" ry="9" transform="rotate(-18 1107 416)"/>
+      <ellipse cx="1078" cy="360" rx="22" ry="9" transform="rotate(-53 1078 360)"/>
+      <ellipse cx="1052" cy="330" rx="19" ry="8" transform="rotate(-62 1052 330)"/>
+      <ellipse cx="1076" cy="446" rx="23" ry="9" transform="rotate(-12 1076 446)"/>
+      <ellipse cx="1025" cy="373" rx="18" ry="8" transform="rotate(60 1025 373)"/>
+      <ellipse cx="1005" cy="335" rx="18" ry="8" transform="rotate(48 1005 335)"/>
+    </g>
+    <path d="M973 399c12-2 24 2 32 8M1060 388c-9-5-20-5-30-1M1094 414c-8-6-18-8-27-4" fill="none" stroke="#6D7558" stroke-width="2" opacity=".6"/>
+  </g>
+
+  <g transform="translate(1130 555)">
+    <ellipse cx="0" cy="74" rx="35" ry="10" fill="#171713" opacity=".45"/>
+    <path d="M-25 10h50l-7 58h-36Z" fill="url(#lamp-gold)"/>
+    <ellipse cx="0" cy="10" rx="25" ry="8" fill="#E3BB79"/>
+    <rect x="-4" y="-45" width="8" height="54" fill="#C89B5B"/>
+  </g>
+
+  <rect width="1200" height="800" fill="#E5D6BC" opacity=".08" filter="url(#lamp-grain)"/>
+</svg>

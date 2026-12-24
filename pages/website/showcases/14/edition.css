@@ -1,0 +1,10 @@
+
+body{background:#faf6ed}.overview-section .kpi-grid{gap:12px}.kpi-grid .kpi-card{border:0;border-radius:12px;box-shadow:0 1px 3px #4d280911}
+.kpi-grid .kpi-card:first-child{background:#853119;color:white}.kpi-grid .kpi-card:first-child :is(div,span,p,strong,small){color:#fff3e1}
+.kpi-grid .kpi-card:first-child .kpi-value{color:#ffdb8a}.kpi-grid .kpi-value{font-weight:750;letter-spacing:-.045em}
+.page-heading{border-left:5px solid #df6127;padding-left:15px}.page-heading h1{font-family:"Songti SC",serif}
+#storeSelect{border:1px solid #e7c6a3}#refreshButton{background:#fffaf3}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+#checkOrders{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}#checkOrders button{background:#fff;border:1px solid #e4d8c5;padding:7px 14px;color:#723518;border-radius:6px;cursor:pointer}#checkOrders button:hover{background:#fff0d9}

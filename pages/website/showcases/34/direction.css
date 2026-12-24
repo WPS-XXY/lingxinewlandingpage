@@ -1,0 +1,86 @@
+/* 用对开的许愿簿连接手写预览和信纸，暖金灯笼衬托纸面。 */
+@media screen {
+
+#main .hero .hero-veil{background:linear-gradient(90deg,#38080c99,#38130eb8),url(assets/wall-lanterns.webp) center/cover}
+
+#main .hero-intro{background:#7a191d;color:#fff2d9;box-shadow:inset 0 0 0 8px #6c1219,inset 0 0 0 9px #daaf66;padding:clamp(20px,2.3vw,42px)}
+
+#main .hero-title{font:500 clamp(28px,3.3vw,58px)/1.25 "Songti SC",serif}
+
+#main .hero .revision{transform:rotate(-2deg);margin-block:20px}
+
+#main .hero .letter{background:#fff7dd;border-radius:0 12px 12px 0;box-shadow:inset 12px 0 24px #9b5f311a,0 8px #c99862}
+
+@media(min-width:980px){#main .hero-inner{grid-template-columns:45% minmax(0,1fr);align-items:stretch;gap:0;max-width:1140px;filter:drop-shadow(0 18px 30px #2a0809aa)}
+
+#main .hero-intro{border-radius:12px 0 0 12px;border-right:6px solid #421719}
+
+#main .letter{min-height:100%}
+
+#main .hero{padding-top:4vh}
+}
+
+
+}
+
+/* 对开的封面与扉页。信笺的纸色延伸至书写区。 */
+@media screen{
+  #main .hero{min-height:calc(100svh - 65px);display:grid;align-items:center}
+  #main .hero .hero-inner{width:100%;min-width:0}
+  #main .hero .hero-veil{background:linear-gradient(105deg,#29000783,#33130b80),url(assets/wall-lanterns.webp) center/cover}
+  #main .hero .hero-intro{background:radial-gradient(ellipse at 36% 24%,#a13228,#76151b 64%,#4c0e12);position:relative}
+  #main .hero .intro-copy{min-width:0;align-self:center;flex:1}
+  #main .hero .hero-title{color:#ffe0a4;letter-spacing:.055em}
+  #main .hero .hero-title-tail{font-size:.49em}
+  #main .hero .hero-lede{line-height:1.7}
+  #main .hero .revision{position:relative;box-shadow:1px 4px #cfb27b,3px 11px 17px #2d070640;transform-origin:14% 0;padding:16px 20px 14px}
+  #main .hero .revision small{display:block;letter-spacing:.22em;margin-bottom:8px}
+  #main .hero .revision section{display:flex;gap:8px;margin-top:8px}
+  #main .revision button{display:flex;align-items:center;gap:6px}
+  #main .revision button:before{content:"";width:13px;height:13px;border-radius:50%;background:#fff2cd;box-shadow:inset 0 0 0 1px #49371532}
+  #main .revision button:nth-child(2):before{background:#b5d1bf}
+  #main .revision button:nth-child(3):before{background:#edb4b9}
+  #main .hero .letter{background-color:#fff6df;box-shadow:inset 22px 0 26px -20px #6625005e,inset 0 0 0 7px #fffa,0 3px #bb8344,0 6px #ffedc6,0 9px #915123,0 12px #661618;transition:background-color .45s}
+  #main .hero-inner[data-paper="1"] .letter{background-color:#e8efe5}
+  #main .hero-inner[data-paper="2"] .letter{background-color:#ffe9e4}
+  #main .hero .letter .ruled-input{background-color:#ffffff59}
+  @media(min-width:980px){
+    #main .hero-inner{max-width:1260px;perspective:1800px}
+    #main .hero .hero-intro{border-right:7px solid #590e0e}
+    #main .hero .letter{padding:clamp(28px,2.7vw,48px)}
+    #main .hero .letter-wrap{transform-origin:left}
+    #main .hero .hero-title{font-size:clamp(31px,3.15vw,47px)}
+  }
+  @media(max-width:979px){
+    #main .hero .hero-inner{grid-template-columns:100%;gap:16px}
+    #main .hero .hero-title{font-size:clamp(23px,6.7vw,35px)}
+    #main .hero .revision{padding-inline:12px}
+    #main .hero .revision section{gap:1px}
+    #main .hero .revision button{padding:5px 6px;gap:4px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes turnLeaf{from{transform:rotateY(-38deg);filter:brightness(.78)}to{transform:rotateY(0);filter:brightness(1)}}
+    @keyframes lanternLight{to{scale:1.06;filter:brightness(1.24)}}
+    html:not([data-motion="reduced"]) #main .hero .letter-wrap{animation:turnLeaf 1.05s cubic-bezier(.2,.68,.24,1)}
+    html:not([data-motion="reduced"]) #main .hero .hero-veil{animation:lanternLight 9s ease-in-out infinite alternate}
+  }
+}
+@media screen{
+  #main .hero .revision{margin-right:4%;background-position:0 12px}
+  #main .hero .revision small{margin-bottom:0}
+  #main .hero .revision section{margin-top:12px}
+  #main .hero-intro:after{content:"";position:absolute;bottom:6%;right:8%;width:18%;aspect-ratio:1;border-radius:50%;border:3px double #f3c98b38;background:repeating-conic-gradient(#ffd39628 0 1deg,transparent 1deg 9deg);mask-image:radial-gradient(closest-side,transparent 65%,black 66%);pointer-events:none}
+}
+@media screen and (max-width:600px){
+  #main .hero{padding:14px 12px 32px}
+  #main .hero .hero-intro{padding:20px 18px;gap:10px}
+  #main .hero .hero-title-tail{display:block;font-size:14px;margin-top:5px}
+  #main .hero .hero-lede{margin-top:8px;font-size:14px}
+  #main .hero .revision{margin-block:14px;padding:8px 11px;background-position:0 4px;line-height:28px;font-size:17px}
+  #main .hero .revision section{margin-top:4px}
+  #main .hero .databar{padding-top:10px;margin-top:0;gap:15px}
+  #main .hero .databar-item{display:flex;align-items:baseline;gap:4px}
+  #main .hero .databar .num{font-size:18px}
+  #main .hero .hero-note{margin-top:10px;font-size:12px}
+  #main .hero .hero-intro:after{display:none}
+}

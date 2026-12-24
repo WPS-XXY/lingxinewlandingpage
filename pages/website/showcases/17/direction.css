@@ -1,0 +1,36 @@
+/* 城市对比移入深蓝数据带，地图占据中央，左右保留排名与总览。 */
+@media screen {
+
+body #overview .revision{background:#0e2b49;color:white;padding:20px 26px;border-radius:0;gap:22px}
+
+#overview .revision :is(button,small){color:#c8e6ff}
+
+#overview .revision strong{font-size:34px}
+
+#overview .revision article i{height:10px;background:#70c2ff}
+
+#overview .revision article+article i{background:#68d2c3}
+
+#overview .map-panel{background:radial-gradient(#9dbdd056 1px,transparent 1px) 0 0/16px 16px,#e8f2fb;border-radius:0}
+
+#overview .kpi-value{color:#184678}
+
+@media(min-width:1100px){#overview .overview-grid{grid-template-columns:22% minmax(0,1fr) 22%}
+
+#overview .rank-panel{grid-area:1/1}
+
+#overview .kpi-panel{grid-area:1/3}
+
+#overview .map-panel{grid-area:1/2}
+}
+
+
+}
+
+@media screen{
+#overview #mapPanel.wideMap{grid-area:1/1/-1/-1}
+
+#overview .revision button{padding-inline:10px}
+
+#overview .revision strong{margin-right:10px}
+}

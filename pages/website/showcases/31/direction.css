@@ -1,0 +1,67 @@
+/* 六封信散放在深色邮局桌面，左侧写收信人，右侧按信封拆阅。 */
+@media screen {
+
+#mainContent .hero .desk-area{background:radial-gradient(ellipse,#437265,#113e39);padding:24px;border-radius:6px;box-shadow:0 10px 26px #412b151a}
+
+#mainContent .desk-area:before{display:none}
+
+#mainContent .desk-area :is(.desk-heading,.desk-heading span,.desk-note){color:#fff3cb}
+
+#letterDesk .letter-pair:nth-child(1){transform:rotate(-3deg)}
+
+#letterDesk .letter-pair:nth-child(2){transform:rotate(3deg)}
+
+#letterDesk .letter-pair:nth-child(3){transform:rotate(-2deg)}
+
+#mainContent .intro .revision{background:#f2dfbd;border:0;border-left:6px double #963125}
+
+#mainContent #pageTitle{font-size:clamp(40px,5.2vw,83px);color:#893125}
+
+@media(min-width:960px){#mainContent .hero{grid-template-columns:37% minmax(0,1fr);gap:5%;padding-block:30px}
+}
+
+@media(max-width:650px){#mainContent .hero .desk-area{padding:14px 10px}
+}
+
+
+}
+
+@media screen{
+#mainContent .desk-area .desk-note{opacity:1;color:#fff4d7}
+}
+
+/* 六封信的纸边和邮戳留在书桌内。 */
+@media screen{
+  #mainContent .hero .desk-area{position:relative;background:radial-gradient(ellipse at 35% 20%,#416d60,#103733 94%);box-shadow:inset 0 0 0 7px #113931,inset 0 0 0 8px #d8c49b70,0 18px 32px #4e2f161c}
+  #mainContent .hero .desk-area:after{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid #e9cb8933}
+  #mainContent .desk-heading{margin:0 0 20px}
+  #mainContent .desk-note{margin:8px 0 0;min-height:28px}
+  #mainContent .hero .intro .revision{background:repeating-linear-gradient(0deg,#f5e7c900 0 28px,#93633b14 28px 29px),#f5e7c9;border-left:5px double #9b4634;box-shadow:1px 3px #66312117}
+  @media(min-width:960px){
+    body .site-header{height:68px}
+    #mainContent .hero{padding:24px 0 30px;grid-template-columns:38% minmax(0,1fr);gap:6%;align-items:center;min-height:calc(100svh - 68px)}
+    #mainContent .hero .desk-area{padding:32px 38px 24px}
+    #mainContent #pageTitle{font-size:clamp(48px,5.1vw,68px);line-height:1.3}
+    #letterDesk .letter-pair{height:clamp(137px,min(13.7vw,21.6svh),182px);margin-inline:0}
+    #letterDesk .letter-pair .envelope{width:49%;height:auto;max-width:min(290px,34svh)}
+    #letterDesk .letter-pair .envelope:nth-child(2){left:auto;right:0}
+    #letterDesk .letter-pair:nth-child(2){margin-inline:14px -9px}
+  }
+  @media(max-width:650px){#mainContent .hero .desk-area{padding:22px 19px}#letterDesk .letter-pair{height:clamp(98px,27vw,146px)}}
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes letterLift{0%,20%,100%{translate:0 0}9%{translate:0 -9%;rotate:2deg}}
+    #letterDesk .envelope{animation:deal-in .6s ease-out backwards,letterLift 10s ease-in-out infinite;animation-delay:0s,calc(var(--row,0s) + var(--col,0s) + .6s)}
+    #letterDesk:is(:hover,:focus-within) .envelope{animation-play-state:running,paused}
+    #letterDesk .letter-pair:nth-child(2){--row:3.2s}
+    #letterDesk .letter-pair:nth-child(3){--row:6.4s}
+    #letterDesk .envelope:nth-child(2){--col:1.6s}
+  }
+}
+@media screen and (max-width:600px){
+  #mainContent .hero{padding-top:14px;gap:14px}
+  #mainContent .hero .intro{padding-top:12px}
+  #mainContent .intro #pageTitle{margin:12px 0;line-height:1.18}
+  #mainContent .intro .invitation{margin:10px 0 0}
+  #mainContent .intro .revision{padding:10px 12px;margin:10px 0 0}
+  #mainContent .intro .post{margin:6px 0}
+}

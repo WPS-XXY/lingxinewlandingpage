@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第一站，产品研发团队 · 新人入职指南</title>
+<meta name="description" content="灵犀产品研发团队新人入职指南：首周必做清单、常用办公系统入口、制度问答与导师联系方式。" />
+<meta name="theme-color" content="#FDF8F3" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#top .ticket {transform:none;box-shadow:0 6px 18px #552b0910;border-top:3px solid #b24a25}
+#top .ticket .mini-task:not(:has(:checked)):first-child {background:#ffebce}
+#top .mini-task:has(:checked) .mini-task__title {color:#726756;text-decoration:line-through}
+#top .ticket .mini-task__title {font-size:15px;font-weight:600}
+#top .ticket .mini-task__row {padding:12px}
+#top .scene {padding-block:10px}
+#top .hero__main .revision {margin-block:12px;padding:14px}
+@media(min-width:1100px){#top .hero__main .ticket {margin-top:12px}#top .hero__main .hero__title {margin-block:8px}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#checklist">跳到首周清单</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#top" aria-label="回到页面顶部">
+      <span class="brand__mark" aria-hidden="true">灵</span>
+      <span class="brand__text">灵犀 · 产品研发</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="页面导航">
+      <a href="#checklist">首周清单</a>
+      <a href="#data">团队数据</a>
+      <a href="#systems">常用出口</a>
+      <a href="#faq">制度问答</a>
+      <a href="#mentors">站务室</a>
+    </nav>
+
+    <a class="btn btn--ghost btn--sm topbar__search" href="#systems" id="searchJump">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      搜索
+    </a>
+
+    <a class="btn btn--primary btn--sm topbar__cta" href="#checklist">开始首周清单</a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="打开导航菜单">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 首屏：线路导览 ============ -->
+  <section class="hero" aria-label="新人入职线路导览">
+    <span class="float-shape float-shape--leaf" aria-hidden="true"></span>
+    <span class="float-shape float-shape--ring" aria-hidden="true"></span>
+    <aside class="route" aria-label="章节导航">
+      <p class="route__title">线路导览</p>
+      <ol class="route__list">
+        <li><a class="stop is-active" href="#checklist" data-route="checklist"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">首周必做清单</span><span class="stop__tag">8 项</span></a></li>
+        <li><a class="stop" href="#data" data-route="data"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">团队与时间投入</span></a></li>
+        <li><a class="stop" href="#systems" data-route="systems"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">常用办公入口</span><span class="stop__tag">6 个</span></a></li>
+        <li><a class="stop" href="#matrix" data-route="matrix"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">办事对照表</span></a></li>
+        <li><a class="stop" href="#faq" data-route="faq"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">制度问答</span><span class="stop__tag">5 条</span></a></li>
+        <li><a class="stop" href="#mentors" data-route="mentors"><span class="stop__dot" aria-hidden="true"></span><span class="stop__name">导师与联系人</span><span class="stop__tag">4 位</span></a></li>
+      </ol>
+      <p class="route__note">读完一章，就在这里点亮一站。</p>
+
+      <figure class="postcard">
+        <span class="postcard__tape" aria-hidden="true"></span>
+        <img src="assets/bench-ticket.jpg" alt="站台长椅上的车票、咖啡杯与绿植插画" width="2048" height="2048" loading="lazy" />
+        <figcaption>第 1 站，准备出发</figcaption>
+      </figure>
+
+      <div class="tips">
+        <p class="tips__title">站台小贴士</p>
+        <ul>
+          <li><b>车票在哪领</b><span>右侧车票卡就是，勾选自动保存</span></li>
+          <li><b>列车怎么动</b><span>每完成一站，列车前进一格</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="hero__main">
+      <p class="hero__kicker"><span class="hero__kicker-dot" aria-hidden="true"></span>新人入职指南<span class="hero__kicker-sep"></span>2026 年 12 月版</p>
+
+      <h1 class="hero__title">第一站，<em>产品研发团队</em></h1>
+
+      <p class="hero__lede">
+        第一周要做的 8 件事、要进的 6 个系统、要找的 4 位同事，都在这一页。勾选会自动保存在本机。
+      </p>
+
+      <div class="scene" id="scene">
+        <div class="scene__head">
+          <h2 class="scene__title">首周行程</h2>
+          <div class="scene__stats">
+            <span class="scene__where">你在 <b id="lineStation">第 1 站</b><span id="lineStationName">设备与账号</span></span>
+            <span class="scene__xp"><b id="xpValue">0</b> XP<i id="xpLevel">见习</i></span>
+          </div>
+        </div>
+
+        <div class="scene__stage" id="sceneStage" aria-hidden="true">
+          <div class="scene__floor"></div>
+          <div class="scene__rails"></div>
+          <span class="scene__tree scene__tree--a" aria-hidden="true"></span>
+          <span class="scene__tree scene__tree--b" aria-hidden="true"></span>
+          <ol class="scene__stops">
+            <li class="stop3d" style="--i:0"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+            <li class="stop3d" style="--i:1"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+            <li class="stop3d" style="--i:2"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+            <li class="stop3d" style="--i:3"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+            <li class="stop3d" style="--i:4"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+            <li class="stop3d is-locked" style="--i:5"><span class="cube"><i class="cube__top"></i><i class="cube__front"></i><i class="cube__side"></i></span></li>
+          </ol>
+          <div class="train3d" id="train3d">
+            <span class="train3d__top"></span>
+            <span class="train3d__front"></span>
+            <span class="train3d__side"></span>
+          </div>
+          <span class="scene__progress" id="lineProgress"></span>
+        </div>
+
+        <ol class="scene__names" id="lineStops">
+          <li class="line-stop is-current" data-stop="0">
+            <span class="line-stop__name">设备账号</span>
+            <span class="line-stop__count">0/2</span>
+          </li>
+          <li class="line-stop" data-stop="1">
+            <span class="line-stop__name">文档安全</span>
+            <span class="line-stop__count">0/2</span>
+          </li>
+          <li class="line-stop" data-stop="2">
+            <span class="line-stop__name">目标沟通</span>
+            <span class="line-stop__count">0/2</span>
+          </li>
+          <li class="line-stop" data-stop="3">
+            <span class="line-stop__name">工作台账</span>
+            <span class="line-stop__count">0/1</span>
+          </li>
+          <li class="line-stop" data-stop="4">
+            <span class="line-stop__name">首周复盘</span>
+            <span class="line-stop__count">0/1</span>
+          </li>
+          <li class="line-stop is-locked" data-stop="5">
+            <span class="line-stop__name">第二周</span>
+            <span class="line-stop__count">待开启</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="broadcast" aria-hidden="true">
+        <span class="broadcast__dot"></span>
+        <div class="broadcast__mask">
+          <span class="broadcast__text">欢迎乘坐灵犀线 · 下一站：首周清单 · 请保管好你的车票 · 欢迎乘坐灵犀线 · 下一站：首周清单 · 请保管好你的车票 · </span>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket__head">
+          <span class="ticket__no">车票 01</span>
+          <h2 class="ticket__title">入职第一天，先做这三件</h2>
+          <a class="ticket__link" href="#checklist">查看全部 8 项</a>
+        </div>
+
+        <ol class="mini-tasks">
+          <li class="mini-task">
+            <label class="mini-task__row">
+              <input type="checkbox" class="task__check" data-task="0" />
+              <span class="task__box" aria-hidden="true"></span>
+              <span class="mini-task__body">
+                <span class="mini-task__title">领取门禁卡与工位设备，激活企业微信</span>
+                <span class="mini-task__meta">第 1 天，约 40 分钟</span>
+              </span>
+            </label>
+          </li>
+          <li class="mini-task">
+            <label class="mini-task__row">
+              <input type="checkbox" class="task__check" data-task="1" />
+              <span class="task__box" aria-hidden="true"></span>
+              <span class="mini-task__body">
+                <span class="mini-task__title">通读《产品研发团队协作手册》第 1—2 章</span>
+                <span class="mini-task__meta">第 1 天，约 90 分钟</span>
+              </span>
+            </label>
+          </li>
+          <li class="mini-task">
+            <label class="mini-task__row">
+              <input type="checkbox" class="task__check" data-task="2" />
+              <span class="task__box" aria-hidden="true"></span>
+              <span class="mini-task__body">
+                <span class="mini-task__title">配置企业邮箱、金山文档与日历</span>
+                <span class="mini-task__meta">第 1 天，约 45 分钟</span>
+              </span>
+            </label>
+          </li>
+        </ol>
+
+        <div class="ticket__foot">
+          <div class="ticket__bar"><span id="heroProgressBar"></span></div>
+          <p><strong id="heroProgressText">0 / 8</strong> 已完成，共约 6.9 小时</p>
+        </div>
+      </div>
+
+      <div class="exits">
+        <span class="exits__label">出口</span>
+        <a class="exit" href="#" data-system="金山文档"><b>A</b>金山文档</a>
+        <a class="exit" href="#" data-system="团队项目看板"><b>B</b>项目看板</a>
+        <a class="exit" href="#" data-system="企业微信"><b>C</b>企业微信</a>
+        <a class="exit" href="#" data-system="IT 服务台"><b>D</b>IT 服务台</a>
+      </div>
+    </div>
+
+    <aside class="hero__side" aria-label="站务员与站内通知">
+      <div class="badge-card">
+        <span class="badge-card__stripe" aria-hidden="true"></span>
+        <div class="badge-card__top">
+          <p class="badge-card__kicker">当班站务员</p>
+          <span class="badge-card__on">在岗</span>
+        </div>
+        <div class="badge-card__person">
+          <span class="badge-card__avatar" aria-hidden="true">林</span>
+          <div>
+            <p class="badge-card__name">林知远</p>
+            <p class="badge-card__role">产品设计组，产品导师</p>
+          </div>
+        </div>
+        <dl class="badge-card__facts">
+          <div><dt>企业微信</dt><dd>linzhiyuan</dd></div>
+          <div><dt>工位</dt><dd>3 楼东区，靠窗第 2 排</dd></div>
+          <div><dt>答疑</dt><dd>周三 14:00—16:00</dd></div>
+        </dl>
+        <button class="btn btn--primary btn--block" type="button" data-book="林知远">预约 15 分钟沟通</button>
+      </div>
+
+      <div class="notice">
+        <p class="notice__title">站内通知</p>
+        <ul>
+          <li><b>10:00</b><span>新人欢迎会，3 楼开放区</span></li>
+          <li><b>14:00</b><span>导师答疑，可选参加</span></li>
+        </ul>
+        <p class="notice__note">带上门禁卡与身份证件，提前 10 分钟到。</p>
+      </div>
+
+      <div class="duty">
+        <p class="duty__title">本周值班</p>
+        <ul>
+          <li><b>周三 14:00</b><span>产品答疑，林知远</span></li>
+          <li><b>周五 16:00</b><span>首周复盘，导师</span></li>
+          <li><b>工作日 9:00—18:00</b><span>IT 值班</span></li>
+          <li><b>入职当日</b><span>导师群已建，自动邀请</span></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+
+  <section class="section" id="checklist">
+    <div class="section__head">
+      <p class="section__kicker">第 1 站</p>
+      <h2 class="section__title">入职首周必做清单</h2>
+      <p class="section__lede">8 件事按顺序完成，逐项相加约 6.9 小时（415 分钟）。勾选会自动保存在本机，刷新页面不会丢。</p>
+    </div>
+
+    <div class="checklist">
+      <aside class="progress" aria-live="polite">
+        <div class="progress__ring">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+            <circle class="progress__track" cx="60" cy="60" r="52" />
+            <circle class="progress__bar" id="progressBar" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="progress__num">
+            <strong id="progressPercent">0%</strong>
+            <span id="progressCount">0 / 8</span>
+          </div>
+        </div>
+        <p class="progress__hint" id="progressHint">从第一项开始，先去领门禁卡。</p>
+        <button class="btn btn--text" type="button" id="resetBtn">重置勾选</button>
+      </aside>
+
+      <ol class="tasks" id="taskList">
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="0" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">领取门禁卡与工位设备，激活企业微信账号</span>
+              <span class="task__meta">约 40 分钟，对接人：IT 服务台</span>
+            </span>
+            <span class="task__tag">第 1 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="1" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">通读《产品研发团队协作手册》第 1—2 章</span>
+              <span class="task__meta">约 90 分钟，对接人：导师</span>
+            </span>
+            <span class="task__tag">第 1 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="2" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">配置企业邮箱、金山文档与日历，加入全员群</span>
+              <span class="task__meta">约 45 分钟，对接人：IT 服务台</span>
+            </span>
+            <span class="task__tag">第 1 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="3" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">完成信息安全与保密规范学习，测验达 80 分</span>
+              <span class="task__meta">约 60 分钟，对接人：信息安全组</span>
+            </span>
+            <span class="task__tag">第 2 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="4" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">梳理所在小组季度目标，与导师确认首月负责的需求</span>
+              <span class="task__meta">约 60 分钟，对接人：导师</span>
+            </span>
+            <span class="task__tag">第 2—3 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="5" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">参加周三 10:00 新人欢迎会，完成一分钟自我介绍</span>
+              <span class="task__meta">约 60 分钟，地点：3 楼开放区</span>
+            </span>
+            <span class="task__tag">第 3 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="6" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">建立个人工作台账，记录每天的任务、产出与疑问</span>
+              <span class="task__meta">约 30 分钟，模板见团队知识库</span>
+            </span>
+            <span class="task__tag">第 3—4 天</span>
+          </label>
+        </li>
+        <li class="task">
+          <label class="task__row">
+            <input type="checkbox" class="task__check" data-task="7" />
+            <span class="task__box" aria-hidden="true"></span>
+            <span class="task__body">
+              <span class="task__title">与导师完成 30 分钟首周复盘，确认第二周计划</span>
+              <span class="task__meta">约 30 分钟，对接人：导师</span>
+            </span>
+            <span class="task__tag">第 5 天</span>
+          </label>
+        </li>
+      </ol>
+    </div>
+
+    <p class="checklist__done" id="doneNote" hidden>首周清单已全部完成。记得和导师约下周的第一杯咖啡，聊聊你真正想做的方向。</p>
+  </section>
+
+  <!-- ============ 团队数据 ============ -->
+  <section class="section section--tight" id="data">
+    <div class="section__head">
+      <p class="section__kicker">第 2 站</p>
+      <h2 class="section__title">你加入的是一支什么构成的团队</h2>
+      <p class="section__lede">左侧看团队构成，右侧看首周时间花在哪里。</p>
+    </div>
+
+<!-- ============ 运行信息 ============ -->
+  <section class="metrics" aria-label="入职进度指标">
+    <div class="metrics__bar">
+      <div class="metric">
+        <p class="metric__label">首周任务</p>
+        <p class="metric__value">8<span>项</span></p>
+        <p class="metric__note">按顺序完成，约 6.9 小时</p>
+      </div>
+      <div class="metric">
+        <p class="metric__label">已完成</p>
+        <p class="metric__value" id="metricDone">0<span>项</span></p>
+        <p class="metric__note" id="metricDoneNote">列车停在始发站</p>
+      </div>
+      <div class="metric">
+        <p class="metric__label">常用出口</p>
+        <p class="metric__value">6<span>个</span></p>
+        <p class="metric__note">文档、研发、沟通与人事</p>
+      </div>
+      <div class="metric">
+        <p class="metric__label">当班站务员</p>
+        <p class="metric__value">4<span>位</span></p>
+        <p class="metric__note">产品、研发、项目与人事各一位</p>
+      </div>
+    </div>
+  </section>
+
+    <figure class="station-shot">
+      <img src="assets/station.jpg" alt="暖色调扁平插画：地铁站台、墙上的路线图、长椅上的乘客与进站的列车" width="2016" height="1344" loading="lazy" />
+      <figcaption>把入职当成一次通勤：先看清线路，再决定在哪一站下车。</figcaption>
+    </figure>
+
+    <div class="charts">
+      <article class="chart-card">
+        <header class="chart-card__head">
+          <h3>各小组在岗人数</h3>
+          <p>单位：人，合计 42 人</p>
+        </header>
+        <div class="bars" role="img" aria-label="各小组在岗人数：研发工程 16 人，产品设计 12 人，算法 8 人，运营 6 人">
+          <div class="bar-row">
+            <span class="bar-row__name">研发工程</span>
+            <span class="bar-row__track"><span class="bar-row__fill bar-row__fill--a" style="--w:100%"></span></span>
+            <span class="bar-row__value">16<em>38%</em></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-row__name">产品设计</span>
+            <span class="bar-row__track"><span class="bar-row__fill bar-row__fill--b" style="--w:75%"></span></span>
+            <span class="bar-row__value">12<em>29%</em></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-row__name">算法</span>
+            <span class="bar-row__track"><span class="bar-row__fill bar-row__fill--c" style="--w:50%"></span></span>
+            <span class="bar-row__value">8<em>19%</em></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-row__name">运营</span>
+            <span class="bar-row__track"><span class="bar-row__fill bar-row__fill--d" style="--w:37.5%"></span></span>
+            <span class="bar-row__value">6<em>14%</em></span>
+          </div>
+        </div>
+        <p class="chart-card__note">研发工程与产品设计合计占 67%，需求评审通常需要这两组同时在场。</p>
+      </article>
+
+      <article class="chart-card">
+        <header class="chart-card__head">
+          <h3>首周投入构成</h3>
+          <p>单位：分钟，合计 415 分钟</p>
+        </header>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="首周投入构成：文档与学习 150 分钟，沟通与对齐 150 分钟，账号与设备 85 分钟，自我管理 30 分钟">
+            <circle class="donut__track" cx="100" cy="100" r="74" />
+            <circle class="donut__seg donut__seg--a" cx="100" cy="100" r="74" />
+            <circle class="donut__seg donut__seg--b" cx="100" cy="100" r="74" />
+            <circle class="donut__seg donut__seg--c" cx="100" cy="100" r="74" />
+            <circle class="donut__seg donut__seg--d" cx="100" cy="100" r="74" />
+            <text class="donut__num" x="100" y="98" text-anchor="middle">415</text>
+            <text class="donut__unit" x="100" y="118" text-anchor="middle">分钟，约 6.9 小时</text>
+          </svg>
+          <ul class="donut-legend">
+            <li><span class="dot dot--a"></span>文档与学习<b>150</b></li>
+            <li><span class="dot dot--b"></span>沟通与对齐<b>150</b></li>
+            <li><span class="dot dot--c"></span>账号与设备<b>85</b></li>
+            <li><span class="dot dot--d"></span>自我管理<b>30</b></li>
+          </ul>
+        </div>
+        <p class="chart-card__note">时间按清单 8 项逐项相加，跨天任务按天均分后计入。</p>
+      </article>
+    </div>
+
+    <div class="badges" aria-label="首周徽章">
+      <p class="badges__title">首周徽章<span id="badgeCount">0 / 5 已解锁</span></p>
+      <ol class="badges__list" id="badgeList">
+        <li class="badge" data-badge="0">
+          <span class="badge__medal badge__medal--a" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5L27 15" fill="none" stroke="#FFF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="badge__name">装备就位</span>
+          <span class="badge__cond">完成设备与账号</span>
+        </li>
+        <li class="badge" data-badge="1">
+          <span class="badge__medal badge__medal--b" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5L27 15" fill="none" stroke="#FFF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="badge__name">手册通关</span>
+          <span class="badge__cond">完成文档与安全</span>
+        </li>
+        <li class="badge" data-badge="2">
+          <span class="badge__medal badge__medal--c" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5L27 15" fill="none" stroke="#FFF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="badge__name">融入团队</span>
+          <span class="badge__cond">完成目标与沟通</span>
+        </li>
+        <li class="badge" data-badge="3">
+          <span class="badge__medal badge__medal--d" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5L27 15" fill="none" stroke="#FFF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="badge__name">开始记录</span>
+          <span class="badge__cond">建立工作台账</span>
+        </li>
+        <li class="badge" data-badge="4">
+          <span class="badge__medal badge__medal--e" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><path d="M13 20.5l4.5 4.5L27 15" fill="none" stroke="#FFF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="badge__name">首周毕业</span>
+          <span class="badge__cond">完成首周复盘</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 对照矩阵 ============ -->
+  <section class="section section--tight" id="matrix">
+    <div class="section__head">
+      <p class="section__kicker">第 3 站</p>
+      <h2 class="section__title">遇到事情，先找哪个系统</h2>
+      <p class="section__lede">新人最容易卡住的不是能力，是不知道该在哪办事。这张表覆盖第一周会遇到的六类场景。</p>
+    </div>
+
+    <div class="matrix">
+      <table>
+        <caption class="sr-only">办公场景与推荐系统对照表</caption>
+        <thead>
+          <tr>
+            <th scope="col">办公场景</th>
+            <th scope="col">推荐系统</th>
+            <th scope="col">入口方式</th>
+            <th scope="col">对接人</th>
+            <th scope="col">备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-label="办公场景">需求文档与评审纪要</th>
+            <td data-label="推荐系统">金山文档，智能文档</td>
+            <td data-label="入口方式">工作台 › 文档</td>
+            <td data-label="对接人">产品设计，林知远</td>
+            <td data-label="备注">默认开启评论，评审结论统一标为「待办」</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="办公场景">排期与任务看板</th>
+            <td data-label="推荐系统">团队项目看板</td>
+            <td data-label="入口方式">工作台 › 项目</td>
+            <td data-label="对接人">项目运营，许言</td>
+            <td data-label="备注">每周一 10:00 前更新本人任务状态</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="办公场景">代码提交与版本发布</th>
+            <td data-label="推荐系统">研发代码库</td>
+            <td data-label="入口方式">内网开发机</td>
+            <td data-label="对接人">研发工程，周敏</td>
+            <td data-label="备注">首次使用需在服务台申请仓库权限</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="办公场景">设计稿与标注走查</th>
+            <td data-label="推荐系统">设计协作平台</td>
+            <td data-label="入口方式">工作台 › 设计</td>
+            <td data-label="对接人">产品设计，林知远</td>
+            <td data-label="备注">交付前完成一遍标注走查清单</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="办公场景">考勤、请假与报销</th>
+            <td data-label="推荐系统">人事自助平台</td>
+            <td data-label="入口方式">工作台 › 人事</td>
+            <td data-label="对接人">人事专员，王珂</td>
+            <td data-label="备注">报销单每月 5 日前提交，逾期并入下月</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="办公场景">设备与账号故障</th>
+            <td data-label="推荐系统">IT 服务台</td>
+            <td data-label="入口方式">企业微信 › 服务台</td>
+            <td data-label="对接人">IT 值班</td>
+            <td data-label="备注">工作日 9:00—18:00，紧急故障走电话通道</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 系统入口 ============ -->
+  <section class="section" id="systems">
+    <div class="section__head">
+      <p class="section__kicker">第 4 站</p>
+      <h2 class="section__title">常用出口与办公系统</h2>
+      <p class="section__lede">输入关键词可同时检索系统入口与制度问答，也可以按类别筛选。首次登录需申请相应权限。</p>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label class="sr-only" for="siteSearch">搜索系统或制度</label>
+        <input id="siteSearch" type="search" name="search" placeholder="搜索系统或制度，如：报销" autocomplete="off" />
+        <button class="search__clear" type="button" id="searchClear" aria-label="清空搜索" hidden>×</button>
+      </div>
+
+      <div class="chips" role="group" aria-label="按类别筛选系统入口">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部 <b>6</b></button>
+        <button class="chip" type="button" data-filter="doc" aria-pressed="false">文档协作 <b>2</b></button>
+        <button class="chip" type="button" data-filter="dev" aria-pressed="false">研发设计 <b>1</b></button>
+        <button class="chip" type="button" data-filter="chat" aria-pressed="false">沟通协作 <b>1</b></button>
+        <button class="chip" type="button" data-filter="hr" aria-pressed="false">人事行政 <b>2</b></button>
+      </div>
+
+      <p class="tools__result" id="searchResult" aria-live="polite">共 6 个出口，5 条制度问答</p>
+    </div>
+
+    <nav class="links" id="linkList" aria-label="常用办公系统">
+      <a class="link-card link-card--featured" href="#" data-system="金山文档" data-category="doc" data-keywords="文档 知识库 协作 手册 模板 评审 纪要">
+        <span class="link-card__no">A</span>
+        <span class="link-card__body">
+          <span class="link-card__title">金山文档，团队知识库</span>
+          <span class="link-card__sub">协作手册、需求模板、评审清单都在这里，建议先收藏</span>
+        </span>
+        <span class="link-card__meta">文档协作</span>
+      </a>
+
+      <a class="link-card" href="#" data-system="团队项目看板" data-category="doc" data-keywords="排期 任务 看板 进度 项目 需求">
+        <span class="link-card__no">B</span>
+        <span class="link-card__body">
+          <span class="link-card__title">团队项目看板</span>
+          <span class="link-card__sub">查看本季度需求排期、认领任务与更新进度</span>
+        </span>
+        <span class="link-card__meta">文档协作</span>
+      </a>
+
+      <a class="link-card" href="#" data-system="企业微信" data-category="chat" data-keywords="沟通 群 会议 审批 通知 导师">
+        <span class="link-card__no">C</span>
+        <span class="link-card__body">
+          <span class="link-card__title">企业微信，全员群与导师群</span>
+          <span class="link-card__sub">日常沟通、会议提醒与审批通知的主要渠道</span>
+        </span>
+        <span class="link-card__meta">沟通协作</span>
+      </a>
+
+      <a class="link-card" href="#" data-system="人事自助平台" data-category="hr" data-keywords="考勤 请假 报销 工资 社保 假期">
+        <span class="link-card__no">D</span>
+        <span class="link-card__body">
+          <span class="link-card__title">人事自助平台</span>
+          <span class="link-card__sub">考勤打卡、请假申请、工资条与报销进度查询</span>
+        </span>
+        <span class="link-card__meta">人事行政</span>
+      </a>
+
+      <a class="link-card" href="#" data-system="设计协作平台" data-category="dev" data-keywords="设计 标注 走查 稿 交互">
+        <span class="link-card__no">E</span>
+        <span class="link-card__body">
+          <span class="link-card__title">设计协作平台</span>
+          <span class="link-card__sub">查看设计稿、标注与交互说明，提交走查意见</span>
+        </span>
+        <span class="link-card__meta">研发设计</span>
+      </a>
+
+      <a class="link-card" href="#" data-system="IT 服务台" data-category="hr" data-keywords="设备 账号 权限 故障 电脑 显示器 服务台">
+        <span class="link-card__no">F</span>
+        <span class="link-card__body">
+          <span class="link-card__title">IT 服务台</span>
+          <span class="link-card__sub">设备领用、账号权限与系统故障的统一受理入口</span>
+        </span>
+        <span class="link-card__meta">人事行政</span>
+      </a>
+
+      <p class="links__empty" id="linksEmpty" hidden>没有匹配的出口，换个关键词试试，或查看下方制度问答。</p>
+    </nav>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="section__head">
+      <p class="section__kicker">第 5 站</p>
+      <h2 class="section__title">站内问询：新人最常问的五件事</h2>
+      <p class="section__lede">答案按团队现行做法整理，具体条款以入职通知与员工手册为准。</p>
+    </div>
+
+    <div class="faq" id="faqList">
+      <div class="faq__item" data-keywords="试用期 转正 评估 六个月 考核">
+        <h3>
+          <button class="faq__trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+            <span class="faq__badge">Q1</span>
+            <span class="faq__q">试用期多久？转正评估看什么？</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+          <div class="faq__answer">
+            <p>试用期 6 个月，从入职当日算起。第 3 个月由导师做一次中期沟通，第 5 个月启动转正评估。</p>
+            <p>评估看三件事：是否独立完成至少 2 个需求的全流程、协作中能否主动同步风险、有没有形成稳定的工作方法。结果会在评估完成后 5 个工作日内由导师与你面谈。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-keywords="考勤 弹性 工时 打卡 补卡 远程">
+        <h3>
+          <button class="faq__trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+            <span class="faq__badge">Q2</span>
+            <span class="faq__q">考勤与弹性工时怎么安排？</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+          <div class="faq__answer">
+            <p>核心协作时段为 10:00—16:00，这段时间请保持在线并可参加评审会。其余时间可在 8:00—10:00 之间弹性到岗，每日工作满 8 小时即可。</p>
+            <p>打卡通过人事自助平台完成，忘记打卡当月在平台上提交补卡说明，每月不超过 3 次。远程办公需提前一天在团队群报备。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-keywords="差旅 报销 发票 订票 审批">
+        <h3>
+          <button class="faq__trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+            <span class="faq__badge">Q3</span>
+            <span class="faq__q">差旅与日常报销走什么流程？</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+          <div class="faq__answer">
+            <p>差旅先在人事自助平台提交出差申请，批准后再订票；交通与住宿标准按职级在申请页自动带出，不需要另行确认。</p>
+            <p>日常报销每月 5 日前提交上月单据，发票抬头与税号在知识库「财务，报销指引」里。单笔超过 2000 元需要导师与部门负责人两级审批，一般 3 个工作日内到账。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-keywords="设备 电脑 显示器 申领 领用 故障">
+        <h3>
+          <button class="faq__trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+            <span class="faq__badge">Q4</span>
+            <span class="faq__q">电脑、显示器等设备怎么申领？</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+          <div class="faq__answer">
+            <p>入职首日由 IT 服务台统一发放笔记本与门禁卡，外接显示器、升降支架等在服务台提交「设备申领」工单，通常 2 个工作日内送达工位。</p>
+            <p>设备属于公司资产，离职或转岗时需归还。人为损坏请第一时间在服务台登记，不要自行拆修，否则会影响保修。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-keywords="年假 调休 病假 假期 请假 折算">
+        <h3>
+          <button class="faq__trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+            <span class="faq__badge">Q5</span>
+            <span class="faq__q">年假、调休和病假怎么计算？</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+          <div class="faq__answer">
+            <p>年假按入职月份折算，首年最高 7 天，次年起按司龄递增；调休来自加班后的工时累计，有效期 6 个月。两类假期都在人事自助平台申请，由导师审批。</p>
+            <p>病假需在当日 10:00 前告知导师，并在平台上提交请假单，返岗后 3 个工作日内补交医疗证明。连续 3 天以上病假需人事备案。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="faq__empty" id="faqEmpty" hidden>没有匹配的制度问答，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- ============ 站务室 ============ -->
+  <section class="section" id="mentors">
+    <div class="section__head">
+      <p class="section__kicker">第 6 站</p>
+      <h2 class="section__title">站务室：遇到问题，找这四个人</h2>
+      <p class="section__lede">入职当日会在企业微信收到导师群邀请。下面是四条常用通道，不用不好意思问。</p>
+    </div>
+
+    <div class="mentor-grid">
+      <article class="mentor mentor--lead">
+        <span class="mentor__stripe" aria-hidden="true"></span>
+        <p class="mentor__role">当班站务员，你的首周对接人</p>
+        <div class="mentor__person">
+          <span class="mentor__avatar" aria-hidden="true">林</span>
+          <h3 class="mentor__name">林知远</h3>
+        </div>
+        <p class="mentor__desc">产品设计组负责人，带过 11 位新人。首周清单里打勾的事，都可以直接问他；每周三下午留了新人答疑时段。</p>
+        <dl class="mentor__facts">
+          <div><dt>企业微信</dt><dd>linzhiyuan</dd></div>
+          <div><dt>工位</dt><dd>3 楼东区，靠窗第 2 排</dd></div>
+          <div><dt>答疑时段</dt><dd>周三 14:00—16:00</dd></div>
+        </dl>
+        <button class="btn btn--primary" type="button" data-book="林知远">预约 15 分钟沟通</button>
+      </article>
+
+      <div class="mentor-side">
+        <article class="mentor mentor--mini">
+          <span class="mentor__avatar mentor__avatar--sm" aria-hidden="true">周</span>
+          <div>
+            <p class="mentor__role">研发站务员</p>
+            <h3 class="mentor__name">周敏</h3>
+            <p class="mentor__desc">负责研发工程组，代码库权限、开发环境与发布流程找她。</p>
+            <p class="mentor__contact">企业微信 zhoumin，工位 4 楼西区</p>
+          </div>
+          <button class="btn btn--text" type="button" data-book="周敏">预约</button>
+        </article>
+
+        <article class="mentor mentor--mini">
+          <span class="mentor__avatar mentor__avatar--sm" aria-hidden="true">许</span>
+          <div>
+            <p class="mentor__role">项目站务员</p>
+            <h3 class="mentor__name">许言</h3>
+            <p class="mentor__desc">维护团队看板与排期，任务状态、跨组协调找他。</p>
+            <p class="mentor__contact">企业微信 xuyan，工位 3 楼中区</p>
+          </div>
+          <button class="btn btn--text" type="button" data-book="许言">预约</button>
+        </article>
+
+        <article class="mentor mentor--mini">
+          <span class="mentor__avatar mentor__avatar--sm" aria-hidden="true">王</span>
+          <div>
+            <p class="mentor__role">人事站务员</p>
+            <h3 class="mentor__name">王珂</h3>
+            <p class="mentor__desc">考勤、假期、社保与报销相关的制度问题找她。</p>
+            <p class="mentor__contact">企业微信 wangke，工位 2 楼人事区</p>
+          </div>
+          <button class="btn btn--text" type="button" data-book="王珂">预约</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结尾 ============ -->
+  <section class="closing">
+    <figure class="closing__art" aria-hidden="true">
+      <img src="assets/desk-map.jpg" alt="" width="2048" height="1536" loading="lazy" />
+    </figure>
+    <div class="closing__body">
+      <p class="section__kicker">终点站</p>
+      <h2 class="closing__title">不用一次记住所有事，<br /><em>先坐到第一站。</em></h2>
+      <p class="closing__lede">首周清单完成后，和导师一起复盘一次。剩下的，我们边坐边聊。</p>
+      <a class="btn btn--primary" href="#checklist">回到首周清单</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">灵</span>
+      <p>灵犀 · 产品研发团队</p>
+      <p class="footer__muted">让每个人都能把自己的想法，变成能用的东西。</p>
+    </div>
+
+    <div class="footer__col">
+      <h3>快速入口</h3>
+      <a href="#checklist">首周必做清单</a>
+      <a href="#systems">办公系统入口</a>
+      <a href="#faq">制度问答</a>
+      <a href="#mentors">联系导师</a>
+    </div>
+
+    <div class="footer__col">
+      <h3>需要帮忙</h3>
+      <a href="#" data-system="IT 服务台">IT 服务台</a>
+      <a href="#" data-system="人事自助平台">人事自助平台</a>
+      <a href="#" data-system="金山文档">团队知识库</a>
+    </div>
+
+    <div class="footer__col">
+      <h3>本页说明</h3>
+      <p class="footer__muted">入职安排以部门通知为准。</p>
+      <p class="footer__muted">人员与排期以入职当日实际分配为准。</p>
+    </div>
+  </div>
+  <div class="footer__base">
+    <p>灵犀产品研发团队，新人入职指南</p>
+    <p>内部资料，请勿外传</p>
+  </div>
+</footer>
+
+<!-- 预约弹窗 -->
+<div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" type="button" data-close aria-label="关闭预约窗口">×</button>
+    <p class="section__kicker">站务员沟通</p>
+    <h2 class="modal__title" id="bookTitle">预约 15 分钟沟通</h2>
+    <p class="modal__lede">和 <strong id="bookName">站务员</strong> 约一段不超过 15 分钟的时间，聊聊你目前卡住的地方。</p>
+
+    <form class="book-form" id="bookForm">
+      <label class="field">
+        <span>你想聊什么</span>
+        <input type="text" id="bookTopic" name="topic" placeholder="例如：需求评审的流程看不太懂" autocomplete="off" required maxlength="60" />
+      </label>
+
+      <fieldset class="field">
+        <legend>方便的时段</legend>
+        <div class="slots">
+          <label class="slot"><input type="radio" name="slot" value="周三 14:00—14:15" checked /><span>周三 14:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="周三 15:00—15:15" /><span>周三 15:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="周四 10:30—10:45" /><span>周四 10:30</span></label>
+        </div>
+      </fieldset>
+
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-close>先不预约</button>
+        <button class="btn btn--primary" type="submit">确认预约意向</button>
+      </div>
+      <p class="modal__note">提交后请在企业微信与站务员确认最终时间，本页只记录你的意向。</p>
+    </form>
+
+    <div class="modal__success" id="bookSuccess" hidden>
+      <div class="modal__check" aria-hidden="true">
+        <svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 27l8 8 14-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>预约意向已记录</h3>
+      <p id="bookSuccessText"></p>
+      <button class="btn btn--primary" type="button" data-close>好的，知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

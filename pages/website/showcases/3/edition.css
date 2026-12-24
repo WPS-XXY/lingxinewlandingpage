@@ -1,0 +1,6 @@
+
+body{background:#ecf0f5}.topbar{border-bottom:3px solid #1a3559}.page-head h1{font-size:28px}.metric-band{border:0;box-shadow:0 3px 15px #102d4910;border-radius:9px}.metric-band .metric-cell:first-child{background:#122f52;color:white}.metric-band .metric-cell:first-child :is(span,div,b,small){color:#f1f5ff}.metric-band .metric-low{background:#fff2da}.table-card{border-radius:8px}tbody tr:hover{background:#edf5fb}.status-select{cursor:pointer}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+

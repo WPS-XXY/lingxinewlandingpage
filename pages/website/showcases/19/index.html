@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2026 AI 终端硬件三条技术路线</title>
+<meta name="description" content="2026 年 AI 终端硬件年度洞察：AI PC、AI 手机与 AI 眼镜的出货与渗透率、三大趋势、五家厂商端侧能力矩阵与 2027 年落地路径。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F766E'/%3E%3Cpath d='M8 22V10h3.4l4.6 7.2 4.6-7.2H24v12h-3v-7.2L16.6 21h-1.2L11 14.8V22z' fill='%23FAFAF8'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+@media(min-width:1000px){
+ #main #top .hero-head {min-height:0;margin-block:25px;align-items:end}
+ #main #top .hero-title {font-size:clamp(46px,5.3vw,85px);line-height:1.15}
+ #main #top .revision {margin:0 0 28px;padding:20px;max-width:72%;width:fit-content;min-width:min(680px,100%)}
+ #main #top .hero-grid {margin-top:20px}
+ #main #top .hero-figure img {max-height:335px;object-fit:cover}
+}
+#main .chart-source {display:block;border-left:2px solid #54927f;padding-left:12px;line-height:1.7;font-size:13px}
+#matrixTable tbody tr:nth-child(even) {background:#20534c09}
+#matrixTable tbody tr:hover {background:#e1eee9;color:#153632}
+#matrixTable tbody th:first-child {font-weight:650}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="回到报告开头">
+      <span class="brand-mark" aria-hidden="true">洞察</span>
+      <span class="brand-text">AI 终端硬件<span class="brand-sep" aria-hidden="true">/</span>2026 年度报告</span>
+    </a>
+    <nav class="chapter-nav" aria-label="报告章节">
+      <a href="#market" data-nav="market">市场全景</a>
+      <a href="#trends" data-nav="trends">趋势研判</a>
+      <a href="#matrix" data-nav="matrix">竞品矩阵</a>
+      <a href="#playbook" data-nav="playbook">落地路径</a>
+    </nav>
+    <button class="btn-ghost" type="button" data-open-notes>数据口径</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="masthead">
+        <span>报告期　2026 年 1 月 — 12 月</span>
+        <span>发布　2026 年 12 月</span>
+        <span class="masthead-reading">阅读约 8 分钟</span>
+        <span class="masthead-meta">4 章 · 5 图 · 1 对比表</span>
+      </div>
+
+      <div class="hero-head">
+        <h1 class="hero-title">
+          2026 AI 终端硬件<br />
+          <span class="title-accent">三条技术路线</span>
+        </h1>
+        <aside class="hero-stat" aria-label="报告核心数字">
+          <p class="hero-stat-value">4.32<span>亿台</span></p>
+          <p class="hero-stat-label">2026 年全球 Gen AI 手机出货</p>
+          <p class="hero-stat-note">占整体手机出货 39.7%</p>
+        </aside>
+      </div>
+
+      <p class="hero-deck">
+        算力正在从云端回到设备里。AI PC、AI 手机与 AI 眼镜同时进入规模化区间，但「渗透率」和「真实使用」之间仍有一道沟。本报告拆解三类终端的节奏差异，以及五家厂商的端侧能力分布。
+      </p>
+
+      <div class="hero-grid">
+        <figure class="hero-figure">
+          <img src="assets/hero-hardware.jpg" alt="深色桌面上的笔记本电脑、智能手机与一副智能眼镜，松石绿反光勾勒出设备轮廓" width="1536" height="2048" />
+          <figcaption>
+            <span class="fig-no">图 1</span>
+            <span>笔记本、手机与智能眼镜正成为端侧推理的三个主要载体，NPU 算力与内存容量取代屏幕参数，成为新的规格分水岭。</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-body">
+          <div class="hero-thesis">
+            <p class="eyebrow">本期判断</p>
+            <ol class="thesis-list">
+              <li>
+                <span class="thesis-no">01</span>
+                <p>三类终端不在同一条曲线上：AI 手机已过半程，AI PC 刚过三分之一，AI 眼镜仍在千万台量级。</p>
+              </li>
+              <li>
+                <span class="thesis-no">02</span>
+                <p>渗透率跑得比体验快：GenAI 已是高端手机标配，却还没成为换机的决定性理由。</p>
+              </li>
+              <li>
+                <span class="thesis-no">03</span>
+                <p>竞争焦点从「有没有 AI」转向「AI 每天被调用多少次」。</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#trends">阅读趋势研判</a>
+            <a class="btn-secondary" href="#matrix">查看竞品矩阵</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-metrics" aria-label="关键数字">
+        <div class="metric">
+          <span class="metric-value"><span data-count="700">0</span><span class="unit">万台</span></span>
+          <span class="metric-label">联想 AI PC 中国累计销量</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value"><span data-count="43.4" data-decimals="1">0</span><span class="unit">%</span></span>
+          <span class="metric-label">联想中国 PC 销售额份额</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value"><span data-count="32">0</span><span class="unit">%</span></span>
+          <span class="metric-label">联想中国 AI 相关收入占比</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value"><span data-count="42.2" data-decimals="1">0</span><span class="unit">%</span></span>
+          <span class="metric-label">天禧 AI 三端周活跃率</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第一章 -->
+  <section class="chapter" id="market" data-chapter="market">
+    <div class="container">
+      <header class="chapter-head">
+        <span class="chapter-no" aria-hidden="true">01</span>
+        <div class="chapter-head-text">
+          <h2>市场全景</h2>
+          <p class="chapter-deck">三类终端，三种渗透速度。规模数字之外，更要看渗透率与真实使用之间的落差。</p>
+        </div>
+      </header>
+
+      <div class="chapter-lede">
+        <p>
+          2026 年的 AI 终端市场，最容易被误读的是「出货量」。全球 Gen AI PC 出货 0.5 亿台，听起来不少，但只占 PC 出货的 19.6%；Gen AI 手机 4.32 亿台，占比 39.7%；智能眼镜 1,866 万台，增速最快，绝对量却只有手机的零头。三类终端，并不在同一条增长曲线上。
+        </p>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <p class="stat-label">2026 年全球 Gen AI PC 出货量</p>
+          <p class="stat-value"><span data-count="0.5" data-decimals="1">0</span><span class="stat-unit">亿台</span></p>
+          <p class="stat-note">IDC 预测 · 占整体 PC 出货 19.6%</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">2026 年全球 Gen AI 手机出货量</p>
+          <p class="stat-value"><span data-count="4.32" data-decimals="2">0</span><span class="stat-unit">亿台</span></p>
+          <p class="stat-note">IDC 预测 · 占整体手机出货 39.7%</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">2026 年全球智能眼镜出货量</p>
+          <p class="stat-value"><span data-count="1866">0</span><span class="stat-unit">万台</span></p>
+          <p class="stat-note">IDC 预测 · 同比增长 26.3%</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">2026 年中国 AI PC 渗透率</p>
+          <p class="stat-value"><span data-count="38">0</span><span class="stat-unit">%</span></p>
+          <p class="stat-note">IDC 预测 · 2025 年为 22%</p>
+        </article>
+      </div>
+
+      <div class="market-copy">
+        <p>
+          中国市场的节奏更快。IDC 预计 2026 年中国 PC 出货 4,850 万台，其中 AI PC 1,840 万台，渗透率从 2025 年的 22% 升至 38%；商用市场渗透率约 45%，明显高于消费市场的 32%。价格带下移是直接原因——主流 AI PC 售价从 7,000 至 9,000 元，下探到 5,500 元附近。
+        </p>
+        <p>
+          另一条曲线来自 Counterpoint：GenAI 手机占全球出货的比例，2024 年为 20%，2025 年 36%，2026 年预计 45%，2027 年 52%。但同期全球手机出货预计同比下降 13.9%，降至 10.8 亿部。存量换机变慢，AI 只是在抢既有份额，还没有做大蛋糕。
+        </p>
+      </div>
+
+      <div class="market-copy market-copy-single">
+        <p>
+          节奏差异的根源不在 AI 本身，而在三个更老的变量：换机周期、价格带和渠道。PC 的换机周期约 4.8 年，商用采购按财年节奏释放，AI 只是让原本要换的那批机器多了一个理由；手机的换机周期更长，AI 功能必须跨过「值得为它换机」的门槛，才能改变换机决策；眼镜是全新品类，没有存量可替换，只能靠尝鲜与补贴打开第一批用户。
+        </p>
+      </div>
+
+      <div class="table-block">
+        <div class="chart-head">
+          <div>
+            <p class="eyebrow">表 1</p>
+            <h3>三类终端的 2026 年剖面</h3>
+          </div>
+          <p class="chart-unit">出货量为全球口径</p>
+        </div>
+        <div class="table-wrap table-wrap-plain">
+          <table class="compare-table">
+            <caption class="sr-only">AI PC、AI 手机与智能眼镜的出货量、渗透率、增速与价格带对比</caption>
+            <thead>
+              <tr>
+                <th scope="col">品类</th>
+                <th scope="col">2026 年全球出货</th>
+                <th scope="col">渗透率</th>
+                <th scope="col">关键增速</th>
+                <th scope="col">主流价格带</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">AI PC</th>
+                <td>0.5 亿台（Gen AI）</td>
+                <td>19.6%</td>
+                <td>中国 Gen AI PC 同比 +146.5%</td>
+                <td>5,500—9,000 元</td>
+              </tr>
+              <tr>
+                <th scope="row">AI 手机</th>
+                <td>4.32 亿台（Gen AI）</td>
+                <td>39.7%</td>
+                <td>全球手机大盘同比 -13.9%</td>
+                <td>批发价 400 美元以上率先普及</td>
+              </tr>
+              <tr>
+                <th scope="row">智能眼镜</th>
+                <td>1,866 万台</td>
+                <td>不适用</td>
+                <td>同比 +26.3%</td>
+                <td>平均单价约 1,500 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-source">2026 年度 · IDC、Counterpoint Research。渗透率指该品类占整体出货的比例，智能眼镜为独立品类，不适用该口径。</p>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-head">
+          <div>
+            <p class="eyebrow">图 2</p>
+            <h3>渗透率：手机在前，PC 刚过三分之一</h3>
+          </div>
+          <p class="chart-unit">单位：%　｜　2026 年预测</p>
+        </div>
+
+        <div class="bar-chart" id="barChart" role="img" aria-label="2026 年 AI 终端渗透率条形图：中国 AI 手机 53%，全球 GenAI 手机 45%，中国 AI PC 38%，全球 Gen AI PC 19.6%">
+          <div class="bar-row" data-value="53">
+            <span class="bar-label">中国 AI 手机</span>
+            <span class="bar-track"><span class="bar-fill" style="--w:53%"></span></span>
+            <span class="bar-value">53%</span>
+          </div>
+          <div class="bar-row" data-value="45">
+            <span class="bar-label">全球 GenAI 手机</span>
+            <span class="bar-track"><span class="bar-fill" style="--w:45%"></span></span>
+            <span class="bar-value">45%</span>
+          </div>
+          <div class="bar-row" data-value="38">
+            <span class="bar-label">中国 AI PC</span>
+            <span class="bar-track"><span class="bar-fill" style="--w:38%"></span></span>
+            <span class="bar-value">38%</span>
+          </div>
+          <div class="bar-row is-muted" data-value="19.6">
+            <span class="bar-label">全球 Gen AI PC</span>
+            <span class="bar-track"><span class="bar-fill" style="--w:19.6%"></span></span>
+            <span class="bar-value">19.6%</span>
+          </div>
+        </div>
+
+        <p class="chart-source">数据来源：IDC、Counterpoint Research（2026 年预测）。四个指标分别来自全球与中国、AI 手机与 AI PC 的不同统计口径，此处仅用于比较量级，不宜直接相加或求平均。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chapter chapter-alt" id="trends" data-chapter="trends">
+    <div class="container">
+      <header class="chapter-head">
+        <span class="chapter-no" aria-hidden="true">02</span>
+        <div class="chapter-head-text">
+          <h2>趋势研判</h2>
+          <p class="chapter-deck">三条主线决定 2027 年的终端格局。它们不是预测，而是已经在出货数据里发生的事。</p>
+        </div>
+      </header>
+
+      <div class="trend-layout">
+        <figure class="trend-figure">
+          <img src="assets/lab-device.jpg" alt="实验室里，工程师在测试台前调试一块电路板，身后屏幕显示端侧性能曲线" width="2016" height="1344" loading="lazy" />
+          <figcaption>
+            <span class="fig-no">图 3</span>
+            <span>端侧算力的竞争，最终落在芯片、内存与散热的组合上，而不只是参数表上的 TOPS 数字。</span>
+          </figcaption>
+          <blockquote class="pullquote">
+            <p>「销量向上，留存向下。」</p>
+            <cite>—— 行业分析师对当前 AI 眼镜市场的判断，见公开报道</cite>
+          </blockquote>
+        </figure>
+
+        <div class="trend-list">
+          <article class="trend">
+            <p class="trend-index">趋势 01</p>
+            <h3>算力从云端下沉到端侧</h3>
+            <p class="trend-claim">Token 计费、响应延迟、数据合规，三件事同时把推理推向本地。</p>
+            <dl class="evidence">
+              <div class="evidence-row"><dt>证据</dt><dd>IDC 预计 2026 年全球 Gen AI PC 出货 0.5 亿台、Gen AI 手机 4.32 亿台；端-边-云协同正在替代单纯的端云扩容。</dd></div>
+              <div class="evidence-row"><dt>影响</dt><dd>NPU 算力、内存容量与散热设计成为新的规格分水岭，「AI 算力 TOPS」会像像素一样进入参数表。</dd></div>
+              <div class="evidence-row"><dt>另一面</dt><dd>端侧模型的参数量受内存与散热限制，复杂任务仍要回到云端。端侧不是替代云端，而是重新分工：简单、高频、隐私敏感的留在本地，复杂、低频的交给云端。</dd></div>
+            </dl>
+          </article>
+
+          <article class="trend">
+            <p class="trend-index">趋势 02</p>
+            <h3>渗透率跑得比体验快</h3>
+            <p class="trend-claim">AI 已是高端机的标配，却还没有成为换机的决定性理由。</p>
+            <dl class="evidence">
+              <div class="evidence-row"><dt>证据</dt><dd>Counterpoint 指出，GenAI 已是批发价 400 美元以上手机的标配，但与用户高频使用之间仍有明显差距；2026 年第二季度全球智能眼镜出货同比增长 35.3%，中国市场却同比下降 8%。</dd></div>
+              <div class="evidence-row"><dt>影响</dt><dd>竞争从「功能有无」转向「调用频次」，留存与退货率会成为比出货量更硬的指标。</dd></div>
+              <div class="evidence-row"><dt>另一面</dt><dd>渗透率由厂商定义，不同机构的 GenAI 门槛并不相同。真正可比的是「AI 功能的周活跃」，而这个数字极少公开；出货量能证明渠道能力，证明不了产品能力。</dd></div>
+            </dl>
+          </article>
+
+          <article class="trend">
+            <p class="trend-index">趋势 03</p>
+            <h3>入口之争从手机蔓延到眼镜</h3>
+            <p class="trend-claim">眼镜是「第二入口」，但仍是早期市场，重量、续航与刚需场景缺一不可。</p>
+            <dl class="evidence">
+              <div class="evidence-row"><dt>证据</dt><dd>IDC 预计 2026 年全球智能眼镜出货 1,866 万台，同比增长 26.3%，中国 295.1 万台；主流产品重量将降至 50 克左右，50 克以下占比超过 45%，续航提升 2 至 4 小时。</dd></div>
+              <div class="evidence-row"><dt>影响</dt><dd>谁能把「偶尔拍照」变成「每天佩戴」，谁才有机会拿到下一个入口。</dd></div>
+              <div class="evidence-row"><dt>另一面</dt><dd>眼镜的刚需场景尚未成立：拍摄、翻译、会议纪要都是低频动作，退货率高于手机和平板，说明「买来试」多于「每天用」。</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="chart-block chart-block-line">
+        <div class="chart-head">
+          <div>
+            <p class="eyebrow">图 4</p>
+            <h3>AI 手机渗透率：2027 年越过半程</h3>
+          </div>
+          <p class="chart-unit">单位：%　｜　GenAI 手机占全球出货</p>
+        </div>
+
+        <div class="line-chart" id="lineChart" role="img" aria-label="折线图：GenAI 手机占全球出货比例从 2024 年的 20% 上升到 2025 年的 36%、2026 年预计 45%、2027 年预计 52%">
+          <svg viewBox="0 0 760 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F766E" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#0F766E" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <g class="grid-lines">
+              <line x1="80" y1="60" x2="700" y2="60" />
+              <line x1="80" y1="130" x2="700" y2="130" />
+              <line x1="80" y1="200" x2="700" y2="200" />
+              <line x1="80" y1="270" x2="700" y2="270" />
+            </g>
+
+            <g class="axis-labels">
+              <text x="66" y="64" text-anchor="end">50</text>
+              <text x="66" y="134" text-anchor="end">33</text>
+              <text x="66" y="204" text-anchor="end">17</text>
+              <text x="66" y="274" text-anchor="end">0</text>
+              <text x="80" y="300">2024</text>
+              <text x="287" y="300" text-anchor="middle">2025</text>
+              <text x="493" y="300" text-anchor="middle">2026</text>
+              <text x="700" y="300" text-anchor="end">2027</text>
+            </g>
+
+            <path class="area-path" d="M80,186 L287,118.8 L493,81 L700,51.6 L700,270 L80,270 Z" fill="url(#areaFill)" />
+            <path class="line-path" d="M80,186 L287,118.8 L493,81 L700,51.6" />
+
+            <line class="ref-line" x1="80" y1="60" x2="700" y2="60" />
+            <text class="ref-label" x="86" y="50">50% 过半临界点</text>
+
+            <circle class="point" cx="80" cy="186" r="5" />
+            <circle class="point" cx="287" cy="118.8" r="5" />
+            <circle class="point" cx="493" cy="81" r="5" />
+            <circle class="point" cx="700" cy="51.6" r="5" />
+            <text class="point-label" x="96" y="180">20%</text>
+            <text class="point-label" x="303" y="112">36%</text>
+            <text class="point-label" x="509" y="75">45%</text>
+            <text class="point-label point-label-end" x="684" y="44" text-anchor="end">52%</text>
+          </svg>
+        </div>
+
+        <p class="chart-source">数据来源：Counterpoint Research（2026 年 6 月更新）。2027 年为预测值；同期全球手机出货预计同比下降 13.9%，渗透率提升部分来自分母收缩。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chapter" id="matrix" data-chapter="matrix">
+    <div class="container">
+      <header class="chapter-head">
+        <span class="chapter-no" aria-hidden="true">03</span>
+        <div class="chapter-head-text">
+          <h2>竞品矩阵</h2>
+          <p class="chapter-deck">五家代表厂商，五种端侧路径。评级依据公开产品资料与出货数据，不含未公开的商务条款。</p>
+        </div>
+      </header>
+
+      <div class="filter-bar" role="toolbar" aria-label="竞品维度筛选">
+        <span class="filter-label">按维度查看</span>
+        <button class="chip is-active" type="button" data-dim="all" aria-pressed="true">全部维度</button>
+        <button class="chip" type="button" data-dim="npu" aria-pressed="false">端侧算力</button>
+        <button class="chip" type="button" data-dim="model" aria-pressed="false">模型接入</button>
+        <button class="chip" type="button" data-dim="eco" aria-pressed="false">生态协同</button>
+        <button class="chip" type="button" data-dim="scale" aria-pressed="false">出货规模</button>
+        <button class="chip" type="button" data-dim="price" aria-pressed="false">价格带覆盖</button>
+      </div>
+
+      <p class="filter-result" id="filterResult" aria-live="polite">
+        五家厂商的端侧能力分布差异明显，没有一家在五个维度同时领先。
+      </p>
+
+      <div class="table-wrap">
+        <table class="matrix" id="matrixTable">
+          <caption class="sr-only">五家 AI 终端厂商在五个维度的能力评级对比</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-vendor">厂商 / 产品</th>
+              <th scope="col" data-col="npu">端侧算力</th>
+              <th scope="col" data-col="model">模型接入</th>
+              <th scope="col" data-col="eco">生态协同</th>
+              <th scope="col" data-col="scale">出货规模</th>
+              <th scope="col" data-col="price">价格带覆盖</th>
+              <th scope="col" class="col-note">一句话判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-vendor="apple">
+              <th scope="row" class="cell-vendor">
+                <button type="button" class="vendor-btn" data-vendor="apple"><span class="v-full">苹果 Apple</span><span class="v-short">苹果</span><span class="vendor-arrow" aria-hidden="true">↗</span></button>
+                <span class="vendor-verdict">芯片与生态最强，AI 落地节奏偏慢。</span>
+              </th>
+              <td data-col="npu"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="model"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="eco"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="scale"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="price"><span class="rating r1" aria-label="弱">○</span><span class="rating-text">弱</span></td>
+              <td class="cell-note">芯片与生态最强，AI 落地节奏偏慢。</td>
+            </tr>
+            <tr data-vendor="samsung">
+              <th scope="row" class="cell-vendor">
+                <button type="button" class="vendor-btn" data-vendor="samsung"><span class="v-full">三星 Samsung</span><span class="v-short">三星</span><span class="vendor-arrow" aria-hidden="true">↗</span></button>
+                <span class="vendor-verdict">Gemini 深度绑定，AI 手机部署最快。</span>
+              </th>
+              <td data-col="npu"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="model"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="eco"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="scale"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="price"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td class="cell-note">Gemini 深度绑定，AI 手机部署最快，中国市场份额有限。</td>
+            </tr>
+            <tr data-vendor="huawei">
+              <th scope="row" class="cell-vendor">
+                <button type="button" class="vendor-btn" data-vendor="huawei"><span class="v-full">华为 Huawei</span><span class="v-short">华为</span><span class="vendor-arrow" aria-hidden="true">↗</span></button>
+                <span class="vendor-verdict">自研芯片与鸿蒙协同，国内高端站稳。</span>
+              </th>
+              <td data-col="npu"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="model"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="eco"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="scale"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="price"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td class="cell-note">自研芯片与鸿蒙协同，国内高端站稳，海外出货受限。</td>
+            </tr>
+            <tr data-vendor="xiaomi">
+              <th scope="row" class="cell-vendor">
+                <button type="button" class="vendor-btn" data-vendor="xiaomi"><span class="v-full">小米 Xiaomi</span><span class="v-short">小米</span><span class="vendor-arrow" aria-hidden="true">↗</span></button>
+                <span class="vendor-verdict">性价比与供应链效率突出，算力依赖上游。</span>
+              </th>
+              <td data-col="npu"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="model"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="eco"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="scale"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="price"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td class="cell-note">性价比与供应链效率突出，端侧算力依赖上游。</td>
+            </tr>
+            <tr data-vendor="lenovo">
+              <th scope="row" class="cell-vendor">
+                <button type="button" class="vendor-btn" data-vendor="lenovo"><span class="v-full">联想 Lenovo</span><span class="v-short">联想</span><span class="vendor-arrow" aria-hidden="true">↗</span></button>
+                <span class="vendor-verdict">AI PC 出货第一，手机生态偏弱。</span>
+              </th>
+              <td data-col="npu"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="model"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="eco"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td data-col="scale"><span class="rating r3" aria-label="强">●</span><span class="rating-text">强</span></td>
+              <td data-col="price"><span class="rating r2" aria-label="中">◐</span><span class="rating-text">中</span></td>
+              <td class="cell-note">AI PC 出货第一，天禧 AI 三端协同，手机生态偏弱。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-hint">手机端可左右滑动查看完整维度。</p>
+
+      <div class="matrix-legend">
+        <span><span class="rating r3" aria-hidden="true">●</span> 强　具备完整能力与规模化案例</span>
+        <span><span class="rating r2" aria-hidden="true">◐</span> 中　具备能力，场景或规模受限</span>
+        <span><span class="rating r1" aria-hidden="true">○</span> 弱　能力缺位或需依赖生态伙伴</span>
+      </div>
+
+      <div class="matrix-read">
+        <p class="eyebrow">格局判断</p>
+        <p>
+          把五家放在一起看，格局其实很清楚：苹果和三星守高端，靠芯片与生态把 AI 变成溢价；华为用自研芯片和鸿蒙在国内高端站稳，但海外受限；小米用价格带和供应链效率换规模，端侧算力受制于上游；联想把 AI PC 做成了基本盘，却在手机上缺位。2027 年真正的变量不在手机，而在两个位置：谁能把端侧模型的调用频次做上去，谁能在眼镜上找到第一个日活场景。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四章 -->
+  <section class="chapter chapter-alt" id="playbook" data-chapter="playbook">
+    <div class="container">
+      <header class="chapter-head">
+        <span class="chapter-no" aria-hidden="true">04</span>
+        <div class="chapter-head-text">
+          <h2>落地路径</h2>
+          <p class="chapter-deck">不追求一次覆盖全系，先在一个品类、一个价格带跑通闭环。</p>
+        </div>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-time">第 1 季度</span>
+          <h3>选品类</h3>
+          <p>AI PC 与 AI 手机优先，眼镜按场景小批量试点。先明确目标用户的三个高频动作，再决定预装哪些端侧能力。</p>
+          <p class="step-deliver"><span>交付物</span>品类优先级清单与目标用户画像</p>
+        </li>
+        <li class="step">
+          <span class="step-time">第 2 季度</span>
+          <h3>看留存</h3>
+          <p>以 AI 功能周活跃、调用次数、退货率三项指标判断真实价值。出货量只说明渠道能力，留存才说明产品能力。</p>
+          <p class="step-deliver"><span>交付物</span>留存与退货率月报</p>
+        </li>
+        <li class="step">
+          <span class="step-time">第 3 季度</span>
+          <h3>算成本</h3>
+          <p>对比端侧推理与云端 Token 成本，确定哪些任务留在本地、哪些交给云端，形成可复用的成本模型。</p>
+          <p class="step-deliver"><span>交付物</span>端侧与云端成本对照表</p>
+        </li>
+        <li class="step">
+          <span class="step-time">第 4 季度</span>
+          <h3>定节奏</h3>
+          <p>按换机周期、补贴窗口与存储价格排产，避免高价库存；新品发布尽量贴近补贴与电商大促节点。</p>
+          <p class="step-deliver"><span>交付物</span>2027 年产品节奏与备货计划</p>
+        </li>
+      </ol>
+
+      <div class="checklist-block">
+        <p class="eyebrow">启动前 90 天检查清单</p>
+        <ul class="checklist">
+          <li>是否明确了目标用户的三个高频动作</li>
+          <li>是否有换机周期与退货率的基线数据</li>
+          <li>是否跑通一条完整的端侧推理链路</li>
+          <li>是否算清端侧与云端的成本账</li>
+        </ul>
+      </div>
+
+      <div class="risks">
+        <p class="eyebrow">三个需要提前处理的风险</p>
+        <ul class="risk-list">
+          <li>
+            <h4>存储涨价</h4>
+            <p>2026 年全球手机出货预计同比下降 13.9%，终端价格上行会直接抑制换机，高价库存的风险高于缺货。</p>
+          </li>
+          <li>
+            <h4>退货与闲置</h4>
+            <p>AI 眼镜退货率明显高于手机、平板，销量不等于留存。试点期要把退货率纳入考核，而不是只看首销。</p>
+          </li>
+          <li>
+            <h4>生态锁定</h4>
+            <p>模型与芯片深度绑定后，迁移成本会快速上升。选择方案时保留至少一条可替换的模型路径。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand-block">
+      <p class="footer-brand">AI 终端硬件年度洞察</p>
+      <p class="footer-desc">本报告基于公开资料整理，数据截至 2026 年 12 月。不同机构统计边界不同，跨口径比较需谨慎。</p>
+    </div>
+    <div class="footer-actions">
+      <button type="button" class="link-btn" data-open-notes>数据口径与来源</button>
+      <button type="button" class="link-btn" id="copyCitation">复制数据引用</button>
+      <a class="link-btn" href="#top">回到报告开头</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 AI 终端硬件年度洞察　｜　数据为公开资料整理，竞品评级为编辑判断。　｜　配图为 AI 生成氛围图，仅用于版面示意，不代表任何真实企业或产品。</p>
+  </div>
+</footer>
+
+<button class="back-top" type="button" id="backTop" aria-label="回到顶部">顶部</button>
+
+<!-- 厂商详情弹窗 -->
+<div class="modal" id="vendorModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="vendorTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭弹窗">×</button>
+    <p class="eyebrow">厂商详情</p>
+    <h3 id="vendorTitle"></h3>
+    <p class="modal-summary" id="vendorSummary"></p>
+    <dl class="modal-facts" id="vendorFacts"></dl>
+    <p class="modal-note" id="vendorNote"></p>
+    <div class="modal-foot">
+      <span>评级依据公开资料，具体商务条款以厂商最新报价为准。</span>
+    </div>
+  </div>
+</div>
+
+<!-- 数据口径弹窗 -->
+<div class="modal" id="notesModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭弹窗">×</button>
+    <p class="eyebrow">附录</p>
+    <h3 id="notesTitle">数据口径与来源</h3>
+    <p class="modal-summary">本报告数据来自公开报道与研究机构口径。标注「预计」的数值为机构预测，不作为投资建议。</p>
+    <ol class="source-list">
+      <li>IDC：2026 年全球 Gen AI PC 出货量预计 0.5 亿台，占整体 PC 出货 19.6%；Gen AI 手机出货量预计 4.32 亿台，占整体手机出货 39.7%。</li>
+      <li>IDC 中国：2026 年中国 PC 出货量预计 4,850 万台，其中 AI PC 1,840 万台，渗透率 38%，2025 年为 22%；商用市场渗透率约 45%，消费市场约 32%。</li>
+      <li>Counterpoint Research：GenAI 手机占全球出货比例 2024 年 20%、2025 年 36%、2026 年预计 45%、2027 年预计 52%；2026 年全球智能手机出货预计 10.8 亿部，同比下降 13.9%。</li>
+      <li>IDC：2026 年全球智能眼镜出货量预计 1,866 万台，同比增长 26.3%；中国市场 295.1 万台，同比增长 20%。</li>
+      <li>IDC：2026 年第二季度全球智能眼镜出货同比增长 35.3%，中国市场出货同比下降 8%。</li>
+      <li>洛图科技（RUNTO）：2026 年上半年中国智能眼镜全渠道销量 90.9 万台，同比增长 85.5%；销额 18.8 亿元，同比增长 98.7%。</li>
+      <li>IDC《2026 年中国智能眼镜市场十大洞察》：主流产品重量将降至 50 克左右，50 克以下产品占比预计超过 45%，双芯片与端云协同带来 2 至 4 小时续航提升。</li>
+      <li>联想集团：中国市场 AI PC 累计销量突破 700 万台；2026/27 财年上半年 PC 销售额市场份额 43.4%，同比提升 2.8 个百分点。</li>
+      <li>联想集团：2025/26 财年中国区 AI 相关收入同比增长超过 140%，占总营收 32%；天禧 AI 三端周活跃率 42.2%。</li>
+      <li>公开报道：华为于 2026 年 4 月发布首款拍摄类 AI 眼镜，售价 2,499 元起，镜架重量 35.5 克。</li>
+      <li>第三方渠道追踪：小米 AI 眼镜开售 12 小时销量超过 1 万台，开售 3 天接近 5 万台（非厂商官方口径）。</li>
+      <li>政策：2026 年智能眼镜首次纳入消费品以旧换新补贴，补贴比例为售价的 15%，上限 500 元。</li>
+    </ol>
+    <p class="modal-note">智能眼镜出货数据在公开渠道存在多个版本（全球 1,866 万台、2,368.7 万台等），差异来自统计边界与发布时间，本报告统一采用 IDC 2026 年 12 月口径。竞品评级为编辑团队基于公开产品资料的判断，不代表厂商官方立场。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

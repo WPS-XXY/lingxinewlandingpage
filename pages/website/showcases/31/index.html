@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="description" content="选一封新年来信，收下一份祝福和一个轻松的新年小行动。">
+  <title>新年有信 · 团队惊喜邮局</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F5F1E8'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23B85C38' stroke-width='3'/%3E%3Cpath d='M18 25h28v18H18zM18 25l14 11 14-11' fill='none' stroke='%23244C43' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#readingDialog .letter-sheet .reading-stamp {width:clamp(48px,8vw,78px);height:clamp(48px,8vw,78px);right:6%;top:22px;pointer-events:none;opacity:.82}
+#readingDialog .letter-sheet .letter-topline {min-height:54px;padding-right:80px}
+#readingDialog #readingTitle {padding-right:42px;line-height:1.45;margin:12px 0 16px;text-wrap:balance}
+#readingDialog .letter-sheet p {line-height:1.95;overflow-wrap:anywhere}
+#readingDialog .dear33 {min-height:1.95em;margin:0 0 8px}
+#readingDialog .reading-stage {align-items:start}
+#mainContent .intro .revision {border-left:2px solid #995339;padding-block:12px}
+@media(max-width:560px){#readingDialog .letter-sheet {padding:22px}#readingDialog .letter-sheet .letter-topline {padding-right:55px}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#letterDesk">跳到来信</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand" aria-label="新年有信">
+      <svg class="brand-postmark" viewBox="0 0 58 58" aria-hidden="true">
+        <circle cx="29" cy="29" r="25"></circle>
+        <circle cx="29" cy="29" r="20"></circle>
+        <path d="M17 24h24v17H17zM17 24l12 10 12-10"></path>
+        <path class="postmark-wave" d="M4 19c7-5 10 5 17 0s10 5 17 0 10 5 16 0M4 39c7-5 10 5 17 0s10 5 17 0 10 5 16 0"></path>
+      </svg>
+      <span>新年有信</span>
+    </div>
+    <nav class="header-actions" aria-label="页面视图">
+      <button class="text-button" id="toggleFortune" type="button">好运签</button>
+      <button class="text-button archive-button" id="openArchive" type="button" aria-haspopup="dialog">
+        <span>我的来信</span><span class="archive-count" id="archiveCount" aria-label="已拆 0 封">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>岁末寄出，写给一年里的那些小事</p>
+        <h1 id="pageTitle">忙了一年，<br>有封信给你。</h1>
+        <p class="invitation">选一封来信，把一点期待带进新的一年。</p>
+        <div class="intro-actions">
+          <button class="how-button" id="openHow" type="button" aria-haspopup="dialog">
+            如何参与
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+          </button>
+          <button class="how-button" id="openDirectory" type="button" aria-haspopup="dialog">
+            来信目录
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+        <p class="intro-essay">写给按时赴约的你，写给想再出发的你。六封来信，挑一封留到明年再读。</p>
+      </div>
+
+      <div class="desk-area">
+        <svg class="desk-cancel" viewBox="0 0 340 260" aria-hidden="true">
+          <circle cx="218" cy="128" r="88"></circle><circle cx="218" cy="128" r="76"></circle>
+          <path d="M4 76c20-14 34 14 54 0s34 14 54 0 34 14 54 0M4 98c20-14 34 14 54 0s34 14 54 0 34 14 54 0M4 120c20-14 34 14 54 0s34 14 54 0 34 14 54 0M4 142c20-14 34 14 54 0s34 14 54 0 34 14 54 0"></path>
+          <path d="M182 128h72M218 92v72"></path>
+        </svg>
+        <div class="desk-heading">
+          <span>六封新年来信</span>
+          <span id="deskMemoryText">回忆，不一定是大事。</span>
+        </div>
+        <div class="letter-desk" id="letterDesk" role="group" aria-label="选择一封新年来信" tabindex="-1"></div>
+        <p class="desk-note">
+          <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10h21M16 3l7 7-7 7"></path></svg>
+          <span id="deskNoteText">点一封信，看看新年想对你说什么</span>
+        </p>
+      </div>
+    </section>
+    <section class="fortune-view" id="fortuneView" hidden aria-labelledby="fortuneTitle">
+      <div class="fortune-intro">
+        <p class="fortune-kicker">八档虚拟好运签</p>
+        <h2 id="fortuneTitle">点开纸盒，收下一点新年的好彩头。</h2>
+        <p>八档签各有 1 张，抽出后不再放回。每次揭晓的只是一句祝福和一件不费力的小福利。</p>
+      </div>
+      <div class="fortune-layout">
+        <div class="fortune-stage">
+          <button class="fortune-box" id="openBox" type="button" aria-describedby="boxHint">
+            <span class="box-glow" aria-hidden="true"></span>
+            <svg class="box-illustration" viewBox="0 0 360 280" aria-hidden="true">
+              <path class="box-shadow" d="M54 232h252l-22 26H76Z"></path>
+              <path class="box-back" d="M72 86h216v135H72Z"></path>
+              <path class="box-lid" d="M50 76 180 30l130 46-130 45Z"></path>
+              <path class="box-front" d="M72 121h216v100l-108 38-108-38Z"></path>
+              <path class="box-fold" d="M50 76v45l130 44 130-44V76M180 165v94M72 121l108-44 108 44"></path>
+              <circle class="box-seal" cx="180" cy="177" r="24"></circle>
+              <path class="box-seal-line" d="M169 177h22M180 166v22"></path>
+            </svg>
+            <span class="box-label" id="boxLabel">点开好运盒</span>
+            <span class="box-hint" id="boxHint">短暂蓄光后揭晓</span>
+          </button>
+          <p class="fortune-status" id="fortuneStatus" role="status" aria-live="polite"></p>
+          <button class="secondary-button depleted-reset" id="depletedReset" type="button" hidden>重置本机抽取</button>
+        </div>
+        <aside class="fortune-ledger" aria-labelledby="ledgerTitle">
+          <div class="ledger-heading">
+            <h3 id="ledgerTitle">本机抽取记录</h3>
+            <button class="ledger-link" id="openFortuneRecords" type="button" aria-haspopup="dialog">查看全部</button>
+          </div>
+          <dl class="fortune-stats">
+            <div><dt>本机抽取</dt><dd id="drawCount">0 次</dd></div>
+            <div><dt>剩余虚拟签</dt><dd id="remainingCount">8 张</dd></div>
+            <div><dt>已揭晓档数</dt><dd id="revealedCount">0/8</dd></div>
+          </dl>
+          <p class="odds-text" id="oddsText">每次从剩余 8 张中等概率抽取，当前每张概率 1/8；抽出后不再放回。</p>
+          <div class="recent-heading"><span>最近抽取</span><span>等概率 · 无放回</span></div>
+          <ol class="recent-list" id="recentDraws"></ol>
+          <p class="fortune-boundary">虚拟互动，不涉及付费、真实兑奖或实物福利。记录只留在本机。</p>
+        </aside>
+      </div>
+    </section>
+    <section class="memory-section" id="memorySection" aria-labelledby="memoryTitle">
+      <div class="memory-heading">
+        <div><p class="memory-kicker">岁末影集</p><h2 id="memoryTitle">这一年的小事，值得再看一眼。</h2></div>
+        <p>把普通日子收进底片，也把一点温柔寄给下一年。</p>
+      </div>
+      <div class="memory-scenes" id="memoryScenes"></div>
+    </section>
+  </main>
+
+  <dialog class="paper-dialog fortune-result-dialog" id="fortuneResultDialog" aria-labelledby="fortuneResultTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker" id="fortuneResultIssue">第 01 档 / 共 8 档</p><h2 id="fortuneResultTitle">舒展签</h2></div>
+      <button class="close-button" data-close="fortuneResultDialog" type="button" aria-label="关闭好运签结果">关闭</button>
+    </div>
+    <div class="fortune-result">
+      <div class="fortune-seal" aria-hidden="true"><span id="fortuneSealNumber">01</span><span>好运签</span></div>
+      <p id="fortuneResultBlessing"></p>
+      <section aria-labelledby="welfareHeading">
+        <h3 id="welfareHeading">签面福利</h3>
+        <p id="fortuneResultWelfare"></p>
+      </section>
+    </div>
+    <p class="fortune-boundary">签面福利仅为虚拟互动文案，不涉及付费、真实兑奖或实物福利。</p>
+    <button class="primary-button dialog-done" id="closeFortuneResult" type="button">收下这句</button>
+  </dialog>
+
+  <dialog class="paper-dialog fortune-records-dialog" id="fortuneRecordsDialog" aria-labelledby="fortuneRecordsTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">新年好运签</p><h2 id="fortuneRecordsTitle">抽取记录</h2></div>
+      <button class="close-button" data-close="fortuneRecordsDialog" type="button" aria-label="关闭抽取记录">关闭</button>
+    </div>
+    <p class="dialog-intro">每档 1 张，抽出后不再放回。</p>
+    <div class="fortune-record-list" id="fortuneRecordList"></div>
+    <div class="archive-footer">
+      <span>虚拟互动，不涉及付费与真实兑奖</span>
+      <button class="danger-text-button" id="askFortuneReset" type="button">重置本机抽取</button>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog reset-dialog" id="fortuneResetDialog" aria-labelledby="fortuneResetTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">请再确认一次</p><h2 id="fortuneResetTitle">重置本机抽取？</h2></div>
+    </div>
+    <p class="reset-copy">八档签会全部回到盒中，本机抽取记录将被清除。已经保存的来信图片不受影响。</p>
+    <div class="dialog-actions">
+      <button class="secondary-button" id="cancelFortuneReset" type="button">保留记录</button>
+      <button class="danger-button" id="confirmFortuneReset" type="button">确认重置</button>
+    </div>
+  </dialog>
+
+  <dialog class="reading-dialog" id="readingDialog" aria-labelledby="readingTitle">
+    <div class="reading-stage">
+      <article class="letter-sheet" id="letterSheet">
+        <div class="letter-topline">
+          <span id="letterIssue">第 01 封 / 新年有信</span>
+          <span id="letterTheme">给努力的你</span>
+        </div>
+        <div class="reading-stamp" id="readingStamp" aria-hidden="true"></div>
+        <p class="recipient" id="recipient"></p>
+        <h2 id="readingTitle"></h2>
+        <p class="blessing" id="blessing"></p>
+        <section class="new-year-action" aria-labelledby="actionHeading">
+          <h3 id="actionHeading">留给新年的一件小事</h3>
+          <p id="smallAction"></p>
+        </section>
+        <section class="letter-postscript" aria-labelledby="postscriptHeading">
+          <h3 id="postscriptHeading">信末附言</h3>
+          <p id="postscript"></p>
+        </section>
+        <footer class="letter-signature">
+          <span>新年有信 · 团队惊喜邮局</span>
+          <span>愿日常有光，来路有信</span>
+        </footer>
+      </article>
+      <div class="reading-actions">
+        <button class="primary-button" id="saveLetter" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"></path></svg>
+          <span>保存这封来信</span>
+        </button>
+        <button class="secondary-button" id="closeReading" type="button">返回邮局</button>
+      </div>
+      <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog archive-dialog" id="archiveDialog" aria-labelledby="archiveTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">本机收信册</p><h2 id="archiveTitle">我的来信</h2></div>
+      <button class="close-button" data-close="archiveDialog" type="button" aria-label="关闭我的来信">关闭</button>
+    </div>
+    <p class="dialog-intro">拆过的信按打开顺序留在这里，随时可以重读与保存。</p>
+    <div id="archiveList" class="archive-list"></div>
+    <div class="archive-footer">
+      <span>记录仅保存在当前浏览器</span>
+      <button class="danger-text-button" id="askReset" type="button">重置来信</button>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog directory-dialog" id="directoryDialog" aria-labelledby="directoryTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">来信目录</p><h2 id="directoryTitle">一叠还没拆开的信</h2></div>
+      <button class="close-button" data-close="directoryDialog" type="button" aria-label="关闭来信目录">关闭</button>
+    </div>
+    <p class="dialog-intro">有些话写在封面上，有些话等信纸展开。</p>
+    <p class="directory-essay">写给按时赴约的你，写给想再出发的你。六封来信，挑一封留到明年再读。</p>
+    <div id="directoryList" class="directory-list"></div>
+  </dialog>
+
+  <dialog class="paper-dialog how-dialog" id="howDialog" aria-labelledby="howTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">参与方式</p><h2 id="howTitle">慢慢来，拆一封信</h2></div>
+      <button class="close-button" data-close="howDialog" type="button" aria-label="关闭参与方式">关闭</button>
+    </div>
+    <p class="how-prologue">有些话写在封面上，有些话等信纸展开。</p>
+    <p class="how-steps"><span>选一种心情</span><span>读一封来信</span><span>留下一张信纸</span></p>
+    <button class="primary-button dialog-done" id="howDone" type="button">去选一封来信</button>
+  </dialog>
+
+  <dialog class="paper-dialog reset-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">请再确认一次</p><h2 id="resetTitle">重置来信？</h2></div>
+    </div>
+    <p class="reset-copy">六封信会恢复未读，当前浏览器里的已拆记录将被清除。已经下载的来信图片不受影响。</p>
+    <div class="dialog-actions">
+      <button class="secondary-button" id="cancelReset" type="button">保留记录</button>
+      <button class="danger-button" id="confirmReset" type="button">确认重置</button>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog fallback-dialog" id="fallbackDialog" aria-labelledby="fallbackTitle">
+    <div class="dialog-heading">
+      <div><p class="dialog-kicker">截图保存视图</p><h2 id="fallbackTitle">把这封来信留下来</h2></div>
+      <button class="close-button" data-close="fallbackDialog" type="button" aria-label="关闭截图保存视图">关闭</button>
+    </div>
+    <p class="dialog-intro">当前浏览器不支持直接下载。请长按下方图片保存，或使用系统截图。</p>
+    <img id="fallbackImage" alt="排版完整的新年来信图片">
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+<script defer src="revision.js"></script></body>
+</html>

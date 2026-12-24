@@ -1,0 +1,28 @@
+/* 内训周刊用左侧会场大图配右侧日程，突出本周可选场次。 */
+@media screen {
+
+body #main .hero{background:#f8f3e5}
+
+#main .hero #page-title{font-size:clamp(36px,4.6vw,74px);line-height:1.14;color:#1d3629}
+
+#main .hero-photo{border-radius:4px 48% 48% 4px;overflow:hidden}
+
+#main .revision div{background:transparent;border-top:1px solid #214b40}
+
+#main .revision div button{padding:15px 0}
+
+#main .hero-photo .photo-note{left:14px;right:auto}
+
+@media(min-width:940px){#main .hero.container{display:grid;grid-template-columns:52% 41%;gap:5%;align-items:center}
+
+#main .hero-figure{grid-area:1/1;margin:0}
+
+#main .hero-copy{grid-area:1/2}
+
+#main .hero-photo{aspect-ratio:1.04}
+
+#main .hero-photo img{width:100%;height:100%;object-fit:cover}
+}
+
+
+}

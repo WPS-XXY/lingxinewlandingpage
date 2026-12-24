@@ -1,0 +1,81 @@
+/* 舞台和查座改为一张票根，右侧报名表用浅色纸面提高可读性。 */
+@media screen {
+
+#main .invitation .hero-card{border-radius:0;border:none}
+
+#main .hero-card h1{font-size:clamp(30px,3.6vw,65px)}
+
+#main .agenda .revision{border:0;border-radius:0;border-top:2px dashed #7a391e;margin-top:0}
+
+#main #register{background:#fff5e2;color:#531d24;border-radius:4px;box-shadow:0 20px 40px #1302074a;padding:clamp(18px,2.5vw,44px)}
+
+#register :is(label,p,h2,small,.form-head,.field,.hint,.field-label){color:#612839}
+
+#register :is(input:not([type=checkbox]),select,textarea){background:#fffdfa;color:#412229;border-color:#d9b497}
+
+#register #submitBtn{background:#8f212d;color:white}
+
+@media(min-width:990px){#main .invitation{grid-template-columns:1.25fr 1fr;gap:0 4vw}
+#main .hero-card{min-height:52vh}
+}
+
+
+}
+
+@media screen{
+#register :is(input,textarea)::placeholder{color:#856b5e}
+#register .field :is(span,small):not(.error),#register .form-head>*{color:#703127}
+#register #submitBtn *{color:white}
+}
+
+@media screen{
+#register button.switch-row{background:#f6e6c8;border-color:#d7ac86}
+
+#register button.switch-row[aria-checked=true]{background:#ffdb97}
+
+#register .form-note,#register .seat-hint{color:#714034}
+}
+
+@media screen{
+body .stats-shell{background:#291726}
+body .sky{background-color:#240f1d}
+#register .seat-hint{color:#62272d}
+}
+
+/* 剧场海报和票券共享一排，查座及议程顺接在下方。 */
+@media screen{
+  body .sky{background:radial-gradient(ellipse at 24% 26%,#541822,#170e1c 72%)}
+  body .topbar{background:transparent}
+  #main .hero-card{isolation:isolate}
+  #main .hero-card:after{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid #e7bb6f7d;outline:1px solid #f8d49352;outline-offset:4px}
+  #main .hero-card .hero-content{padding:clamp(26px,3vw,60px)}
+  #main .hero-card h1{color:#ffedc6;line-height:1.24}
+  #main .hero-card .hero-scrim{background:linear-gradient(0deg,#29080fee,transparent 69%),linear-gradient(40deg,#26090caa,transparent 48%)}
+  #main #register{border-top:5px solid #d9ad66;background:linear-gradient(125deg,#fffaf0,#fff1d5);box-shadow:0 10px 54px #14000a80}
+  #main #register .form-head{border-bottom:1px dashed #ab834c99;padding-bottom:16px}
+  #main #register #submitBtn{background:linear-gradient(120deg,#751521,#ae2735)}
+  @media(min-width:901px){
+    #main .invitation{grid-template-areas:"hero register" "agenda agenda";padding:12px 4vw 0;gap:36px 4vw;grid-template-columns:1.18fr 1fr;max-width:1540px;align-items:center}
+    body .topbar{max-width:1540px;padding-inline:4vw}
+    #main .invitation .hero-card{align-self:stretch;min-height:clamp(610px,calc(100svh - 118px),900px)}
+    #main .agenda{display:grid;grid-template-columns:1.18fr 1fr;gap:10px 4vw;border:0;padding:0}
+    #main .agenda .revision{grid-column:2;grid-row:1/3;align-self:start}
+    #main .agenda :is(h2,.agenda-list){grid-column:1}
+  }
+  @media(max-width:900px){#main .invitation .hero-card{min-height:clamp(290px,42svh,440px)}}
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes stageZoom{to{scale:1.09}}
+    #main .hero-img{animation:stageZoom 14s ease-in-out infinite alternate;transform-origin:50% 24%}
+    @keyframes followSpot{0%,100%{rotate:22deg;opacity:.3}50%{rotate:-22deg;opacity:.8}}
+    #main .hero-card:before{content:"";position:absolute;inset:12% -20% -10%;z-index:1;pointer-events:none;transform-origin:50% 0;background:conic-gradient(from 154deg at 50% 0,transparent,#ffdb872e 24deg,transparent 52deg);animation:followSpot 9s ease-in-out infinite}
+    #main .hero-content{z-index:2}
+  }
+}
+@media screen and (max-width:505px){
+  .topbar :is(.brand-name,.fav-btn){white-space:nowrap}
+  .topbar .brand-year{display:none}
+  body .topbar{gap:6px;padding-inline:12px}
+  .topbar .fav-btn{padding-inline:8px}
+  .topbar .brand{gap:6px}
+}
+@media screen and (max-width:359px){body .topbar{flex-wrap:wrap}.topbar .brand-mark{display:none}}

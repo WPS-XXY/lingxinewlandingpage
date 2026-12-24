@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>灵犀 · 云服务控制台（用量弹窗）</title>
+  <style>
+    :root{
+      --text:#0d0d0d;
+      --t2:rgba(13,13,13,.66);
+      --t3:rgba(13,13,13,.46);
+      --line:rgba(13,13,13,.1);
+      --line2:rgba(13,13,13,.06);
+      --hover:rgba(13,13,13,.06);
+      --blue:#1f69e0;
+      --blue-bg:#eef4ff;
+      --teal-bg:#eef4ff;
+      --teal-line:#c8dcff;
+      --teal-text:#1f69e0;
+      --red:#e5484d;
+      --bg:#f2f2f3;
+      font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;background:#e8e8e8;color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+    button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+    a{color:inherit}
+
+    .demo-back{
+      position:fixed;top:12px;left:12px;z-index:100;display:inline-flex;align-items:center;gap:4px;
+      padding:6px 12px;border-radius:999px;font-size:12px;color:var(--t2);text-decoration:none;
+      background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .demo-back:hover{color:var(--blue);border-color:rgba(31,105,224,.35)}
+
+    /* 三栏工作台布局：与 fullstack-cloud.html 一致的 1920×1080 等比缩放画布 */
+    .shell{
+      position:fixed;left:0;top:0;width:1920px;height:1080px;
+      display:grid;grid-template-columns:270px 800px 850px;
+      background:var(--bg);transform-origin:top left;overflow:hidden;
+    }
+    .side,.chat,.web{min-height:0;height:100%;overflow:hidden;display:flex;flex-direction:column}
+
+    /* 左栏：灵犀侧边栏 */
+    .side{padding:0 10px 10px;background:var(--bg);border-right:1px solid var(--line)}
+    .win{height:48px;display:flex;align-items:center;padding:8px 6px;gap:8px}
+    .dot{width:11px;height:11px;border-radius:50%;border:.5px solid rgba(0,0,0,.18)}
+    .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+    .back-pill{
+      margin-left:auto;height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--line);
+      background:#fff;font-size:11px;color:var(--t2);text-decoration:none;display:inline-flex;align-items:center;
+    }
+    .back-pill:hover{color:var(--blue);border-color:rgba(31,105,224,.35)}
+    .brand{height:30px;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+    .pro{padding:1px 6px;border-radius:6px;background:var(--hover);font-size:11px;font-weight:400;color:var(--t3)}
+    .menu{margin-top:8px;display:flex;flex-direction:column;gap:2px}
+    .mi{height:32px;padding:0 8px;display:flex;align-items:center;gap:8px;border-radius:8px;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+    .mi:hover{background:rgba(13,13,13,.04)}
+    .mi.active{background:var(--hover);font-weight:600}
+    .ico{width:16px;text-align:center;color:#555;flex-shrink:0}
+    .sec-hd{height:28px;padding:0 8px;display:flex;align-items:center;color:var(--t3);font-size:12px;margin-top:10px}
+    .side-foot{margin-top:auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:12px;color:var(--t2)}
+    .ava{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#e3c1a8,#1e2934);border:2px solid #fff}
+
+    /* 中栏：对话区 */
+    .chat{background:#fff;border-right:1px solid var(--line)}
+    .chat-head{height:56px;padding:12px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .chat-title{font-size:14px;font-weight:600;line-height:20px}
+    .chat-sub{font-size:11px;color:var(--t3);margin-top:2px}
+    .head-share{height:26px;padding:0 8px;border-radius:999px;font-size:12px;color:var(--t2)}
+    .head-share:hover{background:var(--hover)}
+    .feed{flex:1;min-height:0;overflow:auto;padding:16px 20px}
+    .user-msg{display:flex;justify-content:flex-end;margin-bottom:16px}
+    .bubble{background:var(--hover);border-radius:12px;padding:9px 14px;font-size:14px;line-height:22px;max-width:90%}
+    .run-note{font-size:12px;color:var(--t3);margin-bottom:10px}
+    .answer{font-size:13px;line-height:21px;color:var(--text);margin-bottom:12px}
+    .doc-card{
+      border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;
+      display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(31,105,224,.06),transparent 50%),#fff;
+    }
+    .doc-ico{
+      width:36px;height:36px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+      background:linear-gradient(180deg,#59a3ff 0%,#2569c4 100%);color:#fff;
+    }
+    .doc-ico svg{width:20px;height:20px}
+    .doc-meta{flex:1;min-width:0}
+    .doc-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .doc-sub{font-size:11px;color:var(--t3);margin-top:2px;display:flex;align-items:center;gap:6px}
+    .doc-tag{padding:1px 6px;border-radius:4px;background:var(--blue-bg);color:var(--blue);font-size:11px}
+    .pub-sm{height:28px;padding:0 12px;border-radius:999px;background:#0d0d0d;color:#fff;font-size:12px;font-weight:500}
+    .recs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
+    .rec{padding:6px 12px;background:var(--hover);border-radius:10px;font-size:12px;color:var(--text)}
+    .rec:hover{background:rgba(13,13,13,.1)}
+    .input-wrap{flex-shrink:0;padding:10px 18px 16px;background:#fff}
+    .input-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+    .input-box textarea{border:0;outline:none;resize:none;font:inherit;font-size:13px;line-height:20px;height:40px;color:var(--text)}
+    .input-foot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t3)}
+    .mode-pill{padding:3px 8px;border-radius:6px;background:var(--hover);color:var(--t2)}
+    .send-btn{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:11px}
+
+    /* 右栏：云服务控制台 */
+    .web{background:#fff;min-width:0}
+    .tabs{
+      height:44px;background:#f5f5f5;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;padding:0 14px;gap:4px;flex-shrink:0;
+    }
+    .tab{height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--t2)}
+    .tab.active{background:#fff;color:var(--text);font-weight:500}
+    .tab-dot{width:14px;height:14px;border-radius:4px;display:grid;place-items:center;font-size:8px;color:#fff;background:#2f7de0}
+    .tab-dot.code{background:#6e767c}
+
+    /* 工具栏：分段控制器 + 管理应用 + 云服务用量（限时免费） */
+    .topbar{
+      height:50px;padding:0 16px;border-bottom:1px solid var(--line);
+      background:#fff;display:flex;align-items:center;gap:12px;flex-shrink:0;position:relative;z-index:30;
+    }
+    .seg{
+      display:flex;align-items:center;padding:2px;gap:2px;width:max-content;height:30px;
+      background:rgba(13,13,13,.06);border:1px solid rgba(13,13,13,.06);border-radius:7px;flex-shrink:0;
+    }
+    .seg-ico{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#333}
+    .seg-ico:hover{background:rgba(255,255,255,.55)}
+    .seg-ico svg{width:16px;height:16px;display:block}
+    .seg-chip{
+      height:26px;padding:0 12px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;
+      font-size:13px;line-height:20px;color:#0d0d0d;white-space:nowrap;
+      background:#fff;box-shadow:0 1px 4px rgba(13,13,13,.1);
+    }
+    .seg-chip svg{width:16px;height:16px;display:block;color:#333}
+
+    .topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;position:relative}
+    .btn-manage{
+      height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(13,13,13,.14);
+      background:#fff;color:var(--text);font-size:13px;
+      display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    }
+    .btn-manage:hover{background:#f7f7f8;border-color:rgba(13,13,13,.22)}
+    .btn-manage svg{width:14px;height:14px;color:var(--t2)}
+
+    .usage-chip{
+      height:30px;padding:0 10px 0 9px;border-radius:8px;
+      background:var(--teal-bg);border:1px solid var(--teal-line);
+      display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#1a1a1a;white-space:nowrap;
+      transition:border-color .15s,box-shadow .15s;
+    }
+    .usage-chip:hover,.usage-chip.open{border-color:#93baf8;box-shadow:0 2px 8px rgba(31,105,224,.12)}
+    .usage-ring{width:15px;height:15px;display:block;flex-shrink:0}
+    .usage-val{font-weight:600;color:#0d0d0d}
+    .free-badge{
+      display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;
+      background:#1f69e0;color:#fff;font-size:11px;font-weight:500;line-height:1;
+    }
+    .usage-chev{width:12px;height:12px;color:var(--t3);transition:transform .15s}
+    .usage-chip.open .usage-chev{transform:rotate(180deg)}
+
+    .usage-pop{
+      position:absolute;top:38px;right:0;width:336px;padding:16px 16px 14px;
+      background:#fff;border:1px solid var(--line);border-radius:12px;
+      box-shadow:0 10px 30px rgba(13,13,13,.12);display:none;z-index:40;
+    }
+    .usage-pop.show{display:block}
+    .usage-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .usage-pop-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;white-space:nowrap}
+    .usage-pop-pct{font-size:12px;font-weight:400;color:var(--t3);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .usage-pop-pct strong{font-size:13px;font-weight:600;color:var(--text)}
+    .usage-bar{height:5px;border-radius:999px;background:#e8f0fe;overflow:hidden;margin-bottom:10px}
+    .usage-bar i{display:block;height:100%;width:12%;min-width:6px;border-radius:999px;background:#1f69e0}
+    .usage-pop-desc{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line2);font-size:12px;line-height:19px;color:var(--t3)}
+    .usage-pop-foot{margin-top:11px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t3)}
+    .usage-pop-foot a{color:var(--blue);text-decoration:none;font-weight:500}
+    .usage-pop-foot a:hover{text-decoration:underline}
+
+    /* 云服务主体：左侧导航 + 数据库 / 存储 */
+    .cloud-main{flex:1;min-height:0;display:flex}
+    .rail{
+      width:104px;flex-shrink:0;background:#fafafa;border-right:1px solid var(--line);
+      padding:12px 8px;display:flex;flex-direction:column;gap:4px;
+    }
+    .rail-item{
+      height:36px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;
+      font-size:13px;color:var(--t2);text-align:left;
+    }
+    .rail-item:hover{background:rgba(13,13,13,.04);color:var(--text)}
+    .rail-item.active{color:var(--text);font-weight:600;background:rgba(13,13,13,.05)}
+    .rail-item svg{width:16px;height:16px;flex-shrink:0}
+
+    .pane{flex:1;min-width:0;min-height:0;display:none;flex-direction:column;background:#fff}
+    .pane.show{display:flex}
+    .subbar{
+      height:44px;padding:0 16px;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:#fff;
+    }
+    .subbar-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text)}
+    .subbar-title svg{width:16px;height:16px;color:var(--blue)}
+    .subbar-actions{display:flex;align-items:center;gap:6px}
+    .icon-btn{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--t2)}
+    .icon-btn:hover{background:rgba(13,13,13,.05);color:var(--text)}
+    .icon-btn svg{width:15px;height:15px;display:block}
+
+    /* 数据库 */
+    .db-body{flex:1;min-height:0;display:flex}
+    .db-tables{width:168px;flex-shrink:0;border-right:1px solid var(--line);padding:10px 8px;background:#fff;display:flex;flex-direction:column;gap:4px}
+    .tbl-item{height:34px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--t2);text-align:left}
+    .tbl-item.active{background:var(--blue-bg);color:var(--blue);font-weight:500}
+    .tbl-item svg{width:14px;height:14px;flex-shrink:0}
+    .tbl-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tbl-cnt{font-size:12px;color:rgba(31,105,224,.7)}
+
+    .db-grid-wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+    .grid-scroll{flex:1;min-height:0;overflow:auto}
+    table.data-grid{width:100%;border-collapse:collapse;table-layout:fixed;min-width:680px}
+    table.data-grid th,table.data-grid td{
+      border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);
+      padding:0 12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    table.data-grid thead th{position:sticky;top:0;z-index:2;background:#fafafa;height:46px;vertical-align:middle;font-weight:500}
+    .th-name{display:block;font-size:12px;color:var(--t2);line-height:16px}
+    .th-type{display:block;font-size:11px;color:#b0b0b5;font-weight:400;line-height:15px}
+    table.data-grid tbody td{height:36px;font-size:13px;color:var(--text)}
+    table.data-grid tbody tr:hover td{background:#fafbff}
+    .col-idx{width:44px;text-align:center!important;color:var(--t3)!important}
+
+    .pager{
+      height:40px;padding:0 16px;border-top:1px solid var(--line);background:#fff;flex-shrink:0;
+      display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);
+    }
+    .pager-btns{display:flex;align-items:center;gap:6px}
+    .pager-btn{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--t2)}
+    .pager-btn:hover:not(:disabled){background:rgba(13,13,13,.06);color:var(--text)}
+    .pager-btn:disabled{opacity:.35;cursor:default}
+
+    /* 存储 */
+    .st-wrap{flex:1;min-height:0;overflow:auto;background:#fff}
+    table.st-table{width:100%;border-collapse:collapse}
+    table.st-table th,table.st-table td{border-bottom:1px solid var(--line2);padding:0 16px;text-align:left;height:42px}
+    table.st-table thead th{height:38px;background:#fff;font-size:12px;font-weight:500;color:var(--t3);border-right:1px solid var(--line2)}
+    table.st-table thead th:last-child{border-right:0;text-align:right;width:100px}
+    table.st-table tbody td{font-size:13px;color:var(--text);border-right:1px solid var(--line2)}
+    table.st-table tbody td:last-child{border-right:0;text-align:right}
+    table.st-table tbody tr:hover td{background:#fafbff}
+    .st-meta{color:var(--t3)}
+    .st-ops{display:inline-flex;align-items:center;gap:10px}
+    .st-op{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--t2)}
+    .st-op:hover{background:rgba(13,13,13,.06);color:var(--text)}
+    .st-op.del{color:var(--red)}
+    .st-op.del:hover{background:rgba(229,72,77,.08)}
+    .st-op svg{width:15px;height:15px;display:block}
+    .st-empty{padding:64px 20px;text-align:center;color:var(--t3);font-size:13px}
+
+    .toast{
+      position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+      padding:8px 16px;border-radius:8px;background:#1f1f1f;color:#fff;font-size:13px;
+      opacity:0;pointer-events:none;transition:opacity .18s;z-index:60;
+    }
+    .toast.show{opacity:1}
+
+    /* 查看套餐说明：嵌入 publish 套餐权益原型（与线上一致） */
+    .plans-overlay{
+      position:fixed;inset:0;z-index:500;background:rgba(13,13,13,.48);
+      display:flex;align-items:center;justify-content:center;padding:28px 20px;
+    }
+    .plans-overlay[hidden]{display:none!important}
+    .plans-dialog{
+      width:min(1120px,100%);height:min(92vh,880px);background:#f7f7f7;border-radius:18px;
+      overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.22);position:relative;display:flex;flex-direction:column;
+    }
+    .plans-dialog-hd{
+      flex-shrink:0;height:44px;padding:0 16px 0 18px;background:#fff;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text);
+    }
+    .plans-close{
+      width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--t2);
+    }
+    .plans-close:hover{background:var(--hover);color:var(--text)}
+    .plans-dialog iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:#f7f7f7}
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+<a class="demo-back" href="index.html#website">← 返回 Demo 入口</a>
+<div class="shell" id="appShell">
+  <!-- 左侧：灵犀侧边栏 -->
+  <aside class="side">
+    <div class="win">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    </div>
+    <div class="brand">灵犀 <span class="pro">专业版</span></div>
+    <nav class="menu">
+      <a class="mi active" href="javascript:void(0)"><span class="ico">＋</span>新任务</a>
+      <a class="mi" href="javascript:void(0)"><span class="ico">⚡</span>技能</a>
+      <a class="mi" href="javascript:void(0)"><span class="ico">⏱</span>定时任务</a>
+      <a class="mi" href="javascript:void(0)"><span class="ico">∿</span>频道</a>
+      <a class="mi" href="cloud-apps-manage.html" target="_blank" rel="noopener"><span class="ico">▤</span>文档空间</a>
+    </nav>
+    <div class="sec-hd">项目</div>
+    <div class="menu">
+      <a class="mi" href="javascript:void(0)"><span class="ico">🌐</span>记账与今日清单 · 应用</a>
+      <a class="mi" href="fullstack-cloud.html"><span class="ico">◦</span>报名信息收集 · 应用</a>
+    </div>
+    <div class="sec-hd">历史任务</div>
+    <div class="menu">
+      <a class="mi" href="javascript:void(0)">写一份小米YU7 和特斯拉 Mode...</a>
+    </div>
+    <div class="side-foot">
+      <span class="ava"></span>
+      <span style="margin-left:auto">✦ 1500</span>
+    </div>
+  </aside>
+
+  <!-- 中间：对话区 -->
+  <section class="chat">
+    <header class="chat-head">
+      <div>
+        <div class="chat-title">记账与今日清单 · 网页应用</div>
+        <div class="chat-sub">已启用云服务 · 数据库与文件存储实时同步</div>
+      </div>
+      <button type="button" class="head-share" onclick="showToast('分享链接已复制')">⇧ 分享</button>
+    </header>
+    <div class="feed">
+      <div class="user-msg"><div class="bubble">帮我生成一个带云数据库和文件存储的记账应用</div></div>
+      <div class="run-note">已为本应用启用云服务，创建 ledger_records 数据表与文件存储空间</div>
+      <div class="answer">已生成可分享的网页应用，并启用云服务。你可以在右侧「云服务」中查看数据库记录、管理存储文件，或在右上角查看云服务用量（本期限时免费）。</div>
+      <div class="doc-card">
+        <div class="doc-ico">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="3.2" ry="8.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 9.5h15M4.5 14.5h15" stroke="currentColor" stroke-width="1.3"/></svg>
+        </div>
+        <div class="doc-meta">
+          <div class="doc-name">记账与今日清单 · 应用</div>
+          <div class="doc-sub">含云数据库 <span class="doc-tag">已启用云服务</span></div>
+        </div>
+        <button type="button" class="pub-sm" onclick="showToast('已发布最新更改')">发布</button>
+      </div>
+      <div class="recs">
+        <button type="button" class="rec" onclick="switchRail('db')">查看数据库 ledger_records　›</button>
+        <button type="button" class="rec" onclick="switchRail('storage')">查看文件存储列表　›</button>
+        <button type="button" class="rec" onclick="toggleUsagePop(true)">查看云服务用量（限时免费）　›</button>
+        <button type="button" class="rec" onclick="window.open('cloud-apps-manage.html','_blank','noopener')">管理云服务应用　›</button>
+      </div>
+    </div>
+    <div class="input-wrap">
+      <div class="input-box">
+        <textarea placeholder="继续对话修改页面或数据表结构…"></textarea>
+        <div class="input-foot">
+          <span>＋</span>
+          <span class="mode-pill">⚙ 专家模式：开</span>
+          <span style="margin-left:auto">Pro 模式 ⌄</span>
+          <button type="button" class="send-btn" onclick="showToast('演示：请在右侧体验云服务控制台')">●</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧：云服务控制台（数据库 + 存储 + 管理应用 + 云服务用量限时免费） -->
+  <section class="web">
+    <div class="tabs">
+      <div class="tab active"><span class="tab-dot">🌐</span>index.html</div>
+      <div class="tab"><span class="tab-dot code">&lt;/&gt;</span>style.css</div>
+    </div>
+
+    <header class="topbar">
+      <div class="seg" aria-label="视图切换">
+        <button type="button" class="seg-ico" title="预览" onclick="showToast('演示：当前展示云服务控制台')">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1"/><ellipse cx="8" cy="8" rx="2.1" ry="5.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 6.5h11M2.5 9.5h11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="seg-ico" title="仪表盘" onclick="showToast('演示：当前展示云服务控制台')">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 12.5 5.5 8.5 8.5 10.5 14 5.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 13.5h12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="seg-chip" title="云服务">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4.2 11.3h8.3A2.55 2.55 0 0 0 13 6.3a3.3 3.3 0 0 0-6.25-.85A2.4 2.4 0 0 0 4.2 11.3Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+          云服务
+        </button>
+        <button type="button" class="seg-ico" title="组件" onclick="showToast('演示：当前展示云服务控制台')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="1.8" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><rect x="9" y="1.8" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><rect x="1.8" y="9" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><path d="M11.4 11.4h2.4v2.4M13.8 9v4.8H9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="seg-ico" title="终端" onclick="showToast('演示：当前展示云服务控制台')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1"/><path d="M5 6.2 6.6 7.8 5 9.4M7.8 9.4h3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn-manage" id="btnManage">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+          管理应用
+        </button>
+
+        <button type="button" class="usage-chip open" id="usageChip" aria-expanded="true" aria-controls="usagePop">
+          <svg class="usage-ring" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="#c8dcff" stroke-width="1.8"/>
+            <path d="M8 2a6 6 0 0 1 2.4.5" stroke="#1f69e0" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>云服务用量 · 限时免费</span>
+          <svg class="usage-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="usage-pop show" id="usagePop" role="dialog" aria-label="云服务用量明细">
+          <div class="usage-pop-head">
+            <div class="usage-pop-title">云服务用量 <span class="free-badge">限时免费</span></div>
+            <span class="usage-pop-pct">已用 <strong>48</strong> / 400 智点</span>
+          </div>
+          <div class="usage-bar"><i></i></div>
+          <p class="usage-pop-desc">用于数据库、文件存储、服务调用等云资源消耗。限时免费期间赠送 400 智点，用完后将暂停云服务。</p>
+          <div class="usage-pop-foot">
+            <span>当前已启用云服务应用 2/3</span>
+            <span style="display:flex;gap:12px;flex-wrap:wrap">
+              <a href="settings-points-detail.html?from=cloud">查看智点明细 →</a>
+              <a href="#" id="btnPlansBenefits" role="button">查看套餐说明 →</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="cloud-main">
+      <nav class="rail" aria-label="云服务模块">
+        <button type="button" class="rail-item active" data-tab="db">
+          <svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="3.8" rx="5" ry="1.8" stroke="currentColor" stroke-width="1.2"/><path d="M3 3.8v8.4c0 1 2.24 1.8 5 1.8s5-.8 5-1.8V3.8" stroke="currentColor" stroke-width="1.2"/><path d="M3 8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8" stroke="currentColor" stroke-width="1.2"/></svg>
+          数据库
+        </button>
+        <button type="button" class="rail-item" data-tab="storage">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 9.5h11l-1.2-5.2a1 1 0 0 0-.97-.8H4.67a1 1 0 0 0-.97.8L2.5 9.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.5 9.5v2.8a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.2"/><circle cx="11.2" cy="11.4" r=".7" fill="currentColor"/></svg>
+          存储
+        </button>
+      </nav>
+
+      <!-- 数据库 -->
+      <section class="pane show" id="paneDb">
+        <div class="subbar">
+          <div class="subbar-title">
+            <svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="3.8" rx="5" ry="1.8" stroke="currentColor" stroke-width="1.25"/><path d="M3 3.8v8.4c0 1 2.24 1.8 5 1.8s5-.8 5-1.8V3.8" stroke="currentColor" stroke-width="1.25"/><path d="M3 8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8" stroke="currentColor" stroke-width="1.25"/></svg>
+            数据库
+          </div>
+          <div class="subbar-actions">
+            <button type="button" class="icon-btn" id="btnDbRefresh" title="刷新">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 1 1-1.45-3.52" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11.5 2.5v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="db-body">
+          <aside class="db-tables">
+            <button type="button" class="tbl-item active">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.4" stroke="currentColor" stroke-width="1.2"/><path d="M2.2 6.2h11.6M6.2 6.2v7" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span class="tbl-name">ledger_records</span>
+              <span class="tbl-cnt">96</span>
+            </button>
+          </aside>
+          <div class="db-grid-wrap">
+            <div class="grid-scroll">
+              <table class="data-grid">
+                <thead>
+                  <tr>
+                    <th class="col-idx">#</th>
+                    <th style="width:156px"><span class="th-name">record_date</span><span class="th-type">Date</span></th>
+                    <th style="width:128px"><span class="th-name">detail</span><span class="th-type">MultiLineText</span></th>
+                    <th style="width:108px"><span class="th-name">category</span><span class="th-type">MultiLineText</span></th>
+                    <th style="width:98px"><span class="th-name">flow</span><span class="th-type">MultiLineText</span></th>
+                    <th style="width:90px"><span class="th-name">amount</span><span class="th-type">Number</span></th>
+                    <th style="width:140px"><span class="th-name">created_at</span><span class="th-type">Date</span></th>
+                  </tr>
+                </thead>
+                <tbody id="dbTbody"></tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span id="pagerInfo">第 1 页(50 条)</span>
+              <div class="pager-btns">
+                <button type="button" class="pager-btn" id="prevPage" title="上一页" disabled>‹</button>
+                <button type="button" class="pager-btn" id="nextPage" title="下一页">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 存储 -->
+      <section class="pane" id="paneStorage">
+        <div class="subbar">
+          <div class="subbar-title">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 9.5h11l-1.2-5.2a1 1 0 0 0-.97-.8H4.67a1 1 0 0 0-.97.8L2.5 9.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M2.5 9.5v2.8a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.25"/></svg>
+            存储
+          </div>
+          <div class="subbar-actions">
+            <button type="button" class="icon-btn" id="btnUpload" title="上传文件">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M8 10.5V3.5M5.2 6.2 8 3.5l2.8 2.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12.5h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btnStRefresh" title="刷新">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 1 1-1.45-3.52" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11.5 2.5v3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="st-wrap">
+          <table class="st-table">
+            <thead>
+              <tr>
+                <th>文件名</th>
+                <th style="width:120px">大小</th>
+                <th style="width:160px">类型</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="stTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div class="plans-overlay" id="plansOverlay" hidden role="dialog" aria-modal="true" aria-label="云服务套餐权益说明">
+  <div class="plans-dialog">
+    <div class="plans-dialog-hd">
+      <span>WPS 灵犀 · 云服务套餐权益</span>
+      <button type="button" class="plans-close" id="plansClose" aria-label="关闭">×</button>
+    </div>
+    <iframe id="plansIframe" title="云服务套餐权益原型" src="about:blank" loading="lazy"></iframe>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function switchRail(tab) {
+    document.querySelectorAll('.rail-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    $('#paneDb').classList.toggle('show', tab === 'db');
+    $('#paneStorage').classList.toggle('show', tab === 'storage');
+  }
+  document.querySelectorAll('.rail-item').forEach((btn) => {
+    btn.addEventListener('click', () => switchRail(btn.dataset.tab));
+  });
+
+  $('#btnManage').addEventListener('click', () => {
+    window.open('cloud-apps-manage.html', '_blank', 'noopener');
+  });
+
+  const usageChip = $('#usageChip');
+  const usagePop = $('#usagePop');
+  function toggleUsagePop(force) {
+    const open = typeof force === 'boolean' ? force : !usagePop.classList.contains('show');
+    usagePop.classList.toggle('show', open);
+    usageChip.classList.toggle('open', open);
+    usageChip.setAttribute('aria-expanded', String(open));
+  }
+  usageChip.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleUsagePop();
+  });
+  document.addEventListener('click', (e) => {
+    if (!usagePop.contains(e.target) && e.target !== usageChip) toggleUsagePop(false);
+  });
+
+  const baseRows = [
+    ['2025/06/30 00:00', '启动初始金额', '工资', '收入', 100000, '2026/10/12 10:02'],
+    ['2025/07/01 00:00', '运动鞋', '衣', '支出', 850, '2026/10/12 10:02'],
+    ['2025/07/02 00:00', '晚饭', '食', '支出', 60, '2026/10/12 10:02'],
+    ['2025/07/03 00:00', '房租', '住', '支出', 2500, '2026/10/12 10:02'],
+    ['2025/07/04 00:00', '水电费', '住', '支出', 300, '2026/10/12 10:02'],
+    ['2025/07/05 00:00', '加油', '行', '支出', 300, '2026/10/12 10:02'],
+    ['2025/07/06 00:00', '电话费', '其他', '支出', 150, '2026/10/12 10:02'],
+    ['2025/07/06 00:00', '工资', '工资', '收入', 8000, '2026/10/12 10:02'],
+    ['2025/07/06 00:00', '喝咖啡', '食', '支出', 35, '2026/10/12 10:02'],
+    ['2025/07/09 00:00', '闺蜜结婚', '玩', '支出', 500, '2026/10/12 10:02'],
+    ['2025/07/10 00:00', '奖金', '奖金', '收入', 8000, '2026/10/12 10:02'],
+    ['2025/07/11 00:00', '房贷', '住', '支出', 7000, '2026/10/12 10:02'],
+    ['2025/07/12 00:00', '看电影', '玩', '支出', 120, '2026/10/12 10:02'],
+    ['2025/07/13 00:00', '旅游', '玩', '支出', 850, '2026/10/12 10:02'],
+    ['2025/07/14 00:00', '运动鞋', '衣', '支出', 850, '2026/10/12 10:02'],
+    ['2025/07/15 00:00', '晚饭', '食', '支出', 60, '2026/10/12 10:02'],
+    ['2025/07/16 00:00', '房租', '住', '支出', 2500, '2026/10/12 10:02'],
+    ['2025/07/17 00:00', '水电费', '住', '支出', 300, '2026/10/12 10:02'],
+    ['2025/07/18 00:00', '加油', '行', '支出', 300, '2026/10/12 10:02'],
+    ['2025/07/19 00:00', '电话费', '其他', '支出', 150, '2026/10/12 10:02'],
+    ['2025/07/20 00:00', '兼职', '一次性收入', '收入', 8000, '2026/10/12 10:02'],
+    ['2025/07/21 00:00', '喝咖啡', '食', '支出', 35, '2026/10/12 10:02'],
+    ['2025/07/22 00:00', '闺蜜结婚', '玩', '支出', 500, '2026/10/12 10:02'],
+    ['2025/07/23 00:00', '兼职', '一次性收入', '收入', 8000, '2026/10/12 10:02'],
+    ['2025/07/24 00:00', '房贷', '住', '支出', 7000, '2026/10/12 10:02'],
+    ['2025/07/25 00:00', '看电影', '玩', '支出', 120, '2026/10/12 10:02'],
+    ['2025/07/26 00:00', '旅游', '玩', '支出', 850, '2026/10/12 10:02'],
+    ['2025/07/27 00:00', '运动鞋', '衣', '支出', 850, '2026/10/12 10:02'],
+    ['2025/07/28 00:00', '晚饭', '食', '支出', 60, '2026/10/12 10:02'],
+    ['2025/07/29 00:00', '房租', '住', '支出', 2500, '2026/10/12 10:02']
+  ];
+  const allRows = [];
+  for (let i = 0; i < 96; i++) {
+    const src = baseRows[i % baseRows.length];
+    allRows.push([src[0], src[1], src[2], src[3], src[4], src[5]]);
+  }
+  let curPage = 1;
+  const pageSize = 50;
+
+  function renderDb() {
+    const start = (curPage - 1) * pageSize;
+    const slice = allRows.slice(start, start + pageSize);
+    $('#dbTbody').innerHTML = slice.map((r, i) => `
+      <tr>
+        <td class="col-idx">${start + i + 1}</td>
+        <td>${r[0]}</td>
+        <td>${r[1]}</td>
+        <td>${r[2]}</td>
+        <td>${r[3]}</td>
+        <td>${r[4]}</td>
+        <td>${r[5]}</td>
+      </tr>
+    `).join('');
+    $('#pagerInfo').textContent = `第 ${curPage} 页(${slice.length} 条)`;
+    $('#prevPage').disabled = curPage <= 1;
+    $('#nextPage').disabled = start + pageSize >= allRows.length;
+  }
+  $('#prevPage').addEventListener('click', () => { if (curPage > 1) { curPage--; renderDb(); } });
+  $('#nextPage').addEventListener('click', () => { if (curPage * pageSize < allRows.length) { curPage++; renderDb(); } });
+  $('#btnDbRefresh').addEventListener('click', () => showToast('数据库已刷新'));
+
+  let files = [
+    { name: 'samples/示例-今日清单说明.md', size: '438 B', type: 'text/markdown' },
+    { name: 'images/今日清单封面.png', size: '242 KB', type: 'image/png' }
+  ];
+  let uploadSeq = 1;
+
+  function renderStorage() {
+    const tbody = $('#stTbody');
+    if (!files.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="st-empty">暂无文件，点击右上角上传图标添加</td></tr>';
+      if ($('#usageStorageText')) $('#usageStorageText').textContent = '0.0%';
+      return;
+    }
+    tbody.innerHTML = files.map((f, idx) => `
+      <tr>
+        <td>${f.name}</td>
+        <td class="st-meta">${f.size}</td>
+        <td class="st-meta">${f.type}</td>
+        <td>
+          <span class="st-ops">
+            <button type="button" class="st-op copy" data-idx="${idx}" title="复制链接">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M6.8 9.2 9.2 6.8M5.8 10.2l-1.2 1.2a2.2 2.2 0 0 1-3.1-3.1l1.2-1.2M10.2 5.8l1.2-1.2a2.2 2.2 0 1 1 3.1 3.1l-1.2 1.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="st-op del" data-idx="${idx}" title="删除">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M6 4.5V3.2a.7.7 0 0 1 .7-.7h2.6a.7.7 0 0 1 .7.7v1.3M4.5 4.5l.6 8.2a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9l.6-8.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </span>
+        </td>
+      </tr>
+    `).join('');
+    if ($('#usageStorageText')) $('#usageStorageText').textContent = `${(files.length * 0.05).toFixed(1)}%`;
+
+    tbody.querySelectorAll('.st-op.copy').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = files[Number(btn.dataset.idx)];
+        const link = `public/default/${f.name}?project_id=demo`;
+        navigator.clipboard?.writeText(link).catch(() => {});
+        showToast('已复制链接：' + link);
+      });
+    });
+    tbody.querySelectorAll('.st-op.del').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const removed = files.splice(idx, 1)[0];
+        renderStorage();
+        showToast('已删除 ' + removed.name);
+      });
+    });
+  }
+
+  $('#btnUpload').addEventListener('click', () => {
+    files.unshift({ name: `uploads/附件_${uploadSeq++}.png`, size: '128 KB', type: 'image/png' });
+    renderStorage();
+    showToast('上传成功（演示）');
+  });
+  $('#btnStRefresh').addEventListener('click', () => showToast('存储列表已刷新'));
+
+  renderDb();
+  renderStorage();
+
+  function fitShell() {
+    const app = $('#appShell');
+    if (!app) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / 1920, (vh - 12) / 1080);
+    app.style.transform = `scale(${scale})`;
+    app.style.left = `${Math.max(0, (vw - 1920 * scale) / 2)}px`;
+    app.style.top = `${Math.max(0, (vh - 1080 * scale) / 2)}px`;
+  }
+  window.addEventListener('resize', fitShell);
+  fitShell();
+
+  const PLANS_SRC = 'assets/cloud-plans-benefits.html';
+  const plansOverlay = $('#plansOverlay');
+  const plansIframe = $('#plansIframe');
+  function openPlansBenefits(e) {
+    e?.preventDefault();
+    if (plansIframe && plansIframe.src === 'about:blank') plansIframe.src = PLANS_SRC;
+    plansOverlay?.removeAttribute('hidden');
+  }
+  function closePlansBenefits() {
+    plansOverlay?.setAttribute('hidden', '');
+  }
+  $('#btnPlansBenefits')?.addEventListener('click', openPlansBenefits);
+  $('#plansClose')?.addEventListener('click', closePlansBenefits);
+  plansOverlay?.addEventListener('click', (e) => { if (e.target === plansOverlay) closePlansBenefits(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && plansOverlay && !plansOverlay.hasAttribute('hidden')) closePlansBenefits();
+  });
+</script>
+
+<script src="../embedded.js"></script>
+</body>
+</html>

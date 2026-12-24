@@ -1,0 +1,113 @@
+/* 大理行程改为横幅旅行相册，照片留给风景，行程索引横向排在顶端。 */
+@media screen {
+
+body .hero .hero__scrim{background:linear-gradient(0deg,#08252cee,transparent 70%),linear-gradient(90deg,#17293465,transparent 65%)}
+
+body .hero .hero__title{font-size:clamp(38px,5.8vw,98px)!important}
+
+body .hero .hero__title em{color:#ffe2a4}
+
+body .hero .hero__stats{background:#09242b55;backdrop-filter:blur(8px)}
+
+@media(min-width:1100px){
+body .shell{display:block;max-width:none}
+
+.shell .rail{position:relative;inset:auto;display:flex;width:100%;height:auto;min-height:0;align-items:center;justify-content:space-between;padding:10px 2%;overflow:visible}
+
+.shell :is(.rail__top,.rail__nav,.rail__links,.rail__bottom){display:flex;flex-direction:row;align-items:center;gap:12px;margin:0;padding:0;border:0;width:auto}
+
+.shell .rail__tagline,.shell .rail__note{display:none}
+
+.shell .rail-day{width:auto;padding:5px 9px;gap:6px}
+
+.shell .rail__bottom .btn{width:auto;margin:0;padding:8px 12px}
+
+.shell .canvas{width:100%;padding:0;margin:0}
+
+.shell .hero{margin:0;border-radius:0;height:calc(100svh - 88px);min-height:680px}
+
+.shell .hero__bottom{padding-inline:4%}
+}
+
+
+}
+
+@media screen{
+@media(min-width:1100px){.shell .rail{display:flex!important;flex-direction:row;flex-wrap:wrap;gap:4px;height:auto}
+.shell .rail__top{flex-wrap:wrap;flex:1}
+.shell .rail .rail__status{display:none}
+.shell .rail__links{gap:6px}
+.shell .rail__nav .rail-day{font-size:13px}
+.shell .rail .wordmark{font-size:22px;white-space:nowrap}
+.shell .rail__nav{gap:4px}
+.shell .rail__label{display:none}
+.shell .rail__bottom{flex-shrink:0}
+.shell .hero .hero__title{font-size:clamp(40px,4.6vw,72px)!important}
+}
+}
+
+@media screen{
+@media(min-width:1100px){.shell .rail .wordmark{flex:none;white-space:nowrap;font-size:20px}
+
+.shell .rail .rail-day{display:flex;flex-direction:column;gap:0;align-items:center;padding:5px 10px;flex-shrink:0}
+
+.shell .rail-day__n{flex:auto}
+.shell .rail-day__t{font-size:14px}
+.shell .rail-day__b{display:none}
+
+.shell .rail .rail__links{display:grid;grid-template-columns:repeat(2,auto);gap:0}
+
+.shell .rail .rail__links a{padding:3px 6px;font-size:12px}
+
+.shell .rail__bottom .btn{font-size:13px}
+
+.shell .rail .rail__top{flex-wrap:nowrap;gap:2vw}
+
+.shell .hero{min-height:660px}
+.shell .hero__bottom{padding-bottom:22px}
+}
+}
+
+/* 沿湖相册，照片铺到页眉下方，行程数据在右下角落款。 */
+@media screen{
+  .hero .day-out{position:absolute;inset:0;pointer-events:none}
+  .shell .hero .hero__scrim{background:linear-gradient(0deg,#041c23db,transparent 70%),linear-gradient(90deg,#09252e69,transparent 68%),linear-gradient(#001e32ae,transparent 25%)}
+  .shell .hero__bottom .hero__sub{font-size:clamp(15px,1.34vw,22px);text-shadow:0 1px 4px #071922;line-height:1.6}
+  .shell .hero__title{text-shadow:0 2px 24px #132c3960}
+  @media(min-width:1100px){
+    .shell .rail{position:absolute;top:0;left:0;z-index:4;background:transparent;border:0;padding:12px 4%;color:white}
+    .shell .rail :is(.wordmark,.wordmark__dot,.rail-day,.rail-day__n,.rail-day__t,.rail__links a,.rail__status){color:white;text-shadow:0 1px 5px #091820}
+    .shell .rail :is(.rail-day,.rail__status,.rail__links a){background:transparent;border-color:transparent}
+    .shell .rail :is(.rail-day[aria-current],.rail-day:hover,.rail__links a:hover){background:#08253270;border-color:#fff6}
+    .shell .rail .rail__top{gap:1.4vw}
+    .shell .rail .rail__status{display:none}
+    .shell .rail .rail__bottom .btn{background:#10273155;border:1px solid #ffffff7a;color:white}
+    .shell #top .hero{min-height:710px;height:100svh;border:0}
+    .shell .hero__top{top:100px;padding:0 4%}
+    .shell #top .hero__title{font-size:clamp(62px,min(6.55vw,10svh),118px)!important;line-height:1.09}
+    .shell .hero .hero__bottom{padding:0 4% clamp(36px,6svh,90px)}
+    .shell .hero__actions{margin-top:22px}
+    .shell .hero__actions .btn-primary{background:#ffe3a8;color:#183039;border:0}
+    .shell .hero .hero__stats{position:absolute;right:4%;bottom:clamp(36px,6svh,90px);width:39%;background:none;backdrop-filter:none;border-color:#ffffff65;gap:0}
+    .shell .hero__stats div{text-align:center;padding:0}
+  }
+  @media(max-width:1099px){
+    .shell .hero{margin:0;border-radius:0;min-height:655px;height:calc(100svh - 62px)}
+    .hero .hero__meta{font-size:10px}
+    .hero .hero__bottom .tour button{min-height:38px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes lakeside{to{scale:1.075;translate:-.7% 0}}
+    .hero>img{animation:lakeside 16s ease-in-out alternate infinite}
+  }
+}
+@media screen and (max-width:1099px){
+  .shell .hero__actions .btn-primary{background:#ffe3a8;color:#183039;border:0}
+  .mobile-bar .btn-primary{background:#183b40;border-color:#183b40}
+  .mobile-bar .wordmark__dot{color:#ae7926}
+  .shell .hero .revision{gap:7px;margin:9px 0 0}
+  .shell .hero .revision strong{font-size:12px;letter-spacing:0}
+  .shell .hero .revision button{font-size:13px;padding:8px 9px}
+  .shell .hero .revision select{padding:7px 8px}
+  .shell .hero .hero__actions{margin-top:16px}
+}

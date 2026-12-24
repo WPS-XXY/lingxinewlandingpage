@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="description" content="《赤壁赋》互动导学课件：课前 3 分钟预习重点，五段精读、文言知识、名句赏析与 3 道随堂小测即时批改。">
+  <title>《赤壁赋》互动导学课件｜高一语文必修上册</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="course-data.js" defer></script>
+  <script src="app.js" defer></script>
+<style>
+
+#boardOpen,.lesson button{font:inherit;border:1px solid currentColor;color:#8b3727;background:transparent;padding:9px 18px;cursor:pointer}
+.lesson{margin:auto;width:min(94vw,1060px);border:0;background:#f7f3e7;color:#183c32;padding:clamp(18px,5vw,70px);font-family:Songti SC,serif}
+.lesson::backdrop{background:#0e2925dd}.lesson h2{font-size:clamp(24px,4vw,49px);margin:30px 0}.lesson p{font-size:clamp(18px,2vw,26px);min-height:4em}.lesson footer{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #b9b7a6;padding-top:18px}
+.hero .hero-copy h1 span:first-child{font-size:1.23em}.hero .course-tags{display:none}.hero-subtitle{margin-bottom:16px}
+
+</style><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#reading-article .original-passage {font-family:"Songti SC","STSong",serif;line-height:2.15;letter-spacing:.045em;color:#29291f;text-align:justify}
+#reading-article .source-note,.reading-layout .paragraph-mood {color:#736c5a}
+@media(min-width:960px){
+ #reading-article .original-passage {font-size:clamp(23px,2.1vw,34px)}
+ #reading-article {padding:30px 36px}
+ .hero .revision strong {font-size:19px;line-height:1.8}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#reading">跳至课文精读</a>
+
+  <header class="site-header" aria-label="课件页眉">
+    <div class="header-left">
+      <a class="brand" href="#top" aria-label="返回《赤壁赋》课件首页">
+        <span class="seal-mark" aria-hidden="true">赋</span>
+        <span class="brand-words"><b>赤壁赋 · 导学</b><small>宋 · 苏轼</small></span>
+      </a>
+      <nav class="site-nav" aria-label="课件章节导航">
+        <a href="#reading">分段精读</a>
+        <a href="#vocab">文言知识</a>
+        <a href="#quotes">名句赏析</a>
+        <a href="#discussion">课堂讨论</a>
+      </nav>
+    </div>
+    <div class="header-right"><span>统编版高中语文</span><i aria-hidden="true"></i><span>必修上册</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="course-title">
+      <div class="hero-copy-panel">
+        <svg class="cloud-lines" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 356C86 296 136 365 235 318S385 190 493 254s165 8 232-58 144-36 217-75"/>
+          <path d="M-60 407c128-49 205 20 315-28s149-140 273-87 149 22 236-49 143-38 206-67"/>
+          <path d="M80 174c49-29 81-9 110-31s61-20 88 4 63 12 88-8"/>
+        </svg>
+        <div class="vertical-verse" aria-hidden="true">
+          <span>寄蜉蝣于天地</span><span>渺沧海之一粟</span><b>东坡</b>
+        </div>
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span>文赋</span> 清风明月 · 主客问答 · 物我无尽</p>
+          <h1 id="course-title"><span>《赤壁赋》</span><span>互动导学课件</span></h1>
+          <p class="hero-subtitle">从泛舟之乐，到箫声之悲，再到江月之悟</p><button id="boardOpen">课堂投屏　↗</button>
+          <ul class="course-tags" aria-label="课程信息">
+            <li>高一语文</li><li>必修上册</li><li>含随堂小测</li>
+          </ul>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/chibi-hero.webp" width="2048" height="1536" fetchpriority="high" alt="铺展的水墨卷轴上，小舟泛舟赤壁，旁置毛笔、青瓷茶盏与古籍书页">
+          <figcaption><span>壬戌之秋 · 七月既望</span><span>苏子与客泛舟游于赤壁之下</span></figcaption>
+        </figure>
+      </div>
+
+      <aside class="hero-interactive" aria-label="课前讲义与随堂小测">
+        <div class="interactive-inner">
+          <div class="panel-heading">
+            <p class="panel-kicker">第一课　／　主客问答</p>
+            <h2>苏轼为何由悲转喜？</h2>
+            <p>先梳理文脉，再品读名句；用三道题检验理解。</p>
+          </div>
+
+          <button class="lecture-card" id="open-lecture" type="button" aria-haspopup="dialog" aria-controls="lecture-dialog">
+            <span class="scroll-symbol" aria-hidden="true"><i></i><b>赋</b><i></i></span>
+            <span class="lecture-card-copy">
+              <small>本课讲义 · 可展开</small>
+              <strong>知识点导图与名句赏析</strong>
+              <span id="lecture-state">点击展开讲义</span>
+            </span>
+            <span class="round-arrow" aria-hidden="true">→</span>
+            <span class="lecture-progress" aria-hidden="true"><i id="lecture-progress-bar"></i></span>
+          </button>
+
+          <div class="prep-note">
+            <span>课前预习提示</span>
+            <p>先通读全文，圈出“属”“冯”“缪”等通假字。<br>课上重点研读第三、四段主客问答。</p>
+          </div>
+
+          <button class="primary-action" id="open-quiz" type="button" aria-haspopup="dialog" aria-controls="quiz-dialog">
+            <span>开始随堂小测</span><b aria-hidden="true">→</b>
+          </button>
+          <p class="quiz-hint"><span>3 道选择题</span><i></i><span>即时批改</span><i></i><span>附解析</span></p>
+          <div class="panel-footnote"><span>乐</span><i></i><span>悲</span><i></i><span>喜</span><small>一线读懂情感流转</small></div>
+
+          <section class="learning-stats" data-learning-stats aria-labelledby="learning-stats-title">
+            <header class="stats-heading"><h3 id="learning-stats-title">学习数据</h3></header>
+            <div class="stats-grid">
+              <div class="stat-item"><span>正确率</span><strong id="stat-accuracy">—</strong><small id="stat-accuracy-note">尚未作答</small></div>
+              <div class="stat-item"><span>掌握度</span><strong id="stat-mastery">0%</strong><small id="stat-mastery-note">0 / 9 项</small></div>
+              <div class="stat-item"><span>连签天数</span><strong id="stat-streak">0<em>天</em></strong><small id="stat-streak-note">连续学习记录</small></div>
+            </div>
+            <div class="mastery-row">
+              <div class="mastery-track" id="mastery-progress" role="progressbar" aria-label="课程掌握度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i id="mastery-progress-bar"></i></div>
+              <span id="mastery-caption">0 / 9 项</span>
+            </div>
+            <div class="feedback-chart" id="feedback-chart">
+              <div class="feedback-heading"><span>答题反馈</span><small id="feedback-summary">0 / 3 题已答</small></div>
+              <div class="feedback-bars" id="feedback-bars" role="img" aria-label="尚未作答"></div>
+              <div class="feedback-legend"><span><i class="is-correct"></i>答对 <b id="feedback-correct">0</b> 题</span><span><i class="is-wrong"></i>答错 <b id="feedback-wrong">0</b> 题</span><span><i class="is-pending"></i>未答 <b id="feedback-pending">3</b> 题</span></div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section reading-section" id="reading" aria-labelledby="reading-title">
+      <div class="section-container">
+        <header class="section-heading">
+          <div><span class="chapter-seal">壹</span><p>循文入境</p></div>
+          <div><h2 id="reading-title">五段精读</h2><p>原文 · 译文 · 赏析 · 重点字词</p></div>
+          <p class="section-aside">从清风明月，到物我无尽</p>
+        </header>
+        <div class="reading-layout">
+          <div class="paragraph-list" id="paragraph-list" role="tablist" aria-label="选择精读段落"></div>
+          <article class="reading-article" id="reading-article" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section vocab-section" id="vocab" aria-labelledby="vocab-title">
+      <div class="section-container">
+        <header class="section-heading section-heading-light">
+          <div><span class="chapter-seal">贰</span><p>厚积薄发</p></div>
+          <div><h2 id="vocab-title">文言知识清单</h2><p>通假 · 活用 · 句式 · 古今异义</p></div>
+          <p class="section-aside">回到语境，字字有着落</p>
+        </header>
+        <div class="vocab-layout">
+          <div class="vocab-tabs" id="vocab-tabs" role="tablist" aria-label="文言知识分类"></div>
+          <div class="vocab-panel" id="vocab-panel" aria-live="polite"></div>
+        </div>
+        <div class="gujin-block">
+          <div class="subsection-title"><h3>古今异义对照</h3><span>古义今义，切勿混读</span></div>
+          <div class="table-scroll" tabindex="0" aria-label="古今异义对照表，可横向滚动">
+            <table><thead><tr><th scope="col">词语</th><th scope="col">例句</th><th scope="col">古义</th><th scope="col">今义</th></tr></thead><tbody id="gujin-rows"></tbody></table>
+          </div>
+          <p class="table-hint">左右滑动可查看完整表格</p>
+          <p class="vocab-tip" id="vocab-tip"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quotes-section" id="quotes" aria-labelledby="quotes-title">
+      <svg class="quote-cloud" viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 206c142-87 233 26 353-44s199-52 282 4 161 21 240-43 198-60 390 14"/><path d="M-20 250c153-69 238 12 363-37s193-39 284 9 173 16 257-36 192-41 350 2"/></svg>
+      <div class="section-container">
+        <header class="section-heading">
+          <div><span class="chapter-seal">叁</span><p>涵泳品味</p></div>
+          <div><h2 id="quotes-title">名句赏析</h2><p>背诵默写 · 高频考点</p></div>
+          <button class="text-action" id="open-quotes-lecture" type="button">在讲义中展开 <span aria-hidden="true">→</span></button>
+        </header>
+        <div class="quotes-grid" id="quotes-grid"></div>
+      </div>
+    </section>
+
+    <section class="section discussion-section" id="discussion" aria-labelledby="discussion-title">
+      <div class="section-container discussion-grid">
+        <div class="objectives-column">
+          <header class="minor-heading"><span class="chapter-seal">肆</span><div><p>学有所向</p><h2 id="discussion-title">学习目标</h2></div></header>
+          <ol class="objectives-list" id="objectives-list"></ol>
+          <button class="primary-action section-quiz" id="open-quiz-bottom" type="button"><span>完成随堂巩固自测</span><b aria-hidden="true">→</b></button>
+        </div>
+        <div class="discussion-column">
+          <header class="minor-heading"><span class="chapter-seal">伍</span><div><p>思接千载</p><h2>课堂讨论</h2></div></header>
+          <ol class="discussion-list" id="discussion-list"></ol>
+          <div class="homework"><h3>课后延伸</h3><ul id="homework-list"></ul></div>
+        </div>
+      </div>
+    </section>
+  </main><dialog class="lesson"><small></small><h2></h2><p></p><footer><button>上一步</button><button>揭晓讲解</button><button>下一步</button><button>退出</button></footer></dialog>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><span class="seal-mark">赋</span><div><h2>赤壁赋 · 导学</h2><p>宋 · 苏轼｜统编版高中语文必修上册</p></div></div>
+      <nav aria-label="页脚导航"><h3>本页导航</h3><a href="#reading">分段精读</a><a href="#vocab">文言知识</a><a href="#quotes">名句赏析</a><a href="#discussion">课堂讨论</a></nav>
+      <div><h3>课时安排</h3><dl class="schedule"><div><dt>课前预习</dt><dd>约 3 分钟</dd></div><div><dt>随堂小测</dt><dd>约 3 分钟</dd></div><div><dt>课文精讲</dt><dd>2 课时</dd></div><div><dt>课后延伸</dt><dd>背诵默写</dd></div></dl></div>
+      <div class="footer-tip"><h3>学习提示</h3><p>“主客问答”是赋体的传统形式，“客”的言论实为苏轼内心的矛盾。读懂“客”之悲与“苏子”之达观，是理解本文的关键。</p></div>
+    </div>
+    <div class="footer-bottom"><span>清风明月，与子共适</span><span>仅供课堂教学使用</span></div>
+  </footer>
+
+  <div class="mobile-quick-actions" role="group" aria-label="快捷学习操作">
+    <button class="mobile-lecture-action" id="mobile-open-lecture" type="button" aria-haspopup="dialog" aria-controls="lecture-dialog">核心讲义</button>
+    <button class="mobile-quiz-action" id="mobile-open-quiz" type="button" aria-haspopup="dialog" aria-controls="quiz-dialog"><span>开始随堂小测</span><b aria-hidden="true">→</b></button>
+  </div>
+
+  <dialog class="course-dialog lecture-dialog" id="lecture-dialog" aria-labelledby="lecture-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div><p>苏轼为何由悲转喜？</p><h2 id="lecture-title">《赤壁赋》导学讲义</h2><span>宋 · 苏轼｜五段精读 · 文言知识 · 名句赏析</span></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭核心讲义">关闭 <b aria-hidden="true">×</b></button>
+      </header>
+      <div class="lecture-tabs" role="tablist" aria-label="讲义内容">
+        <button id="lecture-map-tab" type="button" role="tab" aria-selected="true" aria-controls="lecture-map-panel" data-lecture-tab="map">知识点导图</button>
+        <button id="lecture-lines-tab" type="button" role="tab" aria-selected="false" aria-controls="lecture-lines-panel" data-lecture-tab="lines">名句赏析</button>
+      </div>
+      <div class="dialog-body">
+        <section id="lecture-map-panel" role="tabpanel" aria-labelledby="lecture-map-tab">
+          <div class="lecture-intro"><span>课前 3 分钟</span><p>先记住“乐—悲—喜”的情感线索，再抓住“水与月”的哲理核心。</p></div>
+          <section class="author-section"><h3>作者与写作背景</h3><div id="author-facts" class="author-facts"></div></section>
+          <section class="mindmap-section"><h3>本课知识点导图</h3><div class="mindmap-root"><span>《赤壁赋》</span><small>情 · 景 · 理交融</small></div><div class="mindmap-branches" id="mindmap-branches"></div></section>
+        </section>
+        <section id="lecture-lines-panel" role="tabpanel" aria-labelledby="lecture-lines-tab" hidden>
+          <div class="lecture-intro"><span>涵泳品读</span><p>先朗读原句，再从意象、手法与情感三个角度理解。</p></div>
+          <div class="lecture-lines" id="lecture-lines"></div>
+        </section>
+      </div>
+      <footer class="dialog-footer"><button class="primary-action" id="lecture-to-quiz" type="button"><span>开始随堂小测</span><b aria-hidden="true">→</b></button><button class="secondary-action" id="lecture-to-reading" type="button">返回五段精读</button></footer>
+    </div>
+  </dialog>
+
+  <dialog class="course-dialog quiz-dialog" id="quiz-dialog" aria-labelledby="quiz-title">
+    <div class="dialog-shell">
+      <header class="dialog-header quiz-header">
+        <div><p>随堂小测 · 即时批改</p><h2 id="quiz-title">《赤壁赋》随堂小测</h2><span>共 3 道选择题，选择后立即判分并显示解析</span></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭随堂小测">关闭 <b aria-hidden="true">×</b></button>
+      </header>
+      <div class="quiz-progress" id="quiz-progress" aria-label="答题进度"></div>
+      <div class="dialog-body quiz-body" id="quiz-body" aria-live="polite"></div>
+      <footer class="dialog-footer quiz-footer" id="quiz-footer"></footer>
+    </div>
+  </dialog>
+
+  <noscript><div class="noscript">请启用浏览器 JavaScript，以展开讲义并完成随堂小测。</div></noscript>
+<script>
+
+(()=>{
+const d=document.querySelector('.lesson'),a=[['清风徐来，水波不兴。','哪两个词写出江面的宁静？','“徐来”写风缓，“不兴”写水平。动与静之间，泛舟之乐自然流露。'],['寄蜉蝣于天地，渺沧海之一粟。','客人因何而悲？','蜉蝣与天地、一粟与沧海形成对照，写生命短暂、个体渺小。'],['逝者如斯，而未尝往也。','苏轼如何借水解开客人的心结？','从变化看，水不断流逝。从不变看，江流始终存在。换个角度看人生，便能走出悲叹。']];
+let n=0;const b=d.querySelectorAll('button');function show(){d.querySelector('small').textContent='赤壁赋　／　课堂研读　0'+(n+1)+'　共三问';d.querySelector('h2').textContent=a[n][0];d.querySelector('p').textContent=a[n][1];b[0].disabled=!n;b[1].textContent='揭晓讲解';b[2].textContent=n===2?'随堂小测':'下一步'}
+document.querySelector('#boardOpen').onclick=()=>{n=0;show();d.showModal()};b[0].onclick=()=>{n--;show()};b[1].onclick=()=>{let open=b[1].textContent==='揭晓讲解';d.querySelector('p').textContent=a[n][open?2:1];b[1].textContent=open?'返回问题':'揭晓讲解'};b[2].onclick=()=>{if(n===2){d.close();document.querySelector('#open-quiz').click()}else{n++;show()}};b[3].onclick=()=>d.close()
+})()
+
+</script><script defer src="revision.js"></script></body>
+</html>

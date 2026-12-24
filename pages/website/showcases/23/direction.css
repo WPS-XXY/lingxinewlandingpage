@@ -1,0 +1,24 @@
+/* 新人指南用车站插画作入职车票的背景，第一站和新人路线放在一起。 */
+@media screen {
+
+#top .hero__main{min-width:0}
+
+#top .hero__title{background:linear-gradient(90deg,#fff1d7 10%,#fff1d7d9 42%,#fff1d733),url(assets/station.jpg) right 60%/cover;padding:45px 20px;min-height:172px;color:#182d35;border-radius:14px;font-size:clamp(25px,2.65vw,48px);line-height:1.25}
+
+#top .hero__title em{color:#953d18}
+
+#top .hero__main .revision{background:#1a4544;color:#fff4d4;border:0;border-radius:10px;padding:20px}
+
+#top .revision button[aria-pressed=true]{background:#ffdc8a;color:#173732}
+
+#top .revision input::placeholder{color:#d0dfdd}
+
+#top .badge-card{border-top:7px solid #c6623c;transform:rotate(1deg)}
+
+#top .route__list{border-left:2px dashed #bd8964;padding-left:8px}
+
+@media(min-width:1130px){#top .hero{grid-template-columns:19% 1fr 23%}
+}
+
+
+}

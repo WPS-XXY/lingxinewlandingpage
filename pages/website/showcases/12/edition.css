@@ -1,0 +1,13 @@
+
+.hero .hero-title{font-family:Georgia,"Songti SC",serif;line-height:1.2;letter-spacing:.025em}.hero header{border-bottom:1px solid #fff3}.hero button{border-radius:5px!important}.hero button:focus-visible{outline-color:#ffc85e}.hero h2{font-family:Georgia,"Songti SC",serif}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+@media(min-width:1000px){.hero .hero-title{font-size:clamp(48px,5.1vw,78px)!important;text-shadow:0 2px 15px #0008}.hero .hero-title:before{content:"词汇研习  /  每日二十词";display:block;font:500 14px sans-serif;letter-spacing:.2em;margin-bottom:25px;color:#f9de95}}
+html:root,body{--hw-green:#702239;--hw-blue:#391628;--hw-green-deep:#401424;--hw-yellow:#ffdb96;--hw-gold:#ce9569;--hw-ink-deep:#331620;--hw-ink:#361724;--foreground:#341d26;--accent:#f4dfe3;--muted-foreground:#735863;--background:#fbf2e8}
+body .hero .hero-photo img{filter:sepia(.55) saturate(.72)}
+body .hero .hero-shade{background:linear-gradient(90deg,#35131ef7,#541b2dc7 35%,#5f203647 80%),linear-gradient(#21091395,transparent 40%,#2a0d186e)}
+.hero .hero-wrap .revision{background:#431626ba;border-color:#efbb81}
+.hero .hero-wrap .hero-word-card{background:linear-gradient(145deg,#893145,#53152c);border-radius:10px}
+.hero .hero-word-card .word-serif{font:500 clamp(46px,5.2vw,74px)/1.1 Georgia,serif}
+.hero .hero-wrap .logo-badge{background:#661b32}

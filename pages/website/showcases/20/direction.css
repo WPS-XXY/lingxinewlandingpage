@@ -1,0 +1,45 @@
+/* 让光学主图占据舞台，剪辑时间轴移到标题下方，橙色只标关键操作。 */
+@media screen {
+
+#main .hero .hero-shade{background:linear-gradient(90deg,#080910fa,#09091594 44%,transparent 83%)}
+
+#main .hero #hero-title{font-size:clamp(38px,5vw,80px);line-height:1.12}
+
+#main .hero-version,#main .hero .revision strong{color:#ffa87c}
+
+#main .hero .revision i:last-child,#main .hero .button-primary{background:#f16a30}
+
+#main .hero .revision input{accent-color:#ff813d}
+
+#main .hero .revision{border-left:2px solid #ff9256;background:#101322bf}
+
+#main .hero .hero-demo{background:#12141ff2;border:1px solid #ffffff26;border-radius:12px}
+
+@media(min-width:1000px){#main .hero .hero-content{align-items:start;padding-top:8vh}
+#main .hero .hero-demo{align-self:end;margin-bottom:2vh;transform:translateY(4vh)}
+#main .hero-media img{object-position:center 40%}
+}
+
+
+}
+
+@media screen{
+@media(min-width:990px){body #main .hero .hero-demo{top:auto;bottom:7%;right:4%;margin:0;width:min(42%,640px);padding:24px;background:#10111be8;transform:none;border-radius:0;border-top:2px solid #ff874d}
+
+body #main .hero .hero-content{padding-top:12vh}
+
+body #main .hero .hero-copy{max-width:47%}
+
+body #main .hero .hero-demo-stage{min-height:178px}
+
+body #main .hero .hero-demo-value{font-size:40px}
+}
+
+#main .hero .hero-demo-controls button[aria-selected=true]{box-shadow:inset 0 -2px #ff8947}
+
+#main .hero .revision div:first-of-type i{background:#8f9caf}
+}
+
+@media screen{
+html:root{--brand:#dc5819;--brand-light:#ff985a;--brand-pale:#ffd0b8}
+}

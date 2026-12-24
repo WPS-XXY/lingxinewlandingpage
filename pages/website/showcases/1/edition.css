@@ -1,0 +1,9 @@
+
+body{background:#f3f6f4}.hero{background:#123e34;border-radius:15px;position:relative;overflow:hidden;padding:28px 32px;min-height:146px}.hero h1,.hero .hl,.hero .hero-focus{color:#f6f5e8}.hero h1{font:600 clamp(26px,3vw,40px) Georgia,"Songti SC",serif}.hero .hero-focus{max-width:42em;margin-top:10px}.hero-art{display:none}
+.hero:after{content:"✓";color:#b8d8ae24;font:220px Georgia;position:absolute;right:6%;top:-75px;transform:rotate(8deg)}
+.stats .stat-card,.list-panel,.side-block{border-radius:8px;box-shadow:none}
+.rail-upload .upload-btn{background:#166153}.stats{margin-top:18px}
+@media(max-width:650px){.hero{padding:20px}.hero:after{display:none}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大理 4 天 3 晚慢生活旅行指南 · 大理慢行记</title>
+<meta name="description" content="大理 4 天 3 晚慢生活旅行指南：每日路线、拍摄机位、地道美食与人均预算清单，附大理与厦门双城对比。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230284C7'/%3E%3Cpath d='M8 40c6-7 12-7 18 0s12 7 18 0 12-7 12 0' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23F3E9DF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#groupEstimate {display:block;color:#234f4b;font-size:16px;font-weight:650;margin-bottom:6px}
+.hero .revision strong {font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ .hero .hero__sub {font-size:15px;line-height:1.65;max-width:24em}
+ .hero .revision {gap:10px;align-items:center;flex-wrap:wrap}
+ .hero .revision select,.hero .revision button {min-height:40px}
+ .hero .hero__stats dd {font-variant-numeric:tabular-nums}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#dashboard">跳到主要内容</a>
+<div class="shell">
+
+  <!-- ===================== 左侧固定索引栏（桌面） ===================== -->
+  <aside class="rail" aria-label="行程索引">
+    <div class="rail__top">
+      <a class="wordmark" href="#top" data-scroll="#top" aria-label="回到顶部">
+        大理慢行记<span class="wordmark__dot" aria-hidden="true">●</span>
+      </a>
+      <p class="rail__tagline">4 天 3 晚，环洱海西线与东岸各留一天。不赶景点，只赶日出和饭点。</p>
+      <span class="rail__status"><span class="pulse" aria-hidden="true"></span>2026 春季版 · 人均 <span data-bind="total">¥2,180</span></span>
+
+      <nav class="rail__nav" aria-label="每日路线">
+        <p class="mono-meta rail__label">行程索引</p>
+        <a class="rail-day" href="#day-1" data-day="1">
+          <span class="rail-day__n">Day 1</span>
+          <span class="rail-day__t">古城落日</span>
+          <span class="rail-day__b">¥520</span>
+        </a>
+        <a class="rail-day" href="#day-2" data-day="2">
+          <span class="rail-day__n">Day 2</span>
+          <span class="rail-day__t">喜洲稻田</span>
+          <span class="rail-day__b">¥610</span>
+        </a>
+        <a class="rail-day" href="#day-3" data-day="3">
+          <span class="rail-day__n">Day 3</span>
+          <span class="rail-day__t">洱海日出</span>
+          <span class="rail-day__b">¥580</span>
+        </a>
+        <a class="rail-day" href="#day-4" data-day="4">
+          <span class="rail-day__n">Day 4</span>
+          <span class="rail-day__t">古城慢早</span>
+          <span class="rail-day__b">¥470</span>
+        </a>
+      </nav>
+
+      <nav class="rail__links" aria-label="页面导航">
+        <a href="#dashboard" data-scroll="#dashboard">总览看板<span>↓</span></a>
+        <a href="#gallery" data-scroll="#gallery">四日光影<span>↓</span></a>
+        <a href="#map" data-scroll="#map">打卡地图<span>↓</span></a>
+        <a href="#itinerary" data-scroll="#itinerary">每日路线<span>↓</span></a>
+        <a href="#compare" data-scroll="#compare">双城对比<span>↓</span></a>
+      </nav>
+    </div>
+
+    <div class="rail__bottom">
+      <button type="button" class="btn btn-primary btn-block" data-copy-itinerary>复制行程清单</button>
+      <button type="button" class="btn btn-ghost btn-block" data-open-budget>预算口径说明</button>
+      <p class="rail__note">按双人分摊后的单价估算，不含往返大交通。</p>
+    </div>
+  </aside>
+
+  <!-- ===================== 右侧主画布 ===================== -->
+  <div class="canvas" id="top">
+
+    <!-- 手机吸顶栏 -->
+    <header class="mobile-bar">
+      <a class="wordmark wordmark--compact" href="#top" data-scroll="#top">大理慢行记<span class="wordmark__dot" aria-hidden="true">●</span></a>
+      <div class="mobile-bar__actions">
+        <button type="button" class="btn btn-primary btn-sm" data-copy-itinerary>复制清单</button>
+        <button type="button" class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 手机抽屉 -->
+    <div class="drawer" id="mobileDrawer" hidden>
+      <p class="drawer__tagline">4 天 3 晚，环洱海西线与东岸各留一天。不赶景点，只赶日出和饭点。</p>
+      <p class="mono-meta drawer__label">行程索引</p>
+      <nav class="drawer__days" aria-label="每日路线">
+        <a href="#day-1" data-day="1"><span>Day 1</span>古城落日<b>¥520</b></a>
+        <a href="#day-2" data-day="2"><span>Day 2</span>喜洲稻田<b>¥610</b></a>
+        <a href="#day-3" data-day="3"><span>Day 3</span>洱海日出<b>¥580</b></a>
+        <a href="#day-4" data-day="4"><span>Day 4</span>古城慢早<b>¥470</b></a>
+      </nav>
+      <p class="mono-meta drawer__label">页面导航</p>
+      <nav class="drawer__links">
+        <a href="#dashboard" data-scroll="#dashboard">总览看板</a>
+        <a href="#gallery" data-scroll="#gallery">四日光影</a>
+        <a href="#map" data-scroll="#map">打卡地图</a>
+        <a href="#itinerary" data-scroll="#itinerary">每日路线</a>
+        <a href="#compare" data-scroll="#compare">双城对比</a>
+      </nav>
+      <button type="button" class="btn btn-primary btn-block" data-copy-itinerary>复制行程清单</button>
+      <button type="button" class="btn btn-ghost btn-block" data-open-budget>预算口径说明</button>
+    </div>
+
+    <main>
+      <!-- ===================== 首屏主视觉 ===================== -->
+      <section class="hero" aria-label="大理四天三晚主视觉">
+        <img src="assets/img/day1-old-town.jpg" alt="大理古城的青瓦屋脊与远处的苍山，落日把云层染成暖色">
+        <div class="hero__scrim" aria-hidden="true"></div>
+
+        <div class="hero__top">
+          <span class="hero__meta">旅行手账 · 云南大理</span>
+          <span class="hero__meta hero__meta--right">2026 春季版 · 2 人同行</span>
+        </div>
+
+        <div class="hero__bottom">
+          <p class="hero__kicker">4 天 3 晚 · 慢生活路线</p>
+          <h1 class="hero__title">大理 4 天 3 晚<br><em>慢生活</em>旅行指南</h1>
+          <p class="hero__sub">环洱海西线与东岸各留一天，古城里不赶景点，只赶日出和饭点。12 个机位、16 样地道美食，人均 ¥2,180 走完四天。</p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn-primary" data-goto-day="1">从 Day 1 开始看</button>
+            <button type="button" class="btn btn-ghost-light" data-open-budget>预算怎么算</button>
+          </div>
+
+          <dl class="hero__stats">
+            <div><dt>行程</dt><dd>4 天</dd></div>
+            <div><dt>住宿</dt><dd>3 晚</dd></div>
+            <div><dt>人均预算</dt><dd data-bind="total">¥2,180</dd></div>
+            <div><dt>拍摄机位</dt><dd>12 个</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===================== 总览看板 ===================== -->
+      <section class="section" id="dashboard">
+        <div class="section-head">
+          <div>
+            <p class="mono-meta">总览看板 </p>
+            <h2>先看四个数，再决定走多慢</h2>
+          </div>
+          <p class="section-head__note"><span id="groupEstimate"></span>下方均为人均明细，不含往返大交通。</p>
+        </div>
+
+        <div class="stat-band">
+          <article class="stat-main">
+            <p class="stat__label">人均总花费</p>
+            <p class="stat__value" data-bind="total">¥2,180</p>
+            <p class="stat__note">由住宿、餐饮、交通、门票体验、购物杂费五类明细汇总；不含往返大交通，住宿与包车按双人分摊单价估算。</p>
+            <div class="stat__bar" aria-hidden="true">
+              <span data-cat-bar="stay" style="flex:540;background:#0284C7"></span>
+              <span data-cat-bar="food" style="flex:560;background:#38BDF8"></span>
+              <span data-cat-bar="transport" style="flex:420;background:#8B5E3C"></span>
+              <span data-cat-bar="ticket" style="flex:340;background:#C99A6B"></span>
+              <span data-cat-bar="shop" style="flex:320;background:#CBD5E1"></span>
+            </div>
+            <ul class="stat__legend">
+              <li><i style="background:#0284C7"></i>住宿 <b data-cat-total="stay">540</b></li>
+              <li><i style="background:#38BDF8"></i>餐饮 <b data-cat-total="food">560</b></li>
+              <li><i style="background:#8B5E3C"></i>交通 <b data-cat-total="transport">420</b></li>
+              <li><i style="background:#C99A6B"></i>门票 <b data-cat-total="ticket">340</b></li>
+              <li><i style="background:#CBD5E1"></i>杂费 <b data-cat-total="shop">320</b></li>
+            </ul>
+          </article>
+
+          <div class="stat-side">
+            <div class="stat-row">
+              <div class="stat-row__text">
+                <span class="stat__label">环洱海骑行</span>
+                <span class="stat__note">电动车日均 ¥80，生态廊道 + 喜洲段</span>
+              </div>
+              <p class="stat__value">42<span class="stat__unit">公里</span></p>
+            </div>
+            <div class="stat-row">
+              <div class="stat-row__text">
+                <span class="stat__label">拍摄机位</span>
+                <span class="stat__note">其中 4 个是日出日落黄金位</span>
+              </div>
+              <p class="stat__value"><span data-bind="spots">12</span><span class="stat__unit">个</span></p>
+            </div>
+            <div class="stat-row">
+              <div class="stat-row__text">
+                <span class="stat__label">地道美食</span>
+                <span class="stat__note">人均餐饮 ¥560，日均 ¥140</span>
+              </div>
+              <p class="stat__value"><span data-bind="foods">16</span><span class="stat__unit">样</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <article class="chart-card">
+            <h3>每日人均预算构成</h3>
+            <p class="chart-card__sub">单位：元 / 人 · 五类费用堆叠</p>
+            <div class="chart" id="barChart" role="img" aria-label="Day 1 至 Day 4 每日人均预算堆叠条形图，总额分别为 520、610、580、470 元"></div>
+            <div class="legend">
+              <span><i style="background:#0284C7"></i>住宿</span>
+              <span><i style="background:#38BDF8"></i>餐饮</span>
+              <span><i style="background:#8B5E3C"></i>交通</span>
+              <span><i style="background:#C99A6B"></i>门票体验</span>
+              <span><i style="background:#CBD5E1"></i>购物杂费</span>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <h3>四天节奏：移动里程与累计花费</h3>
+            <p class="chart-card__sub">里程为步行 + 骑行合计，累计花费为人均</p>
+            <div class="chart" id="lineChart" role="img" aria-label="四天移动里程与人均累计花费折线图，Day 2 移动里程最高，Day 4 累计花费达到 2180 元"></div>
+            <div class="legend">
+              <span><i class="legend__line" style="background:#0284C7"></i>每日移动里程（公里）</span>
+              <span><i class="legend__line legend__line--dash" style="background:#8B5E3C"></i>人均累计花费（元）</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block__head">
+            <h3>四日行程一览</h3>
+            <p>点「查看」直接跳到当日路线。</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>天数</th><th>当日主题</th><th>核心路线</th><th>机位</th><th>美食</th><th>人均</th><th>路线</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="day-tag day-tag--sm">Day 1</span></td>
+                  <td>古城落日</td>
+                  <td>抵达 · 人民路 · 五华楼 · 洱海门</td>
+                  <td>3 个</td>
+                  <td>烤饵块 · 玫瑰乳扇 · 凉鸡米线</td>
+                  <td class="num">¥520</td>
+                  <td><button type="button" class="link-btn" data-goto-day="1">查看</button></td>
+                </tr>
+                <tr>
+                  <td><span class="day-tag day-tag--sm">Day 2</span></td>
+                  <td>喜洲稻田</td>
+                  <td>生态廊道 · 喜洲古镇 · 海舌公园 · 周城</td>
+                  <td>3 个</td>
+                  <td>破酥粑粑 · 周城凉粉 · 酸辣鱼</td>
+                  <td class="num">¥610</td>
+                  <td><button type="button" class="link-btn" data-goto-day="2">查看</button></td>
+                </tr>
+                <tr>
+                  <td><span class="day-tag day-tag--sm">Day 3</span></td>
+                  <td>洱海日出</td>
+                  <td>小普陀 · 双廊 · 文笔村 · 挖色码头</td>
+                  <td>3 个</td>
+                  <td>海景咖啡 · 酸辣鱼 · 雕梅酒</td>
+                  <td class="num">¥580</td>
+                  <td><button type="button" class="link-btn" data-goto-day="3">查看</button></td>
+                </tr>
+                <tr>
+                  <td><span class="day-tag day-tag--sm">Day 4</span></td>
+                  <td>古城慢早</td>
+                  <td>床单厂 · 扎染课 · 菜市场 · 三月街</td>
+                  <td>3 个</td>
+                  <td>砂锅鱼 · 鲜花饼 · 凉鸡米线</td>
+                  <td class="num">¥470</td>
+                  <td><button type="button" class="link-btn" data-goto-day="4">查看</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 四日光影画廊 ===================== -->
+      <section class="section section--flush" id="gallery">
+        <div class="section-head section-head--pad">
+          <div>
+            <p class="mono-meta">四日光影</p>
+            <h2>四天，四张照片</h2>
+          </div>
+          <p class="section-head__note">每天一张全幅照片，点开可看大图；想看路线就点右下角。</p>
+        </div>
+
+        <div class="gallery">
+          <article class="day-card" data-day="1" data-series="day-1">
+            <img src="assets/img/day1-old-town.jpg" alt="大理古城青瓦屋脊与苍山落日" data-lightbox="0">
+            <div class="day-card__scrim" aria-hidden="true"></div>
+            <div class="day-card__content">
+              <span class="day-tag">Day 1</span>
+              <h3>古城落日</h3>
+              <p class="day-card__route">抵达 · 人民路 · 五华楼 · 洱海门</p>
+              <p class="day-card__quote">「先把行李放下，再去看苍山把云染成粉色。」</p>
+              <div class="day-card__row">
+                <span class="mono-meta mono-meta--light">3 个机位 · 人均 ¥520</span>
+                <button type="button" class="btn btn-light btn-sm" data-goto-day="1">查看当日路线</button>
+              </div>
+            </div>
+            <div class="filmstrip" aria-hidden="true">
+              <div class="filmstrip__track">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="2" data-series="day-2">
+            <img src="assets/img/day2-xizhou.jpg" alt="喜洲金黄稻田与白族民居" data-lightbox="1">
+            <div class="day-card__scrim" aria-hidden="true"></div>
+            <div class="day-card__content">
+              <span class="day-tag">Day 2</span>
+              <h3>喜洲稻田</h3>
+              <p class="day-card__route">生态廊道 · 喜洲古镇 · 海舌公园 · 周城</p>
+              <p class="day-card__quote">「九月稻子转金，田埂上的风比古城里慢半拍。」</p>
+              <div class="day-card__row">
+                <span class="mono-meta mono-meta--light">3 个机位 · 人均 ¥610</span>
+                <button type="button" class="btn btn-light btn-sm" data-goto-day="2">查看当日路线</button>
+              </div>
+            </div>
+            <div class="filmstrip" aria-hidden="true">
+              <div class="filmstrip__track">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="3" data-series="day-3">
+            <img src="assets/img/day3-sunrise.jpg" alt="洱海小普陀日出与湖面渔船" data-lightbox="2">
+            <div class="day-card__scrim" aria-hidden="true"></div>
+            <div class="day-card__content">
+              <span class="day-tag">Day 3</span>
+              <h3>洱海日出</h3>
+              <p class="day-card__route">小普陀 · 双廊 · 文笔村 · 挖色码头</p>
+              <p class="day-card__quote">「日出前二十分钟，湖面会先起一层雾。」</p>
+              <div class="day-card__row">
+                <span class="mono-meta mono-meta--light">3 个机位 · 人均 ¥580</span>
+                <button type="button" class="btn btn-light btn-sm" data-goto-day="3">查看当日路线</button>
+              </div>
+            </div>
+            <div class="filmstrip" aria-hidden="true">
+              <div class="filmstrip__track">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="4" data-series="day-4">
+            <img src="assets/img/day4-food.jpg" alt="大理地道早餐：乳扇、饵块与砂锅鱼" data-lightbox="3">
+            <div class="day-card__scrim" aria-hidden="true"></div>
+            <div class="day-card__content">
+              <span class="day-tag">Day 4</span>
+              <h3>古城慢早</h3>
+              <p class="day-card__route">床单厂 · 扎染课 · 菜市场 · 三月街</p>
+              <p class="day-card__quote">「最后一天不设闹钟，把早餐吃成一场仪式。」</p>
+              <div class="day-card__row">
+                <span class="mono-meta mono-meta--light">3 个机位 · 人均 ¥470</span>
+                <button type="button" class="btn btn-light btn-sm" data-goto-day="4">查看当日路线</button>
+              </div>
+            </div>
+            <div class="filmstrip" aria-hidden="true">
+              <div class="filmstrip__track">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+                <img src="assets/img/day4-food.jpg" alt="">
+                <img src="assets/img/day1-old-town.jpg" alt="">
+                <img src="assets/img/day2-xizhou.jpg" alt="">
+                <img src="assets/img/day3-sunrise.jpg" alt="">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== 打卡地图 ===================== -->
+      <section class="section" id="map">
+        <div class="section-head">
+          <div>
+            <p class="mono-meta">打卡地图</p>
+            <h2>把四天的路线摊开看</h2>
+          </div>
+          <p class="section-head__note">选择地点查看行程与费用，星标可收藏。</p>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="map-filters" role="group" aria-label="按天数筛选地点">
+            <button type="button" class="chip is-active" data-map-day="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-map-day="1" aria-pressed="false">Day 1</button>
+            <button type="button" class="chip" data-map-day="2" aria-pressed="false">Day 2</button>
+            <button type="button" class="chip" data-map-day="3" aria-pressed="false">Day 3</button>
+            <button type="button" class="chip" data-map-day="4" aria-pressed="false">Day 4</button>
+          </div>
+          <p class="map-fav-summary">已收藏 <b data-fav-count>0</b> 个地点</p>
+        </div>
+
+        <p class="map-hint">地图较宽，左右滑动查看完整路线。</p>
+
+        <div class="map-shell">
+          <div class="map-scroll">
+          <div class="map" id="checkinMap">
+            <svg class="map__bg" viewBox="0 0 800 520" role="img" aria-label="大理环洱海打卡地图示意图：西侧为苍山，东侧为洱海，标注大理古城、喜洲、周城、双廊、小普陀与挖色">
+              <rect width="800" height="520" fill="#F1F5F3"/>
+              <path d="M0 520 L0 110 C60 80 110 150 170 105 C220 70 250 135 305 95 L305 520 Z" fill="#DDE8E2"/>
+              <path d="M0 520 L0 195 C70 165 120 220 190 180 C240 152 272 200 325 170 L325 520 Z" fill="#CBDCD4"/>
+              <path d="M0 520 L0 285 C80 255 140 300 210 268 C262 246 302 282 345 255 L345 520 Z" fill="#B9CEC4"/>
+              <path d="M330 40 C420 28 520 60 600 48 C690 38 762 90 772 180 C782 280 742 382 662 442 C582 500 470 500 400 450 C330 400 300 320 310 230 C318 150 300 60 330 40 Z" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="2"/>
+              <path d="M270 352 C300 300 320 250 350 200 C390 140 450 118 520 138 C590 158 640 220 660 290 C680 350 650 410 590 440" fill="none" stroke="#0284C7" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="7 7"/>
+              <g fill="#E7EEEA" stroke="#CBD9D2" stroke-width="1">
+                <rect x="246" y="322" width="16" height="11" rx="1"/>
+                <rect x="266" y="322" width="16" height="11" rx="1"/>
+                <rect x="286" y="322" width="16" height="11" rx="1"/>
+                <rect x="246" y="339" width="16" height="11" rx="1"/>
+                <rect x="266" y="339" width="16" height="11" rx="1"/>
+                <rect x="286" y="339" width="16" height="11" rx="1"/>
+                <rect x="246" y="356" width="16" height="11" rx="1"/>
+                <rect x="266" y="356" width="16" height="11" rx="1"/>
+              </g>
+              <g font-family="PingFang SC, Noto Sans SC, sans-serif" fill="#5F6E79">
+                <text x="62" y="150" font-size="14" letter-spacing="2">苍山</text>
+                <text x="596" y="306" font-size="22" fill="#0369A1" fill-opacity="0.45" letter-spacing="6">洱海</text>
+                <text x="236" y="392" font-size="12">大理古城</text>
+                <text x="330" y="196" font-size="12">喜洲</text>
+                <text x="276" y="148" font-size="12">周城</text>
+                <text x="516" y="172" font-size="12">双廊</text>
+                <text x="540" y="300" font-size="12">小普陀</text>
+                <text x="604" y="352" font-size="12">挖色</text>
+                <text x="24" y="504" font-size="10">示意图 · 非比例</text>
+              </g>
+              <path d="M740 36 L748 64 L740 58 L732 64 Z" fill="#17252E"/>
+              <text x="734" y="84" font-size="11" fill="#17252E" font-family="PingFang SC, Noto Sans SC, sans-serif">北</text>
+            </svg>
+            <div class="map__points" id="mapPoints"></div>
+            <p class="map__fallback" id="mapFallback" hidden>地图未能绘制，请直接使用右侧离线行程清单。</p>
+          </div>
+          </div>
+
+          <aside class="map-side">
+            <h3>离线行程清单</h3>
+            <p class="map-side__note">无需网络与密钥，按天数列出全部打卡点，可直接照着走。</p>
+            <ol class="offline-list" id="offlineList"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== 每日路线 Tab ===================== -->
+      <section class="section" id="itinerary">
+        <div class="section-head">
+          <div>
+            <p class="mono-meta">每日路线</p>
+            <h2>按天数看路线、机位与预算</h2>
+          </div>
+          <p class="section-head__note">切换 Day 1–4，每天都有时间轴、机位时段、美食清单和人均预算表。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="选择天数">
+          <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">
+            <span class="tab__n">Day 1</span><span class="tab__t">古城落日</span><span class="tab__b">人均 <span data-day-total-label="1">¥520</span></span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">
+            <span class="tab__n">Day 2</span><span class="tab__t">喜洲稻田</span><span class="tab__b">人均 <span data-day-total-label="2">¥610</span></span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">
+            <span class="tab__n">Day 3</span><span class="tab__t">洱海日出</span><span class="tab__b">人均 <span data-day-total-label="3">¥580</span></span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4" tabindex="-1">
+            <span class="tab__n">Day 4</span><span class="tab__t">古城慢早</span><span class="tab__b">人均 <span data-day-total-label="4">¥470</span></span>
+          </button>
+        </div>
+
+        <div class="day-panels">
+          <!-- Day 1 -->
+          <article class="day-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-panel="1" data-print-title="Day 1 · 古城落日">
+            <figure class="panel-photo">
+              <img src="assets/img/day1-old-town.jpg" alt="大理古城的青瓦屋脊与苍山落日" data-lightbox="0">
+              <figcaption>Day 1 · 大理古城 · 五华楼落日（点击放大）</figcaption>
+            </figure>
+            <div class="panel-grid">
+              <div class="block">
+                <h4>当日路线</h4>
+                <ol class="timeline">
+                  <li><time>14:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>抵达大理站</strong><span>打车 25 分钟到古城南门，¥40 / 车</span></div></li>
+                  <li><time>15:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>民宿入住</strong><span>人民路上段的白族小院，露台正对苍山</span></div></li>
+                  <li><time>16:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>复兴路 · 人民路慢逛</strong><span>路过床单厂艺术区，先看一遍门牌</span></div></li>
+                  <li><time>18:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><button type="button" class="spot-link" data-place="wuhualou">五华楼城楼</button><span>看苍山落日把云染成粉色，停留 40 分钟</span></div></li>
+                  <li><time>19:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>人民路夜市晚餐</strong><span>烤饵块、玫瑰乳扇、木瓜水，边走边吃</span></div></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h4>机位与时段</h4>
+                <ul class="spot-list">
+                  <li><span class="time">18:00–19:00</span><strong>五华楼城楼</strong><p>城楼二层西侧，苍山十九峰全景，落日时段最佳。</p></li>
+                  <li><span class="time">17:30–18:00</span><button type="button" class="spot-link" data-place="erhai-gate">洱海门城墙</button><p>城墙根仰拍，用门洞框住飞檐与远山。</p></li>
+                  <li><span class="time">16:00–17:00</span><button type="button" class="spot-link" data-place="renmin-road">人民路中段</button><p>下午侧光扫过石板路，适合拍人物剪影。</p></li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>吃什么</h4>
+                <ul class="food-list">
+                  <li><strong>烤饵块</strong><span class="price">¥8</span><p>人民路夜市，加甜酱与油条</p></li>
+                  <li><strong>玫瑰乳扇</strong><span class="price">¥12</span><p>古城奶制品，趁热吃最脆</p></li>
+                  <li><strong>凉鸡米线</strong><span class="price">¥16</span><p>酸辣口，适合落日后的第一口</p></li>
+                  <li><strong>木瓜水</strong><span class="price">¥6</span><p>冰镇解腻，夜市摊位都有</p></li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel-budget">
+              <h4>人均预算清单</h4>
+              <div class="table-wrap">
+                <table data-budget-table="1" data-label="Day 1">
+                  <thead><tr><th>类别</th><th>明细</th><th>人均</th></tr></thead>
+                  <tbody>
+                    <tr data-cat="stay" data-amount="180"><td>住宿</td><td>古城白族小院 ¥360 / 晚，2 人分摊</td><td class="num">¥180</td></tr>
+                    <tr data-cat="food" data-amount="150"><td>餐饮</td><td>夜市小吃 + 晚餐正餐</td><td class="num">¥150</td></tr>
+                    <tr data-cat="transport" data-amount="90"><td>交通</td><td>大理站打车 + 古城步行</td><td class="num">¥90</td></tr>
+                    <tr data-cat="ticket" data-amount="0"><td>门票体验</td><td>五华楼、古城墙免费</td><td class="num">¥0</td></tr>
+                    <tr data-cat="shop" data-amount="100"><td>购物杂费</td><td>夜市手作与明信片</td><td class="num">¥100</td></tr>
+                  </tbody>
+                  <tfoot><tr><th>合计</th><th>Day 1 人均</th><th class="num" data-day-total>¥520</th></tr></tfoot>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 2 -->
+          <article class="day-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-panel="2" data-print-title="Day 2 · 喜洲稻田" hidden>
+            <figure class="panel-photo">
+              <img src="assets/img/day2-xizhou.jpg" alt="喜洲金黄稻田与白族民居" data-lightbox="1">
+              <figcaption>Day 2 · 喜洲 · 稻田与白族民居（点击放大）</figcaption>
+            </figure>
+            <div class="panel-grid">
+              <div class="block">
+                <h4>当日路线</h4>
+                <ol class="timeline">
+                  <li><time>07:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>古城租电动车</strong><span>¥80 / 天，沿生态廊道向北骑</span></div></li>
+                  <li><time>08:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>喜洲古镇</strong><span>严家大院、转角楼，破酥粑粑当早饭</span></div></li>
+                  <li><time>10:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>喜洲稻田</strong><span>田埂步道走 40 分钟，白族民居与苍山同框</span></div></li>
+                  <li><time>12:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>海舌公园</strong><span>湖岸栈道与水杉，风大记得带外套</span></div></li>
+                  <li><time>14:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>周城扎染坊</strong><span>看一块板蓝根染布，顺手做一方手帕</span></div></li>
+                  <li><time>17:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>生态廊道返程</strong><span>湖面逆光，骑行 24 公里回古城</span></div></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h4>机位与时段</h4>
+                <ul class="spot-list">
+                  <li><span class="time">08:00–10:00</span><button type="button" class="spot-link" data-place="xizhou-field">喜洲稻田田埂</button><p>顺光，白墙灰瓦与苍山同框，稻穗有细节。</p></li>
+                  <li><span class="time">12:00–14:00</span><button type="button" class="spot-link" data-place="haishe">海舌公园栈道</button><p>侧逆光，水面出现星芒，栈道做前景。</p></li>
+                  <li><span class="time">17:00–18:00</span><button type="button" class="spot-link" data-place="eco-corridor">生态廊道 S 弯</button><p>逆光剪影，湖面拉出一条金线。</p></li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>吃什么</h4>
+                <ul class="food-list">
+                  <li><strong>破酥粑粑</strong><span class="price">¥10</span><p>喜洲早点，甜咸两味各来一个</p></li>
+                  <li><strong>周城凉粉</strong><span class="price">¥12</span><p>豌豆凉粉配油辣椒，扎染坊对面</p></li>
+                  <li><strong>酸辣鱼</strong><span class="price">¥68 / 锅</span><p>洱海鲤鱼，2 人分刚好</p></li>
+                  <li><strong>喜洲粑粑</strong><span class="price">¥10</span><p>现烤现卖，酥皮掉渣</p></li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel-budget">
+              <h4>人均预算清单</h4>
+              <div class="table-wrap">
+                <table data-budget-table="2" data-label="Day 2">
+                  <thead><tr><th>类别</th><th>明细</th><th>人均</th></tr></thead>
+                  <tbody>
+                    <tr data-cat="stay" data-amount="180"><td>住宿</td><td>古城白族小院 ¥360 / 晚，2 人分摊</td><td class="num">¥180</td></tr>
+                    <tr data-cat="food" data-amount="140"><td>餐饮</td><td>早点 + 正餐 + 小吃</td><td class="num">¥140</td></tr>
+                    <tr data-cat="transport" data-amount="120"><td>交通</td><td>电动车 ¥80 + 打车补段</td><td class="num">¥120</td></tr>
+                    <tr data-cat="ticket" data-amount="60"><td>门票体验</td><td>严家大院 ¥30 + 扎染手帕 ¥30</td><td class="num">¥60</td></tr>
+                    <tr data-cat="shop" data-amount="110"><td>购物杂费</td><td>扎染布与稻田文创</td><td class="num">¥110</td></tr>
+                  </tbody>
+                  <tfoot><tr><th>合计</th><th>Day 2 人均</th><th class="num" data-day-total>¥610</th></tr></tfoot>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 3 -->
+          <article class="day-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-panel="3" data-print-title="Day 3 · 洱海日出" hidden>
+            <figure class="panel-photo">
+              <img src="assets/img/day3-sunrise.jpg" alt="洱海小普陀日出与湖面渔船" data-lightbox="2">
+              <figcaption>Day 3 · 洱海 · 小普陀日出（点击放大）</figcaption>
+            </figure>
+            <div class="panel-grid">
+              <div class="block">
+                <h4>当日路线</h4>
+                <ol class="timeline">
+                  <li><time>06:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>包车出发去挖色</strong><span>¥180 / 车，2 人分摊，古城到挖色 40 分钟</span></div></li>
+                  <li><time>06:40</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>小普陀日出</strong><span>湖面雾气 + 渔船剪影，待到 07:40</span></div></li>
+                  <li><time>08:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>双廊玉几岛</strong><span>太阳宫外围栈道，海景咖啡馆歇脚</span></div></li>
+                  <li><time>11:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>双廊早午餐</strong><span>海景位要赶早，酸辣鱼留给中午</span></div></li>
+                  <li><time>14:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>文笔村「天空之镜」</strong><span>雨后积水倒影最完整，穿亮色衣服</span></div></li>
+                  <li><time>16:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>挖色码头</strong><span>日落前最柔和的光，返程前再看一眼</span></div></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h4>机位与时段</h4>
+                <ul class="spot-list">
+                  <li><span class="time">06:30–07:30</span><button type="button" class="spot-link" data-place="xiaoputuo">小普陀观景台</button><p>日出方向，长焦压缩岛阁与远山。</p></li>
+                  <li><span class="time">09:00–11:00</span><button type="button" class="spot-link" data-place="shuanglang">双廊玉几岛栈道</button><p>侧光，湖面层次分明，栈道做引导线。</p></li>
+                  <li><span class="time">14:00–16:00</span><button type="button" class="spot-link" data-place="wenbi">文笔村水镜</button><p>无风时倒影最完整，蹲低机位贴水面。</p></li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>吃什么</h4>
+                <ul class="food-list">
+                  <li><strong>海景咖啡</strong><span class="price">¥38</span><p>双廊玉几岛，一杯坐一上午</p></li>
+                  <li><strong>酸辣鱼</strong><span class="price">¥68 / 锅</span><p>洱海鲤鱼配木瓜酸，汤泡饭</p></li>
+                  <li><strong>烤乳扇</strong><span class="price">¥12</span><p>双廊码头边，加玫瑰酱</p></li>
+                  <li><strong>雕梅酒</strong><span class="price">¥30 / 杯</span><p>本地青梅酒，饭后一小杯</p></li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel-budget">
+              <h4>人均预算清单</h4>
+              <div class="table-wrap">
+                <table data-budget-table="3" data-label="Day 3">
+                  <thead><tr><th>类别</th><th>明细</th><th>人均</th></tr></thead>
+                  <tbody>
+                    <tr data-cat="stay" data-amount="180"><td>住宿</td><td>古城白族小院 ¥360 / 晚，2 人分摊</td><td class="num">¥180</td></tr>
+                    <tr data-cat="food" data-amount="130"><td>餐饮</td><td>早午餐 + 正餐 + 咖啡与酒</td><td class="num">¥130</td></tr>
+                    <tr data-cat="transport" data-amount="110"><td>交通</td><td>包车 ¥180 / 车，2 人分摊</td><td class="num">¥110</td></tr>
+                    <tr data-cat="ticket" data-amount="90"><td>门票体验</td><td>玉几岛栈道 + 文笔村拍照点</td><td class="num">¥90</td></tr>
+                    <tr data-cat="shop" data-amount="70"><td>购物杂费</td><td>雕梅与伴手礼</td><td class="num">¥70</td></tr>
+                  </tbody>
+                  <tfoot><tr><th>合计</th><th>Day 3 人均</th><th class="num" data-day-total>¥580</th></tr></tfoot>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 4 -->
+          <article class="day-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-panel="4" data-print-title="Day 4 · 古城慢早" hidden>
+            <figure class="panel-photo">
+              <img src="assets/img/day4-food.jpg" alt="大理地道早餐：乳扇、饵块与砂锅鱼" data-lightbox="3">
+              <figcaption>Day 4 · 大理古城 · 一桌在地早餐（点击放大）</figcaption>
+            </figure>
+            <div class="panel-grid">
+              <div class="block">
+                <h4>当日路线</h4>
+                <ol class="timeline">
+                  <li><time>08:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>床单厂艺术区</strong><span>画廊、手作店与早午餐，先喝一杯手冲</span></div></li>
+                  <li><time>10:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>扎染体验课</strong><span>¥190 / 人，带走一块自己染的方巾</span></div></li>
+                  <li><time>12:30</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><button type="button" class="spot-link" data-place="market">古城菜市场</button><span>看乳扇怎么烤、饵块怎么压，顺便买水果</span></div></li>
+                  <li><time>14:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>三月街集市</strong><span>农历逢二、逢七开市，没赶上就逛古城文具店</span></div></li>
+                  <li><time>16:00</time><span class="dot" aria-hidden="true"></span><div class="tl-body"><strong>返程</strong><span>留 40 分钟在洱海门再看一眼苍山</span></div></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h4>机位与时段</h4>
+                <ul class="spot-list">
+                  <li><span class="time">09:00–11:00</span><button type="button" class="spot-link" data-place="bedsheet-factory">床单厂红砖墙</button><p>漫射光，适合人像与手作静物。</p></li>
+                  <li><span class="time">12:00–13:00</span><strong>古城菜市场</strong><p>生活气最足，抓拍摊主与食材。</p></li>
+                  <li><span class="time">15:30–16:00</span><button type="button" class="spot-link" data-place="erhai-gate">洱海门城楼</button><p>下午斜阳，苍山轮廓最清楚。</p></li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>吃什么</h4>
+                <ul class="food-list">
+                  <li><strong>砂锅鱼</strong><span class="price">¥88 / 锅</span><p>古城家常菜馆，2 人分</p></li>
+                  <li><strong>烤乳扇</strong><span class="price">¥12</span><p>菜市场门口，玫瑰酱要加足</p></li>
+                  <li><strong>凉鸡米线</strong><span class="price">¥16</span><p>返程前最后一口酸辣</p></li>
+                  <li><strong>鲜花饼</strong><span class="price">¥15 / 袋</span><p>现烤的带走，机场买贵一倍</p></li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel-budget">
+              <h4>人均预算清单</h4>
+              <div class="table-wrap">
+                <table data-budget-table="4" data-label="Day 4">
+                  <thead><tr><th>类别</th><th>明细</th><th>人均</th></tr></thead>
+                  <tbody>
+                    <tr data-cat="stay" data-amount="0"><td>住宿</td><td>当日退房，不再产生住宿</td><td class="num">¥0</td></tr>
+                    <tr data-cat="food" data-amount="140"><td>餐饮</td><td>早午餐 + 砂锅鱼 + 小吃</td><td class="num">¥140</td></tr>
+                    <tr data-cat="transport" data-amount="100"><td>交通</td><td>古城打车 + 返程站接送</td><td class="num">¥100</td></tr>
+                    <tr data-cat="ticket" data-amount="190"><td>门票体验</td><td>扎染体验课 ¥190</td><td class="num">¥190</td></tr>
+                    <tr data-cat="shop" data-amount="40"><td>购物杂费</td><td>鲜花饼与菜场水果</td><td class="num">¥40</td></tr>
+                  </tbody>
+                  <tfoot><tr><th>合计</th><th>Day 4 人均</th><th class="num" data-day-total>¥470</th></tr></tfoot>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== 慢生活宣言 ===================== -->
+      <section class="section manifesto" id="manifesto">
+        <p class="mono-meta">慢生活宣言</p>
+        <p class="manifesto__lead">大理不适合打卡。它适合你把四天拆成四段：一段给古城的黄昏，一段给稻田的风，一段给湖面的日出，最后一段留给一桌热气腾腾的早餐。</p>
+        <div class="principles">
+          <article class="principle">
+            <span class="principle__n">01</span>
+            <h3>路线可执行</h3>
+            <p>每天的节点都写到几点、在哪、怎么去，照着走就能完成，不需要再做第二份攻略。</p>
+          </article>
+          <article class="principle">
+            <span class="principle__n">02</span>
+            <h3>机位有时段</h3>
+            <p>每个机位都标注最佳光线时段，日出与日落前后一小时优先，避开正午顶光。</p>
+          </article>
+          <article class="principle">
+            <span class="principle__n">03</span>
+            <h3>预算有口径</h3>
+            <p>所有数字按 2 人同行、人均计算，不含往返大交通；旺季住宿需上浮 40%–60%。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== 双城对比 ===================== -->
+      <section class="section" id="compare">
+        <div class="section-head">
+          <div>
+            <p class="mono-meta">双城对比</p>
+            <h2>大理还是厦门：四天怎么选</h2>
+          </div>
+          <p class="section-head__note">同样是海滨古城，两座城市的节奏与花销并不一样。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr><th>对比维度</th><th>大理</th><th>厦门</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>古城气质</td><td>苍山下的白族古城，石板路、小院与慢节奏</td><td>鼓浪屿万国建筑与骑楼街巷，更精致紧凑</td></tr>
+              <tr><td>海岸线</td><td>洱海是高原湖泊，环湖约 120 公里，骑行体验最好</td><td>环岛路与鼓浪屿，是真正的海，风浪更明显</td></tr>
+              <tr><td>最佳季节</td><td>3–5 月、9–11 月；6–8 月雨季避开</td><td>4–6 月、9–11 月；夏季台风较多</td></tr>
+              <tr><td>人均日预算</td><td class="num">¥520–610（不含大交通）</td><td class="num">¥650–780（住宿与餐饮更贵）</td></tr>
+              <tr><td>市内交通</td><td>电动车 + 包车，日均 ¥80–120</td><td>地铁 + 公交 + 步行，日均 ¥30–50</td></tr>
+              <tr><td>适合人群</td><td>想慢下来、拍照、骑行的人</td><td>想逛展、喝咖啡、看海的人</td></tr>
+              <tr><td>黄金拍摄</td><td>日出 06:30–07:30，日落 18:30–19:30</td><td>日出 05:30–06:30，日落 17:30–18:30</td></tr>
+              <tr><td>美食关键词</td><td>乳扇、饵块、砂锅鱼、雕梅</td><td>沙茶面、海蛎煎、土笋冻、花生汤</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verdict">
+          <span class="verdict__mark" aria-hidden="true">选</span>
+          <p><strong>一句话结论：</strong>想看苍山洱海的辽阔，选大理；想逛海岛街巷和咖啡馆，选厦门。四天时间，大理更适合把节奏放慢。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== 页脚 ===================== -->
+    <footer class="footer">
+      <div class="footer-strip" aria-hidden="true">
+        <div class="footer-strip__grid">
+          <img src="assets/img/day1-old-town.jpg" alt="">
+          <img src="assets/img/day2-xizhou.jpg" alt="">
+          <img src="assets/img/day3-sunrise.jpg" alt="">
+          <img src="assets/img/day4-food.jpg" alt="">
+          <img src="assets/img/day1-old-town.jpg" alt="">
+          <img src="assets/img/day2-xizhou.jpg" alt="">
+          <img src="assets/img/day3-sunrise.jpg" alt="">
+          <img src="assets/img/day4-food.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--wide">
+            <p class="mono-meta">写在最后</p>
+            <p class="footer-lead">把日历翻到四天以后，洱海的风会替你把节奏调慢。</p>
+            <div class="footer-actions">
+              <button type="button" class="btn btn-primary" data-copy-itinerary>复制行程清单</button>
+              <button type="button" class="btn btn-ghost" data-open-budget>预算口径说明</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <p class="mono-meta">行程索引</p>
+            <ul class="footer-links">
+              <li><a href="#day-1" data-day="1"><span>→</span>Day 1 · 古城落日</a></li>
+              <li><a href="#day-2" data-day="2"><span>→</span>Day 2 · 喜洲稻田</a></li>
+              <li><a href="#day-3" data-day="3"><span>→</span>Day 3 · 洱海日出</a></li>
+              <li><a href="#day-4" data-day="4"><span>→</span>Day 4 · 古城慢早</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="mono-meta">实用信息</p>
+            <ul class="footer-links">
+              <li><a href="#dashboard" data-scroll="#dashboard"><span>→</span>总览看板</a></li>
+              <li><a href="#gallery" data-scroll="#gallery"><span>→</span>四日光影</a></li>
+              <li><a href="#map" data-scroll="#map"><span>→</span>打卡地图</a></li>
+              <li><a href="#itinerary" data-scroll="#itinerary"><span>→</span>每日路线</a></li>
+              <li><a href="#compare" data-scroll="#compare"><span>→</span>双城对比</a></li>
+              <li><a href="#colophon" data-scroll="#colophon"><span>→</span>配图说明</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">大理慢行记</div>
+        <div class="footer-bottom">
+          <p id="colophon">出发前请核对天气、开放时间和当日票价。</p>
+          <p class="footer-bottom__meta">云南大理 · 4 天 3 晚 · 人均 <span data-bind="total">¥2,180</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ===================== 图片灯箱 ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
+  <div class="lightbox__bar">
+    <span class="mono-meta mono-meta--light" id="lightboxCounter">1 / 4</span>
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="关闭图片预览">✕</button>
+  </div>
+  <div class="lightbox__stage">
+    <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="上一张">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="assets/img/day1-old-town.jpg" alt="">
+      <figcaption id="lightboxCaption">大理古城 · 五华楼落日</figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="下一张">›</button>
+  </div>
+</div>
+
+<!-- ===================== 地点详情弹窗 ===================== -->
+<div class="modal modal--place" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="placeModalTitle" hidden>
+  <div class="modal__backdrop" data-place-close></div>
+  <div class="modal__panel" role="document">
+    <div class="modal__head">
+      <p class="mono-meta" id="placeModalMeta">Day 1 · 18:00–19:00</p>
+      <h2 id="placeModalTitle">五华楼城楼</h2>
+      <button type="button" class="modal__close" data-place-close aria-label="关闭地点详情">✕</button>
+    </div>
+    <p class="place-modal__note" id="placeModalNote"></p>
+    <dl class="place-modal__facts">
+      <div><dt>门票 / 体验</dt><dd id="placeModalCost">免费</dd></div>
+      <div><dt>所属路线</dt><dd id="placeModalDay">Day 1 · 古城落日</dd></div>
+      <div><dt>附近美食</dt><dd id="placeModalFood"></dd></div>
+    </dl>
+    <div class="modal__foot place-modal__foot">
+      <button type="button" class="btn btn-ghost fav-toggle" id="placeModalFav" aria-pressed="false">☆ 收藏地点</button>
+      <button type="button" class="btn btn-primary" id="placeModalRoute">查看当日路线</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 预算口径弹窗 ===================== -->
+<div class="modal" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel" role="document">
+    <div class="modal__head">
+      <p class="mono-meta">预算口径</p>
+      <h2 id="budgetModalTitle">这些数字是怎么算出来的</h2>
+      <button type="button" class="modal__close" data-modal-close aria-label="关闭预算口径说明">✕</button>
+    </div>
+    <ul class="modal__list">
+      <li><strong>按 2 人同行计算。</strong>住宿、包车、砂锅鱼等按两人分摊后取人均；独自前往时住宿与包车部分会明显高于本页数字。</li>
+      <li><strong>不含往返大交通。</strong>机票、高铁票不计入人均 ¥2,180；也不含个人大件购物。</li>
+      <li><strong>住宿按 ¥360 / 晚估算。</strong>古城白族小院标间，3 晚共 ¥1,080 / 间，人均 ¥540；7–8 月与国庆旺季需上浮 40%–60%。</li>
+      <li><strong>门票与体验共 ¥340。</strong>含周城扎染手帕 ¥30、严家大院 ¥30、Day 4 扎染体验课 ¥190，以及双廊与文笔村拍照点。</li>
+      <li><strong>餐饮按人均 ¥140 / 天估算。</strong>含一顿正餐、一顿小吃与一杯咖啡；海鲜与酒水另计。</li>
+      <li><strong>价格为 2026 年春季参考价。</strong>节假日、演出与临时调价以现场为准。</li>
+    </ul>
+    <div class="modal__foot">
+      <button type="button" class="btn btn-primary" data-modal-close>知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 复制提示 -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>行程清单已复制，可粘贴到备忘录</div>
+
+<script src="app.js"></script>
+<script defer src="edition.js"></script><script defer src="revision.js"></script></body>
+</html>

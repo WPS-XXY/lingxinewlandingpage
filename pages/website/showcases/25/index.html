@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公司会议室与园区场地在线预约 · 栖屿空间</title>
+<meta name="description" content="选择会议室或园区场地、日期与时段，在线生成预约凭证。冲突时段自动拦截，取消后即时释放。">
+<meta name="theme-color" content="#F5F5F3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=7">
+<style>
+
+.hero.container{min-height:clamp(188px,18vw,255px);border-radius:5px;border:0}.hero .hero-mask{background:linear-gradient(90deg,#102d29ed,#132f2977 49%,transparent 88%)}.hero h1,.hero .hero-sub,.hero .hero-meta{color:white}.hero h1{font-size:clamp(29px,3.6vw,49px);letter-spacing:.07em}.hero .hero-meta{margin-top:18px;letter-spacing:1px}
+#capacity{margin:0 0 12px;width:100%;font:inherit;font-size:14px;border:1px solid #c9d1c9;background:#fff;color:#164938;padding:10px;border-radius:5px}
+@media(max-width:680px){.hero .hero-mask{background:#0c2a2699}}
+
+</style><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#top .hero .revision {background:#0c352ee8;padding:16px 18px}
+#top .hero .revision small {display:block;color:#d8e9dc;margin-top:8px;line-height:1.45;font-size:12px}
+#top .hero .revision output {font-variant-numeric:tabular-nums;font-weight:600;color:#fff5cb}
+#top .room.is-selected {box-shadow:inset 4px 0 #236759;background:#edf6ef}
+#top #slot-grid button[aria-pressed=true] {background:#185b4e;color:white}
+#top .sched-head {border-bottom:1px solid #dee5df;padding-bottom:12px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#booking" data-nav>跳到预约操作区</a>
+
+<header class="topbar">
+  <div class="topbar-in container">
+    <span class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#065F46"/><path d="M14 42V26l18-11 18 11v16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 42v-9h7v9M37 42v-9h4v9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">栖屿空间</span>
+    </span>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#booking" data-nav>预约</a>
+      <a href="#overview" data-nav>数据概览</a>
+      <a href="#mine" data-nav>我的预约<span id="mine-count" class="num mine-count"></span></a>
+    </nav>
+    <button type="button" id="btn-reset" class="btn btn-ghost btn-sm">重置数据</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container" aria-label="应用简介">
+    <img class="hero-img" src="assets/hero-atrium.jpg" alt="" aria-hidden="true" width="1920" height="823" fetchpriority="high">
+    <div class="hero-mask" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1>园区场地排期</h1>
+      <p class="hero-sub">会议室　／　报告厅　／　户外场地</p>
+      <p class="hero-meta"><span class="num">6</span>&nbsp;个空间 · 未来 <span class="num">7</span>&nbsp;天 · <span class="num">08:00–20:00</span></p>
+    </div>
+  </section>
+
+  <div id="draft-banner" class="draft-banner container" hidden>
+    <p class="draft-text">检测到未完成的预约草稿，是否恢复上次填写的空间、时段与内容？</p>
+    <div class="draft-actions">
+      <button type="button" id="btn-draft-restore" class="btn btn-primary btn-sm">恢复草稿</button>
+      <button type="button" id="btn-draft-discard" class="btn btn-ghost btn-sm">丢弃</button>
+    </div>
+  </div>
+
+  <section id="booking" class="workspace container" aria-label="预约操作区">
+    <div class="rail">
+      <h2 class="sec-title">选择空间<span class="sec-aux">已收藏的排在前面</span></h2>
+      <p class="rail-hint">左右滑动查看更多空间</p>
+      <select id="capacity" aria-label="最低容纳人数"><option value="0">不限人数</option><option value="6">可容纳 6 人及以上</option><option value="12">可容纳 12 人及以上</option><option value="20">可容纳 20 人及以上</option><option value="40">可容纳 40 人及以上</option><option value="60">可容纳 60 人及以上</option></select><ul id="room-list" class="room-list"></ul>
+    </div>
+
+    <div class="schedule">
+      <div class="sched-head">
+        <h2 class="sec-title">选择日期与时段</h2>
+        <button type="button" id="btn-pick" class="btn btn-outline btn-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="8.6" r="1.5" fill="currentColor"/><circle cx="15.4" cy="15.4" r="1.5" fill="currentColor"/><circle cx="15.4" cy="8.6" r="1.5" fill="currentColor"/><circle cx="8.6" cy="15.4" r="1.5" fill="currentColor"/></svg>
+          <span id="btn-pick-text">帮我选空闲时段</span>
+        </button>
+      </div>
+      <div id="date-strip" class="date-strip" role="group" aria-label="选择日期"></div>
+      <figure class="room-strip" id="room-strip">
+        <img id="room-strip-img" src="assets/room-qingsong.jpg" alt="" aria-hidden="true" width="960" height="640">
+        <figcaption class="room-strip-cap" id="room-strip-cap"></figcaption>
+      </figure>
+      <div id="slot-grid" class="slot-grid" role="group" aria-label="选择时段"></div>
+      <div class="legend" aria-hidden="true">
+        <span class="lg"><i class="sw sw-free"></i>可预约</span>
+        <span class="lg"><i class="sw sw-sel"></i>已选</span>
+        <span class="lg"><i class="sw sw-booked"></i>已约</span>
+        <span class="lg"><i class="sw sw-past"></i>已结束</span>
+      </div>
+      <p class="grid-hint">点击选择开始时段，再点相邻时段可延长；仅支持连续时段。灰色时段已被预约或已结束，不可选择。</p>
+      <p id="conflict-msg" class="conflict-msg" role="alert" hidden></p>
+      <div class="stats" id="overview">
+        <h2 class="sec-title">所选日期概览</h2>
+        <div class="stat-strip">
+          <div class="stat-cell"><span class="stat-label">可用空间</span><span class="stat-value"><span class="num" id="stat-rooms">0</span><small>&nbsp;/ 6&nbsp;间</small></span></div>
+          <div class="stat-cell"><span class="stat-label">当日预约</span><span class="stat-value"><span class="num" id="stat-count">0</span><small>&nbsp;条</small></span></div>
+          <div class="stat-cell"><span class="stat-label">时段使用率</span><span class="stat-value"><span class="num" id="stat-util">0%</span></span></div>
+        </div>
+        <div class="util-track" aria-hidden="true"><div class="util-fill" id="stat-util-bar"></div></div>
+        <p class="stat-line">已占 <span class="num" id="stat-occupied">0</span> 时段 · 空闲 <span class="num" id="stat-free">0</span> 时段</p>
+        <p class="stat-note">统计随预约与取消实时更新。</p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel side-panel" id="booking-form-panel">
+        <h2 class="sec-title">预约信息</h2>
+        <div class="steps" id="steps" aria-label="预约进度"></div>
+        <div class="summary">
+          <button type="button" class="sum-row" data-goto="rail">
+            <span class="sum-label">空间</span><span class="sum-value" id="sum-room-v">未选择</span>
+          </button>
+          <button type="button" class="sum-row" data-goto="grid">
+            <span class="sum-label">日期时段</span><span class="sum-value num" id="sum-time-v">未选择</span>
+          </button>
+        </div>
+        <form id="booking-form" novalidate>
+          <fieldset id="form-fields">
+            <div class="field">
+              <label for="f-title">预约主题 <i class="req" aria-hidden="true">*</i></label>
+              <input id="f-title" name="title" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：产品需求评审…" aria-describedby="err-title">
+              <p class="field-err" id="err-title" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">预约人 <i class="req" aria-hidden="true">*</i></label>
+                <input id="f-name" name="name" type="text" maxlength="12" autocomplete="name" spellcheck="false" placeholder="你的姓名…" aria-describedby="err-name">
+                <p class="field-err" id="err-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-dept">部门 <i class="req" aria-hidden="true">*</i></label>
+                <select id="f-dept" name="dept" autocomplete="off" aria-describedby="err-dept">
+                  <option value="">请选择…</option>
+                  <option>产品部</option><option>研发部</option><option>设计部</option>
+                  <option>市场部</option><option>人事行政部</option><option>财务部</option>
+                  <option>采购部</option><option>其他</option>
+                </select>
+                <p class="field-err" id="err-dept" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-people">参会人数 <i class="req" aria-hidden="true">*</i><span class="label-hint" id="hint-people"></span></label>
+                <input id="f-people" name="people" type="number" min="1" inputmode="numeric" autocomplete="off" placeholder="如 8…" aria-describedby="err-people hint-people">
+                <p class="field-err" id="err-people" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">联系电话<span class="opt">（选填）</span></label>
+                <input id="f-phone" name="phone" type="tel" maxlength="16" autocomplete="tel" placeholder="手机号或座机…" aria-describedby="err-phone" spellcheck="false">
+                <p class="field-err" id="err-phone" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+          <p id="submit-err" class="submit-err" role="alert" hidden>
+            <span id="submit-err-text"></span>
+            <button type="button" id="btn-retry" class="btn btn-outline btn-sm">重试</button>
+          </p>
+          <button type="submit" id="btn-submit" class="btn btn-primary btn-lg">保存预约</button><small>仅保存到此设备，不占用实际场地</small>
+          <p class="form-note">预约仅保存在此浏览器，不占用实际场地。可在「我的预约」取消。</p>
+        </form>
+      </div>
+    </aside>
+  </section>
+
+  <section class="container data-row" aria-label="预约数据">
+    <div class="panel chart-panel">
+      <h2 class="sec-title">各空间预约量<span class="sec-aux" id="chart-date"></span></h2>
+      <div id="chart" class="chart"></div>
+    </div>
+    <div class="panel feed-panel">
+      <h2 class="sec-title">最新预约动态</h2>
+      <ul id="feed" class="feed"></ul>
+      <p class="feed-note">动态仅展示空间与时段，预约人姓名已脱敏，不展示填报内容。</p>
+    </div>
+  </section>
+
+  <section class="breather container" aria-label="园区印象">
+    <img src="assets/campus-dusk.jpg" alt="黄昏时分的园区中轴：灰白办公楼环抱中央草坪与步道" width="1920" height="823" loading="lazy">
+    <p class="breather-line">六处空间，七天时段，为下一场讨论留好位置。</p>
+  </section>
+
+  <section id="mine" class="container mine-section" aria-label="我的预约">
+    <div class="mine-head">
+      <h2 class="sec-title">我的预约<span class="sec-aux" id="mine-count-2"></span></h2>
+      <p class="mine-privacy">仅自己可见，不公开展示</p>
+    </div>
+    <p id="table-hint" class="table-hint" hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      表格较宽，可左右滑动查看完整内容
+    </p>
+    <div class="table-wrap" id="mine-wrap" tabindex="0" role="region" aria-label="我的预约列表，可横向滚动">
+      <table class="mine-table">
+        <thead><tr><th>凭证号</th><th>空间</th><th>日期</th><th>时段</th><th>主题</th><th>人数</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="mine-body"></tbody>
+      </table>
+    </div>
+    <div id="mine-empty" class="empty" hidden>
+      <p>还没有你的预约。选好空间与时段后提交，凭证会出现在这里。</p>
+      <button type="button" class="btn btn-outline" data-goto="grid">去选时段</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container">
+  <p>栖屿空间 · 公司会议室与园区场地在线预约</p>
+  <p class="footer-aux">行政服务中心 · 工作日 08:00–20:00 开放预约<button type="button" id="btn-reset-2" class="linklike">重置数据</button></p>
+</footer>
+
+<div id="mobile-bar" class="mobile-bar" hidden>
+  <span id="mobile-bar-text" class="mobile-bar-text"></span>
+  <button type="button" id="mobile-bar-btn" class="btn btn-primary">填写预约信息</button>
+</div>
+
+<div id="modal-root" class="modal-root" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=6"></script>
+<script>
+
+(()=>{const c=document.querySelector('#capacity'),list=document.querySelector('#room-list');
+function filter(){for(const li of list.children)li.style.display=Number(li.dataset.cap)<Number(c.value)?'none':''}
+new MutationObserver(filter).observe(list,{childList:true});c.onchange=()=>{filter();if(!list.querySelector('li:not([style*="none"]) .room-pick[aria-pressed=true]'))list.querySelector('li:not([style*="none"]) .room-pick')?.click()}})()
+
+</script><script defer src="revision.js"></script></body>
+</html>

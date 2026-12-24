@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="雨夜电台">
+  <rect width="32" height="32" rx="7" fill="#111827"/>
+  <circle cx="16" cy="16" r="12.5" fill="#0A0E17" stroke="#F3EFE6" stroke-opacity=".3"/>
+  <circle cx="16" cy="16" r="9" fill="none" stroke="#F3EFE6" stroke-opacity=".14"/>
+  <circle cx="16" cy="16" r="4.4" fill="#F97316"/>
+</svg>

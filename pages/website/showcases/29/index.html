@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星光树 · 一封圣诞来信</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040c11;color:#fff2d4;font:14px system-ui}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:none;min-height:44px;padding:0 13px;letter-spacing:1px}button:hover{color:white;filter:brightness(1.1)}header,footer{position:fixed;display:flex;align-items:center;justify-content:space-between;left:3%;right:3%;pointer-events:none}button,nav{pointer-events:auto}header{top:2%}h1{font:500 21px 'Songti SC',serif;letter-spacing:4px;margin:0}h1 i{color:#ffda89;font:24px Georgia}header nav{display:flex;align-items:center}header button{font-size:13px}#pause{font-size:16px}
+footer{bottom:max(2.6%,env(safe-area-inset-bottom));justify-content:center;gap:12px}.gold,#open{border-radius:40px;padding:0 24px;height:48px;color:#241807;background:linear-gradient(110deg,#ebc37d,#fff0c1,#e7bf72);font-weight:600}#open{background:#081c22db;color:#ffedcc;border:1px solid #d4b17587;font-weight:400}
+#tip{position:fixed;bottom:calc(max(2.6%,env(safe-area-inset-bottom)) + 58px);width:100%;text-align:center;pointer-events:none;color:#ede2cb;font-size:12px;letter-spacing:2px;text-shadow:0 1px 6px black}
+dialog{background:#10232a;color:#fff5db;width:min(410px,93vw);border:1px solid #bba16a70;padding:26px;border-radius:18px}dialog::backdrop{background:#0009;backdrop-filter:blur(6px)}form{display:grid;gap:12px}label{display:grid;gap:8px}input,textarea{font:16px system-ui;color:white;background:#06171e;border:1px solid #ffffff30;border-radius:8px;padding:12px;width:100%;resize:none}h2{font:24px 'Songti SC',serif;margin:0 0 10px}.close{position:absolute;right:8px;top:12px;font-size:24px}.row{display:flex;justify-content:space-between;align-items:center}#receipt{font-size:13px;color:#ccd9dc;line-height:1.7;margin-top:8px}#letter{text-align:center;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8}#copyText{font-size:12px}
+@media(max-width:600px){header{top:1%;left:5%}header button{padding:0 8px}h1{font-size:17px}#tip{font-size:11px}footer button{font-size:14px}.gold,#open{height:45px}}
+
+#skies{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#looks button:not(.close,.gold),#list button{border-radius:10px;background:#ffffff0d;font-size:13px;padding:5px}
+#looks button[aria-pressed=true]{outline:1px solid #f6d69a;background:#ffffff20}
+#looks i{display:block;height:25px;width:25px;border-radius:50%;margin:4px auto}
+#skies i{border-radius:5px;width:100%;height:36px;background-size:cover!important}
+#looks .row{margin-top:20px}#list{display:grid;gap:8px}#list button{text-align:left;padding:10px;overflow-wrap:anywhere}
+@media(max-width:420px){header nav button{font-size:12px;padding:0 6px}h1{font-size:15px;letter-spacing:1px}#looks{padding:18px}#looks button{letter-spacing:0}}
+#wardrobe{position:fixed;right:2.5%;bottom:4%;width:clamp(260px,24vw,334px);padding:16px 12px 4px;background:#0b1221df;border:1px solid #ffffff20;border-radius:19px;backdrop-filter:blur(18px);box-shadow:0 10px 36px #0004;color:#f1edf0}
+#wardrobe strong{font-size:13px;letter-spacing:2px;margin-left:8px;font-weight:500;color:#f9dfb2}
+#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 0;margin:10px 0}
+#colors button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0;font-size:12px;min-height:60px;color:#ccd0da}
+#colors i{width:19px;height:19px;border-radius:50%;box-shadow:0 0 0 4px #ffffff13,inset 1px 1px 4px #ffffff45;transition:transform .18s}
+#colors button:hover i{transform:scale(1.12)}
+#colors button[aria-pressed=true]{color:#ffe1a2}
+#colors [aria-pressed=true] i{outline:1.5px solid #ffe6b1;outline-offset:4px}
+#wardrobe button:focus-visible{outline:2px solid white;border-radius:8px}
+.switches{display:flex;gap:16px;border-top:1px solid #ffffff21;padding:2px 7px}
+.switches button{display:flex;align-items:center;gap:8px;font-size:13px;padding:0}
+.switches button:before{content:"";width:33px;height:19px;border-radius:22px;background:radial-gradient(circle at 10px 50%,white 6px,transparent 7px),#565c67}
+.switches [aria-checked=true]:before{background:radial-gradient(circle at 23px 50%,#fff 6px,transparent 7px),#cf474b}
+@media(max-width:800px) and (min-height:546px),(max-width:549px){
+ #wardrobe{bottom:calc(max(2.6%,env(safe-area-inset-bottom)) + 54px);left:50%;transform:translateX(-50%);width:min(94%,400px);padding:0 9px 3px}
+ #wardrobe strong{display:none}#colors{gap:0;margin:2px 0}
+ #colors button{min-height:44px;font-size:11px;gap:4px;flex-direction:row;letter-spacing:0}
+ #colors i{width:15px;height:15px;margin-right:4px}#colors [aria-pressed=true] i{outline-offset:2px}
+ .switches{justify-content:center;gap:34px;padding:0}.switches button{min-height:38px;font-size:12px}
+ #tip{bottom:auto;top:calc(1% + 42px);letter-spacing:1px;font-size:11px;background:#0714219c;border-radius:14px;left:50%;width:max-content;transform:translateX(-50%);padding:3px 9px}
+}
+@media(max-height:545px) and (min-width:550px){#wardrobe{width:220px;padding:6px;bottom:10px;right:10px}#colors button{min-height:46px;gap:5px}#colors{margin:5px 0}#colors i{width:15px;height:15px}footer,#tip{right:230px;left:0;width:auto}}
+.switches{justify-content:space-between;gap:4px}#mixLook:before{display:none}#mixLook{color:#ffe1a2;white-space:nowrap}</style>
+<style id="case-polish">
+@media(max-width:800px) and (min-height:546px),(max-width:549px){
+ body #wardrobe {background:#061525ed;box-shadow:0 8px 28px #0004;border:1px solid #b3cfe533}
+ #wardrobe #colors button {color:#d6e0eb}
+ #wardrobe #colors button[aria-pressed=true] {color:#ffe3a7;background:#ffdf8610;border-radius:9px}
+ #wardrobe #colors i {box-shadow:0 0 0 2px #ffffff20,0 0 10px #0004}
+}
+</style>
+</head>
+<link rel="stylesheet" href="direction.css">
+<canvas aria-label="星光圣诞树，左右拖动或用方向键旋转，按回车展开祝福" tabindex="0"></canvas>
+<header><h1><i>✧</i> 星光树</h1><nav><button id="choose">夜景与更多</button><button id="share">分享</button><button id="pause" aria-label="暂停动画">Ⅱ</button></nav></header>
+<aside id="wardrobe" aria-label="圣诞树装扮"><strong>圣诞树配色</strong>
+<nav id="colors" aria-label="圣诞树配色"></nav>
+<div class="switches"><button role="switch" id="snow" aria-checked="true">飘雪</button><button role="switch" id="baubles" aria-checked="true">彩球</button><button id="mixLook">换搭配 ↻</button></div></aside>
+<div id="tip" aria-live="polite">轻点星星读信　·　拖动旋转</div>
+<footer><button id="open">✧　读祝福</button><button class="gold" id="write">写封祝福</button></footer>
+<dialog id="editor"><button class="close" aria-label="关闭">×</button><form><h2>写一封圣诞来信</h2><label>收件人<input id="who" required maxlength="12" placeholder="写下对方的名字"></label><label>祝福语<textarea id="words" required rows="4" maxlength="60" placeholder="把这棵树，送给想念的人"></textarea></label><div class="row"><button id="replace" type="button">换一句</button><button class="gold">点亮圣诞树</button></div></form></dialog>
+<dialog id="card"><button class="close" aria-label="关闭">×</button><h2>星光贺卡</h2><p id="letter"></p><div class="row"><button id="copy">复制链接</button><button class="gold" id="save">保存贺卡</button></div><div id="receipt">链接包含祝福内容，当前预览地址仅限本机打开。可保存图片发给朋友。</div><input id="copyText" readonly hidden aria-label="贺卡链接"></dialog>
+<dialog id="looks"><button class="close" aria-label="关闭">×</button><h2>选择夜景</h2><div id="skies"></div><div class="row"><button id="burst">放烟花</button><button id="archive">我的贺卡</button><button class="gold closeLook">完成</button></div></dialog>
+<dialog id="saved"><button class="close" aria-label="关闭">×</button><h2>我的贺卡</h2><div id="list"></div><button id="resetTree">清除贺卡记录</button></dialog>
+<script src="scene.js"></script></html>

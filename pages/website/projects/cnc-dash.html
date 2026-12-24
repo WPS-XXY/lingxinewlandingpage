@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机加生产异常仪表盘</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{color-scheme:dark;--bg:#041121;--paper:#091d32;--ink:#e6f5ff;--sub:#90abc1;--line:#193852;--accent:#39ccfa}
+body{background:radial-gradient(ellipse at 60% 0,#0c2843,transparent 68%);min-height:100vh}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:38px;color:var(--accent)}
+small{letter-spacing:.04em}
+#metrics{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+#metrics b{display:block;font-size:clamp(23px,2.4vw,32px);line-height:1.4}
+#metrics .panel{background:linear-gradient(120deg,#0b243d,#081b30);position:relative;overflow:hidden}
+#metrics svg{position:absolute;width:45%;bottom:17%;right:0}
+.layout{grid-template-columns:1.6fr 1fr}
+#machines{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#machines button{text-align:left;border-left:3px solid var(--status);background:#0e2841;padding:14px 12px}
+#machines button[aria-pressed=true]{border-color:var(--accent);background:#123851}
+#machines .row{gap:4px}
+em{color:var(--status);font-size:12px;font-style:normal}
+.load{height:4px;margin-top:6px;border-radius:10px;background:linear-gradient(to right,var(--status) var(--percent),#243e55 var(--percent))}
+.machine-name{margin-bottom:14px}
+.alert{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.alert time{color:var(--sub);font-size:12px}
+.alert em{margin-left:auto}
+#trend{width:100%;height:144px;display:block;margin:16px 0 6px;background:repeating-linear-gradient(#1a344b 0 1px,transparent 1px 25%)}
+#legend{display:flex;align-items:center;gap:8%;justify-content:center;margin-top:28px}
+#ring{border-radius:50%;width:min(40%,135px);aspect-ratio:1;display:grid;place-items:center}
+#ring b{background:var(--paper);display:grid;place-items:center;width:72%;aspect-ratio:1;border-radius:50%;font-size:22px}
+#keys{min-width:44%}
+#keys div{margin:7px 0}
+@media(max-width:990px){.layout{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr;margin-bottom:10px}#machines button{padding:9px}}
+@media(max-width:540px){#machines{grid-template-columns:1fr 1fr}.brand svg{width:27px}select{padding:5px}.alert{gap:6px}}
+</style>
+<main>
+<header><div class="brand">
+<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 2 37 12V32L20 42 3 32V12Z M3 12 20 22 37 12 M20 22V42 M11 27V17L28 7"/></svg>
+<div><h1>机加生产异常仪表盘</h1><small>一号车间　/　白班　08:00 – 16:00</small></div></div>
+<select id="device" aria-label="选择设备"><option value="">全部设备</option></select></header>
+<section id="metrics" class="grid"></section>
+<div class="grid layout">
+<section class="panel"><h2>设备运行状态</h2><div id="machines" class="grid"></div></section>
+<section class="panel"><h2>异常记录</h2><div id="alerts"></div></section>
+<section class="panel"><h2 id="chartTitle"></h2>
+<svg id="trend" viewBox="0 0 560 144" preserveAspectRatio="none" role="img" aria-label="每小时异常次数">
+<defs><linearGradient id="fill" x2="0" y2="100%"><stop stop-color="#30c9f9" stop-opacity=".35"/><stop offset="1" stop-color="#30c9f9" stop-opacity="0"/></linearGradient></defs>
+<path id="area" fill="url(#fill)"/><polyline id="curve" stroke="#3bd5ff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<small class="row"><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span></small></section>
+<section class="panel"><h2>当前状态分布</h2><div id="legend"><div id="ring"></div><div id="keys"></div></div></section>
+</div>
+</main>
+<script>
+const machines = [
+  ['MC-101','立式加工中心',82,0],['MC-102','数控车床',91,1],['MC-103','五轴加工中心',68,0],
+  ['MC-104','卧式加工中心',0,2],['MC-105','数控铣床',76,0],['MC-106','精密磨床',83,0]
+];
+const events = [['15:42',3,'冷却泵压力过低'],['14:36',1,'主轴负载超限'],['13:32',5,'刀具寿命预警'],['12:45',2,'换刀超时'],['12:03',0,'进给速度异常'],['11:25',1,'主轴温度偏高'],['10:12',3,'冷却液不足'],['09:33',4,'夹具未到位'],['08:29',2,'门锁信号异常']];
+const colors=['#46d6ad','#ffc057','#fe776c'], statuses=['运行','预警','停机'];
+const $=id=>document.getElementById(id);
+machines.forEach(([id])=>$('device').add(new Option(id,id)));
+$('machines').innerHTML=machines.map(([id,name,percent,status])=>
+  '<button value="'+id+'" style="--status:'+colors[status]+'"><div class="row"><b>'+id+'</b><em>'+statuses[status]+'</em></div><div class="machine-name muted">'+name+'</div><div class="row"><small>负载</small>'+percent+'%</div><div class="load" style="--percent:'+percent+'%"></div></button>').join('');
+$('machines').onclick=e=>{
+  const machine=e.target.closest('button');
+  if(!machine)return;
+  $('device').value=machine.value===$('device').value?'':machine.value;
+  render();
+};
+$('device').onchange=render;
+function render(){
+  const id=$('device').value;
+  const group=machines.filter(m=>!id||id===m[0]);
+  const logs=events.filter(e=>!id||machines[e[1]][0]===id);
+  document.querySelectorAll('#machines button').forEach(b=>b.setAttribute('aria-pressed',b.value===id));
+  const counts=statuses.map((_,i)=>group.filter(m=>m[3]===i).length);
+  const load=Math.round(group.reduce((sum,m)=>sum+m[2],0)/group.length);
+  const hourly=Array(9).fill(0);
+  logs.forEach(([time])=>hourly[parseInt(time)-8]++);
+  $('metrics').innerHTML=[['运行设备',counts[0]+' / '+group.length],['班次异常',logs.length+' 次'],['待处理',counts[1]+counts[2]+' 项'],['平均负载',load+'%']].map(([key,val],i)=>
+    '<div class="panel"><small>'+key+'</small><b style="color:'+['#e4f2ff','#ffbf55','#ff8379','#40d0ff'][i]+'">'+val+'</b></div>').join('');
+  $('alerts').innerHTML=logs.slice(0,5).map(([time,index,desc])=>'<div class="alert"><time>'+time+'</time><span>'+machines[index][0]+'　'+desc+'</span>'+(events.findIndex(e=>e[0]===time)<2?'<em style="color:#ffc057">待处理</em>':'<em style="color:#46d6ad">已恢复</em>')+'</div>').join('');
+  $('chartTitle').textContent=(id||'全车间')+' · 每小时异常次数';
+  const points=hourly.map((count,i)=>i*70+','+(142-count*60)).join(' ');
+  $('curve').setAttribute('points',points);
+  $('area').setAttribute('d','M0 144 L'+points+' L560 144Z');
+  let start=0;
+  const sectors=counts.map((n,i)=>{const end=start+n/group.length*100;const segment=colors[i]+' '+start+'% '+end+'%';start=end;return segment});
+  $('ring').style.background='conic-gradient('+sectors+')';
+  $('ring').innerHTML='<b>'+group.length+' 台</b>';
+  $('keys').innerHTML=statuses.map((status,i)=>'<div class="row"><span style="color:'+colors[i]+'">●　'+status+'</span>'+counts[i]+' 台</div>').join('');
+}
+render();
+</script>
+</html>

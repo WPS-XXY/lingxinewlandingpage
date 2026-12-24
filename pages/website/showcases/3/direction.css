@@ -1,0 +1,101 @@
+/* 左侧独立盘点栏，右侧铺开资产台账，橙色标记实盘差异。 */
+@media screen {
+
+html body{background:#eff1f3;color:#1d2a31}
+
+body .page-head h1{font-size:30px;letter-spacing:-.04em}
+
+body .revision{background:#222e38;color:white;border:0;border-radius:6px;padding:18px}
+
+body .revision .row33{display:flex;flex-wrap:wrap;gap:8px}
+
+body .revision .row33 strong{font-size:24px}
+
+body .revision button{background:#ffb368;color:#211c18;font-weight:700}
+
+body .revision .shelf{gap:6px}
+
+body .revision .shelf label{color:#1d2a31;border:none;border-left:4px solid #93acc1;background:#f9fafb}
+
+body .revision .shelf label[data-diff=true]{border-left-color:#fb731d}
+
+body .metric-band .metric-cell:first-child,body .table-card thead th{background:#273947;color:#fff}
+
+@media(min-width:1080px){body .wrap:has(.revision){display:grid;grid-template-columns:292px minmax(0,1fr);gap:14px;align-items:start}
+
+.wrap>.page-head{grid-column:1/-1}
+
+.wrap>.revision{grid-row:2/4}
+
+.wrap>.metric-band,.wrap>.table-card{grid-column:2;min-width:0;margin:0}
+
+.wrap .revision .row33 strong{flex-basis:100%}
+
+.wrap .revision .shelf{grid-template-columns:1fr;max-height:58vh}
+
+.wrap .revision .row33 select{width:100%}
+
+.wrap .metric-band{overflow:auto}
+}
+
+
+}
+
+@media screen{
+html:root{--primary:#283b4b;--primary-hover:#152b3a;--primary-line:#aebbc2}
+body .metric-cell:first-child :is(p,small,span,div){color:white}
+}
+@media screen {
+  .page-head h1:before {top:16%;height:68%}
+  .wrap .page-head {margin:0}
+  .wrap .metric-band {padding:0;gap:0;overflow:hidden;box-shadow:none;border:1px solid #d9dee4}
+  .wrap .metric-band .metric-cell {padding:14px;gap:5px}
+  .metric-band .m-value {font-size:23px}
+  .metric-band .mix-bar {margin-top:3px}
+  .wrap .metric-band .health-cell {grid-column:1/-1;padding:12px 16px;border:0;border-top:1px solid #dfe5ea}
+  .health-flex .cat-block {min-width:0}
+  .cat-legend .lg-item {flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}
+  .cat-legend .lg-item em {white-space:normal}
+  .wrap .toolbar .chips {flex-wrap:wrap;overflow:visible}
+  .wrap .toolbar .tool-right {flex-wrap:wrap}
+  .wrap .revision .row33 {display:grid;grid-template-columns:1fr 1fr}
+  .wrap .revision .row33 :is(strong,select,small) {grid-column:1/-1}
+  .wrap .revision .row33 button {padding:8px}
+  .wrap .revision .row33 button:nth-of-type(2) {background:#364858;color:white}
+  @media(min-width:740px){
+    .wrap .metric-band {grid-template-columns:1.28fr 1fr 1fr}
+    .wrap .metric-band .m-total-only {display:none}
+    .health-flex .cat-block {margin-left:12px;padding-left:22px;border-left:1px solid #dfe5ea}
+    .cat-legend {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 22px}
+    .toolbar .chip {padding:0 8px;font-size:12px}
+    .toolbar .chips {gap:4px}
+  }
+  @media(min-width:1080px){
+    body .wrap:has(.revision) {max-width:1560px;grid-template-columns:clamp(260px,21.5vw,320px) minmax(0,1fr)}
+    .wrap>.revision {grid-row:2/5;margin:0}
+    .wrap .batch-bar {grid-column:2;margin:0}
+    .wrap .revision .shelf {max-height:66vh}
+    .wrap .table-card .toolbar {justify-content:space-between;gap:6px}
+    .table-card .chips {flex:1 0 auto}
+    .wrap .toolbar .tool-right {flex:auto;justify-content:space-between}
+  }
+  @media(max-width:1079px){
+    .wrap .page-head,.wrap .revision {margin-bottom:12px}
+    .wrap .metric-band {margin-bottom:14px}
+  }
+  @media(max-width:739px){
+    .wrap .metric-band {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wrap .metric-band .m-total-only {display:flex}
+    .wrap .metric-band .metric-cell {padding:12px}
+    .wrap .metric-band .m-label {flex-wrap:wrap}
+    .health-flex .cat-block {flex-basis:100%}
+    .wrap .health-flex {flex-wrap:wrap}
+    .wrap .cat-legend {grid-template-columns:1fr;gap:6px}
+    .cat-legend .lg-item {justify-content:flex-start}
+    .cat-legend .lg-item em {margin-left:auto}
+  }
+}
+@media screen {
+  .wrap .revision .row33 output {grid-column:1/-1}
+  .wrap .revision .row33 select {width:100%}
+}

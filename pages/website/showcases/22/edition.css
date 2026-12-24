@@ -1,0 +1,6 @@
+
+.foreword{background:#143d32}.hero .foreword .summary{border-left:1px solid #d9e8a6;padding-left:15px;line-height:1.9}.gallery figcaption button{width:40px;height:40px;background:#10291b70;border:1px solid #ffffff90}.gallery figcaption button:hover{background:#294c33}.spread #reportTitle em{font-family:Georgia;font-weight:400;font-style:italic;letter-spacing:-.08em}
+@media(min-width:900px){.hero .spread{grid-template-columns:39% 61%}.hero .foreword{padding:3.7vw}.gallery img{object-position:50% 55%}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

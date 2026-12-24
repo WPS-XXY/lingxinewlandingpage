@@ -1,0 +1,6 @@
+
+.brief .step-btn:not(.is-current),.brief .step-btn:not(.is-current) .step-state,.brief .brief-foot,.brief-foot button{color:#def!important;opacity:1}.brief .step-btn:not(.is-current):hover{background:#ffffff21} body{background:#f3f1ec}.survey-layout .brief{padding:24px;background:#122f55;border-radius:16px;color:white}.brief .brief-title,.brief>p{color:#fff}.brief .brief-art{display:none}.focus-card{border-radius:15px;box-shadow:0 14px 38px #2135510f}.focus-card .card-foot{border-top:1px solid #e1e7f0;padding-top:22px}
+@media(max-width:700px){.survey-layout .brief{padding:16px}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

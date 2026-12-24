@@ -1,0 +1,6 @@
+
+.hero .hero-copy h1 span:first-child{font-size:clamp(56px,7.1vw,106px);margin-left:-.45em}.hero .hero-copy h1 span+span{font-size:clamp(21px,2vw,32px);letter-spacing:.33em}.hero .hero-copy-panel{background:#f6f0df}.hero .hero-art img{filter:contrast(1.06)}#boardOpen{background:#913d2b;color:#fff9ea;border:0;padding:12px 24px}.hero-interactive .lecture-card{background:#fbf4de}.lesson footer button:disabled{opacity:.4}.hero-interactive .stats-heading{border-bottom:1px solid #d9cfac44;padding-bottom:10px}
+@media(max-width:600px){.hero .hero-copy h1 span:first-child{font-size:48px;margin-left:-.25em}.hero .hero-copy h1 span+span{font-size:18px}}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

@@ -1,0 +1,57 @@
+/* 把胶片放到左侧主画幅，语句和切换键在右，保留窗上的雨痕。 */
+@media screen {
+
+#main .hero{background:linear-gradient(115deg,#080f18,#192839 45%,#0d121b)}
+
+#main #film-frame{border-radius:0;box-shadow:0 12px 32px #0005}
+
+#main #stage-quote-text{font-family:"Songti SC",serif;color:#ffdfb4}
+
+#main #page-title{font-size:clamp(30px,3.4vw,60px);letter-spacing:.04em}
+
+@media(min-width:980px){#main .hero .hero-inner{grid-template-areas:"photo copy" "vinyl copy";grid-template-columns:54% minmax(0,1fr);column-gap:4%;align-items:center}
+
+#main .film-photo{aspect-ratio:1.45;height:auto}
+
+#main .hero-copy{min-height:510px}
+
+#main .film-edge{height:21px}
+}
+
+
+}
+
+/* 放映厅。让剧照、唱片和乐评共用一个光源。 */
+@media screen{
+  #main .hero{background:radial-gradient(ellipse at 27% 49%,#364150 0%,transparent 60%),linear-gradient(130deg,#060e17,#182434 63%,#0d141e)}
+  #main #film-frame{background:#070c13;box-shadow:0 18px 48px #0006,0 1px #98a9b73b}
+  #main .film-cap{letter-spacing:.17em}
+  #main .vinyl-row{border:0;background:transparent;border-top:1px solid #eff5ff29;padding:10px 0 0;border-radius:0}
+  #main .vinyl{filter:drop-shadow(0 8px 10px #01040a99)}
+  #main .hero #stage-quote-text{line-height:1.65;letter-spacing:.035em;font-size:clamp(22px,2.05vw,36px)}
+  #main .hero .stage-quote{background:linear-gradient(90deg,#f8c38b0f,transparent);border-left:2px solid #ebaa67;padding:14px 20px}
+  #main .hero .stage-quote figcaption{color:#d9dee5}
+  #main .hero .chip{padding-inline:10px;gap:4px}
+  #main .hero .chips{gap:5px}
+  @media(min-width:980px){
+    #main .hero{min-height:calc(100svh - 65px);display:grid;align-items:center;padding-block:28px}
+    #main .hero .hero-inner{width:92%;max-width:1560px;grid-template-columns:53% 43%;row-gap:20px}
+    #main .hero .film-photo{height:clamp(365px,min(56svh,38vw),722px);width:100%;aspect-ratio:auto}
+    #main .hero #page-title{font-size:clamp(33px,3.5vw,62px)}
+    #main .hero .hero-copy{min-height:0;align-self:center}
+    #main .vinyl{width:clamp(82px,12vh,125px);height:auto}
+    #main .stage-actions .btn{padding-inline:10px;min-height:46px}
+    #main .stage-status:empty{min-height:0;margin:0}
+  }
+  @media(max-width:650px){
+    #main .film-photo{aspect-ratio:1.8}
+    #main .hero .stage-quote{padding:8px 12px}
+    #main .hero .chip{padding-inline:9px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes rainyLens{from{scale:1}to{scale:1.075}}
+    html:not(.motion-off) #film-img{animation:rainyLens 14s ease-in-out infinite alternate}
+    html:not(.motion-off) .vinyl-spin{animation-duration:11s}
+    .motion-off .film-photo:after{animation:none}
+  }
+}

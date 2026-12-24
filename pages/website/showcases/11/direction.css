@@ -1,0 +1,28 @@
+/* 放大沙漏为左页主景，复习倒计时与当日任务组成右页。 */
+@media screen {
+
+#root .study-hero{background:linear-gradient(120deg,#091c25,#153848)}
+
+@media(min-width:900px){
+#root .study-hero .hero-visual{left:23%;top:9%;width:42%;height:83%}
+
+#root .hero-visual .hero-photo{inset:0;width:100%;height:100%;overflow:hidden;border-radius:48% 48% 5px 5px}
+
+#root .hero-visual .hero-photo img{mask-image:none;object-fit:cover}
+
+#root .study-hero .title-left{top:17%;left:49%;font-size:clamp(32px,3.25vw,55px)}
+
+#root .study-hero .revision{left:49%;top:37%;max-width:none;width:44%;padding:18px 0}
+
+#root .revision strong{font-size:clamp(20px,2vw,34px)}
+
+#root .study-hero .hero-countdown{top:16%;right:6%}
+
+#root .study-hero .overall-card{width:46%;left:48%;bottom:6%;transform:none}
+
+#root .study-hero .hero-subjects{bottom:4%;left:6%}
+
+}
+
+
+}

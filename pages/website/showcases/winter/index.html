@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="gold">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070D">
+<meta name="description" content="极夜星空下旋转一棵发光粒子树，写下祝福，生成可下载、可链接分享的祝福贺卡。">
+<title>冬夜邮局互动祝福贺卡</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=9">
+<style>
+
+.greeting .g-main{font-family:Songti SC,serif;font-style:normal;font-size:clamp(24px,3vw,44px);letter-spacing:.12em}.greeting{max-width:43%;overflow-wrap:anywhere}.stage .greeting:before{content:'冬日来信　／　十二月';display:block;color:#eadabc;font-size:12px;letter-spacing:2px;margin-bottom:10px}
+.editor .editor-title{font-family:Songti SC,serif;font-size:24px}.stage .stage-stats{bottom:85px;top:auto;left:16px}
+@media(max-width:700px){.stage .stage-stats{display:none}.greeting .g-main{font-size:18px}.stage .greeting:before{font-size:10px}}
+
+</style><link rel="stylesheet" href="night.css"><style id="case-polish">
+.stage .verse{text-shadow:0 2px 9px #030f2b,0 0 20px #040c1e}
+.stage .verse .g-main{max-width:min(34em,86vw);margin-inline:auto;line-height:1.65;text-wrap:balance;overflow-wrap:anywhere;color:#fff4dd}
+.stage .verse small{letter-spacing:.24em}
+.stage .dock{bottom:max(4.8%,env(safe-area-inset-bottom));padding-inline:14px}
+@media(max-width:580px){.stage .dock{gap:10px}.stage .dock button{max-width:44vw;height:46px}.stage .verse h2{font-size:clamp(23px,7.5vw,32px)}.stage .verse .g-main{font-size:13px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#editor">跳到祝福编辑器</a>
+
+<div class="app">
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3l1.8 3.6L21.5 8l-3.7 1.4L16 13l-1.8-3.6L10.5 8l3.7-1.4Z" fill="var(--accent)"/>
+        <circle cx="16" cy="16" r="1.6" fill="var(--accent)"/><circle cx="12" cy="19" r="1.4" fill="var(--accent)" opacity=".8"/><circle cx="20" cy="19" r="1.4" fill="var(--accent)" opacity=".8"/>
+        <circle cx="9" cy="23" r="1.4" fill="var(--accent)" opacity=".6"/><circle cx="16" cy="23" r="1.4" fill="var(--accent)" opacity=".6"/><circle cx="23" cy="23" r="1.4" fill="var(--accent)" opacity=".6"/>
+        <circle cx="6" cy="27" r="1.3" fill="var(--accent)" opacity=".4"/><circle cx="13" cy="27" r="1.3" fill="var(--accent)" opacity=".4"/><circle cx="19" cy="27" r="1.3" fill="var(--accent)" opacity=".4"/><circle cx="26" cy="27" r="1.3" fill="var(--accent)" opacity=".4"/>
+      </svg>
+      <div>
+        <h1 class="brand-name">冬夜邮局</h1>
+        <div class="brand-sub">互动祝福贺卡</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="quiet" popovertarget="tools">灯光与飘雪</button><div id="tools" popover><div class="theme-group" role="group" aria-label="粒子光效主题">
+        <button type="button" class="theme-chip" data-theme="gold" aria-pressed="true"><span class="dot" style="--c:#F6C667;background:linear-gradient(135deg,#C98F2E,#FFE3A3)"></span><span class="t-lbl">暖金</span></button>
+        <button type="button" class="theme-chip" data-theme="pink" aria-pressed="false"><span class="dot" style="--c:#F2A9C4;background:linear-gradient(135deg,#C76E92,#FFD3E2)"></span><span class="t-lbl">粉白</span></button>
+        <button type="button" class="theme-chip" data-theme="cyan" aria-pressed="false"><span class="dot" style="--c:#74E0D2;background:linear-gradient(135deg,#2E9C96,#B9F4EB)"></span><span class="t-lbl">极光青</span></button>
+        <button type="button" class="theme-chip" data-theme="classic" aria-pressed="false"><span class="dot" style="--c:#5FC97E;background:linear-gradient(135deg,#1E6B34,#F6C667)"></span><span class="t-lbl">经典绿金</span></button>
+        <button type="button" class="theme-chip" data-theme="rose" aria-pressed="false"><span class="dot" style="--c:#F2A9A0;background:linear-gradient(135deg,#C76E7E,#FFD9C2)"></span><span class="t-lbl">玫瑰金</span></button>
+        <button type="button" class="theme-chip" data-theme="ice" aria-pressed="false"><span class="dot" style="--c:#8FB8F6;background:linear-gradient(135deg,#3A6BC7,#EAF4FF)"></span><span class="t-lbl">星辉蓝白</span></button>
+        <button type="button" class="theme-chip" data-theme="violet" aria-pressed="false"><span class="dot" style="--c:#B99BF6;background:linear-gradient(135deg,#6E3AC7,#E2CCFF)"></span><span class="t-lbl">紫罗兰</span></button>
+        <button type="button" class="theme-chip" data-theme="rainbow" aria-pressed="false"><span class="dot" style="--c:#F2A93B;background:linear-gradient(135deg,#E23B3B,#F2A93B,#F6E05E,#5FC97E,#4CC9F0,#A97FF2)"></span><span class="t-lbl">彩虹糖</span></button>
+      </div>
+      </div><button type="button" class="btn" id="recordsBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        我的信件 <span class="count num" id="recCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- 粒子树主区 -->
+    <section class="stage" aria-label="粒子树互动区">
+      <canvas id="scene" tabindex="0" role="img" aria-label="发光粒子树画布：拖拽或使用左右方向键旋转，回车或空格点亮一颗星光"></canvas>
+      <div class="verse"><small>✧　冬 日 限 定　✧</small><h2>把星光寄给你</h2><p class="g-main"></p></div>
+      <p class="stage-hint"><span class="spark" aria-hidden="true">✦</span>拖动旋转　轻点星光</p>
+      <div class="stage-stats" id="stageStats" aria-live="off"></div>
+      <div class="scatter-reveal" id="scatterReveal" aria-hidden="true">
+        <div class="sr-to" id="srTo">致 你</div>
+        <div class="sr-msg" id="srMsg">愿所有等待都有回音，所有出发都有归途。</div>
+        <div class="sr-hint">星光为你散开 · 点「聚合圣诞树」收回</div>
+      </div>
+      <div class="stage-toolbar" role="group" aria-label="画布控制">
+        <button type="button" class="btn" id="rotL" aria-label="向左旋转粒子树" title="左旋"><span aria-hidden="true">↺</span> <span class="lbl">左旋</span></button>
+        <button type="button" class="btn" id="rotR" aria-label="向右旋转粒子树" title="右旋"><span aria-hidden="true">↻</span> <span class="lbl">右旋</span></button>
+        <button type="button" class="btn btn-accent" id="scatterBtn" aria-pressed="false" aria-label="散开粒子成星海，再次点击聚合回圣诞树" title="散开 / 聚合"><span aria-hidden="true">✦</span> <span class="lbl">散开星海</span></button>
+        <button type="button" class="btn" id="fwBtn" aria-label="放一轮烟花" title="烟花"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="lbl">烟花</span></button>
+        <button type="button" class="btn" id="motionBtn" aria-pressed="false" title="静态模式"><span aria-hidden="true">◐</span> <span class="lbl">静态模式</span></button>
+        <button type="button" class="btn" id="snowBtn" aria-pressed="true" title="飘雪"><span aria-hidden="true">❄</span> <span class="lbl">飘雪</span></button>
+      </div>
+    </section>
+
+    <!-- 祝福编辑器 -->
+    <dialog id="letter"><aside class="editor" id="editor" aria-label="祝福编辑器">
+      <button type="button" class="sheet-handle" id="sheetHandle" aria-expanded="true" aria-controls="editorBody"><span class="h-lbl">收起</span></button>
+      <div class="editor-head"><button class="quiet" style="float:right" onclick="this.closest('dialog').close()">关闭</button>
+        <h2 class="editor-title">写一封冬日来信</h2>
+        <p class="editor-desc">生成后可下载图片，或复制一条打开即见贺卡的链接。</p>
+      </div>
+      <div class="editor-body" id="editorBody">
+        <div class="field" id="toField">
+          <label for="toInput">收件人昵称 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="toInput" name="recipient" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="例如：阿岚" aria-describedby="toError">
+          <div class="field-foot"><span class="field-error" id="toError">请填写收件人昵称</span></div>
+        </div>
+        <div class="field" id="msgField">
+          <label for="msgInput">祝福语 <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="msgInput" name="message" maxlength="80" rows="3" autocomplete="off" placeholder="写下想对 TA 说的话，或从下面挑一句…" aria-describedby="msgError charCount"></textarea>
+          <div class="field-foot"><span class="field-error" id="msgError">请填写祝福语</span><span class="char-count num" id="charCount">0/80</span></div>
+        </div>
+        <div>
+          <div class="presets-label"><span>原创祝福 · 点选即用</span><span class="presets-hint" id="presetsHint">左右滑动查看更多</span></div>
+          <div class="presets" id="presets" role="group" aria-label="预设祝福"></div>
+        </div>
+        <p class="draft-note" id="draftNote">草稿自动保存</p>
+      </div>
+      <div class="editor-actions">
+        <button type="button" class="btn" id="randomBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          随机一句
+        </button>
+        <button type="button" class="btn btn-primary" id="genBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          生成祝福卡
+        </button>
+      </div>
+    </aside></dialog>
+  </div>
+</div>
+
+<!-- 贺卡结果 -->
+<dialog id="cardDlg" aria-labelledby="cardDlgTitle">
+  <div class="dlg-head">
+    <h2 class="dlg-title" id="cardDlgTitle">祝福卡已生成</h2>
+    <button type="button" class="dlg-close" id="cardDlgClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="dlg-body" id="cardDlgBody"></div>
+  <div class="dlg-foot" id="cardDlgFoot"></div>
+</dialog>
+
+<!-- 祝福记录 -->
+<dialog id="recordsDlg" aria-labelledby="recordsDlgTitle">
+  <div class="dlg-head">
+    <h2 class="dlg-title" id="recordsDlgTitle">祝福记录</h2>
+    <button type="button" class="dlg-close" id="recordsClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="stats-grid">
+      <div class="stats-total" id="dlgTotal"></div>
+      <div class="dist" id="dlgDist"></div>
+    </div>
+    <p class="reset-note" style="margin-bottom:12px">统计来自你的祝福记录，随创作实时更新。</p>
+    <div class="tabs" role="tablist" aria-label="记录筛选">
+      <button type="button" class="tab" id="tabAll" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="tab" id="tabFav" role="tab" aria-selected="false">已收藏</button>
+    </div>
+    <div class="rec-list" id="recList"></div>
+    <div class="reset-row">
+      <span class="reset-note">重置会清空记录、收藏与草稿，恢复初始内容。</span>
+      <button type="button" class="btn btn-danger" id="resetBtn">重置数据</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 重置确认 -->
+<dialog id="resetDlg" aria-labelledby="resetDlgTitle">
+  <div class="dlg-head"><h2 class="dlg-title" id="resetDlgTitle">重置数据</h2></div>
+  <div class="dlg-body">
+    <p class="confirm-text">将清空<b>全部祝福卡、收藏与草稿</b>，并恢复初始内容。此操作<b>不可撤销</b>。</p>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" id="resetCancel">取消</button>
+    <button type="button" class="btn btn-danger" id="resetConfirm">确认重置</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js?v=9"></script>
+<script>
+const pick=s=>document.querySelector(s),letter=pick('#letter'),tools=pick('#tools'),bar=pick('.stage-toolbar');
+tools.append(bar);
+const dock=document.createElement('div');dock.className='dock';dock.innerHTML='<button id="write"><svg width="20" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 20"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M2 3l10 8L22 3"/></svg> 写封祝福</button>';
+dock.append(pick('#scatterBtn'));pick('.stage').append(dock);
+pick('#write').onclick=()=>{letter.showModal();pick('#toInput').focus()};
+pick('.skip-link').onclick=e=>{e.preventDefault();pick('#write').click()};
+function syncGreeting(){const name=pick('#toInput').value.trim();pick('.g-main').textContent=name?'致 '+name:'愿你走过长夜，总有一盏灯在等你'}
+letter.onclose=syncGreeting;syncGreeting();
+new MutationObserver(()=>{if(pick('#cardDlg').open)letter.close()}).observe(pick('#cardDlg'),{attributes:true,attributeFilter:['open']});
+tools.querySelectorAll('.theme-chip').forEach(b=>{b.title=b.textContent.trim()})
+</script></body></html>

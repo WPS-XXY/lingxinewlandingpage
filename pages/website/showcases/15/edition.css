@@ -1,0 +1,7 @@
+
+.sidebar{background:#102f32}.focus-grid .quota-panel{background:linear-gradient(115deg,#123935,#1e5148);border-radius:10px}.quota-panel .target-status{color:#cce4b9}.page-intro h1{letter-spacing:.02em}
+.focus-grid{gap:12px}.focus-grid>section{box-shadow:none}.page-intro{border-top:2px solid #205747;padding-top:16px}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.focus-grid .target-focus{background:radial-gradient(ellipse at 90% 0,#276557,#123632 70%);border-radius:10px}.target-focus #focusGap,.target-focus #focusAttainment{color:#f4dfad}.target-focus #focusProgressBar{background:#e6bb69}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E293B">
+  <meta name="description" content="衡策签约目标与商机跟进：中文销售目标、客户转化、跟进明细与签约管理。">
+  <title>衡策 · 签约目标与商机跟进</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E293B'/%3E%3Cpath d='M17 18h30v7H17zm0 14h20v7H17zm0 14h30v7H17z' fill='%23fff'/%3E%3Cpath d='M39 29h8v10h-8z' fill='%23D97706'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#mainContent .revision {border-radius:0;background:#f0ecfa;border-block:1px solid #d4cde4;padding:12px 16px;gap:10px}
+#mainContent .revision button {padding:8px 12px;border:0;border-left:1px solid #cabfe0;background:transparent;border-radius:0;text-align:left}
+#mainContent .revision button b {display:block;font-size:16px;color:#372955}
+#mainContent .revision button span {display:block;font-size:13px;margin:3px 0}
+#mainContent .revision button:first-of-type {background:#fff9ec;border-left:3px solid #ca842a}
+#mainContent .revision button:hover {background:#fff}
+#mainContent .revision small time{white-space:nowrap}
+#mainContent .revision small {font-size:12px;line-height:1.5}
+#mainContent .funnel-focus {box-shadow:none}
+
+@media(max-width:640px){
+ #mainContent .revision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+ #mainContent .revision strong{padding-left:6px}
+ #mainContent .revision select{max-width:100%;font-size:13px}
+ #mainContent .revision button{padding-inline:9px}
+ #mainContent .stage-filter{margin-right:0;max-width:100%}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-kanban" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M3 14h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6h14a2 2 0 0 1 2 2v11H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12"/><path d="M15 11h7v5h-7a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4h10v17M15 9h4v12M8 8h3M8 12h3M8 16h3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 16h10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#overview" data-nav="overview" aria-label="衡策商机经营台首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>衡策</strong><small>商机经营台</small></span>
+      </a>
+      <div class="workspace-label">销售工作区</div>
+      <nav class="nav-list">
+        <a href="#overview" class="nav-item active" data-nav="overview"><svg><use href="#i-grid"/></svg><span>经营总览</span></a>
+        <a href="#details" class="nav-item" data-nav="details"><svg><use href="#i-table"/></svg><span>客户跟进</span><span class="nav-count" id="navDealCount">18</span></a>
+        <a href="#pipeline" class="nav-item" data-nav="pipeline"><svg><use href="#i-kanban"/></svg><span>阶段看板</span></a>
+      </nav>
+      <div class="workspace-label nav-secondary-label">销售管理</div>
+      <nav class="nav-list">
+        <button class="nav-item" id="dataDefinitionBtn"><svg><use href="#i-file"/></svg><span>数据口径</span></button>
+        <button class="nav-item" id="exportSidebarBtn"><svg><use href="#i-download"/></svg><span>导出当前报表</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <section class="quota-panel priority-panel" aria-label="优先谈判客户">
+        <div class="quota-heading"><span>优先谈判客户</span><strong id="sidebarTarget">本周</strong></div>
+        <div class="quota-value"><strong id="sidebarSigned">山海能源</strong><span id="sidebarPercent">¥55万</span></div>
+        <p id="sidebarGap">12月23日14:00确认服务范围与验收条款</p>
+        <button class="sidebar-focus-link" data-open-deal="5">查看跟进详情</button>
+      </section>
+      <div class="sidebar-user">
+        <span class="avatar">林</span>
+        <span><strong>林若岚</strong><small>销售运营部 · 管理员</small></span>
+      </div>
+    </aside>
+    <button class="sidebar-overlay" id="sidebarOverlay" aria-label="关闭导航" hidden></button>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="打开导航"><svg><use href="#i-menu"/></svg></button>
+          <div class="breadcrumb"><span>销售管理</span><svg><use href="#i-chevron"/></svg><strong>经营总览</strong><a class="mobile-follow-link" href="#details">客户跟进</a></div>
+        </div>
+        <div class="topbar-actions">
+          
+          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="查看 3 条业务提醒" aria-expanded="false">
+            <svg><use href="#i-bell"/></svg><span id="notificationBadge">3</span>
+          </button>
+          <button class="btn btn-primary top-create-btn" data-open-new><svg><use href="#i-plus"/></svg><span>新建商机</span></button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <section class="page-intro" id="overview" aria-labelledby="pageTitle">
+          <div class="page-title-group">
+            <h1 id="pageTitle">销售业绩与客户跟进</h1>
+            <p id="pageSubtitle">先看目标完成与销售漏斗，再处理今天需要跟进的客户。</p>
+          </div>
+          <div class="page-controls">
+            <label class="select-field time-select"><span>统计周期</span><select id="timeRange" aria-label="统计周期"><option value="year">2026年度</option><option value="half">2026年下半年</option><option value="quarter">2026年第四季度</option><option value="month">2026年12月</option></select></label>
+            <button class="btn btn-primary intro-create-btn" data-open-new><svg><use href="#i-plus"/></svg>新建商机</button>
+          </div>
+        </section>
+
+        <div class="active-filter-row" id="activeFilterRow" hidden>
+          <div class="filter-chips" id="activeFilterChips"></div>
+          <button class="text-btn" id="clearAllFilters">清除全部筛选</button>
+        </div>
+
+        <section class="focus-grid" aria-label="销售目标完成进度与客户转化漏斗">
+          <article class="target-focus">
+            <header class="target-header"><h2 id="focusRangeLabel">2026年度签约目标</h2><span class="target-status"><i></i>签约进度</span></header>
+            <div class="target-main">
+              <div class="target-rate"><span>目标达成率</span><strong id="focusAttainment">74.7%</strong></div>
+              <div class="target-values"><span>已签约 <strong id="focusSignedAmount">¥239万</strong></span><span>目标 <strong id="focusTargetAmount">¥320万</strong></span></div>
+            </div>
+            <div class="target-progress" id="focusProgress" role="progressbar" aria-label="销售目标达成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74.7"><span id="focusProgressBar" style="width:74.7%"></span></div>
+            <div class="target-progress-labels"><span id="focusSignedCount">5 笔已签约</span><strong id="focusGap">还差 ¥81万</strong></div>
+            <div class="target-bottom"><p id="focusNote">签约进度稳步提升，优先推进商务谈判客户。</p><button class="target-link" data-focus-signed>查看签约客户</button></div>
+          </article>
+
+          <article class="funnel-focus">
+            <header class="funnel-header"><div><h2>销售漏斗</h2><p id="funnelSummary">从线索到签约，金额与转化率使用同一筛选结果</p></div><strong class="funnel-total" id="funnelTotal">18 家线索</strong></header>
+            <div class="sales-funnel" id="salesFunnel"></div>
+            <footer class="funnel-footer"><span>漏斗宽度＝各环节客户数 ÷ 线索数</span><button class="text-btn" data-info="definitions">查看转化口径</button></footer>
+          </article>
+        </section>
+
+        <section class="details-section" id="details" aria-labelledby="detailsTitle">
+          <div class="section-heading details-heading">
+            <div><div class="section-title-line"><h2 id="detailsTitle">客户跟进列表</h2><span class="section-count" id="tableResultCount">18 条记录</span></div><p>按最近更新优先处理客户行动，阶段修改会同步至漏斗、看板和图表。</p></div>
+            <button class="btn btn-secondary" id="exportTableBtn"><svg><use href="#i-download"/></svg>导出明细</button>
+          </div>
+          <div class="stage-filter followup-stage-filter" aria-label="按阶段筛选">
+            <button class="active" data-stage-filter="all">全部阶段<span id="stageAllCount">18</span></button>
+            <button data-stage-filter="initial">初步接洽<span id="stageInitialCount">4</span></button>
+            <button data-stage-filter="proposal">方案报价<span id="stageProposalCount">5</span></button>
+            <button data-stage-filter="negotiation">商务谈判<span id="stageNegotiationCount">4</span></button>
+            <button data-stage-filter="signed">已签约<span id="stageSignedCount">5</span></button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-field table-search"><svg><use href="#i-search"/></svg><input type="search" data-search placeholder="搜索企业、项目或下一步行动…" aria-label="搜索商机明细"></label>
+            <button type="button" class="btn btn-secondary mobile-filter-toggle" id="mobileFilterToggle" aria-expanded="false" aria-controls="tableFilterFields"><svg><use href="#i-filter"/></svg><span>筛选与排序</span></button>
+            <div class="table-filter-fields" id="tableFilterFields">
+              <label class="select-field"><span>行业</span><select id="industryFilter"><option value="all">全部行业</option></select></label>
+              <label class="select-field"><span>负责人</span><select id="ownerFilter"><option value="all">全部负责人</option></select></label>
+              <label class="select-field"><span>排序</span><select id="sortBy"><option value="updatedDesc">最近更新优先</option><option value="amountDesc">金额从高到低</option><option value="amountAsc">金额从低到高</option><option value="expectedAsc">预计签约从近到远</option></select></label>
+            </div>
+          </div>
+          <div class="table-shell">
+            <div class="table-scroll" tabindex="0" aria-label="客户跟进明细表，桌面窄屏可横向滚动，手机端以卡片展示">
+              <table>
+                <thead><tr><th>客户与项目</th><th>行业</th><th>负责人</th><th class="numeric">商机金额</th><th>当前阶段</th><th>预计签约</th><th>下一步行动</th><th class="action-col">操作</th></tr></thead>
+                <tbody id="dealRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyState" hidden><span class="empty-icon"><svg><use href="#i-search"/></svg></span><h3>没有找到符合条件的商机</h3><p>可更换关键词，或清除阶段、行业和负责人筛选后重新查看。</p><button class="btn btn-secondary" id="emptyClearBtn">清除筛选条件</button></div>
+            <div class="table-pagination" id="tablePagination"><span id="paginationSummary">显示 1—8 条，共 18 条</span><div class="pagination-actions"><button class="btn btn-quiet" id="prevPage">上一页</button><div id="pageNumbers"></div><button class="btn btn-quiet" id="nextPage">下一页</button></div></div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="核心经营指标"></section>
+
+        <section class="charts-grid" aria-label="业绩趋势与结构洞察">
+          <article class="panel chart-panel trend-panel">
+            <header class="panel-header">
+              <div><div class="panel-title-row"><h2>业绩趋势</h2><span class="panel-tag">单位：万元</span></div><p id="trendInsight">月度签约与新增商机变化</p></div>
+              <div class="panel-actions">
+                <div class="segmented compact" aria-label="趋势展示方式"><button class="active" data-trend-mode="monthly">月度</button><button data-trend-mode="cumulative">累计</button></div>
+                <button class="icon-btn subtle" data-expand-chart="trend" aria-label="放大业绩趋势图" title="放大趋势图"><svg><use href="#i-expand"/></svg></button>
+              </div>
+            </header>
+            <div class="chart" id="trendChart" role="img" aria-label="签约金额、新增商机与目标进度趋势折线图"></div>
+            <footer class="chart-footer"><span><i class="legend-dot amber"></i>签约金额</span><span><i class="legend-dot navy"></i>新增商机</span><span><i class="legend-line"></i>目标进度</span><span class="chart-tip">点击月份联动全局</span></footer>
+          </article>
+
+          <article class="panel chart-panel structure-panel">
+            <header class="panel-header">
+              <div><h2>结构洞察</h2><p>按当前筛选口径统计商机金额</p></div>
+              <button class="icon-btn subtle" data-expand-chart="structure" aria-label="放大结构洞察图" title="放大结构图"><svg><use href="#i-expand"/></svg></button>
+            </header>
+            <div class="dimension-tabs" aria-label="结构分析维度"><button class="active" data-dimension="industry">行业占比</button><button data-dimension="stage">阶段占比</button><button data-dimension="owner">负责人排名</button></div>
+            <div class="chart structure-chart" id="structureChart" role="img" aria-label="商机结构占比与排名图"></div>
+            <div class="structure-footnote" id="structureFootnote"></div>
+          </article>
+        </section>
+
+        <section class="pipeline-section" id="pipeline" aria-labelledby="pipelineTitle">
+          <div class="section-heading">
+            <div><div class="section-title-line"><span class="section-index">01</span><h2 id="pipelineTitle">阶段看板</h2><span class="section-count" id="boardResultCount">18 笔商机</span></div><p>拖动卡片推进阶段，或在卡片中直接调整；签约结果将实时计入总业绩。</p></div>
+            <label class="search-field board-search"><svg><use href="#i-search"/></svg><input type="search" data-search placeholder="搜索企业、项目或负责人…" aria-label="搜索全部商机"><kbd>⌘ K</kbd></label>
+          </div>
+          <div class="kanban-board" id="kanbanBoard"></div>
+        </section>
+
+        <footer class="page-footer">
+          <div><strong>衡策销售工作台</strong><span>记录保存在当前浏览器。</span></div>
+          <div class="footer-links"><button data-info="definitions">指标说明</button><button data-info="shortcuts">快捷键</button><button data-info="privacy">记录管理</button><span>更新于 2026年12月22日</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="notification-panel" id="notificationPanel" hidden>
+    <div class="notification-header"><div><h2>业务提醒</h2><span id="notificationSummary">3 条未读</span></div><button class="text-btn" id="markAllRead">全部标为已读</button></div>
+    <div class="notification-list">
+      <button data-notification-deal="4"><span class="notice-icon amber"><svg><use href="#i-check"/></svg></span><span><strong>华厦医疗合同已归档</strong><small>签约金额 ¥68万，计入12月业绩。</small><time>今天 10:26</time></span><i class="unread-dot"></i></button>
+      <button data-notification-deal="5"><span class="notice-icon"><svg><use href="#i-calendar"/></svg></span><span><strong>山海能源谈判待准备</strong><small>明天 14:00 确认服务范围与验收条款。</small><time>今天 09:12</time></span><i class="unread-dot"></i></button>
+      <button data-notification-deal="1"><span class="notice-icon"><svg><use href="#i-note"/></svg></span><span><strong>星河制造报价待复核</strong><small>请在最终谈判前确认接口改造工作量。</small><time>昨天 16:40</time></span><i class="unread-dot"></i></button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="newDealModal" hidden>
+    <section class="modal new-deal-modal" role="dialog" aria-modal="true" aria-labelledby="newDealTitle">
+      <header class="modal-header"><div><span class="modal-eyebrow">销售线索录入</span><h2 id="newDealTitle">新建商机</h2><p>保存后将同步加入阶段看板、经营图表与明细列表。</p></div><button class="icon-btn" data-close-modal="newDealModal" aria-label="关闭新建商机"><svg><use href="#i-close"/></svg></button></header>
+      <form id="newDealForm" novalidate>
+        <div class="form-grid">
+          <label class="form-field"><span>企业名称 <b>必填</b></span><input id="newCompany" name="company" autocomplete="organization" placeholder="请输入企业中文名称…" required><small class="field-error" data-error-for="newCompany"></small></label>
+          <label class="form-field"><span>项目名称 <b>必填</b></span><input id="newProject" name="project" autocomplete="off" placeholder="请输入本次建设项目…" required><small class="field-error" data-error-for="newProject"></small></label>
+          <label class="form-field"><span>商机金额（万元） <b>必填</b></span><div class="money-input"><i>¥</i><input id="newAmount" name="amount" type="number" inputmode="decimal" min="1" max="10000" step="0.1" placeholder="0.0" required></div><small class="field-error" data-error-for="newAmount"></small></label>
+          <label class="form-field"><span>当前阶段</span><select id="newStage" name="stage"><option value="initial">初步接洽 · 20%</option><option value="proposal">方案报价 · 45%</option><option value="negotiation">商务谈判 · 75%</option><option value="signed">已签约 · 100%</option></select></label>
+          <label class="form-field"><span>所属行业</span><select id="newIndustry" name="industry"><option>智能制造</option><option>教育培训</option><option>医疗健康</option><option>物流运输</option><option>能源化工</option><option>零售消费</option><option>汽车产业链</option><option>金融服务</option><option>文化旅游</option><option>医药流通</option><option>港航交通</option><option>出版传媒</option><option>航空航天</option></select></label>
+          <label class="form-field"><span>负责人</span><select id="newOwner" name="owner"><option>林若岚</option><option>陈景行</option><option>周明远</option><option>苏婉宁</option></select></label>
+          <label class="form-field"><span>预计签约日期</span><input id="newExpected" name="expected" type="date" value="2027-02-28" required></label>
+          <label class="form-field"><span>客户联系人及职务 <b>必填</b></span><input id="newContact" name="contact" autocomplete="off" placeholder="请输入姓名与职务…" required><small class="field-error" data-error-for="newContact"></small></label>
+          <label class="form-field full-width"><span>下一步行动 <b>必填</b></span><textarea id="newNextStep" name="nextStep" autocomplete="off" rows="3" placeholder="写清时间、参与人和需要确认的事项…" required></textarea><small class="field-error" data-error-for="newNextStep"></small></label>
+        </div>
+        <div class="form-note"><svg><use href="#i-info"/></svg><span>初步接洽、方案报价、商务谈判的成交概率分别为 20%、45%、75%，用于计算加权预测。</span></div>
+        <footer class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal="newDealModal">取消</button><button type="submit" class="btn btn-primary" id="saveNewDeal"><svg><use href="#i-check"/></svg>保存并加入看板</button></footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="deal-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div id="drawerContent"></div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="chartModal" hidden>
+    <section class="modal chart-modal" role="dialog" aria-modal="true" aria-labelledby="chartModalTitle">
+      <header class="modal-header"><div><span class="modal-eyebrow">经营数据分析</span><h2 id="chartModalTitle">业绩趋势</h2><p id="chartModalSubtitle">当前筛选条件下的数据表现</p></div><button class="icon-btn" data-close-modal="chartModal" aria-label="关闭图表"><svg><use href="#i-close"/></svg></button></header>
+      <div class="expanded-chart" id="expandedChart"></div>
+      <footer class="chart-modal-footer"><span>图表数据与当前页面筛选条件保持一致</span><button class="btn btn-secondary" data-close-modal="chartModal">返回经营台</button></footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <section class="modal info-modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <header class="modal-header"><div><span class="modal-eyebrow">使用帮助</span><h2 id="infoModalTitle">指标说明</h2></div><button class="icon-btn" data-close-modal="infoModal" aria-label="关闭说明"><svg><use href="#i-close"/></svg></button></header>
+      <div class="info-content" id="infoModalContent"></div>
+      <footer class="modal-footer"><button class="btn btn-primary" data-close-modal="infoModal">我知道了</button></footer>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

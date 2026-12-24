@@ -1,0 +1,6 @@
+
+.hero .intro{border-top:2px solid #933724;padding-top:24px}.intro #pageTitle{font-family:"STKaiti","Kaiti SC","Songti SC",serif;line-height:1.34;color:#7c3024}.hero .desk-area{background:radial-gradient(ellipse,#bda67d66,transparent 69%)}.desk-area button{transition:translate .26s,filter .26s}.desk-area button:is(:hover,:focus-visible){translate:0 -8px;filter:drop-shadow(0 7px 8px #653c262a)}.hero .intro-essay{font-size:15px;line-height:1.9}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+

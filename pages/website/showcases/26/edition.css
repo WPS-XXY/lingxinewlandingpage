@@ -1,0 +1,6 @@
+
+body{background:#200a11}.topbar{background:#230e16}.hero-card{border-radius:3px;border:1px solid #e2bc8270}.hero-card .hero-scrim{background:linear-gradient(0deg,#200509f5,transparent 70%)}.hero-card .hero-img{object-fit:cover;object-position:center}.hero-card h1{font-family:"Songti SC",serif;letter-spacing:.06em}.glass.form-card{background:#2e121cf7;border:1px solid #c1a17560;border-radius:9px}.form-card :is(input,select,textarea){background-color:#200e15;color:#fbeedf}.agenda{border-left:1px solid #c3a06c;padding-left:16px}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body:before{background:radial-gradient(ellipse at 24% 0%,#4e1c25,#15080f)!important}

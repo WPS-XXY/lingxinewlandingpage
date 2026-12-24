@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F5">
+  <meta name="description" content="橙集零售日销与客单价经营看板：从分时销售节奏联动查看门店、品类和订单明细。">
+  <title>门店日销与客单价经营看板｜橙集零售</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/echarts.min.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#overview .revision .decline {background:#fff1de;border-left:3px solid #be4625}
+#overview .revision .decline b {color:#9a3319}
+#overview .revision .gain b {color:#176149}
+#overview .kpi-grid .kpi-value {font-size:clamp(25px,2.3vw,36px);font-variant-numeric:tabular-nums;line-height:1.15;margin-block:6px;white-space:nowrap}
+#overview .kpi-grid .kpi-top {min-height:22px;align-items:center}
+@media(min-width:1050px){
+ #overview .revision button {padding-block:10px}
+ #overview .revision {padding-block:10px}
+ #overview .kpi-grid .kpi-card {padding-block:11px}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="icon-revenue" viewBox="0 0 24 24"><path d="M4 7.5h16v11H4z"/><path d="M4 10h16M16 14.5h1M7 4.5h10v3"/></symbol>
+    <symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="icon-members" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.2 2.2-5 5.5-5s5.1 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 14c2.1.5 3.2 2.2 3.5 5"/></symbol>
+    <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10c0 2 3 2.5 4.5 0 0 2.5 3 2.5 4.5 0 0 2.5 3 2.5 4.5 0 1.5 2.5 4.5 2 4.5 0M9 20v-5h6v5"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7 3v4M17 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 12a7 7 0 0 0-12-4.5L4 10M5.5 12a7 7 0 0 0 12 4.5L20 14"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8M15 6h5v5"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="icon-empty" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"/><path d="M9 13h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview" aria-label="橙集零售经营概览" translate="no">
+        <span class="brand-mark">橙</span>
+        <span class="brand-copy"><strong>橙集零售</strong><small>日销经营</small></span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a class="active" href="#overview">经营概览</a>
+        <a href="#products">商品分析</a>
+        <a href="#orders">订单明细</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="update-status"><i></i><span id="updateTime">数据更新 · 12月22日 22:00</span></span>
+        <button class="button button-quiet metric-trigger" type="button" data-open-metrics aria-label="查看指标口径">
+          <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg><span>指标口径</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="mainContent" tabindex="-1">
+    <section class="overview-section" id="overview" aria-labelledby="pageTitle">
+      <div class="page-heading">
+        <div class="heading-title">
+          <div class="date-line"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg><span id="currentDate">2026年12月22日 星期二</span></div>
+          <h1 id="pageTitle">门店日销与客单价</h1>
+        </div>
+        <div class="heading-signal" aria-label="当前经营视图与营业高峰"><span class="signal-label">当前视图</span><strong id="contextText">全部门店 · 今日</strong><span class="signal-detail" id="headingSignalDetail">晚峰贡献 40.4%</span><span class="signal-note" id="toolbarNote">数据截至今日 22:00</span></div>
+        <div class="heading-actions">
+          <div class="heading-controls" role="group" aria-label="全局数据筛选">
+            <div class="period-switch" role="group" aria-label="时间范围">
+              <button class="selected" type="button" data-period="today" aria-pressed="true">今日</button>
+              <button type="button" data-period="7" aria-pressed="false">近 7 天</button>
+              <button type="button" data-period="30" aria-pressed="false">近 30 天</button>
+            </div>
+            <label class="select-control store-control">
+              <svg class="icon" aria-hidden="true"><use href="#icon-store"></use></svg>
+              <span class="sr-only">选择分店</span>
+              <select id="storeSelect" name="store" aria-label="选择分店" autocomplete="off">
+                <option value="all">全部门店</option>
+                <option value="huafa">华发商都店</option>
+                <option value="fuhuali">富华里店</option>
+                <option value="youtehui">优特汇店</option>
+              </select>
+              <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </label>
+            <button class="crossfilter-chip" type="button" id="clearCategoryTop" hidden>
+              <span id="activeCategoryTop"></span><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+            </button>
+          </div>
+          <button class="button button-secondary" type="button" id="refreshButton" aria-label="重新汇总经营数据">
+            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg><span>重新汇总</span>
+          </button>
+          <button class="button button-primary" type="button" id="exportButton" aria-label="导出当前筛选订单报表">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span>导出报表</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="核心经营指标">
+        <article class="kpi-card revenue-card">
+          <div class="kpi-top"><span>营业额</span><span class="kpi-unit">人民币</span></div>
+          <div class="kpi-value orange-text" id="revenueValue" data-value="54830">¥54,830</div>
+          <div class="kpi-bottom"><div class="badges" id="revenueBadges"></div><div class="kpi-spark"><div class="sparkline" id="revenueSpark"></div><span class="spark-peak" id="revenuePeak">峰值 18:00</span></div></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>客单价</span><span class="kpi-unit">每单</span></div>
+          <div class="kpi-value" id="aovValue" data-value="138">¥138</div>
+          <div class="kpi-bottom"><div class="badges" id="aovBadges"></div></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>成交订单</span><span class="kpi-unit">订单</span></div>
+          <div class="kpi-value" id="ordersValue" data-value="397">397 <small>单</small></div>
+          <div class="kpi-bottom"><div class="badges" id="ordersBadges"></div></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>会员复购率</span><span class="kpi-unit">会员</span></div>
+          <div class="kpi-value" id="repurchaseValue" data-value="42.6">42.6<small>%</small></div>
+          <div class="kpi-bottom"><div class="badges" id="repurchaseBadges"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chart-grid" aria-label="经营趋势与商品构成">
+      <article class="panel chart-panel trend-panel">
+        <div class="panel-header">
+          <div><h2>客流高峰与成交走势</h2><p id="trendSubtitle">按小时汇总 · 营业额与进店客流</p></div>
+          <div class="panel-actions">
+            <div class="mini-switch" role="group" aria-label="趋势图表类型">
+              <button class="selected" type="button" data-trend-type="line" aria-pressed="true">折线</button>
+              <button type="button" data-trend-type="bar" aria-pressed="false">柱状</button>
+            </div>
+            <button class="button button-compact" type="button" id="compareButton" aria-pressed="false" aria-label="对比上期"><span class="compare-dot"></span><span class="compare-full">对比</span>上期</button>
+          </div>
+        </div>
+        <div class="daypart-rail" id="daypartRail" aria-label="当日营业节奏"></div>
+        <div class="chart trend-chart" id="trendChart" role="img" aria-label="营业额与进店客流平滑折线图，含午峰和晚峰时段标记"></div>
+        <div class="chart-foot"><span id="trendNote">正在汇总分时销售节奏…</span></div>
+      </article>
+
+      <article class="panel chart-panel category-panel">
+        <div class="panel-header">
+          <div><h2>商品类目构成</h2><p>点击类目联动趋势、榜单与订单</p></div>
+          <div class="mini-switch" role="group" aria-label="类目图表类型">
+            <button class="selected" type="button" data-chart-type="ring" aria-pressed="true">环图</button>
+            <button type="button" data-chart-type="bar" aria-pressed="false">柱状</button>
+          </div>
+        </div>
+        <div class="chart category-chart" id="categoryChart" role="img" aria-label="商品类目销售占比图"></div>
+        <div class="chart-foot category-foot"><span id="categoryNote">全部类目 · 按营业额占比</span><button type="button" id="clearCategoryButton" hidden>清除类目</button></div>
+      </article>
+    </section>
+
+    <section class="secondary-grid" id="products" aria-label="商品排行与经营提示">
+      <article class="panel ranking-panel">
+        <div class="panel-header">
+          <div><h2>热销商品 Top5</h2><p id="rankingSubtitle">按销售额排序 · 点击商品查看关联订单</p></div>
+        </div>
+        <div class="product-list" id="topProducts"></div>
+      </article>
+
+      <article class="panel store-panel">
+        <div class="panel-header">
+          <div><h2>门店经营对比</h2><p>同一周期 · 点击门店联动全局</p></div>
+          <button class="button button-compact" type="button" id="allStoresButton">全部门店</button>
+        </div>
+        <div class="store-list" id="storeComparison"></div>
+        <p class="store-note">营业额 / 客单价 / 订单数均使用当前订单口径</p>
+      </article>
+
+      <article class="panel insight-panel">
+        <div class="panel-header"><div><h2>经营提示</h2><p>从当前筛选数据中提炼</p></div></div>
+        <div class="insight-list" id="insightsList"></div>
+      </article>
+    </section>
+
+    <section class="panel orders-panel" id="orders" aria-labelledby="ordersTitle">
+      <div class="panel-header orders-heading">
+        <div><h2 id="ordersTitle">订单明细</h2><p id="orderSummary">正在汇总当前筛选订单…</p><p class="refund-summary" id="refundSummary"></p></div>
+        <button class="button button-quiet" type="button" id="resetFiltersButton" aria-label="重置订单筛选"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>重置筛选</button>
+      </div>
+      <div class="table-filters" aria-label="订单筛选">
+        <label class="search-control">
+          <span class="sr-only">搜索订单</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <input id="orderSearch" name="orderSearch" type="search" placeholder="搜索订单号、商品或门店…" autocomplete="off">
+        </label>
+        <label class="field-control"><span>商品类目</span><select id="categoryFilter" name="category" autocomplete="off"><option value="all">全部类目</option></select></label>
+        <label class="field-control"><span>订单状态</span><select id="statusFilter" name="status" autocomplete="off"><option value="all">全部状态</option><option value="已完成">已完成</option><option value="待核销">待核销</option><option value="已退款">已退款</option></select></label>
+        <label class="field-control"><span>支付方式</span><select id="paymentFilter" name="payment" autocomplete="off"><option value="all">全部支付</option><option value="微信支付">微信支付</option><option value="支付宝">支付宝</option><option value="银联卡">银联卡</option><option value="现金">现金</option></select></label>
+      </div>
+      <div class="detail-meta">
+        <div class="filter-result" id="filterResult" aria-live="polite"></div>
+        <button class="button button-compact table-view-toggle" type="button" id="tableViewToggle" aria-pressed="false">切换宽表</button>
+      </div>
+      <div class="table-scroll-hint" id="tableScrollHint">宽表可左右滑动查看完整字段；键盘聚焦表格后可使用方向键。</div>
+
+      <div class="table-wrap" id="tableWrap" role="region" aria-label="订单明细宽表，可左右滚动" tabindex="0">
+        <table>
+          <caption class="sr-only">当前筛选条件下的订单明细</caption>
+          <thead><tr>
+            <th><button class="sort-button" type="button" data-sort="time">成交时间<span>↓</span></button></th>
+            <th>订单号</th><th>门店</th><th>商品摘要</th><th>类目</th><th>支付方式</th>
+            <th class="align-right"><button class="sort-button" type="button" data-sort="amount">订单金额<span>↕</span></button></th>
+            <th>会员</th><th>状态</th>
+          </tr></thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+      <div class="order-cards" id="orderCards"></div>
+      <div class="empty-state" id="orderEmpty" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-empty"></use></svg>
+        <h3>没有找到匹配订单</h3>
+        <p>可尝试缩短搜索词，或清除类目、状态和支付方式筛选。</p>
+        <button class="button button-secondary" type="button" id="emptyResetButton">清除全部筛选</button>
+      </div>
+      <div class="pagination" id="pagination">
+        <span id="pageSummary">第 1–8 笔</span>
+        <div class="page-controls"><button class="button button-compact" type="button" id="prevPage">上一页</button><div id="pageNumbers"></div><button class="button button-compact" type="button" id="nextPage">下一页</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>橙集零售 · 门店经营看板</strong><p>经营数据按统一口径汇总展示；页面数据仅用于当前看板展示，不上传或保存个人信息。</p></div>
+      <div class="footer-meta"><span>每日 08:00–22:00 营业</span><button type="button" data-open-metrics>查看指标口径</button></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="metricsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="metricsTitle" tabindex="-1">
+      <div class="modal-header"><div><h2 id="metricsTitle">指标口径与比较基准</h2></div><button class="icon-button" type="button" id="closeMetrics" aria-label="关闭指标口径弹窗"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div>
+      <div class="modal-body">
+        <dl class="definition-list">
+          <div><dt>营业额</dt><dd>所选时间与门店内订单的成交总额，包含已完成、待核销和已退款订单。已退款订单保留原始成交金额，不冲减营业额；退款笔数与金额在订单明细中单独汇总。</dd></div>
+          <div><dt>客单价</dt><dd>成交总额 ÷ 成交订单数，四舍五入到人民币元。订单按收银流水去重，退款订单仍计入成交订单，与营业额口径一致。</dd></div>
+          <div><dt>成交订单</dt><dd>所选范围内已生成收银流水的订单数量；待核销与已退款订单单独标记，不与订单号重复计算。</dd></div>
+          <div><dt>会员复购率</dt><dd>所选周期内购买两次及以上的会员数 ÷ 有购买行为的会员总数；跨店订单按会员标识合并计算，订单列表不展示会员标识。</dd></div>
+        </dl>
+        <div class="definition-note"><h3>同比与环比</h3><p>同比对比上年同一经营周期；环比中，今日对比昨日，近 7 天与近 30 天对比紧邻的上一等长周期。复购率变化以“个百分点”表达，其余指标以百分比表达。</p></div>
+        <div class="definition-note warm"><h3>数据说明</h3><p>今日全部门店的四项核心指标采用统一口径，分店汇总与总计一致。历史时段、商品、会员和订单均按同一订单记录计算；所有筛选和导出均在当前看板内完成。</p></div>
+      </div>
+      <div class="modal-footer"><span><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>金额统一使用人民币</span><button class="button button-primary" type="button" id="confirmMetrics">知道了</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span id="toastText"></span></div>
+  <noscript><div class="noscript">请启用浏览器脚本功能，以查看图表和筛选联动。</div></noscript>
+<script defer src="enhance.js"></script><script defer src="revision.js"></script></body>
+</html>

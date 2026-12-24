@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>全国网点经营驾驶舱 · 云启服务</title>
+<meta name="description" content="云启服务全国 6 个城市、40 个网点的月度营收、增速与负责人经营看板" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#overview .city-node:not(.is-active) .node-dot {fill:var(--revenue);fill-opacity:.95}
+#overview .city-node:not(.is-active) .node-value {opacity:0}
+#overview .city-node:is(:hover,:focus) .node-value {opacity:1;fill:#123756;paint-order:stroke;stroke:white;stroke-width:4px}
+#overview .city-node .node-label {paint-order:stroke;stroke:white;stroke-width:3px}
+#overview .rank-list .rank-bar {height:5px}
+#overview .rank-sub {font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#0D9488"/>
+      <circle cx="9" cy="9" r="2.4" fill="#fff"/>
+      <circle cx="19" cy="10.5" r="2.4" fill="#fff"/>
+      <circle cx="12.5" cy="19.5" r="2.4" fill="#fff"/>
+      <path d="M9 9L19 10.5M9 9L12.5 19.5M19 10.5L12.5 19.5" stroke="#fff" stroke-width="1.3" opacity=".75"/>
+    </svg>
+    <div class="brand-text">
+      <strong>云启服务</strong>
+      <span>全国网点经营驾驶舱</span>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="页面导航">
+    <a href="#overview" class="nav-link is-active" data-nav="overview">经营总览</a>
+    <a href="#mapPanel" class="nav-link" data-nav="map">城市分布</a>
+    <a href="#charts" class="nav-link" data-nav="charts">趋势分析</a>
+    <a href="#tableSection" class="nav-link" data-nav="table">网点明细</a>
+  </nav>
+
+  <div class="top-actions">
+    <span class="data-stamp"><i class="dot"></i>数据更新于 2026-11-30 24:00</span>
+    <button class="btn btn-ghost" id="exportBtn" type="button">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="btn-text">导出月报</span>
+    </button>
+    <button class="avatar" id="avatarBtn" type="button" title="当前登录：向欣琰 · 区域运营" aria-label="当前登录：向欣琰，区域运营">
+      <img src="assets/avatar.jpg" alt="" width="32" height="32" />
+    </button>
+  </div>
+</header>
+
+<main id="overview">
+
+  <!-- 地图主图三栏：左总览 / 中地图 / 右排名 -->
+  <section class="overview-grid" aria-label="全国网点经营总览">
+
+    <aside class="kpi-panel" aria-label="核心指标">
+      <div class="panel-head">
+        <div>
+          <h2>经营总览</h2>
+          <p>2026 年 11 月 · 全国 40 个网点</p>
+        </div>
+      </div>
+
+      <div class="kpi-list">
+        <article class="kpi-item is-primary">
+          <div class="kpi-top">
+            <p class="kpi-label">全国月度营收</p>
+            <svg class="spark" id="sparkRevenue" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="kpi-value">5,440.9<span class="unit">万元</span></p>
+          <p class="kpi-note">较上月增加 219.3 万元</p>
+          <div class="kpi-badges">
+            <span class="badge badge-up">同比 +17.7%</span>
+            <span class="badge badge-mom">环比 +4.2%</span>
+          </div>
+        </article>
+
+        <article class="kpi-item">
+          <div class="kpi-top">
+            <p class="kpi-label">在营网点</p>
+            <svg class="spark" id="sparkBranches" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="kpi-value">40<span class="unit">个</span></p>
+          <div class="kpi-badges">
+            <span class="badge badge-up">同比 +14.3%</span>
+            <span class="badge badge-mom">环比 +1 个</span>
+          </div>
+        </article>
+
+        <article class="kpi-item">
+          <div class="kpi-top">
+            <p class="kpi-label">服务工单</p>
+            <svg class="spark" id="sparkOrders" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="kpi-value">28,640<span class="unit">单</span></p>
+          <div class="kpi-badges">
+            <span class="badge badge-up">同比 +22.8%</span>
+            <span class="badge badge-mom">环比 +5.2%</span>
+          </div>
+        </article>
+
+        <article class="kpi-item">
+          <div class="kpi-top">
+            <p class="kpi-label">客户续约率</p>
+            <svg class="spark" id="sparkRenewal" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="kpi-value">91.1<span class="unit">%</span></p>
+          <div class="kpi-badges">
+            <span class="badge badge-up">同比 +2.3pp</span>
+            <span class="badge badge-mom">环比 +0.6pp</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="kpi-source">数据截至 2026-11-30 · 含税确认收入</p>
+    </aside>
+
+    <section class="map-panel" id="mapPanel" aria-label="全国城市分布地图">
+      <div class="panel-head map-head">
+        <div>
+          <h2>全国网点分布</h2>
+          <p>气泡面积对应 11 月营收 · 点击查看城市业绩</p>
+        </div>
+        <div class="map-legend" aria-label="图例">
+          <span class="legend-item"><i class="lg-dot lg-sm"></i>600 万</span>
+          <span class="legend-item"><i class="lg-dot lg-md"></i>900 万</span>
+          <span class="legend-item"><i class="lg-dot lg-lg"></i>1,300 万</span>
+          <span class="legend-item"><i class="lg-ring"></i>当前区域</span>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="chinaMap" viewBox="0 0 900 586" role="img" aria-label="中国主要城市网点营收分布示意图"></svg>
+        <div class="map-tip" id="mapTip" role="status" aria-live="polite"></div>
+        <div class="map-hint" id="mapHint">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v3.5l2 1.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          点击气泡查看城市业绩详情
+        </div>
+        <span class="map-note">边界示意 · 非测绘精度</span>
+        <div class="map-fallback" id="mapFallback" hidden>
+          <p class="fallback-title">地图资源未加载，以下为区域业绩列表</p>
+          <table class="fallback-table">
+            <thead><tr><th scope="col">城市</th><th scope="col">营收（万元）</th><th scope="col">同比</th></tr></thead>
+            <tbody id="fallbackBody"></tbody>
+          </table>
+          <p class="fallback-note">可点击右侧「区域排名」查看城市业绩详情，或在下方「网点经营明细」中按城市筛选网点。</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rank-panel" aria-label="区域排名">
+      <div class="panel-head">
+        <div>
+          <h2>区域排名</h2>
+          <p>按 11 月营收排序 · 点击联动明细</p>
+        </div>
+        <span class="chip" id="cityCount">6 城</span>
+      </div>
+
+      <div class="rank-filter">
+        <select class="select" id="regionFilter" aria-label="按大区筛选">
+          <option value="all">全部大区</option>
+          <option value="华东">华东大区</option>
+          <option value="华北">华北大区</option>
+          <option value="华南">华南大区</option>
+          <option value="西南">西南大区</option>
+          <option value="华中">华中大区</option>
+        </select>
+      </div>
+
+      <div class="rank-list" id="rankList"></div>
+
+      <div class="panel-foot">
+        <span>当前范围合计</span>
+        <strong id="citySum">5,440.9 万元</strong>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 双图联动 -->
+  <section class="charts" id="charts" aria-label="趋势与结构分析">
+    <article class="chart-card trend-card">
+      <div class="chart-head">
+        <div>
+          <h2>城市月度趋势</h2>
+          <p id="trendCaption">6 个城市近 6 个月营收走势，单位：万元</p>
+        </div>
+        <div class="chart-controls">
+          <div class="seg" id="rangeSeg" role="group" aria-label="时间范围">
+            <button class="seg-btn is-active" data-range="6" type="button">近 6 个月</button>
+            <button class="seg-btn" data-range="12" type="button">近 12 个月</button>
+          </div>
+          <div class="seg" id="metricSeg" role="group" aria-label="指标维度">
+            <button class="seg-btn is-active" data-metric="revenue" type="button">营收</button>
+            <button class="seg-btn" data-metric="orders" type="button">工单量</button>
+            <button class="seg-btn" data-metric="branches" type="button">网点数</button>
+          </div>
+        </div>
+      </div>
+      <div class="trend-body">
+        <svg id="trendChart" viewBox="0 0 760 300" preserveAspectRatio="none" aria-label="城市月度趋势折线图"></svg>
+        <div class="chart-legend" id="trendLegend"></div>
+      </div>
+      <div class="chart-foot">
+        <span><i class="foot-line"></i>折线为各城市当月值</span>
+        <span><i class="foot-dot"></i>悬停查看单月明细</span>
+      </div>
+    </article>
+
+    <article class="chart-card donut-card">
+      <div class="chart-head">
+        <div>
+          <h2>城市营收占比</h2>
+          <p>2026 年 11 月 · 全国合计 5,440.9 万元</p>
+        </div>
+      </div>
+      <div class="donut-body">
+        <div class="donut-wrap">
+          <svg id="donutChart" viewBox="0 0 240 240" aria-label="城市营收占比环图"></svg>
+          <div class="donut-center">
+            <strong id="donutValue">5,440.9</strong>
+            <span id="donutLabel">全国营收（万元）</span>
+          </div>
+        </div>
+        <ul class="donut-list" id="donutList"></ul>
+      </div>
+      <div class="chart-foot">
+        <span>点击扇区可联动地图与趋势</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 明细表 -->
+  <section class="table-section" id="tableSection" aria-label="网点明细">
+    <div class="table-head">
+      <div>
+        <h2>网点经营明细</h2>
+        <p id="tableCaption">共 40 个网点 · 按月度营收从高到低排列</p>
+      </div>
+      <div class="table-tools">
+        <label class="search-box">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="搜索网点" aria-label="搜索网点或负责人" />
+        </label>
+        <select id="cityFilter" class="select" aria-label="按城市筛选">
+          <option value="all">全部城市</option>
+        </select>
+        <select id="statusFilter" class="select" aria-label="按状态筛选">
+          <option value="all">全部状态</option>
+          <option value="normal">正常</option>
+          <option value="watch">关注</option>
+          <option value="risk">待提升</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="resetFilters" type="button">重置筛选</button>
+      </div>
+    </div>
+
+    <p class="scroll-hint">表格较宽，可左右滑动查看完整列</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="th-sort" data-sort="name" scope="col">网点</th>
+            <th scope="col">城市</th>
+            <th scope="col">负责人</th>
+            <th class="th-num th-sort" data-sort="revenue" scope="col">月度营收</th>
+            <th class="th-num th-sort" data-sort="yoy" scope="col">同比</th>
+            <th class="th-num th-sort" data-sort="mom" scope="col">环比</th>
+            <th class="th-num" scope="col">工单量</th>
+            <th scope="col">状态</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" hidden>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#C9D9E0" stroke-width="1.4"/><path d="M15 20h10" stroke="#C9D9E0" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <p>没有符合条件的网点</p>
+        <span>试试清除搜索词，或把城市、状态筛选改回「全部」。</span>
+        <button class="btn btn-line btn-sm" id="emptyReset" type="button">清除全部筛选</button>
+      </div>
+    </div>
+
+    <div class="table-foot">
+      <span id="pageInfo">第 1 / 5 页</span>
+      <div class="pager">
+        <button class="pager-btn" id="prevPage" type="button" aria-label="上一页">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="pager-pages" id="pagerPages"></span>
+        <button class="pager-btn" id="nextPage" type="button" aria-label="下一页">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 经营要点 -->
+  <section class="insights" aria-label="本月经营要点">
+    <article class="insight">
+      <span class="insight-tag tag-teal">增长亮点</span>
+      <h3>深圳连续 4 个月增速领先</h3>
+      <p>11 月营收 986.3 万元，同比 +21.3%。前海网点单月营收首次突破 180 万元，南山科技园网点工单量环比增长 11.6%。</p>
+    </article>
+    <article class="insight">
+      <span class="insight-tag tag-amber">需要关注</span>
+      <h3>武汉环比小幅回落</h3>
+      <p>11 月营收 598.2 万元，环比 -1.4%。汉口江汉路网点受商圈改造影响，工单量下降 9.2%，已列入 12 月重点帮扶名单。</p>
+    </article>
+    <article class="insight">
+      <span class="insight-tag tag-blue">网络扩张</span>
+      <h3>成都新增天府新区网点</h3>
+      <p>新网点 11 月贡献营收 96.4 万元，带动城市环比 +8.4%。成都网点总数增至 6 个，覆盖高新区与天府新区两处企业聚集区。</p>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <strong>云启服务</strong>
+    <span>全国网点经营驾驶舱</span>
+  </div>
+  <p class="footer-note">
+    数据口径：2026 年 11 月完整自然月；营收为含税确认收入；同比对比 2025 年 11 月，环比对比 2026 年 10 月。
+    按城市汇总，金额单位为万元。
+  </p>
+  <div class="footer-meta">
+    <span>数据更新于 2026-11-30 24:00</span>
+    <span>制作：区域运营中心</span>
+  </div>
+</footer>
+
+<!-- 城市详情弹窗 -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="modal-region" id="modalRegion">华东</span>
+        <h2 id="modalTitle">上海</h2>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-hero">
+      <div>
+        <p class="modal-kpi-label">11 月营收</p>
+        <p class="modal-kpi-value" id="modalRevenue">1,286.4<span>万元</span></p>
+        <div class="kpi-badges">
+          <span class="badge badge-up" id="modalYoy">同比 +18.6%</span>
+          <span class="badge badge-mom" id="modalMom">环比 +4.2%</span>
+        </div>
+      </div>
+      <div class="modal-stats">
+        <div><span>在营网点</span><strong id="modalBranches">9 个</strong></div>
+        <div><span>服务工单</span><strong id="modalOrders">6,820 单</strong></div>
+        <div><span>服务客户</span><strong id="modalClients">412 家</strong></div>
+        <div><span>客户续约率</span><strong id="modalRenewal">93.2%</strong></div>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-block">
+        <h3>网点营收分布</h3>
+        <div class="bar-list" id="modalBars"></div>
+      </div>
+      <div class="modal-block">
+        <h3>城市负责人</h3>
+        <div class="manager-row">
+          <span class="manager-avatar" id="modalAvatar">陈</span>
+          <div>
+            <strong id="modalManager">陈立群</strong>
+            <span id="modalManagerTitle">华东大区 · 上海城市经理</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-block modal-note">
+        <h3>本月判断</h3>
+        <p id="modalNote">浦东与徐汇两区贡献 46%，企业客户续约率连续 3 个月高于 93%。</p>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-line" id="modalViewBranches" type="button">查看网点明细</button>
+      <button class="btn btn-primary" id="modalCloseFoot" type="button">收起</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/china-map.js"></script>
+<script src="app.js"></script>
+<script defer src="edition.js"></script><script defer src="revision.js"></script></body>
+</html>

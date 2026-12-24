@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F0F6FF">
+<meta name="description" content="产品使用体验调查：5 题单题聚焦作答，匿名汇总，数据仅保存在本机浏览器。">
+<title>产品使用体验调查</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F69E0'/%3E%3Cpath d='M16 6.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L16 21.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
+<style id="case-polish">
+#main .brief-foot {align-items:center;gap:12px}
+#main .brief-foot .link-btn {text-decoration:underline;text-underline-offset:4px}
+#briefCount {color:#75566e;font-size:15px;font-weight:500}
+#main .card-body .q-title {line-height:1.45;text-wrap:pretty}
+#main .mood-btn[aria-pressed=true] {outline:2px solid #72384e;outline-offset:1px}
+@media(min-width:1024px){
+ #main .stage .focus-card .card-body {padding-block:22px}
+ #main .q-head {margin-bottom:14px}
+ #main .stage .revision {padding:14px 18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 9.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 011 1v15l-6-3.6L6 20V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 111.7 6.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 019 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+      <span class="brand-name">灵犀用户研究</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="favBtn" data-action="favorite" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#i-bookmark"/></svg><span class="icon-btn-text" id="favText">收藏问卷</span>
+      </button>
+      <button type="button" class="icon-btn" data-action="open-reset" aria-label="重置数据">
+        <svg aria-hidden="true"><use href="#i-reset"/></svg><span class="icon-btn-text">重置</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 答题台 -->
+  <section id="view-survey" class="survey-layout" aria-label="填写问卷">
+    <aside class="brief">
+      <h1 class="brief-title">产品使用体验调查</h1>
+      <p class="brief-purpose">请聊聊你最常用的功能和使用时遇到的困难。回答仅保存在这台设备上，不会发送给产品团队。</p>
+      <ul class="brief-meta" aria-label="问卷信息">
+        <li><svg aria-hidden="true"><use href="#i-list"/></svg>5 道题</li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>约 2 分钟</li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>匿名汇总</li>
+      </ul>
+      <ol class="steps" id="stepList" aria-label="题目进度"></ol>
+      <p class="draft-line" id="draftLine" hidden></p>
+      <img class="brief-art" src="assets/cover.jpg" alt="问卷插画：一张带星级评分与勾选框的调研问卷，周围有爱心气泡、铅笔与纸飞机" width="900" height="675">
+      <div class="brief-foot">
+        <span>仅保存在本机</span>
+        <button type="button" class="link-btn" data-action="goto-stats"><svg aria-hidden="true"><use href="#i-chart"/></svg>查看匿名汇总</button>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <div class="focus-card" id="focusCard">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="card-body">
+          <div class="edit-banner" id="editBanner" hidden>
+            <svg aria-hidden="true"><use href="#i-edit"/></svg>
+            <span>正在修改已提交的问卷，重新提交将更新原记录，不会重复计数。</span>
+          </div>
+          <div class="q-head">
+            <p class="q-kicker"><span id="qIndex">第 1 / 5 题</span><span class="q-cheer" id="qCheer"></span><span class="q-req" id="qReq">必答</span></p>
+            <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
+            <p class="q-help" id="qHelp"></p>
+          </div>
+          <div class="q-body" id="qBody"></div>
+          <p class="q-error" id="qError" role="alert" hidden></p>
+          <div class="submit-error" id="submitError" role="alert" hidden>
+            <svg aria-hidden="true"><use href="#i-alert"/></svg>
+            <div><strong>提交失败</strong><p id="submitErrorMsg"></p></div>
+          </div>
+          <div class="q-nav">
+            <button type="button" class="btn btn-ghost" id="prevBtn" data-action="prev">
+              <svg aria-hidden="true"><use href="#i-left"/></svg>上一题
+            </button>
+            <button type="button" class="btn btn-primary" id="nextBtn" data-action="next"></button>
+          </div>
+          <p class="card-foot"><span id="draftSaved"></span><span class="kbd-hint">回车键继续 · 数据仅保存在本机</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成功凭证页 -->
+  <section id="view-success" class="success-wrap" aria-label="提交成功" hidden>
+    <div class="focus-card success-card">
+      <div class="card-body">
+        <img class="success-art" src="assets/success.jpg" alt="成功插画：信封中飞出纸飞机，配蓝色对勾徽章与金色星星" width="480" height="480">
+        <h2 class="success-title" tabindex="-1">答卷已保存 <span aria-hidden="true">🎉</span></h2>
+        <p class="success-sub">感谢您的反馈。您的回答已计入本机匿名汇总，可随时回来修改。</p>
+        <div class="receipt" aria-label="提交凭证">
+          <div class="receipt-row"><span class="receipt-label">凭证编号</span><strong class="receipt-code" id="receiptCode"></strong></div>
+          <div class="receipt-row"><span class="receipt-label">提交时间</span><span class="num" id="receiptTime"></span></div>
+          <div class="receipt-row"><span class="receipt-label">状态</span><span class="tag-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>已计入汇总</span></div>
+          <p class="receipt-note">凭证与回答仅保存在本机浏览器，不会上传。</p>
+        </div>
+        <div class="recap" aria-label="我的回答">
+          <h3 class="recap-title">我的回答</h3>
+          <dl id="recapList"></dl>
+        </div>
+        <div class="success-stats" id="successStats" aria-label="关键统计"></div>
+        <p class="insight-line" id="successInsight"></p>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" data-action="goto-stats"><svg aria-hidden="true"><use href="#i-chart"/></svg>查看匿名汇总</button>
+          <button type="button" class="btn btn-ghost" data-action="edit-mine"><svg aria-hidden="true"><use href="#i-edit"/></svg>修改我的回答</button>
+        </div>
+        <p class="success-note">修改后重新提交将更新原记录，总数不会重复增加。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 匿名汇总页 -->
+  <section id="view-stats" class="stats-wrap" aria-label="匿名汇总" hidden>
+    <div class="stats-head">
+      <div>
+        <h2 class="stats-title" tabindex="-1">匿名汇总　<small id="briefCount"></small></h2>
+        <p class="stats-sub" id="statsSub"></p>
+      </div>
+      <button type="button" class="btn btn-ghost" data-action="back-from-stats"><svg aria-hidden="true"><use href="#i-left"/></svg><span id="backLabel">返回问卷</span></button>
+    </div>
+    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>仅展示匿名聚合结果，不展示任何答卷原文与身份信息；文字建议只统计条数。</p>
+    <div class="report">
+    <div class="kpis" id="kpiRow"></div>
+    <div class="charts-grid">
+      <section class="chart-section" aria-label="星级分布"><h3>星级分布</h3><div id="starChart"></div></section>
+      <section class="chart-section" aria-label="推荐分分布"><h3>推荐分分布 <span class="chart-note">0–10 分</span></h3><div id="npsChart"></div><p class="chart-formula">推荐净值（NPS）= 推荐者（9–10）占比 − 贬损者（0–6）占比</p></section>
+      <section class="chart-section" aria-label="常用功能排行"><h3>常用功能排行</h3><div id="featureChart"></div></section>
+      <section class="chart-section" aria-label="体验痛点排行"><h3>体验痛点排行</h3><div id="painChart"></div></section>
+    </div>
+    <section class="chart-section table-section" aria-label="星级与推荐分段交叉分布">
+      <h3>星级 × 推荐分段交叉分布 <span class="chart-note">单位：份</span></h3>
+      <p class="table-hint" id="tableHint" hidden>表格可左右滑动查看</p>
+      <div class="table-scroll" id="tableScroll" tabindex="0" role="region" aria-label="交叉分布表格，可横向滚动">
+        <table class="cross-table" id="crossTable"></table>
+      </div>
+    </section>
+    </div>
+    <div class="stats-actions">
+      <button type="button" class="btn btn-primary" hidden style="display:none" id="simBtn" data-action="simulate"><svg aria-hidden="true"><use href="#i-plus"/></svg><span id="simBtnText">添加一份随机答卷</span></button>
+      <button type="button" class="btn btn-danger-ghost" data-action="open-reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>重置数据</button>
+      <p class="stats-actions-note">重置会清除新增的回答。</p>
+    </div>
+  </section>
+</main>
+
+
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="resetModal">
+    <h2 id="modalTitle">重置数据？</h2>
+    <ul class="modal-list">
+      <li>恢复 最初的 60 份答卷</li>
+      <li>清除本机新增答卷与随机答卷</li>
+      <li>清除草稿、提交凭证与收藏状态</li>
+    </ul>
+    <p class="modal-warn">此操作不可撤销。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-action="close-modal" id="modalCancel">取消</button>
+      <button type="button" class="btn btn-danger" data-action="confirm-reset">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script defer src="revision.js"></script></body>
+</html>

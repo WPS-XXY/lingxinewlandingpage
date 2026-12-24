@@ -1,0 +1,36 @@
+/* 硬件研究报告用暗场设备特写做封面，三条技术路线紧接标题。 */
+@media screen {
+
+#main #top{background:linear-gradient(90deg,#0b1b21 0%,#0b1b21ed 33%,#0b1b2140),url(assets/hero-hardware.jpg) center/cover;color:white}
+
+#top .masthead,#top .hero-title,#top .hero-title span{color:#f7faf9}
+
+#top .masthead{border-color:#fff5}
+
+#top .hero-title .title-accent{color:#9bdfc9}
+
+#top .hero-stat{background:#e2fae9;color:#173a32}
+
+#top .revision{background:#faf8ec;color:#1b3634;border-top:4px solid #94d6be;padding:20px}
+
+#top .hero-body{background:#fcfaf2;color:#253331;padding:24px}
+
+@media(min-width:950px){#main #top{padding-top:18px;background-size:100% 100%,cover}
+
+#top .hero-head{min-height:40svh;align-items:center}
+
+#top .hero-title{font-size:clamp(52px,6.4vw,108px)}
+
+#top .revision{max-width:68%;margin-bottom:44px}
+}
+
+
+}
+
+@media screen{
+#main #top .hero-metrics{background:#e4efe8;padding:22px;color:#162c28}
+
+#main #top .hero-figure figcaption{background:#12252a;color:#e5ede3;padding:16px}
+
+#main #top .hero-stat :is(p,span){color:#173a32}
+}
