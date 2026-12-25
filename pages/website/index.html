@@ -781,6 +781,23 @@
  #webGrid .tpl-tag+.tpl-tag:before{margin:0 5px}
 }
 </style>
+<style>
+#mySitesButton{anchor-name:--my-sites;background:none;border:0;padding:6px 0 6px 8px;cursor:pointer;font-family:inherit;gap:1px}
+#mySitesButton svg{transition:transform .15s}
+#mySitesButton:has(+ :popover-open) svg{transform:rotate(90deg)}
+#mySites{box-sizing:border-box;width:min(310px,calc(100vw - 28px));max-height:min(390px,80dvh);overflow:auto;overscroll-behavior:contain;padding:7px;border:1px solid #16191f14;border-radius:16px;background:white;box-shadow:0 10px 36px #1922331c,0 2px 6px #1922330a}
+@supports (position-area:bottom span-left){
+ @media(min-width:701px){
+  #mySites{position:fixed;position-anchor:--my-sites;inset:auto;position-area:bottom span-left;justify-self:end;align-self:start;margin:6px 0;max-height:calc(100% - 16px);position-try-fallbacks:flip-block;position-try-order:most-height}
+ }
+}
+#mySites a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:#18191b;text-decoration:none;font-size:14px;font-weight:550;line-height:21px}
+#mySites a:hover,#mySites a:focus-visible{background:#f5f6f7;outline-offset:-2px}
+#mySites img{width:40px;height:40px;object-fit:cover;border:1px solid #0001;border-radius:9px;flex:none}
+#mySites span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#mySites small{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;line-height:18px;font-weight:400;color:#767a80}
+#mySites .online:before{content:"";width:6px;height:6px;border-radius:50%;background:#0aba85}
+</style>
 </head>
 <body>
   <a class="demo-back" href="index.html#website">← 返回 Demo 入口</a>
@@ -949,11 +966,12 @@
 
               </div>
 
-              <!-- 2. 继续创作（单行紧凑小卡 + 去产物空间管理全部） -->
+              <!-- 2. 最近编辑和全部网站 -->
               <div class="web-section">
                 <div class="web-section-hd">
                   <h2 class="web-section-title">最近编辑</h2>
-                  <a class="web-section-link" href="cloud-apps-manage.html">全部网站 ›</a>
+                  <button type="button" class="web-section-link" id="mySitesButton" popovertarget="mySites">全部网站 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <nav popover="auto" id="mySites" aria-label="全部网站"></nav>
                 </div>
                 <div class="continue-row" id="continueRow">
                   <article class="continue-card" data-app="cnc-dash" title="打开生成会话与右侧 Canvas">
@@ -2070,6 +2088,30 @@
     document.addEventListener('click', () => { setPlusMenu(false); });
 
     // 继续创作：hover 置顶图钉（点击切换置顶并自动排到最前，不误触跳转）
+    const mySites = document.getElementById('mySites');
+    mySites.addEventListener('beforetoggle', event => {
+      if (event.newState !== 'open') return;
+      const projects = [...websiteProjects.values()].sort((a,b) => Number(a.published)-Number(b.published));
+      mySites.replaceChildren(...projects.map(site => {
+        const link = document.createElement('a');
+        link.href = site.session;
+        const thumb = document.querySelector('[data-site="'+CSS.escape(site.id)+'"] img')?.cloneNode() || new Image();
+        if (!thumb.src) thumb.src = 'assets/banner/attachment-monitor.svg';
+        thumb.alt = '';
+        const label = document.createElement('span');
+        label.textContent = site.title;
+        const state = document.createElement('small');
+        state.textContent = site.published ? '已发布' : '草稿';
+        state.classList.toggle('online',site.published);
+        label.append(state);
+        link.append(thumb,label);
+        return link;
+      }));
+      mySites.scrollTop = 0;
+    });
+    mySites.addEventListener('click',event => {
+      if (event.target.closest('a')) mySites.hidePopover();
+    });
     const continueRow = document.getElementById('continueRow');
     const visitTemplate = continueRow.querySelector('.visit');
     for (const card of continueRow.querySelectorAll('[data-app]')) {
@@ -2189,7 +2231,7 @@
       drawDemo(idx, reduced.matches ? 7000 : 0);
     }
     function playBanner(now) {
-      const paused = document.hidden || cloudDialog.open || $('#tplModalShade').classList.contains('open') ||
+      const paused = document.hidden || mySites.matches(":popover-open") || cloudDialog.open || $('#tplModalShade').classList.contains('open') ||
         bannerActions.matches(':hover,:has(:focus-visible)') || wbCta.getAttribute('aria-expanded') === 'true';
       if (!paused && !reduced.matches) elapsed += Math.min(100,now-lastTime);
       lastTime = now;
