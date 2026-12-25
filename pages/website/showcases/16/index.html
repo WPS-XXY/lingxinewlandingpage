@@ -11,9 +11,9 @@
 <style id="case-polish">
 #main .revision button small b {font-weight:650;color:#fff}
 #main .revision[data-mode="0"] button {border-left:3px solid #f8ac45}
-#main .revision[data-mode="1"] button {border-left:3px solid #45b6d1}
-#main .task-card--closed:not(.is-selected) {background:#f1f5f5;box-shadow:none;border-color:#d7e1e4}
-#main .task-card--closed:not(.is-selected) .task-card__desc {color:#506771;font-weight:400}
+#main .revision[data-mode="1"] button {border-left:3px solid #947969}
+#main .task-card--closed:not(.is-selected) {background:#f1f5f5;box-shadow:none;border-color:#e3dcd8}
+#main .task-card--closed:not(.is-selected) .task-card__desc {color:#715d50;font-weight:400}
 #main .task-card--blocked .task-card__meta {font-weight:650}
 @media(min-width:1080px){
  #main .hero-workspace {padding-block:12px;min-height:0}
@@ -25,9 +25,9 @@
 </style>
 <style id="folio-layout">
 @media screen and (min-width: 950px) {
-html body{background:#f2f4f5}
-body #main #overview{padding:30px 32px;background:#1a2a35}
-body #main .revision{padding:8px 32px 28px;background:#1a2a35;border-bottom:3px solid #e7b44f}
+html body{background:#f5f3f2}
+body #main #overview{padding:30px 32px;background:#2e2621}
+body #main .revision{padding:8px 32px 28px;background:#2e2621;border-bottom:3px solid #e7b44f}
 #main .revision button{background:transparent;border-left:1px solid #77919d70}
 #main .kpi-strip{padding-block:16px;box-shadow:none}
 #main .task-card:not(:hover){box-shadow:none;border-radius:4px}
@@ -38,7 +38,7 @@ body #main .revision{padding:8px 32px 28px;background:#1a2a35;border-bottom:3px 
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 <style>
-#main #overview{background:linear-gradient(112deg,#12232d 56%,#273e48)}#main .revision[data-mode="0"] button{border-left:4px solid #f9bb36;background:linear-gradient(125deg,#67491b75,transparent)}#main .revision label{line-height:1.6}
+#main #overview{background:linear-gradient(112deg,#251e1a 56%,#41352e)}#main .revision[data-mode="0"] button{border-left:4px solid #f9bb36;background:linear-gradient(125deg,#67491b75,transparent)}#main .revision label{line-height:1.6}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 </head>
@@ -782,10 +782,10 @@ body #main .revision{padding:8px 32px 28px;background:#1a2a35;border-bottom:3px 
 <script defer src="revision.js"></script><!-- Scene polish -->
 <style>
 
-body #main #overview{background:linear-gradient(101deg,#101c26 38%,#12243177),repeating-linear-gradient(115deg,#58708033 0 1px,transparent 1px 18px),#274253;border-bottom:4px solid #ffad39}
+body #main #overview{background:linear-gradient(101deg,#201a16 38%,#12243177),repeating-linear-gradient(115deg,#58708033 0 1px,transparent 1px 18px),#473b33;border-bottom:4px solid #ffad39}
 #main .hero-workspace h1{letter-spacing:.045em}
-body #main .revision[data-mode="0"] button{position:relative;border:0!important;border-radius:0;padding-left:26px;background:linear-gradient(105deg,#4a3721,#212932);color:#fff}
-#main .revision[data-mode="0"] button:before{content:'';position:absolute;inset:0 auto 0 0;width:8px;background:repeating-linear-gradient(-45deg,#e7a433 0 6px,#1c2429 6px 12px);background-size:100% 34px}
+body #main .revision[data-mode="0"] button{position:relative;border:0!important;border-radius:0;padding-left:26px;background:linear-gradient(105deg,#4a3721,#312822);color:#fff}
+#main .revision[data-mode="0"] button:before{content:'';position:absolute;inset:0 auto 0 0;width:8px;background:repeating-linear-gradient(-45deg,#e7a433 0 6px,#28211d 6px 12px);background-size:100% 34px}
 #main .revision button:hover small{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){#main .revision button:before{animation:conveyor 3s linear infinite}@keyframes conveyor{to{background-position:0 34px}}}
 
@@ -808,7 +808,7 @@ body #main .revision[data-mode] button small{display:block;color:#f4ab84;letter-
 body #main .revision[data-mode] button:before,body #main .revision[data-mode] button small:before{display:none}
 body #main .revision[data-mode] button:hover{background:#393731}
 @media(max-width:800px){body #main .revision[data-mode]{display:block}body #main .revision[data-mode] label{display:grid;grid-template-columns:1fr auto}body #main .revision[data-mode] label:before{font-size:45px}body #main .revision[data-mode] label select{grid-column:1/-1}body #main .revision[data-mode] button{width:100%}}
-@media(prefers-reduced-motion:no-preference){#main .revision button{animation:dispatchIn .6s backwards}#main .revision button+button{animation-delay:.15s}@keyframes dispatchIn{from{opacity:0;translate:0 10px}}}
+@media(prefers-reduced-motion:no-preference){#main .revision button{animation:dispatchIn .32s backwards}#main .revision button+button{animation-delay:.15s}@keyframes dispatchIn{from{opacity:.65;translate:0 10px}}}
 
 body #main .revision[data-mode]{height:auto;max-height:none;align-items:stretch;grid-auto-rows:minmax(min-content,auto)}
 body #main .revision[data-mode] button{height:auto;max-height:none;white-space:normal;overflow:visible}
@@ -829,4 +829,23 @@ new MutationObserver(format).observe(tickets,{childList:true});format()
 
 })
 </script>
-</body></html>
+<style media="screen">body #main .revision[data-mode] button{color:#fff4e9}body #main .revision[data-mode] button small{color:#ffc494}
+.kanban__column[data-status=blocked] .kanban__head{background:#272622;color:white}
+.kanban__column[data-status=blocked] .kanban__progress i{background:#fc632d}
+.task-card--blocked{border-left:4px solid #ee612c}
+.task-card--blocked .task-card__id{font-weight:bold;color:#a4360f}
+.task-card.is-selected{outline:2px solid #ad491e}
+body .kanban__column[data-status=blocked] .kanban__count{color:#191916;background:#ff9962}</style><style>body #main .revision[data-mode] button{color:#fff4e9!important}body #main .revision[data-mode] button small{color:#ffc494!important}</style><style>#workspace .kanban__head h3{color:#fffaf4}#workspace .kanban__count{color:#302522;background:#ffdfbd}</style><script></script><style media="screen" id="art-direction">
+body #main .revision label{background:#ff692f;color:#241f1c}
+body #main .revision button{border-bottom:1px solid #ffffff33!important;line-height:1.6}
+body #main .revision button:hover{box-shadow:inset 5px 0 #ff692f}
+#workspace .task-card{border-radius:2px;box-shadow:0 1px 0 #392f231a}
+#newAnomalyModal .modal__panel{border-radius:5px}
+#newAnomalyModal .modal__head{border-top:7px solid #fb672d;background:#f8f5ef}
+#newAnomalyForm :is(input,textarea,select):focus{outline:2px solid #db6029}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.kanban__column button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.task-card').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body></html>

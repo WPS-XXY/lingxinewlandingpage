@@ -1308,4 +1308,17 @@ new MutationObserver(update).observe(document.querySelector('#countSlip b'),{chi
 shelf.addEventListener('input',update);document.querySelector('.row33').addEventListener('click',()=>requestAnimationFrame(update));update()
 
 })
-</script></body></html>
+</script><style media="screen" id="art-direction">
+body{--primary:#333942;--primary-soft:#fff0b9;--primary-hover:#151e2a}
+body main.wrap .revision .row33{background:#24282e!important;background-image:repeating-linear-gradient(-45deg,#f4c44d 0 8px,#24282e 8px 16px)!important;background-size:100% 7px!important;background-repeat:no-repeat!important}
+body main.wrap .revision .row33 :is(#variance,#countSlip b){color:#ffd360}
+body main.wrap .revision .shelf .current{background:#fff2c4;border-left:5px solid #d49a16}
+#tbody .asset-name{font-size:15px}#tbody .stock-num{font-variant-numeric:tabular-nums;font-weight:700}
+#addOverlay .modal-head{background:#fff0ba;color:#20262e;border-bottom:2px solid currentColor}
+#addOverlay .modal{border-radius:5px}#addForm input:focus{outline:2px solid #ac7107}
+body main.wrap .revision .shelf label.current{background:#fff1bf!important;border-left:5px solid #d49a16}body main.wrap .revision .row33 button{background:#ffce55;color:#252420}body #countSlip{font-variant-numeric:tabular-nums}</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.shelf label')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#countSlip').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body></html>

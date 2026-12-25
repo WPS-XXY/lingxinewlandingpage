@@ -18,7 +18,7 @@
   --accent:#2E7D6B; --accent-hover:#236759; --accent-soft:#E9F2EF;
   --accent-line:#A9CFC6; --accent-text:#236A59;
   --today:#C2622E; --error:#B4432A; --error-soft:#FBF0ED; --error-line:#EFC9C0;
-  --success:#2A7A5C; --warning:#A8670A; --info:#3462CC;
+  --success:#2A7A5C; --warning:#A8670A; --info:#61886f;
   --r-xs:3px; --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:10px;
   --shadow-card:0 1px 2px rgba(31,42,38,.04);
   --shadow-pop:0 0 0 1px rgba(31,42,38,.06),0 10px 28px -8px rgba(31,42,38,.18),0 3px 8px -3px rgba(31,42,38,.08);
@@ -286,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:14px 0 20px;margin-top:12px}
 <style id="case-polish">
 @media screen and (min-width:1080px){
  body .week-grid {grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(94px,.77fr))}
- .week-grid .day-col.weekend {background:#f3f5f9;color:#586576}
+ .week-grid .day-col.weekend {background:#f4f8f6;color:#506b5a}
  .week-grid .day-body {gap:5px}
  .week-grid .day-col.today {box-shadow:inset 0 3px #e5aa39}
  .week-grid .task {padding:7px 6px;line-height:1.4}
@@ -298,11 +298,11 @@ footer{border-top:1px solid var(--line);padding:14px 0 20px;margin-top:12px}
 </style>
 <style id="folio-layout">
 @media screen and (min-width: 950px) {
-body{background:#f8f9fb}
+body{background:#f9faf9}
 body .today-panel{border-radius:8px;box-shadow:none}
-body .revision>div:first-child{background:#24344b;padding:24px}
+body .revision>div:first-child{background:#2e4135;padding:24px}
 body .week-grid .day-head{padding-block:16px}
-body .week-grid .task:not(:hover){box-shadow:none;border-radius:3px;border-color:transparent;border-left:2px solid #acbdd2}
+body .week-grid .task:not(:hover){box-shadow:none;border-radius:3px;border-color:transparent;border-left:2px solid #b4cabc}
 body .week-grid .day-col.today{background:#fff9ec}
 body .summary{padding-block:16px}
 }
@@ -312,7 +312,7 @@ body .weekBars{position:relative;margin-bottom:33px}.weekBars:after{content:attr
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 <style>
-body .weekBars:after{color:#30446e;font-size:13px}body>.revision>div:first-child{background:linear-gradient(128deg,#1b2c64 65%,#254695)}body .weekday{border-top:3px solid #859cce}body .weekday:nth-child(6),body .weekday:nth-child(7){border-color:#eab973;background:#fff4e4}body .revision textarea{background:repeating-linear-gradient(transparent 0 25px,#566ea921 25px 26px);line-height:26px}
+body .weekBars:after{color:#425c4b;font-size:13px}body>.revision>div:first-child{background:linear-gradient(128deg,#354a3d 65%,#4d6d59)}body .weekday{border-top:3px solid #9bb8a6}body .weekday:nth-child(6),body .weekday:nth-child(7){border-color:#eab973;background:#fff4e4}body .revision textarea{background:repeating-linear-gradient(transparent 0 25px,#566ea921 25px 26px);line-height:26px}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 </head>
@@ -1198,7 +1198,7 @@ renderAll();
 body:has(#weekGrid){display:block;background:#f6f5ef;max-width:1700px;margin:auto;--edge:4vw}
 body:has(#weekGrid)>.container:is(.hero,.summary,.toolbar,.main-view,.table-sec){width:92%;margin:16px auto;padding-inline:0;max-width:none}
 body:has(#weekGrid) .hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:15px;background:none;border:none;padding:14px 0}
-body .hero h1{font:bold clamp(30px,4vw,65px)/1.1 system-ui;letter-spacing:-.06em;color:#1d232a}
+body .hero h1{font:bold clamp(30px,4vw,65px)/1.1 system-ui;letter-spacing:-.06em;color:#1d2a22}
 body .hero .week-range{font:500 clamp(18px,2.2vw,34px) Georgia,serif;color:#ca4e21}
 body:has(#weekGrid) .grid-shell{border:1px solid #cac7bf;box-shadow:0 6px #e4e2da,0 7px #c6c2b9;border-radius:4px;background:white;position:relative}
 body #weekGrid{background:#dedbd4;gap:1px;border:none}
@@ -1248,5 +1248,30 @@ note.textContent=ns.some(Boolean)?'最忙 · 周'+'一二三四五六日'[ns.ind
 
 })
 </script>
-</body>
+<style media="screen">body .week-grid .weekday{font-weight:650}body .week-grid .day-col:focus-within{box-shadow:inset 0 3px #c94514}
+@media(max-width:700px){body .grid-scroll{scroll-snap-type:x proximity}body .day-col{scroll-snap-align:start}body .grid-scroll:before{display:block;content:'左右滑动查看本周安排';position:sticky;left:0;padding:8px;color:#494537;font-size:12px}}</style><style media="screen" id="art-direction">
+body{--accent:#c44422;--accent-hover:#9c351b;--accent-soft:#fff1e3;--accent-line:#e8b69a;--accent-text:#9e371d;--fg:#252324;--fg-secondary:#554f48;--canvas:#f9f7f2}
+body #btnAdd,body #btnSubmit,#segFilter button.active{background:#c34220!important;color:white;box-shadow:none}
+body #weekGrid .task:not(.done):not(.overdue){background:#fff;border:0;border-left:3px solid #aaa69e;box-shadow:0 1px 0 #35281413;border-radius:0}
+body #weekGrid .task:hover{box-shadow:0 3px 10px #63351520}
+#weekGrid .task-title{font-size:14px;line-height:1.52}#weekGrid .day-head{font-variant-numeric:tabular-nums}
+#dlgAdd .dlg-head,.dialog .dlg-head{border-top:6px solid #c34220;background:#fbf7ef;color:#2a2623}
+body .today-panel{border-left:4px solid #d14d25;border-radius:0}body #tblBody tr:hover{background:#fff0df}
+
+body .hero #weekRange{font:italic clamp(18px,2vw,34px)/1.35 Georgia,"Songti SC",serif;color:#b53819}
+body #weekGrid .day-head{font:500 28px/1.22 Georgia,serif}
+body #weekGrid .day-col.today .day-head{color:#c13918}
+body #weekGrid .day-col.today{box-shadow:inset 0 3px #eb5828}
+body #weekGrid .task:not(.done):not(.overdue){background:#fffdf9;border-left-color:#a99d86}
+body #weekGrid .task.done{background:#efeee8}
+body #weekGrid .task.overdue{border-left:3px solid #c34220}
+body #weekGrid .weekday{letter-spacing:.06em}
+body .loadprint i{transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){.loadprint i{animation:weekPrint .5s ease-out}@keyframes weekPrint{from{scale:1 .05}}}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#segFilter button,#btnOverdue')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.day-body').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

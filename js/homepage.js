@@ -9,9 +9,10 @@
     data: { title: '让数据会说话', placeholder: '上传文件或描述信息搜集需求，灵犀帮你做数据分析', label: '数据分析' },
     ppt: { title: '让演示更专业', placeholder: '描述演示主题或上传素材，灵犀帮你设计', label: '制作PPT' },
     site: { title: '网站开发', placeholder: '描述你想创建的网站，或添加参考资料', label: '网站开发' },
+    education: { title: '教育场景', placeholder: '描述教学需求' },
     video: { title: '制作视频', placeholder: '描述视频创意，或添加脚本、图片和片段', label: '制作视频' }
   };
-  const CREATION_MODES = ['ppt', 'site', 'video'];
+  const CREATION_MODES = ['ppt', 'site', 'video', 'education'];
   const CREATION_NAV_STORE = 'lingxi_homepage_creation_nav_secondary';
   let secondaryCreationTabs = true;
   try { secondaryCreationTabs = localStorage.getItem(CREATION_NAV_STORE) !== 'off'; } catch (_) {}
@@ -148,7 +149,7 @@
     navTip.innerHTML = '<div class="kd-tooltip-content" id="hp-nav-tip-content" role="tooltip"><span class="hp-nav-tip-label"></span><div class="kd-tooltip-arrow"></div></div>';
     document.body.appendChild(navTip);
     origin = document.createComment('Shared home composer'); composer.before(origin);
-    const names = { home: '首页', ppt: 'PPT', site: '网站', video: '视频', extensions: '专家·技能·连接器', timer: '定时任务', channel: '频道', docs: '文档空间', gift: '福利', points: '智点', notifications: '消息', account: '我的' };
+    const names = { home: '首页', ppt: 'PPT', site: '网站', video: '视频', education: '教育场景', extensions: '专家·技能·连接器', timer: '定时任务', channel: '频道', docs: '文档空间', gift: '福利', points: '智点', notifications: '消息', account: '我的' };
     $$('#primary-nav [data-nav]').forEach((button) => {
       const route = button.dataset.nav;
       button.setAttribute('aria-label', route === 'points' ? '智点 1500' : names[route]);
@@ -158,7 +159,7 @@
       button.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideNavTip(); });
       button.addEventListener('click', () => {
         hideNavTip();
-        if (['home', 'ppt', 'site', 'video'].includes(route)) callbacks.onMode(route);
+        if (['home', 'ppt', 'site', 'video', 'education'].includes(route)) callbacks.onMode(route);
         else if (route === 'docs') callbacks.onDocspace();
         else if (route !== 'account') callbacks.toast(names[route] + '暂未接入此 Demo');
       });

@@ -261,5 +261,66 @@ document.addEventListener('click',mood);watch('#qBody',mood)
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#main #focusCard{border-radius:6px;box-shadow:0 12px 35px #5222350b}
+#focusCard:before{content:"";display:block;height:4px;background:linear-gradient(90deg,#85334b var(--progress),#e9dfd9 var(--progress))}
+#main #qTitle{font-family:"Songti SC",serif;font-size:clamp(24px,2.2vw,35px);letter-spacing:.025em}
+#main #qHelp{line-height:1.8;color:#705864}
+#main #qBody .opt{min-height:54px;border-radius:5px;font-size:16px}
+#qBody .mood-btn:active{transform:scale(.96)}#main #qBody .opt:has(input:checked){box-shadow:inset 4px 0 #85334b}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#prevBtn,#nextBtn,.step-btn')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#qTitle,#qBody').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><script>
+(()=>{const steps=document.getElementById('stepList'),card=document.getElementById('focusCard')
+if(!steps||!card)return
+function tick(){const all=Array.from(steps.querySelectorAll('.step-btn')),i=all.findIndex(b=>b.matches('.active,.is-active,.current,[aria-current=step],[aria-current=true]'));card.style.setProperty('--progress',100*(1+Math.max(0,i))/Math.max(all.length,1)+'%')}
+new MutationObserver(tick).observe(steps,{childList:true,subtree:true,attributes:true});tick()})()</script><style media="screen" id="studio66">
+html body{--primary:#5c41c9;--primary-hover:#4429a5;--ink:#231942;--muted:#615979;--primary-soft:#eeeaff;--primary-border:#bfb0fd;--line:#ebe7f3;--line-strong:#cdc5de;background:radial-gradient(ellipse at 15% 4%,#fff7eb,transparent 45%),linear-gradient(129deg,#ede5ff,#d9dcff);color:var(--ink)}
+body .topbar{background:#ffffffad;backdrop-filter:blur(18px)}
+body #main #view-survey:not([hidden]){display:block;background:none;box-shadow:none;max-width:930px;margin:auto;min-height:0;border:0;overflow:visible}
+body #main #view-survey .brief{display:flex;flex-flow:row wrap;align-items:center;position:static;gap:10px;padding:0 0 12px;background:none;color:var(--ink);min-height:0;height:auto}
+body #main #view-survey .brief-title{font:750 clamp(16px,1.6vw,22px) system-ui;margin:0;color:inherit;max-width:none}
+body #main #view-survey :is(.voicePrint,.brief-purpose,.brief-meta,.step-state,.mood-cap,.progress-track){display:none}
+body #main #view-survey .brief-foot{margin:0 0 0 auto;padding:0;border:0;color:#4b406b!important;gap:12px;width:auto}
+body #main #view-survey .link-btn{color:var(--primary)!important}
+body #main .brief #stepList{display:flex;flex-flow:row nowrap;justify-content:space-between;gap:5px;width:100%;margin:0;order:4;padding:0}
+body #main .brief #stepList li{flex:1;min-width:0}
+body #main .brief #stepList .step-btn{color:#433763!important;background:#ffffff5c;width:100%;padding:6px;justify-content:center;border:0;opacity:1;gap:7px;border-radius:40px}
+body #main .brief #stepList .step-btn.is-current,body #main #nextBtn{background:var(--primary);color:white!important;border-radius:50px}
+body #main .brief #stepList .step-num{background:#fff;color:#5941b4}
+body #main #focusCard{border:0;border-radius:26px;background:#fff;box-shadow:0 24px 68px #45397715;height:auto;min-height:0}
+body #main #focusCard:before{display:none}
+body #main #focusCard .card-body{padding:clamp(16px,3vw,34px);gap:12px}
+body #main #focusCard .q-head{text-align:center;margin:0}
+body #main #focusCard .q-kicker{justify-content:center}
+body #main #qTitle{font:750 clamp(21px,2.55vw,35px)/1.42 system-ui;letter-spacing:-.035em;color:#241c3e}
+body #main #focusCard .revision{padding:12px 16px 6px;background:#f7f5fe;color:#44346b;border:0}
+body #main #focusCard textarea{border:1px solid #dad3f0;border-radius:10px;min-height:56px;height:56px}
+body #main #starGroup{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+body #main #starGroup .mood-btn{border:0;min-width:0;min-height:0;padding:12px 0;background:transparent;color:#40385d;border-radius:20px;transition:background .2s}
+body #main #starGroup .mood-btn:is(:hover,[aria-checked=true]){background:#f1edff;box-shadow:none}
+body #main #starGroup .mood-btn[aria-checked=true]{box-shadow:inset 0 0 0 2px #7860ed}
+body #main #starGroup .mood-label{font-size:clamp(11px,1.1vw,15px);margin-top:10px;white-space:nowrap}
+body #main #starGroup .mood-face{--tone:#fa786b;display:block;width:clamp(42px,10vw,104px);height:auto;aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(ellipse at 32% 13%,#ffffffa3,transparent 35%),radial-gradient(circle at 50% 39%,#fff4,transparent 70%),var(--tone);box-shadow:inset 0 -9px 11px #43104f2b,inset 0 4px 8px #fff6,0 9px 11px -6px var(--tone);transition:transform .36s cubic-bezier(.2,1.6,.5,1)}
+#starGroup .mood-face svg{display:none}
+body #main #starGroup .mood-btn:nth-child(2) .mood-face{--tone:#ffac61}
+body #main #starGroup .mood-btn:nth-child(3) .mood-face{--tone:#ffda4b}
+body #main #starGroup .mood-btn:nth-child(4) .mood-face{--tone:#72e3cb}
+body #main #starGroup .mood-btn:nth-child(5) .mood-face{--tone:#a693ff}
+#starGroup .mood-face:before,#starGroup .mood-face:after{content:'';position:absolute;display:block;inset:39% 63% 45% 28%;background:#2e1938;border-radius:50%;box-shadow:clamp(14.7px,3.5vw,36.4px) 0 #2e1938}
+#starGroup .mood-face:after{inset:62% 34% 23%;background:none;border-bottom:clamp(2px,.32vw,4px) solid #2e1938;border-radius:0 0 100px 100px;box-shadow:none}
+#starGroup [data-value="1"] .mood-face:after,#starGroup [data-value="2"] .mood-face:after{transform:rotate(180deg)}
+#starGroup [data-value="2"] .mood-face:after{inset:63% 39% 29%}
+#starGroup [data-value="3"] .mood-face:after{border-radius:0;bottom:32%}
+#starGroup [data-value="5"] .mood-face:after{background:radial-gradient(ellipse at 50% 119%,#ff889d 46%,transparent 50%),#2e1938;inset:61% 30% 17%;border:none}
+@media(prefers-reduced-motion:no-preference){
+body #main #starGroup button:is(:hover,[aria-checked=true]) .mood-face{transform:translateY(-8px) rotate(-9deg) scale(1.09)}
+#starGroup button{animation:hiFace .56s backwards cubic-bezier(.2,1.4,.4,1);animation-delay:calc(var(--n,0)*70ms)}
+#starGroup button:nth-child(2){--n:1}#starGroup button:nth-child(3){--n:2}#starGroup button:nth-child(4){--n:3}#starGroup button:nth-child(5){--n:4}
+@keyframes hiFace{from{transform:scale(.55) translateY(15%);opacity:0}}}
+@media(max-width:740px){body #main .brief #stepList .step-btn span:not(.step-num),body #main #view-survey .brief-foot>span{display:none}body #main #view-survey .brief{gap:5px}body #main #view-survey .link-btn{font-size:12px;padding:0}body #main #starGroup .mood-label{font-size:10px}}
+</style></body>
 </html>

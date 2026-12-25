@@ -1,0 +1,29 @@
+#top .hero,#top .stats,.result-head-bar.panel-head{display:none}
+body{background:#eff4fa}
+#calc .calc-inner{align-items:start;gap:22px}
+#calc .panel-input{border:1px solid #dbe4f0;box-shadow:none;position:static;border-radius:14px}
+#calc .panel-result{min-width:0;display:block}
+#calc .field:has(#rngBonus){background:#edf5ff;padding:15px;margin:0 0 15px;border-radius:10px}
+#numBonus{font-size:20px}
+#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+#presets button{background:white;border:1px solid #c7daf4;color:#18498e;padding:6px;border-radius:6px;cursor:pointer}
+#presets button[aria-pressed=true],#presets button:hover{background:#124da8;color:white}
+#share{font-size:13px;padding-bottom:10px;background:linear-gradient(to right,#225cb9 var(--share),#cadaef var(--share)) bottom/100% 4px no-repeat}
+#calc .table-scroll,.rules-grid .table-scroll{position:relative}
+#calc .sheet{color:#15325a;min-width:0;margin-top:18px;box-shadow:none}
+#calc .verdict-strip{margin-top:16px}
+.tax-photo{background:linear-gradient(90deg,#e2f0ff 0%,#e2f0fff5 25%,#e2f0ff00 64%),url(assets/hero-desk.png) right center/auto 122% no-repeat,#e2f0ff;border-radius:14px;margin-bottom:18px;padding:clamp(22px,2.5vw,42px);color:#0c3165}
+.tax-photo h1{font-size:clamp(23px,2.25vw,42px);margin:0 0 18px;letter-spacing:-.045em}
+#calc #deltaFocus{background:none;display:block;padding:0;box-shadow:none;border:none;max-width:52%}
+#deltaFocus #deltaTag{background:none;color:#124fa9;padding:0;font-size:15px;font-weight:650}
+#deltaFocus #deltaNum{font:600 clamp(36px,4.7vw,84px)/1.12 system-ui;letter-spacing:-.05em;color:#103974}
+#deltaFocus .delta-main{gap:4px 12px;margin:7px 0 12px}
+#deltaFocus .delta-label,#deltaFocus #deltaWhy{color:#364e71}
+#calc .result-card{box-shadow:none;background:white;border:1px solid #ccd9eb;color:#122f5b;padding-top:24px}
+#calc .result-card.is-best{background:#0d397a;border-color:#0d397a;color:white}
+#calc .result-card:not(.is-best) :is(p,b,li,span,strong){color:#314a6d}
+#calc .result-card:not(.is-best) .result-takehome{border-color:#dbe3f1}
+#calc .result-card:after{content:attr(data-rate);display:block;border-top:1px solid #829ec550;padding-top:10px;font-size:14px}
+#calc .best-badge{background:#ffdfab;color:#5c3605;border-radius:4px;position:static;float:right;padding:3px 7px}
+#calc .result-head h3{font-size:16px}#calc .result-takehome strong{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:760px){#calc .calc-inner{display:flex;flex-direction:column}#calc .panel-input,#calc .panel-result{width:100%}.tax-photo{background-size:auto,auto 78%,auto;background-position:center,right -75px top,center;padding:18px}#calc #deltaFocus{max-width:100%}#deltaFocus .delta-main{display:grid}#deltaFocus #deltaWhy{background:#e2f0ffcc}#presets button{padding:8px}}

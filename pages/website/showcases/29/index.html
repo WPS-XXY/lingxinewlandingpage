@@ -71,7 +71,20 @@ body footer button{letter-spacing:.07em}
 <dialog id="card"><button class="close" aria-label="关闭">×</button><h2>星光贺卡</h2><p id="letter"></p><div class="row"><button id="copy">复制链接</button><button class="gold" id="save">保存贺卡</button></div><div id="receipt">链接包含祝福内容，当前预览地址仅限本机打开。可保存图片发给朋友。</div><input id="copyText" readonly hidden aria-label="贺卡链接"></dialog>
 <dialog id="looks"><button class="close" aria-label="关闭">×</button><h2>选择夜景</h2><div id="skies"></div><div class="row"><button id="burst">放烟花</button><button id="archive">我的贺卡</button><button class="gold closeLook">完成</button></div></dialog>
 <dialog id="saved"><button class="close" aria-label="关闭">×</button><h2>我的贺卡</h2><div id="list"></div><button id="resetTree">清除贺卡记录</button></dialog>
-<script src="scene.js"></script></html>
+<script src="scene.js"></script><style media="screen" id="art-direction">
+#wardrobe{backdrop-filter:blur(18px);border:1px solid #ffe7b336;box-shadow:0 12px 40px #02031544}
+#colors button{transition:transform .25s,filter .25s}
+#colors button:hover,#colors button[aria-pressed=true]{transform:translateY(-2px);filter:drop-shadow(0 0 6px #ffdb8770)}
+body dialog{background:#11182e;color:#fff2d1;border:1px solid #ffe2a75c}
+body dialog h2{font-family:"Songti SC",serif;letter-spacing:.1em}
+#editor :is(input,textarea){font-size:16px;line-height:1.7;background:#070e21;color:#fff6df}
+#card #letter{font:20px/2 "Songti SC",serif;color:#fff3d3;border-block:1px solid #ead18a44;padding-block:16px}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#colors button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#wardrobe strong').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></html>
 <!-- Scene polish -->
 <style>
 

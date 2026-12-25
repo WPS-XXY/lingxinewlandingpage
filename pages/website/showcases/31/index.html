@@ -293,5 +293,17 @@ watch('#letterDesk',()=>list('.envelope').forEach((b,j)=>{b.style.setProperty('-
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#pageTitle,#fortuneTitle{font-family:"Songti SC",serif;letter-spacing:.055em}
+#letterDesk .envelope{box-shadow:0 7px 16px #19180d47}
+#letterDesk .envelope-theme{letter-spacing:.09em}
+#fortuneView .fortune-ledger{border-top:4px double #973c30;border-radius:0}
+#fortuneStatus{font-family:"Songti SC",serif;line-height:1.9}
+.memory-frame{border:6px solid #fffdf4;box-shadow:0 4px 12px #5a432426}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#toggleFortune')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#fortuneTitle').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

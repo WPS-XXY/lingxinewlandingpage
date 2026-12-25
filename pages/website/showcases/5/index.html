@@ -346,5 +346,27 @@ watch('.revision',()=>{let d=el('.revision output'),n=Number(el('.revision>span 
 
 })
 </script>
-</body>
+<style media="screen">@media(max-width:700px){.line-table th:first-child,.line-table td:first-child{position:sticky;left:0;background:#fffbf4;z-index:1;box-shadow:2px 0 #d6c2b7}.line-table th:first-child{color:#5d1521}.table-scroll{scrollbar-width:thin;scrollbar-color:#9e4a47 #f1e6dc}}</style><style media="screen" id="art-direction">
+body .workspace .editor-head{background:#f5eee7;color:#51242c}
+#lineBody .td-amount,.doc-table td:last-child,.preview-paper{font-variant-numeric:tabular-nums}
+#lineBody tr.is-checked{box-shadow:inset 3px 0 #862234}
+#lineBody .cell-input:focus{outline:2px solid #8a263b}
+body .preview-paper,#docSheet .doc-frame{border-radius:1px;border-top:5px solid #801e32;box-shadow:0 9px 30px #49311a12}
+#docSheet .doc-company{font-family:"Songti SC",serif;letter-spacing:.07em}
+#docSheet .doc-table th{background:#6a1e2d;color:#fff6ed}#docSheet .doc-table td{padding-block:12px}
+#previewModal .modal-toolbar{border-bottom:1px solid #bd948b}</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#catTabs button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#lineBody').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body>section.revision{background:linear-gradient(120deg,#481625,#871e32);color:#fff6e3;position:relative;box-shadow:0 6px 12px #3b14131a}
+body>section.revision:after{content:'';position:absolute;bottom:-7px;left:0;width:100%;height:8px;background:radial-gradient(circle at 50% 100%,transparent 5px,#671b2b 5.5px) 0 0/16px 9px repeat-x}
+body>section.revision input{font:600 22px ui-monospace,monospace;letter-spacing:.02em}
+body>section.revision output{font-weight:600;color:#ffe4b8;border:1px solid #edc39773;padding:12px 15px;border-radius:3px;rotate:-3deg}
+body>section.revision .costRibbon i{transition:width .38s ease}
+body .workspace .editor-head{border-top:3px solid #6a1722;background:#fcf8ec}
+body .workspace .editor tr:focus-within{background:#fff2cd}
+@media(prefers-reduced-motion:no-preference){body>section.revision output{animation:stampPrice .45s ease-out}@keyframes stampPrice{from{scale:1.6;opacity:0;rotate:-11deg}}}
+</style></body>
 </html>

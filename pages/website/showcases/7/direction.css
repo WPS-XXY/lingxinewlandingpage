@@ -1,9 +1,9 @@
 /* 课程目录移到左页，公式练习变成右页的大号工作表。 */
 @media screen {
 
-body #main .hero-section{background:#eef0ff;background-image:linear-gradient(#5259aa14 1px,transparent 1px),linear-gradient(90deg,#5259aa14 1px,transparent 1px);background-size:32px 32px}
+body #main .hero-section{background:#f5f9f4;background-image:linear-gradient(#5259aa14 1px,transparent 1px),linear-gradient(90deg,#5259aa14 1px,transparent 1px);background-size:32px 32px}
 
-#main .hero-section .revision{box-shadow:0 14px 36px #253ea41f;border:0;border-top:12px solid #3446a7;padding:clamp(14px,2vw,30px)}
+#main .hero-section .revision{box-shadow:0 14px 36px #253ea41f;border:0;border-top:12px solid #558147;padding:clamp(14px,2vw,30px)}
 
 #main .hero-section .revision button{font-size:16px;min-height:52px}
 
@@ -11,13 +11,13 @@ body #main .hero-section{background:#eef0ff;background-image:linear-gradient(#52
 
 #main .course-stack:after,#main .course-stack:before{display:none}
 
-#main .hero-section .course-card{background:#1c2864;color:white;box-shadow:none;border:0;padding:24px}
+#main .hero-section .course-card{background:#37532d;color:white;box-shadow:none;border:0;padding:24px}
 
 #main .course-card :is(h2,p,.lesson-row,.lesson-copy strong,.lesson-copy small){color:white;background:transparent}
 
-#main .course-card .lesson-row:hover{background:#414e97}
+#main .course-card .lesson-row:hover{background:#547f46}
 
-#main .course-card .button{background:#ffdb66;color:#17245b}
+#main .course-card .button{background:#ffdb66;color:#314a28}
 
 #main .hero-section h1 span{font-size:clamp(30px,3.25vw,54px)}
 

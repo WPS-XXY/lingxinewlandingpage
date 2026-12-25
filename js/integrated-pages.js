@@ -10,12 +10,13 @@
   host.setAttribute('aria-label', '创作专区');
   main.appendChild(host);
   const entry = new URLSearchParams(location.search);
-  const siteParams = new URLSearchParams({ embedded: '1', v: 'koi63v2' });
+  const siteParams = new URLSearchParams({ embedded: '1', v: 'stage66r1' });
   for (const key of ['gallery', 'template', 'banner', 'menu']) {
     if (entry.has(key)) siteParams.set(key, entry.get(key));
   }
   const pages = {
     ppt: { title: 'PPT 创作专区', src: 'pages/ppt/index.html?embedded=1' },
+    education: { title: '教育场景', src: 'pages/website/classroom/index.html' },
     site: { title: '网站开发专区', src: 'pages/website/index.html?' + siteParams + '#website' }
   };
   const frames = new Map();
@@ -91,7 +92,7 @@
       frames.set(mode, frame);
     }
     if (updateLocation) updateHash(mode);
-    document.title = page ? 'WPS 灵犀 · ' + (mode === 'ppt' ? 'PPT' : '网站') : 'WPS 灵犀 · 首页';
+    document.title = page ? 'WPS 灵犀 · ' + (mode === 'ppt' ? 'PPT' : mode==='education'?'教育场景':'网站') : 'WPS 灵犀 · 首页';
   }
   const setMode = ui.setMode;
   ui.setMode = function (mode) {
@@ -129,9 +130,9 @@
     if (event.data?.type === 'lingxi:navigate' && ['home', 'ppt', 'site'].includes(event.data.mode)) navigate(event.data.mode);
   });
   window.addEventListener('hashchange', () => {
-    const mode = ({ '#ppt': 'ppt', '#video': 'video', '#website': 'site', '#home': 'home' })[location.hash];
+    const mode = ({ '#education': 'education', '#ppt': 'ppt', '#video': 'video', '#website': 'site', '#home': 'home' })[location.hash];
     if (mode && mode !== activeMode) navigate(mode);
   });
-  const initialMode = ({ '#ppt': 'ppt', '#video': 'video', '#website': 'site' })[location.hash];
+  const initialMode = ({ '#education': 'education', '#ppt': 'ppt', '#video': 'video', '#website': 'site' })[location.hash];
   if (initialMode) navigate(initialMode);
 })();

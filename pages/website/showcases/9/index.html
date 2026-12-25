@@ -286,5 +286,17 @@ d.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){
 new MutationObserver(()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)q('dialog.lesson p').animate([{opacity:.1,transform:'translateY(12px)'},{}],{duration:450})}).observe(q('dialog.lesson p'),{childList:true})
 
 })();</script>
-</body>
+<style media="screen" id="art-direction">
+#course-title{letter-spacing:.065em}#top .memo{line-height:1.95}
+body .lecture-card-copy{font-family:"Songti SC",serif;font-size:18px}
+body .lesson{font-family:"Songti SC","STSong",serif}
+body .lesson p{line-height:1.8;letter-spacing:.045em}
+body .lesson mark{background:#ffde92;color:#562e22}
+body .lesson footer button{font-family:system-ui;font-weight:600}#boardOpen{border-radius:3px;box-shadow:inset 0 -3px #56271040}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.lesson footer button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.lesson p').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

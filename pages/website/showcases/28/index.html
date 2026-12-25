@@ -209,5 +209,25 @@ body #main .hero .revision>div button:hover{background:#fff4db}
 @media(prefers-reduced-motion:no-preference){#main .hero .revision>div button{animation:leafIn .44s backwards}#main .hero .revision>div button:nth-of-type(2){animation-delay:.1s}@keyframes leafIn{from{opacity:.2;translate:-10px 0}}}
 
 </style>
-</body>
+<style media="screen">body #main .date-band,body #main .schedule-main{background:#faf4e5}
+#main .event-title-button,#main .section-heading h2{font-family:var(--font-sans);color:#1f4233}
+#main .event-row{border-bottom:1px solid #d6c6a9;border-radius:0}
+#main .event-row.is-selected{background:#fff9e9;box-shadow:inset 4px 0 #a94215}
+#main .event-thumb{border-radius:48% 48% 0 0}
+#main .event-meta{font-variant-numeric:tabular-nums}
+#main .stats-panel,#main .feed-panel{background:#fbf6ea;border-radius:4px}</style><style media="screen" id="art-direction">
+#page-title{letter-spacing:.04em}
+#main .date-button{font-variant-numeric:tabular-nums;border-radius:4px}
+#schedule-list .event-row{border-radius:0;box-shadow:none;border-bottom:1px solid #d2c4b1;padding-block:22px}
+#schedule-list .event-title-button{font-family:"Songti SC",serif;font-weight:650}
+#schedule-list .remaining{color:#973c19;font-weight:bold}
+#booking-dialog .drawer-shell{background:#fffbf1}
+#booking-dialog .drawer-header{border-top:5px solid #99481e;padding-top:20px}
+#booking-dialog #drawer-title{font-family:"Songti SC",serif}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.date-button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.event-row').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

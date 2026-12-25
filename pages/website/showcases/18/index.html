@@ -406,5 +406,19 @@ if(delta&&Number.isFinite(delta))make('small','movement',s).textContent=(delta>0
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#main .hero-copy h1{font-family:"Songti SC",serif;font-weight:650;letter-spacing:.005em}
+#main .hero .revision .primary33{background:#213773;color:white}
+#main .section-heading{border-top:2px solid #283f73;padding-top:18px}
+#overview .metric-card{border-radius:0;box-shadow:none;border-left:1px solid #c1cbe0}
+#overview .metric-value,#matrix-body{font-variant-numeric:tabular-nums}
+#matrix-body tr:hover{background:#eef3fe}
+#risks .issue[open]{border-left:4px solid #a7432c;padding-left:20px}
+#risks .issue-body{max-width:65em;line-height:1.85}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.issue summary')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.issue[open] .issue-body').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

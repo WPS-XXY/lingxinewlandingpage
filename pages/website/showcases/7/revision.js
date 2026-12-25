@@ -6,7 +6,7 @@ const watch=(sel,fn)=>{const ob=new MutationObserver(fn);ob.observe(Q(sel),{subt
 const money=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2})
 const jump=el=>el.scrollIntoView({block:'center'})
 
-let box=panel('.formula','<b>价目表　/　查单价要返回哪一列？</b><div></div><code></code><output></output>'),data=[['A　编号','B　商品','C　单价'],['C01','笔记本','18 元'],['C02','文件夹','6 元'],['C03','签字笔','3 元']],r=1,c=2
+let box=panel('.formula','<b>价目表　/　查单价要返回哪一列？</b><div></div><code></code><output></output>'),data=[['A　编号','B　商品','C　单价'],...priceList.slice(0,3).map(item=>[item.code,item.name,item.price+' 元'])],r=1,c=3
 Q('div',box).innerHTML=data.flat().map(x=>'<button>'+x+'</button>').join('')
 let explain=document.createElement('div');explain.className='lookupSteps';box.append(explain)
 function calc(){explain.textContent=data[r][0]+' → 第 '+c+' 列（'+data[0][c-1]+'）→ '+data[r][c-1];A('button',box).forEach((b,i)=>{b.classList.toggle('active',i===r*3+c-1||i===c-1||i===r*3);b.onclick=()=>{r=Math.floor(i/3)||r;c=i%3+1;calc()}});A('button',box).forEach((btn,i)=>{

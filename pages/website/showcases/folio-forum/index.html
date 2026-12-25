@@ -51,4 +51,16 @@ nextTalk();if(!still)setInterval(()=>{if(!document.hidden&&!entry.matches(':hove
 
 })
 </script>
-</body></html>
+<style media="screen" id="art-direction">
+main h1{letter-spacing:-.07em}main header strong{font-variant-numeric:tabular-nums}
+body #agenda details{border-bottom:1px solid #9492ac66;padding-block:18px}
+body #agenda summary{font-size:clamp(17px,1.6vw,24px);line-height:1.5}
+body #agenda details[open]{box-shadow:inset 4px 0 #caff4e;padding-left:20px}
+body #agenda .inquiry{line-height:1.75;border-left:0;padding-left:0}
+body #agenda button.on{background:#cdff54;color:#1b1934}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#agenda button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#agenda details').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body></html>

@@ -152,7 +152,7 @@ body #main #top .revision button[aria-pressed=true]{color:#092a27;background:#b6
         <span class="chapter-no" aria-hidden="true">01</span>
         <div class="chapter-head-text">
           <h2>市场全景</h2>
-          <p class="chapter-deck">三类终端，三种渗透速度。规模数字之外，更要看渗透率与真实使用之间的落差。</p>
+          <p class="chapter-deck">按出货量和使用频率对照，哪些设备已经进入日常工作？</p>
         </div>
       </header>
 
@@ -292,7 +292,7 @@ body #main #top .revision button[aria-pressed=true]{color:#092a27;background:#b6
         <span class="chapter-no" aria-hidden="true">02</span>
         <div class="chapter-head-text">
           <h2>趋势研判</h2>
-          <p class="chapter-deck">三条主线决定 2027 年的终端格局。它们不是预测，而是已经在出货数据里发生的事。</p>
+          <p class="chapter-deck">从出货数据看 2027 年，哪些技术变化值得提前验证？</p>
         </div>
       </header>
 
@@ -531,7 +531,7 @@ body #main #top .revision button[aria-pressed=true]{color:#092a27;background:#b6
         <span class="chapter-no" aria-hidden="true">04</span>
         <div class="chapter-head-text">
           <h2>落地路径</h2>
-          <p class="chapter-deck">不追求一次覆盖全系，先在一个品类、一个价格带跑通闭环。</p>
+          <p class="chapter-deck">选一个品类和价格区间，先验证用户是否持续使用。</p>
         </div>
       </header>
 
@@ -680,5 +680,30 @@ const dial=make('div','shareDial',el('.hero-stat'));dial.textContent='39.7%';dia
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#top .hero-title{letter-spacing:.015em}
+#main .chapter-no{font-family:Georgia,serif;letter-spacing:-.045em}
+#main .chapter-lede{line-height:1.95;max-width:50em}
+#main .pullquote{font-family:"Songti SC",serif;letter-spacing:.03em;border-left:4px solid #459693;padding-inline:22px}
+#matrixTable th{background:#102a32;color:#e2f1ee}
+#matrixTable .vendor-btn{font-size:16px;font-weight:650}
+#matrixTable .cell-note{line-height:1.8}#matrixTable tr:hover td{background:#6badae18}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#matrix button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#matrixTable tbody').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body main .chapter{padding-block:clamp(36px,4vw,72px)}
+body main .chapter .chapter-head{border-top:1px solid #497366;align-items:center;padding:20px 0;margin-bottom:25px;gap:clamp(14px,3vw,50px)}
+body main .chapter .chapter-no{font:normal clamp(54px,8vw,120px)/.92 Georgia;color:#236356;letter-spacing:-.06em}
+body main .chapter .chapter-deck{color:#485e58;font-size:clamp(15px,1.3vw,20px);max-width:40em}
+body main .chapter h2{font-family:'Songti SC',serif}
+body main .chapter .compare-table th{background:#112e30;color:#d1efe1;border-color:#527571}
+body main .chapter .compare-table tbody tr:hover td{background:#e1f3e7}
+body .site-header{box-shadow:0 1px 0 #17393521}
+body .site-header:after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--read,0%);background:#33836b}
+body .chapter-nav a[aria-current]{text-underline-offset:7px}
+</style><script>(()=>{const meter=()=>document.documentElement.style.setProperty('--read',100*Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%')
+addEventListener('scroll',meter,{passive:true});meter()})()</script></body>
 </html>

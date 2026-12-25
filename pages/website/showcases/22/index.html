@@ -162,8 +162,8 @@ body .hero .folio{letter-spacing:.12em}
       <div class="container">
         <div class="section-head">
           <p class="kicker">重点项目</p>
-          <h2 id="projectsTitle">四个项目，把招聘从执行做成机制</h2>
-          <p class="lead">点击任意案例，查看「业务背景 / 采取措施 / 成果数据 / 经验复盘」；统计周期、基线与我的角色在详情里一并说明。</p>
+          <h2 id="projectsTitle">四项招聘实践</h2>
+          <p class="lead">打开项目，查看岗位难点、招聘措施和前后数据。</p>
         </div>
 
         <div class="project-grid" id="projectGrid">
@@ -238,7 +238,7 @@ body .hero .folio{letter-spacing:.12em}
       <div class="container">
         <div class="section-head">
           <p class="kicker">数据复盘</p>
-          <h2 id="dataTitle">两组数据，看变化从哪里来</h2>
+          <h2 id="dataTitle">入职渠道与招聘周期</h2>
           <p class="lead">入职构成回答「人从哪里来」，周期对比回答「快在哪里」。图中数字与首屏指标来自同一份数据，可按季度或岗位类别切换查看。</p>
         </div>
 
@@ -326,7 +326,7 @@ body .hero .folio{letter-spacing:.12em}
         <div class="section-head">
           <p class="kicker">问题与计划</p>
           <h2 id="planTitle">还没解决好的三件事，与 2027 年的行动计划</h2>
-          <p class="lead">先说问题：以下三项都有数据指向，也都有明确的负责人与时间点。</p>
+          <p class="lead">按负责人和时间节点跟进以下三项工作。</p>
         </div>
 
         <ul class="issues" id="issueList"></ul>
@@ -466,5 +466,31 @@ body #main .spread #sceneImage{filter:saturate(.82);object-position:center 44%}
 @media(prefers-reduced-motion:no-preference){#main .gallery #sceneImage{animation:zoomInto 14s ease-in-out infinite alternate}@keyframes zoomInto{to{scale:1.065}}}
 
 </style>
-</body>
+<style media="screen" id="art-direction">
+#reportTitle{letter-spacing:.04em}#sceneName{font-weight:600}
+#main .kpi-value,#main .ml-metric{font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+#overview .mainline{border-radius:0;border-left:3px solid #b79c5e;padding-left:18px;box-shadow:none}
+#main .section-head h2{font-family:"Songti SC",serif;font-weight:600}
+#data .gstep{padding-block:8px}
+#data th{background:#153f35;color:#fff2cc}
+#main .other-list li{line-height:1.8;border-bottom:1px solid #96825744}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.gallery button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#sceneText').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body #projects.section{background:#f5f2e8}
+body main .section .section-head{border-top:1px solid #a3b4a7;padding-top:22px;margin-bottom:32px}
+body main .section .section-head h2{font-family:'Songti SC',serif;font-weight:620}
+body #projects .project-grid{counter-reset:project}
+body #projects .project-card{counter-increment:project;border:1px solid #d1d6ca;background:#fffef9;border-radius:0;overflow:hidden;position:relative}
+body #projects .project-card:after{content:counter(project,decimal-leading-zero);font:italic 32px/1 Georgia;position:absolute;right:18px;bottom:15px;color:#25403436;pointer-events:none}
+body #projects .project-card:is(:hover,:focus-within){border-color:#2f624c;box-shadow:0 16px 45px #25362913}
+body #projects .project-card.is-featured{box-shadow:inset 7px 0 #215a48;background:linear-gradient(112deg,#e4ecdd,#fffdf6 55%)}
+body #projects .project-card h3{font:600 clamp(22px,2vw,32px) 'Songti SC',serif;color:#1e4939}
+body #projects .project-card.is-featured h3{font-size:clamp(24px,3vw,44px)}
+body #projects .project-card:hover h3{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+@media(min-width:960px){body main .section{padding-block:58px}body main .section .section-head{display:grid;grid-template-columns:56% 1fr;gap:5px 40px;align-items:center}body main .section .section-head .kicker{grid-column:1/-1}body main .section .section-head .lead{font-size:16px;line-height:1.75;margin:0}}
+</style></body>
 </html>

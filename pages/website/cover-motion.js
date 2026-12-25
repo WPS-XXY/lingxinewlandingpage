@@ -34,6 +34,19 @@ window.playCover = function(frame,id) {
    }
    w.setTimeout(tour,delay)
  }
+ if(d.location.pathname.endsWith('/redo-book/index.html')){
+   let typed=false
+   const demo=()=>{
+     if(frame.contentDocument!==d)return
+     if(!typed){
+       one('#work').value='∠ACD 是三角形的外角。\n先找和它不相邻的两个内角……'
+       one('#reason').selectedIndex=1
+     }else one('#check .primary')?.click()
+     typed=!typed
+     w.setTimeout(()=>{if(!typed&&frame.contentDocument===d)w.render();demo()},typed?2500:5400)
+   }
+   w.setTimeout(demo,1100)
+ }
  switch(id){
  case 36:cycle(3600,n=>{const rows=all('.record:not(.ok)');rows[n%rows.length]?.click()});break
  case 39:cycle(3100,n=>{const names=all('.student.called,.student.current');if(!names.length)return;const i=(n+1)%names.length;one('#hero').textContent=names[i].textContent;const group=all('.group').indexOf(names[i].closest('.group'));all('#partners span').forEach((e,k)=>e.classList.toggle('now',k===group));names.forEach((b,j)=>{b.classList.toggle('called',j!==i);b.classList.toggle('current',j===i)})});break
@@ -69,7 +82,7 @@ window.playCover = function(frame,id) {
  const row=all('.shelf label:not([hidden]) input')[(n+1)%4]
  row?.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}))
  });break
- case 4:cycle(3500,n=>pick('.revision .row33 button',[3,4,2][n%3]));break
+ case 4:cycle(3500,n=>pick('#presets button',[3,4,2][n%3]));break
  case 5:grow('.costRibbon div');break
  case 6:{
   // The animated totals re-render the handoff list on load. Keep the effect on the replacement rows.
@@ -84,7 +97,7 @@ window.playCover = function(frame,id) {
  case 9:cycle(3100,n=>pick('.revision>button:not(.memo)',n+1));break
  case 11:animate('.timer33 time',[{},{color:'#fff3ce'},{}],3900);break
  case 10:cycle(1750,n=>pick('.split33 button',[3,4,5,4,3,2,1,2][n%8]));break
- case 12:cycle(2500,n=>{const next=one('.revision output button');if(next)next.click();else pick('.revision>button',[2,1,0,1,0,2,0,1,2][Math.floor(n/2)%9])});break
+ case 12:cycle(2500,n=>{const next=one('.revision output button:not(.hint)');if(next)next.click();else pick('.revision .choices button',[2,1,0,1,0,2,0,1,2][Math.floor(n/2)%9])});break
  case 13:cycle(3300,n=>pick('.period__btn',[1,2,3,4,0][n%5]));break
  case 14:animate('#trendChart',[{clipPath:'inset(0 92% 0 0)'},{clipPath:'inset(0)',offset:.23},{clipPath:'inset(0)',offset:.97}],9000);break
  case 15:grow('.funnel-bar-track i');break
@@ -97,7 +110,7 @@ window.playCover = function(frame,id) {
  case 23:lift('.badge-card',10);break
  case 24:lift('.mood-btn',12);break
  case 25:pulse('.room-pick','#fee6a8');break
- case 27:pulse('.tiles label','#d9d9fa');break
+ case 27:cycle(2800,n=>pick('#ticketForm .tile',(n+1)%4));break
  }
 }
 
@@ -108,7 +121,10 @@ window.showcaseLink = function(src, frame) {
   if (target.origin !== location.origin) return src
   const page = frame?.contentDocument
   if (!page || page.location.pathname !== target.pathname) return src
-  if (target.pathname.endsWith('/showcases/33/index.html')) target.hash = page.location.hash
+  if (target.pathname.endsWith('/showcases/fruit-pop/index.html')) {
+    const flavor=page.querySelector('#dots button[aria-pressed=true]')
+    if(flavor)target.searchParams.set('flavor',String([...flavor.parentNode.children].indexOf(flavor)))
+  } else if (target.pathname.endsWith('/showcases/33/index.html')) target.hash = page.location.hash
   else if (target.pathname.endsWith('/showcases/21/index.html')) {
     const day = page.querySelector('.hero')?.dataset.day
     if (day) target.searchParams.set('day',day)

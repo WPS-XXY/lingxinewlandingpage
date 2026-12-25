@@ -921,5 +921,18 @@ new MutationObserver(setStamp).observe(h,{attributes:true,attributeFilter:['data
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+body .hero__title{font-family:"Songti SC",serif;letter-spacing:.065em}
+body .routeStamp{transform:rotate(-5deg)}
+#dashboard .stat__value{font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+body .filmstrip__track img{border:5px solid #fffdf5;box-shadow:0 3px 8px #23262126}
+body .map-side{border-top:4px solid #b06b36}
+#offlineList .offline-group{padding-block:12px;border-bottom:1px dashed #b7ad98}
+body .section-head h2{font-family:"Songti SC",serif}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.rail-day')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.hero__title').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

@@ -78,5 +78,16 @@ d.onclose=()=>{parent.insertBefore(box,next);b.hidden=false;b.focus({preventScro
 }prepare()
 
 })();</script>
-</body>
+<style media="screen" id="art-direction">
+#blocksShow button,#mathShow .revision article button{filter:drop-shadow(0 5px 3px #8a3c222a);transition:translate .2s}
+#blocksShow button:active,#mathShow .revision article button:active{translate:0 4px}
+body .split33 button{border-radius:10px;box-shadow:0 3px 0 #95532d33}
+body #mathShow .revision strong{letter-spacing:.035em;color:#48285c;font-variant-numeric:tabular-nums}
+#chart .bond-node{box-shadow:0 5px 0 #cd85393d}#chart .section-heading{color:#4c2960}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.split33 button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.revision strong').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

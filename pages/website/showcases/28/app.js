@@ -604,7 +604,7 @@
       }).join("")}</div>`;
   }
 
-  window.events33=()=>EVENTS.map(x=>({...x,left:remainingCount(x.id),mine:!!userBookingFor(x.id)}));window.join33=openBooking;function openBooking(eventId, trigger = null) {
+  window.events33=()=>EVENTS.map(x=>({...x,left:remainingCount(x.id),mine:!!userBookingFor(x.id)}));window.join33=(id,trigger)=>{selectEvent(id);openBooking(id,trigger)};function openBooking(eventId, trigger = null) {
     const event = eventById(eventId);
     if (!event) return;
     if (remainingCount(eventId) === 0) {

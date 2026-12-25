@@ -268,5 +268,18 @@ watch('#room-list',()=>{if(picked)scene()})
 
 })
 </script>
-</body>
+<style media="screen">@media(max-width:700px){.room-list{scroll-snap-type:x mandatory}.room-list .room{scroll-snap-align:start}.room-list .room-pick[aria-pressed=true]{outline:2px solid #145747;outline-offset:-3px}}</style><style media="screen" id="art-direction">
+#top .hero-text{border-left:2px solid #eed7a7;padding-left:18px}
+#booking .room-name{font-weight:600;letter-spacing:.03em}
+#booking .room-pick{border-radius:3px}
+#booking #slot-grid .slot{border-radius:3px;min-height:44px}
+#booking .slot-time{font-variant-numeric:tabular-nums}
+#booking .slot[aria-pressed=true]{box-shadow:inset 0 -3px #f4cc84}
+#booking-form{border-top:3px solid #34594c;padding-top:16px}#booking-form input:focus{outline:2px solid #437466}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#date-strip button,.room-pick')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#slot-grid').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

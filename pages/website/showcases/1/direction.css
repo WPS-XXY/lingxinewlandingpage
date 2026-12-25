@@ -1,25 +1,25 @@
 /* 把材料夹和待核对清单左右展开，缺件直接放在文件旁。 */
 @media screen {
 
-body{background:#f2f5fc}
+body{background:#f4faf8}
 
-#main .revision{background:#dbe7ff;color:#132958;padding:0;gap:0;border-radius:20px;overflow:hidden}
+#main .revision{background:#e5f5f0;color:#1e4d3d;padding:0;gap:0;border-radius:20px;overflow:hidden}
 
-#main .revision>div:first-child{padding:30px;background:linear-gradient(90deg,#dfebff 28%,#dfebff6b 70%),url(assets/hero-art.png) right center/cover}
+#main .revision>div:first-child{padding:30px;background:linear-gradient(90deg,#e8f6f1 28%,#dfebff6b 70%),url(assets/hero-art.png) right center/cover}
 
 #main .revision h1{font:800 clamp(24px,3vw,46px)/1.25 system-ui;letter-spacing:-.04em}
 
-#main .revision small{color:#315181}
+#main .revision small{color:#337f66}
 
-#main .revision .queue{padding:26px;background:#172f65;color:white;border:0}
+#main .revision .queue{padding:26px;background:#235947;color:white;border:0}
 
-#main .queue button{background:#2c4784;border:0;border-radius:8px}
+#main .queue button{background:#327e65;border:0;border-radius:8px}
 
-#main .queue button[aria-pressed=true],#main .note{background:#ffd06b;color:#172f65}
+#main .queue button[aria-pressed=true],#main .note{background:#ffd06b;color:#235947}
 
-#main .queue small{color:#cadbff}
+#main .queue small{color:#d9f0e8}
 
-#main .stat-card{box-shadow:none;border-radius:0;border:0;border-right:1px solid #dae3f2}
+#main .stat-card{box-shadow:none;border-radius:0;border:0;border-right:1px solid #dbf1ea}
 
 #main .stats{gap:0;border-radius:12px;overflow:hidden}
 
@@ -31,20 +31,20 @@ body{background:#f2f5fc}
 }
 
 @media screen{
-#main .revision>div:first-child{background-size:100% 100%,66% auto;background-repeat:no-repeat;background-position:center,right center;background-color:#dbe7ff}
+#main .revision>div:first-child{background-size:100% 100%,66% auto;background-repeat:no-repeat;background-position:center,right center;background-color:#e5f5f0}
 }
 @media screen {
   #main .revision {border-radius:12px;min-height:0;margin-bottom:14px}
   #main .revision>div:first-child {padding:28px 26px;background-position:center,right center}
   #main .revision h1 {font-size:clamp(24px,2.55vw,36px);margin:8px 0 12px}
-  #main .revision .queue {display:grid;align-content:center;row-gap:10px;padding:20px 24px;background:#193364}
+  #main .revision .queue {display:grid;align-content:center;row-gap:10px;padding:20px 24px;background:#245947}
   #main .revision .row33 {margin:0;gap:7px}
   #main .revision .queue b {display:flex;align-items:center;gap:12px;color:#ffda87}
   #main .revision .queue b:after {content:"";height:1px;background:#ffffff30;flex:1}
-  #main .revision .queue b:nth-of-type(2) {margin-top:7px;color:#cae2ff}
+  #main .revision .queue b:nth-of-type(2) {margin-top:7px;color:#d9f0e8}
   #main .queue button {border:1px solid #ffffff26;background:#ffffff15;border-radius:6px;padding:8px 10px;font-size:13px}
-  #main .queue button:hover {background:#42639c;color:white}
-  #main .queue button[aria-pressed=true] {background:#ffda87;color:#153264}
+  #main .queue button:hover {background:#3c8e73;color:white}
+  #main .queue button[aria-pressed=true] {background:#ffda87;color:#225745}
   @media(max-width:700px){
     #main .revision>div:first-child {padding:20px 16px;background-size:100% 100%,50% auto;background-position:center,right bottom}
     #main .revision .queue {margin:0;padding:16px}

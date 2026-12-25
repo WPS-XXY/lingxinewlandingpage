@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星际口算冲刺</title>
+<style id="art-direction">
+*{box-sizing:border-box}body{margin:0;color:white;font-family:"PingFang SC","Microsoft Yahei",sans-serif;background:#1b1152;--sun:#ffdc53}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 54% 108%,#bf59ed,transparent 50%),radial-gradient(ellipse at 42% 68%,#5b31cf,#1a1256 76%)}
+#cosmos{position:fixed;inset:0;overflow:hidden}
+#cosmos>svg{position:absolute}
+.star{animation:blink 2.7s ease-in-out infinite alternate} @keyframes blink{to{opacity:.23}}
+#planet{width:32%;top:17%;left:-8%;transform:rotate(-22deg)}
+#ship{width:clamp(160px,26vw,460px);top:28%;right:2%;animation:fly 4s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translateY(2%) rotate(29deg)}to{transform:translateY(-8%) rotate(34deg)}}
+#flame{transform-origin:50% 76%;animation:fire .18s infinite alternate}@keyframes fire{to{transform:scale(.85,1.15)}}
+#ground{width:100%;height:21%;bottom:-1%;left:0}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(17px,4vh,45px) 5vw;font-size:clamp(15px,1.5vw,26px);font-weight:800}
+header b{color:var(--sun);font:bold italic 1.35em monospace}header span{display:flex;gap:10px;align-items:center}
+main{position:relative;min-height:100svh;display:flex;justify-content:center;flex-direction:column;align-items:center;text-align:center;padding:104px 16px 90px}
+h1{margin:18px 0 29px;font-size:clamp(52px,7.25vw,125px);font-weight:1000;line-height:1.2;letter-spacing:.025em;transform:skew(-6deg) rotate(-3deg);color:white;text-shadow:0 .055em #af96ff,0 .105em #462182,0 .14em #20104f;-webkit-text-stroke:.035em}
+h1 em{font-style:normal;color:var(--sun);text-shadow:0 .055em #ff8b48,0 .105em #642490,0 .14em #20104f}
+.badge{font:bold italic clamp(16px,1.7vw,28px) monospace;letter-spacing:.15em;color:#86f9ff;transform:rotate(-3deg)}
+p{font-size:clamp(16px,1.6vw,26px);font-weight:600;margin:12px 0 28px}
+button{cursor:pointer;font:inherit;font-weight:800;border:0;transition:.16s;color:white;min-height:48px;padding:.75em 1.3em;background:#322077;border-radius:14px;box-shadow:inset 0 0 0 2px #927bf8,0 5px #1b114f}
+button:hover{filter:brightness(1.14);transform:translateY(-2px)}button:active{transform:translateY(4px);box-shadow:none}
+button:focus-visible{outline:3px solid cyan;outline-offset:5px}
+.row{display:flex;gap:12px;justify-content:center;font-size:clamp(16px,1.5vw,26px)}
+[aria-pressed=true]{background:#f7f6ff;color:#321667;box-shadow:inset 0 -2px #cec5ff,0 5px #8970ee}
+.go{margin:32px 0 22px;background:var(--sun);color:#35195b;box-shadow:inset 0 4px #fff597,0 7px #fe8f2f,0 12px #2b165a;font-size:clamp(22px,2vw,34px);min-width:min(330px,85vw);letter-spacing:.08em}
+small{font-size:15px;color:#f7edff;font-weight:600;margin-top:9px}
+.status{width:min(520px,94%);display:flex;justify-content:space-between;font-size:21px;font-weight:bold}
+meter{appearance:none;width:min(520px,94%);height:12px;margin:12px auto}meter::-webkit-meter-bar{background:#221048;border:0}meter::-webkit-meter-optimum-value{background:#67f9e5;transition:width .1s}
+h2{font:bold clamp(45px,6.7vw,108px)/1.35 system-ui;margin:12px 0;color:white;animation:pop .24s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:.4}}
+output{font-weight:700;font-size:20px;color:var(--sun);min-height:40px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(122px,205px));gap:18px;width:min(428px,100%)}
+.answers button{background:white;color:#332274;box-shadow:0 6px #a398ff;font:900 34px system-ui;padding:.35em}
+.answers button.right{background:#7effd1}.answers button.bad{background:#ffbb94}
+.plain{background:none;box-shadow:none;text-decoration:underline;text-underline-offset:6px;margin-top:21px}
+.mistakes{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:480px;max-height:145px;overflow:auto}.mistakes span{padding:8px 12px;background:#19094faa;border-radius:8px}
+@media(max-width:740px){#planet{width:48%;top:10%;left:-21%}#ship{width:32%;top:9%;right:2%}body.playing #ship,body.playing #planet{opacity:.12}main{padding:160px 12px 72px}body.playing main{padding-top:90px}h1{font-size:13.2vw}#ground{height:13%}.row{gap:8px}.row button{padding:11px 15px}.status{font-size:17px}.badge{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,#ship,#flame{animation:none!important;transition:none!important}}
+</style>
+<div id="cosmos" aria-hidden="true">
+<svg id="planet" viewBox="0 0 440 320">
+<defs><clipPath id="round"><circle cx="220" cy="160" r="129"/></clipPath></defs>
+<circle cx="220" cy="160" r="132" fill="#663bc2"/>
+<g clip-path="url(#round)"><circle cx="200" cy="127" r="145" fill="#f46f91"/>
+<path fill="#ffa369" d="M80 54H360V92H80ZM90 106H306V123H90ZM125 132H350V139H125ZM70 180H315V215H70Z"/>
+<path stroke="#ffc176" stroke-width="10" d="M105 78h184M95 198h156M132 235h126"/>
+<path stroke="#ffde92" stroke-width="10" fill="none" d="M112 129q26-71 99-82"/></g>
+<path fill="none" stroke="#eab4ff" stroke-width="18" d="M101 114C-88 136 55 203 219 203S540 144 340 114"/>
+<path fill="none" stroke="#ffdf9b" stroke-width="4" d="M97 124C-65 149 76 189 219 189S515 153 345 124"/></svg>
+<svg id="ship" viewBox="0 0 270 364" stroke="#1c1352" stroke-width="7" stroke-linejoin="round">
+<g id="flame"><path fill="#ff7855" d="M94 248Q81 282 109 320L115 305L135 355L156 305L164 319Q191 275 175 248Z"/><path fill="#ffe560" stroke="none" d="M108 249L135 326L162 249Z"/></g>
+<path fill="#ff8643" d="M90 141Q22 172 35 270L93 228H176L235 270Q248 172 180 141Z"/>
+<path fill="#99a4ee" d="M90 209H180L184 258H86Z"/>
+<path fill="white" d="M135 13Q34 83 81 232H189Q236 83 135 13Z"/>
+<path fill="#c1d6ff" stroke="none" d="M166 57Q194 158 136 228H186Q215 125 166 57"/>
+<path fill="#ff844a" d="M135 13Q101 37 85 79Q135 64 185 79Q169 37 135 13Z"/>
+<circle cx="135" cy="133" r="39" fill="#7167d7"/><circle cx="135" cy="133" r="29" fill="#58ecfe"/>
+<path d="M116 134Q118 117 136 114" fill="none" stroke="white" stroke-linecap="round"/>
+<path fill="#ff9f45" d="M135 192Q104 236 135 276Q166 236 135 192Z"/></svg>
+<svg id="ground" viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#9264f0" d="M0 7H121V33H218V68H300V99H455V128H800V112H1147V72H1272V47H1370V24H1440V190H0Z"/><path fill="#4827ac" d="M0 26H126V55H193V80H286V129H418V142H1022V129H1160V89H1296V66H1390V39H1440V190H0Z"/><path fill="#2a196d" d="M0 60H68V82H169V117H222V158H334V165H1112V140H1236V124H1345V84H1440V190H0Z"/></svg>
+</div>
+<header><span><b>✦</b> 口算星球</span><span>最高分 <b id="best">0</b></span></header>
+<main></main>
+<script>
+let main=document.querySelector('main'),best=0,mode=0,clock,deadline,points,hit,total,errors,queue,drill,active,correct,choices,pending
+if(!window.frameElement?.dataset.motionCover)try{best=+localStorage.mathRecord||0}catch{}
+document.querySelector('#best').textContent=best
+for(let n=0;n<75;n++){
+ const s=document.createElement('span')
+ s.className='star';s.textContent=n%6?'·':'✦'
+ s.style.cssText='position:absolute;color:'+(n%2?'#ffe479':'white')+';font-size:'+(8+Math.random()*21)+'px;top:'+Math.random()*94+'%;left:'+Math.random()*97+'%;animation-delay:-'+Math.random()*3+'s'
+ document.querySelector('#cosmos').prepend(s)
+}
+function home(){
+ document.body.className=''
+ main.innerHTML='<div class="badge">✦  MATH ROCKET  ✦</div><h1>星际口算<em>冲刺</em></h1><p>20 以内加减法 · 60 秒能答对几题？</p><div class="row">'+['加减混合','加法','减法'].map((a,i)=>'<button aria-pressed="'+(mode===i)+'" onclick="mode='+i+';home()">'+a+'</button>').join('')+'</div><button class="go" onclick="start()">▶　开始挑战</button><small>答对 +10 分　答错 −5 分</small>'
+}
+function start(retry=false){
+ document.body.className='playing'
+ drill=retry;queue=drill?errors.slice():[];errors=[];points=hit=total=0;deadline=Date.now()+60000
+ main.innerHTML='<div class="status"><span id="timer"></span><span id="score"></span></div><meter max="60000" value="60000"></meter><h2></h2><output aria-live="polite"></output><div class="answers"></div><button class="plain" onclick="finish(false)">结束本轮</button>'
+ if(!drill){clock=setInterval(tick,100);tick()}
+ ask()
+}
+function tick(){
+ let left=Math.max(0,deadline-Date.now())
+ document.querySelector('#timer').textContent='剩余 '+Math.ceil(left/1000)+' 秒'
+ document.querySelector('meter').value=left
+ if(!left)finish(true)
+}
+let task,last=''
+function ask(){
+ if(drill&&!queue.length)return finish(true)
+ if(drill){task=queue.shift();document.querySelector('#timer').textContent='错题重练';document.querySelector('meter').value=60000*(total+1)/(total+1+queue.length)}
+ else do{
+ const a=Math.floor(Math.random()*21),b=Math.floor(Math.random()*(21-a))
+ task=(mode===1||!mode&&Math.random()<.5)?[a+' + '+b,a+b]:[(a+b)+' − '+a,b]
+ }while(task[0]===last)
+ last=task[0];correct=task[1];let pool=new Set([correct])
+ while(pool.size<4) {let n=correct+Math.floor(Math.random()*11)-5;if(n>=0&&n<=20)pool.add(n)}
+ choices=Array.from(pool);for(let n=3;n;n--){let k=Math.floor(Math.random()*(n+1));[choices[n],choices[k]]=[choices[k],choices[n]]}
+ main.querySelector('h2').outerHTML='<h2>'+task[0]+' = ?</h2>'
+ main.querySelector('.answers').innerHTML=choices.map((v,i)=>'<button onclick="answer('+i+')">'+v+'</button>').join('')
+ main.querySelector('output').textContent=''
+ update();active=true
+}
+function update(){main.querySelector('#score').textContent=drill?'已答对 '+hit+' 题':points+' 分　·　答对 '+hit+' 题'}
+function answer(i){
+ if(!active)return
+ if(!drill&&Date.now()>=deadline)return finish(true)
+ active=false;total++
+ let ok=choices[i]===correct
+ if(ok){hit++;points+=10}else{errors.push(task);points-=5}
+ update()
+ main.querySelector('output').textContent=ok?'答对了！'+(drill?'':' +10'):(drill?'':'−5　')+task[0]+' = '+correct
+ main.querySelectorAll('.answers button').forEach((b,j)=>{b.disabled=true;b.className=choices[j]===correct?'right':j===i?'bad':''})
+ pending=setTimeout(ask,ok?450:1500)
+}
+function finish(auto){
+ clearTimeout(pending);clearInterval(clock);active=false
+ if(!drill&&points>best){best=points;document.querySelector('#best').textContent=best;try{localStorage.mathRecord=best}catch{}}
+ if(!auto&&drill)errors.push(...(main.querySelector('.answers button:enabled')?[task]:[]),...queue)
+ main.innerHTML='<div class="badge">'+(auto?'本轮完成':'提前结束')+'</div><h1>'+(drill?'错题重练':points+' 分')+'</h1><p>答对 '+hit+' / '+total+' 题</p>'+(errors.length?'<div class="mistakes">'+errors.map(t=>'<span>'+t.join(' = ')+'</span>').join('')+'</div><button class="go" onclick="start(true)">重练 '+errors.length+' 道题</button>':'<button class="go" onclick="start()">再来一局</button>')+'<button class="plain" onclick="home()">返回首页</button>'
+}
+home()
+</script></html>

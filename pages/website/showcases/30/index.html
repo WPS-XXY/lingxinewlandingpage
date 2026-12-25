@@ -1192,5 +1192,18 @@ watch('#poolList',()=>list('.pool-stock').forEach(t=>t.style.setProperty('--bar'
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#poolList .pool-row{border-bottom:1px dashed #a6734a50;padding-block:9px}
+#poolList .pool-stock{font-variant-numeric:tabular-nums;color:#8f3023}
+#grabBtn:active{translate:0 3px}
+#bagDialog{border:3px solid #8f1e26;border-radius:14px;background:#fff8e5;color:#571921}
+#bagDialog .dlg-head{background:#8f1e26;color:#fff2c7}
+#bagDialog .bag-item{border-bottom:1px dashed #b98559;padding:15px}
+#bagDialog .bi-name{font-weight:700;font-size:16px}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#doorBtn')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#bagList .bag-item').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

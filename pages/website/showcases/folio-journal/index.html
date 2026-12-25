@@ -80,4 +80,11 @@ let line=make('span','byline',el('main section'));watch('main h1',()=>{line.text
 
 })
 </script>
-</body></html>
+<style media="screen" id="art-direction">
+header strong{letter-spacing:-.05em}
+#pages{counter-reset:essay}#pages [id^=essay]{counter-increment:essay}
+#pages h2:before{content:"VOL.  " counter(essay,decimal-leading-zero);display:block;font:600 13px/2 monospace;letter-spacing:.16em;color:#926234;margin-bottom:15px}
+#pages p{line-height:2.05;font-family:"Songti SC",serif;font-size:clamp(17px,1.42vw,22px);max-width:35em}
+#pages p:first-of-type:first-letter{float:left;font:2.6em/1.2 "Songti SC",serif;margin-right:.14em;color:#193f7a}
+#read{border-bottom:2px solid currentColor}
+</style></body></html>

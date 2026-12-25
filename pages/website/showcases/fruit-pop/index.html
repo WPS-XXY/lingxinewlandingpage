@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Piko! 果圈研究所 · 拼一盒果汁软糖</title>
+<style id="art-direction">
+*{box-sizing:border-box}body{--bg:#ffa941;--ink:#551d13;--paper:#fff3dc;margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 "PingFang SC","Microsoft Yahei",sans-serif;transition:background-color .75s,color .7s}
+button{cursor:pointer;color:inherit;font:inherit;border:0;background:none;transition:transform .25s,background .25s;padding:0;min-height:44px}
+button:hover:not(:disabled){transform:translateY(-3px)}button:active:not(:disabled){transform:scale(.96)}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}button:disabled{opacity:.35;cursor:default}
+main{position:relative;min-height:max(100svh,620px);overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fff9,transparent 68%)}
+header,footer,.group,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{position:absolute;z-index:4;left:4.5vw;right:4.5vw;pointer-events:none}header{top:3.3vh}footer{bottom:4.6vh}header>*,footer>*{pointer-events:auto}
+.logo{font:1000 italic clamp(34px,4vw,72px)/1 Arial;letter-spacing:-.085em;-webkit-text-stroke:.04em}
+header .group{gap:2.4vw;font-size:15px}.pill{padding:12px 23px;border-radius:40px;background:var(--ink);color:var(--paper);font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+#scene{position:absolute;inset:5% 0 19%;touch-action:pan-y;cursor:grab;isolation:isolate}
+#scene:active{cursor:grabbing}
+canvas{width:100%;height:100%;position:absolute;inset:0;z-index:2}
+#name{opacity:.62;font:1000 clamp(90px,17vw,34vh)/1 Arial,sans-serif;letter-spacing:-.085em;color:var(--paper);position:absolute;top:44%;left:50%;transform:translate(-51%,-50%) scaleY(1.32);-webkit-text-stroke:.022em;white-space:nowrap;transition:color .6s}
+#shade{position:absolute;bottom:2%;left:28%;width:44%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#4d140956,transparent 68%);filter:blur(8px)}
+#switch{position:absolute;left:50%;transform:translateX(-50%);bottom:20%;width:min(53vw,78vh);z-index:3;pointer-events:none}
+.arrow{width:54px;height:54px;border-radius:50%;background:var(--paper);display:grid;place-items:center;pointer-events:auto;box-shadow:0 4px 15px #70221213}
+.arrow svg{width:26px}#info{position:absolute;text-align:center;bottom:4.3%;width:min(54%,780px);left:50%;transform:translateX(-50%);z-index:3}h1{font-size:clamp(32px,min(4.4vw,6.7vh),94px);letter-spacing:-.045em;line-height:1.12;font-weight:1000;margin:0 0 10px}
+p{margin:0}#detail{font-size:clamp(15px,1.27vw,23px);line-height:1.5;min-height:34px}#detail span{border-bottom:1px solid}
+#dots{display:flex;gap:10px}#dots button{display:grid;place-items:center;height:44px;width:40px}
+#dots i{display:block;width:28px;height:28px;border-radius:50%;background:var(--tone);box-shadow:inset 3px 4px 6px #fff6,inset -4px -5px 7px #65200640,0 2px 4px #44120b1c;border:1px solid #fff8}
+#dots button[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:4px}
+#num{font:900 italic clamp(38px,5vw,94px)/1 Arial;letter-spacing:-.065em}#num small{font:600 17px Arial;letter-spacing:0}
+dialog{padding:clamp(24px,4vw,46px);background:var(--paper);color:var(--ink);border:0;border-radius:28px;width:min(92vw,530px);max-height:90svh;box-shadow:0 20px 120px #44120b33}
+dialog[open]{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(25px)}}
+dialog::backdrop{background:#32141e40;backdrop-filter:blur(12px)}
+dialog h2{margin:0;font-size:30px}dialog p{font-weight:500;margin:15px 0}dialog .pill{width:100%;margin-top:14px}
+.line{border-top:1px solid #55271828;padding:12px 0}.line .group{gap:14px}.line button,.close{width:44px;background:white;border-radius:50%;font-size:22px}
+.line i{width:18px;height:18px;border-radius:50%}.line small{font-size:14px}dialog small{display:block;font-weight:500}
+#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+@media(max-aspect-ratio:1/1){
+main{min-height:max(100svh,665px)}header{top:20px}header .group{font-size:14px;gap:14px}header .pill{padding:10px 15px}
+#scene{inset:10% 0 31%}#name{font-size:20vw;transform:translate(-51%,-50%) scaleY(1.8)}
+#info{bottom:13%;width:96%}#detail{font-size:14px}h1{font-size:clamp(33px,9vw,57px)}
+#switch{bottom:32%;width:90%}.arrow{width:46px;height:46px}
+footer{bottom:3.6%}#dots{gap:3px}#num{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><main>
+<header><span class="logo">piko!</span><div class="group"><button id="again">↻　再撒一次</button><button class="pill" id="box">拼一盒　<span>0 / 3</span></button></div></header>
+<div id="scene" aria-label="拖动或左右滑动切换口味"><div id="name">CITRUS</div><div id="shade"></div></div>
+<div id="switch" class="group"><button class="arrow" aria-label="上一款"><svg viewBox="0 0 28 28"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M24 14H4m9-9-9 9 9 9"/></svg></button><button class="arrow" aria-label="下一款"><svg viewBox="0 0 28 28"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 14h20m-9-9 9 9-9 9"/></svg></button></div>
+<div id="info" aria-live="polite"><h1>爆汁甜橙</h1><button id="detail"></button></div>
+<footer><div id="dots"></div><div id="num"></div></footer>
+<dialog><div class="row"><h2></h2><button class="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+</main>
+<script src="shop.js"></script></body></html>

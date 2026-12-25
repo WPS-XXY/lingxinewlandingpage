@@ -59,4 +59,17 @@ el('#service').addEventListener('change',ready);ready()
 
 })
 </script>
-</body></html>
+<style media="screen" id="art-direction">
+main article{box-shadow:0 12px 40px #462c121c;backdrop-filter:blur(14px)}
+main article :is(select,input){font-size:16px;min-height:44px;accent-color:#ad430c}
+#steps>div{border-top:3px solid #c8511b;padding-top:16px}
+#steps time{font:600 22px/1.4 system-ui;color:#9e3c12}
+#steps p{line-height:1.8}
+
+body dialog{width:min(92vw,540px);max-height:92dvh;background:#fffaf1;color:#312b25;border-radius:5px;padding:clamp(22px,3vw,42px);border:0;box-shadow:0 24px 80px #0004;overflow:auto}
+body dialog::backdrop{background:#12131a80;backdrop-filter:blur(5px)}
+body dialog h2{font-size:clamp(25px,2.2vw,36px);line-height:1.28;margin:0 0 20px}
+body dialog p{font:16px/1.85 system-ui;white-space:pre-line}
+body dialog .btn{margin-top:22px;background:#ae440e;color:#fffaf1;min-width:110px;padding:10px 18px}
+@media(prefers-reduced-motion:no-preference){body dialog[open]{animation:unfold .32s ease-out}@keyframes unfold{from{opacity:.2;translate:0 16px}}}
+body dialog:before{content:"";display:block;height:clamp(110px,24vh,230px);margin:0 0 24px;background:url(100.webp) center/cover}</style></body></html>

@@ -11,23 +11,23 @@
   <script src="app.js" defer></script>
 <link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="revision.css"><link rel="stylesheet" href="direction.css">
 <style id="case-polish">
-.hero-section .revision button.return-col {background:#e4edff;color:#1c4080}
+.hero-section .revision button.return-col {background:#f0f5ee;color:#436537}
 .hero-section .revision button.lookup,.hero-section .revision code b {background:#ffdf85;color:#694009}
-.hero-section .revision button.match,.hero-section .revision code i {background:#214fa9;color:#fff}
+.hero-section .revision button.match,.hero-section .revision code i {background:#568248;color:#fff}
 .hero-section .revision code :is(b,i) {padding:2px 4px;border-radius:3px;font-style:normal;font-weight:700}
 .hero-section .revision code {font-size:clamp(12px,1.2vw,17px);line-height:1.8;overflow-wrap:anywhere}
 .hero-section .revision button {transition:background .18s ease,color .18s ease}
 </style>
 <style id="folio-layout">
 @media screen and (min-width: 1100px) {
-body #main .hero-section{background:#f0f2fc;gap:7%;padding-inline:6vw}
-#main .hero-section .course-card{border-radius:10px;background:#202d62;padding:30px}
-#main .hero-section .revision{border-top:4px solid #4358cc;box-shadow:0 10px 30px #2435720d;border-radius:5px}
+body #main .hero-section{background:#f5f9f3;gap:7%;padding-inline:6vw}
+#main .hero-section .course-card{border-radius:10px;background:#38542e;padding:30px}
+#main .hero-section .revision{border-top:4px solid #699f58;box-shadow:0 10px 30px #2435720d;border-radius:5px}
 #main .hero-copy h1{letter-spacing:-.025em;line-height:1.25}
 }
 </style>
 <style>
-.lookupSteps{margin-top:10px;padding:9px;background:#172858;color:#ffdf83;font:15px monospace}.revision button.active{animation:lookup .4s}@keyframes lookup{from{box-shadow:inset 0 0 0 3px #ffac21}}
+.lookupSteps{margin-top:10px;padding:9px;background:#2f4827;color:#ffdf83;font:15px monospace}.revision button.active{animation:lookup .4s}@keyframes lookup{from{box-shadow:inset 0 0 0 3px #ffac21}}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 </head>
@@ -213,17 +213,17 @@ body #main .hero-section{background:#f0f2fc;gap:7%;padding-inline:6vw}
 <script defer src="revision.js"></script>
 <style>
 
-body #main .hero-section{background:#e8edf8;background-image:linear-gradient(#293f6d0a 1px,transparent 1px),linear-gradient(90deg,#293f6d0a 1px,transparent 1px);background-size:32px 32px;gap:4%;padding:3vw 5vw}
+body #main .hero-section{background:#eef4ec;background-image:linear-gradient(#293f6d0a 1px,transparent 1px),linear-gradient(90deg,#293f6d0a 1px,transparent 1px);background-size:32px 32px;gap:4%;padding:3vw 5vw}
 body #main .hero-section .revision{border:none;padding:0;background:white;box-shadow:0 9px 26px #1834691a;border-radius:10px;overflow:hidden}
-body #main .hero-section .revision>b{display:block;color:white;background:#173977;padding:15px 20px;font:600 17px system-ui}
-body #main .revision>div:first-of-type{gap:1px;background:#d9e0ec;margin:0;border:0}
+body #main .hero-section .revision>b{display:block;color:white;background:#3d5c32;padding:15px 20px;font:600 17px system-ui}
+body #main .revision>div:first-of-type{gap:1px;background:#deebda;margin:0;border:0}
 body #main .revision>div:first-of-type button{border-radius:0;border:none;font-size:clamp(14px,1.3vw,22px)}
 body #main .revision>div:first-of-type button:nth-child(-n+3){font-weight:700;letter-spacing:.05em}
-body #main .revision>div:first-of-type button.match{background:#1c55c9;color:white;outline:3px solid #143873;outline-offset:-3px}
+body #main .revision>div:first-of-type button.match{background:#59864a;color:white;outline:3px solid #3a5730;outline-offset:-3px}
 body #main .revision :is(code,output,.line,.lookupSteps){padding:12px 18px;margin:0;display:block}
-body #main .revision .line{background:#ffebb8;color:#192f61}
+body #main .revision .line{background:#ffebb8;color:#344f2b}
 body #main .revision .line input{margin:0 8px}
-body #main .hero-section .course-card{border-radius:0;background:#152852;box-shadow:-7px 7px #a7bde8,-14px 14px #d3dff7}
+body #main .hero-section .course-card{border-radius:0;background:#2c4225;box-shadow:-7px 7px #bfd8b7,-14px 14px #e1eddd}
 @media(min-width:980px){body #main .hero-section{grid-template-columns:32% 64%}body #main .hero-copy h1 span{display:inline;font-size:clamp(28px,3vw,54px)}}
 
 </style>
@@ -268,4 +268,34 @@ update();q('.revision').addEventListener('click',update)
 
 })
 </script>
-</body></html>
+<style media="screen">#main .hero-section{scroll-margin-top:72px}#main .course-card .lesson-row{background:#243323}#main code{font-variant-numeric:tabular-nums}#main .lesson-row[aria-current=true]{border-left:4px solid #cefa73}#main .lesson-row:hover{background:#354b2c}</style><style media="screen" id="art-direction">
+body #main .hero-section .hero-copy{background:#35231f}
+body #main .hero-copy .hero-text{background:radial-gradient(ellipse at 90% 12%,#694331,transparent 65%),#30201d}
+body #main .hero-copy #hero-title span{font-family:"Songti SC",serif;font-weight:600;letter-spacing:.015em}
+body #main #lookupResult{color:#ffd08a;font-family:Georgia,serif}
+body #main .hero-copy [data-course-cta],body #main #run-demo,body #main .lesson-row.active{background:#ffcb75;color:#37231a}
+body #main .hero-copy .revision{background:#fffbf1;border-left:2px dashed #caae88}
+body #main .hero-copy .revision code{font-family:ui-monospace,monospace;background:none;color:#4a2a1d;border-color:#784627}
+body #main .hero-copy .revision code:before{content:"ƒx";font:italic 20px Georgia;color:#9b5427;margin-right:.6em}
+body #main .hero-copy .revision code i{background:#8a3e19;color:white}
+body #main .revision div:first-of-type button.return-col,#main .revision .line,#main .data-table .focus-column{background:#ffeed3;color:#61371f}
+body #main .revision div:first-of-type button.match{background:#ffca73;outline-color:#88451e}
+body #main .course-card #hero-lesson-list li{background:#412c25}
+#main :is(.formula-guide,.sheet-card,.quiz-panel){border-radius:4px;border-top:3px solid #984d26;box-shadow:none}
+#main #demo-formula{font-family:monospace;color:#633416;background:#fff4dc}
+#main .sheet-header{background:#fff5e6}#main .formula-heading h2{color:#3b2921}
+@media(max-width:660px){body #main .hero-copy .revision code:before{display:none}}
+
+body{--brand:#94411d;--brand-dark:#753118;--brand-deep:#422215;--background:#faf5eb;--mint-50:#fffbf2;--mint-100:#f8ebd5;--mint-200:#e5d2b3;--ink:#34231c;--text:#462f25;--muted:#715a4b;--line:#e5d9c9;--neutral:#f3ede4}
+body #main .hero-copy .hero-text{background:linear-gradient(90deg,#23130fef,#2a150d85),linear-gradient(0deg,#21151165,#26130e14),url(cafe.webp) center/cover}
+body #main .hero-copy .hero-text .hero-description{color:white}
+body #main .hero-copy .revision>div:first-of-type button:is(.lookup,.active):not(.match),body #main .hero-copy .revision .line{background:#f3e4cb}
+body #main .hero-copy .revision .line b,body #main .hero-copy .revision output,body #main .hero-copy .revision .lookupSteps{color:#50311c}
+#main #trial .formula-guide{background:#fff7e8}#main .quiz-panel .quiz-header{color:#50311c}
+body #main #hero-lesson-list .lesson-row:hover{background:#693820}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.revision button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#lookupResult,.lookupSteps').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body></html>

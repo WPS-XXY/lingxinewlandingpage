@@ -398,4 +398,44 @@ document.querySelector('#ticketForm').addEventListener('change',e=>{if(e.target.
 reflect()
 
 })
-</script></body></html>
+</script><style media="screen" id="art-direction">
+#formView .panel-head{border-left:0;border-radius:4px}
+#formTitle{font-size:clamp(25px,2.45vw,40px);letter-spacing:-.04em}
+#ticketForm .tile{border-radius:4px;min-height:64px}
+#ticketForm .tile[aria-pressed=true]{box-shadow:inset 0 -4px #504da2}
+#ticketForm #desc{font-size:16px;line-height:1.7}
+#queueList .ticket:hover{background:#efeffa}
+#queueList .sub-cell{font-weight:650}
+#activityFeed li{border-left:2px solid #a7a3d5;padding-left:13px}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.tile')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#desc').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+html body{background:#eeeef0;--accent:#3c4871;--accent-ink:#232c47;--accent-soft:#ecf4cb;--accent-softer:#f3f5ed}
+body #main.layout .form-panel #formView{background:#182131;border-radius:18px;overflow:hidden}
+body #main.layout .form-panel #formView :is(.panel-head,.procedure,.revision){background:#182131;color:white;border:0;padding-block:16px;height:auto}
+body #main.layout .form-panel #formView .panel-head{padding-top:32px;background:linear-gradient(0deg,#182131,transparent),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 28px)}
+body #main.layout .form-panel #formView #formTitle{font:720 clamp(26px,2.6vw,46px)/1.25 system-ui;max-width:none;min-height:0;color:white}
+body #main.layout .form-panel #formView .panel-sub{color:#cbd4e0;margin:12px 0}
+body #main.layout .form-panel #formView .revision{display:flex;flex-direction:column;justify-content:center;gap:14px}
+body #main.layout .form-panel #formView .revision>*{margin:0}
+body #main.layout .form-panel #formView .revision strong{font-size:18px;line-height:1.55;color:#f7f8ff}
+body #main.layout .form-panel #formView .revision select{width:100%;border-radius:8px}
+body #main.layout .form-panel #formView .procedure span{color:#d3dbe7}
+body #main.layout .form-panel #formView #ticketForm{background:white;padding:clamp(18px,3vw,40px);margin:0}
+body #main #ticketForm .tile{border-radius:12px;transition:.22s}
+body #main #ticketForm .tile:has(input:checked){background:#e4fa84;color:#162129;box-shadow:inset 0 0 0 2px #293442;border-color:transparent}
+body #main #ticketForm button[type=submit]{background:#192333}
+#deviceLine{width:100%;height:clamp(136px,14vw,220px);color:#e0ff78;display:block}
+#deviceLine>g{display:none}
+#formView:not(:has(input[name=type]:checked)) #pcLine,#formView:has(input[value=pc]:checked) #pcLine,#formView:has(input[value=net]:checked) #netLine,#formView:has(input[value=device]:checked) #deviceP,#formView:has(input[value=door]:checked) #doorLine{display:block}
+@media(prefers-reduced-motion:no-preference){#deviceLine g{animation:etch .8s ease-out backwards}#deviceLine .pulse{animation:blinker 1.8s ease-in-out infinite alternate}@keyframes etch{from{stroke-dasharray:650;stroke-dashoffset:650}}@keyframes blinker{to{opacity:.25}}}
+@media(max-width:760px){body #main.layout .form-panel #formView .panel-head{padding:18px}body #main.layout .form-panel #formView .panel-sub{margin-bottom:0}#deviceLine{height:108px}body #main.layout .form-panel #formView .procedure{flex-wrap:wrap}}
+</style><script>(()=>{document.querySelector('#formView .panel-head').insertAdjacentHTML('beforeend',`<svg id="deviceLine" aria-hidden="true" viewBox="0 0 320 170" fill="none" stroke="#eff4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="160" cy="148" rx="128" ry="11" stroke="none" fill="#050c1680"/>
+<g id="pcLine"><rect x="58" y="10" width="204" height="119" rx="9" fill="#293648"/><rect x="67" y="19" width="186" height="101" rx="4" stroke="#8a99b2" stroke-width="1" fill="#16212f"/><path d="M58 129H262L292 143Q292 150 283 150H37Q28 150 28 143Z" fill="#485468"/><path d="M31 142H289M137 131L132 138H188L183 131" stroke-width="1.5"/><g stroke="currentColor" stroke-width="6" class="pulse"><path d="M145 53a25 25 0 1 0 30 0M160 40V66"/></g></g>
+<g id="netLine"><path d="M54 115V38q5-14 10 0v65m192 0V38q5-14 10 0v77"/><rect x="41" y="102" width="238" height="43" rx="10" fill="#293648"/><path d="M64 123h3m11 0h3m11 0h3m98 0h59" stroke="currentColor" stroke-width="6"/><path class="pulse" d="M99 37q61-52 122 0M116 54q44-37 88 0M135 71q25-21 50 0M158 86h4" stroke="currentColor" stroke-width="8"/></g>
+<g id="doorLine"><rect x="88" y="6" width="144" height="139" rx="18" fill="#293648"/><path d="M106 114h108M148 128h24"/><rect x="136" y="50" width="48" height="39" rx="7" fill="currentColor" stroke="none" class="pulse"/><path d="M144 49v-9a16 16 0 0 1 32 0v9" stroke="currentColor" stroke-width="6"/><path d="M160 65v9" stroke="#192333" stroke-width="6"/></g>
+<g id="deviceP"><path d="M95 70V8h130v62M113 23h90M113 36h62"/><rect x="48" y="50" width="224" height="78" rx="13" fill="#293648"/><path d="M80 70h2m13 0h2" stroke="currentColor" stroke-width="6"/><path d="M87 93h146l10 59H77Z" fill="#172330"/><path class="pulse" stroke="currentColor" d="M109 108h97M106 121h101M103 134h64"/></g></svg>`)})()</script></body></html>

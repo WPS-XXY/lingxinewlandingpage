@@ -429,5 +429,33 @@ body #overview .revision article i{background:repeating-linear-gradient(90deg,#7
 @media(prefers-reduced-motion:no-preference){#mapPanel #chinaMap circle:nth-child(odd){animation-delay:-1.2s}}
 
 </style>
-</body>
+<style>@media(max-width:900px){body .topbar,body .topbar{height:auto!important;max-height:none}body .topbar{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;padding-block:5px}body .topbar .nav{position:static;transform:none;display:flex!important;order:9;flex:0 0 100%;align-items:center;justify-content:space-around;gap:0;height:40px;margin:0;padding:0}body .topbar .nav a{height:40px;display:flex;align-items:center;padding:0 3px;font-size:13px;white-space:nowrap;color:#165856}html{scroll-padding-top:100px}}</style><script></script><style media="screen" id="art-direction">
+body #overview .revision{background:#ede9dd;color:#263431;border-block:1px solid #cec8b9}
+#overview .revision :is(button,small,strong){color:#293d3a}
+#overview .revision article i{background:#087c83}#overview .revision article+article i{background:#c56632}
+#overview .map-panel{background:radial-gradient(#8e8b7d40 1px,transparent 1px) 0 0/18px 18px,#faf9f4}
+#overview .kpi-value{color:#17565c;font-variant-numeric:tabular-nums}#rankList .rank-item:hover{background:#f5eddf}
+#tableSection th{background:#f0eee6;color:#263431}#charts .chart-card{border-top:3px solid #34828b;border-radius:0}
+body #overview .revision :is(strong,b,small,select,option,button){color:#203832;background-color:transparent}
+body #overview .revision select{border-color:#958f81}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.rank-item')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#mapHint').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body #mapPanel .map-wrap{background-color:#10354b;background-image:linear-gradient(#b2dfff0c 1px,transparent 1px),linear-gradient(90deg,#b2dfff0c 1px,transparent 1px),radial-gradient(ellipse at 55% 52%,#22536c,#0b2439);background-size:32px 32px,32px 32px,auto;border-radius:10px}
+body #mapPanel .province{fill:#e4f0ee;stroke:#8dabbb;stroke-width:1}
+body #mapPanel .province.is-hot{fill:#aedfdb;stroke:#689ca9}
+body #mapPanel .province.is-dim{fill:#7798a5;stroke:#aac6ce}
+body #mapPanel .city-node .node-dot{stroke:white;stroke-width:2}
+body #mapPanel .city-node .node-label,body #mapPanel .city-node .node-value{stroke:#f5ffff;stroke-width:3px;paint-order:stroke;fill:#12354c}
+body #mapPanel .city-node:hover .node-dot{fill:#ff9657;filter:drop-shadow(0 0 6px #ffc39e)}
+body #mapPanel .map-note{background:#0c2539cc;color:#daedf9}
+body #mapPanel .map-head{background:#102e42;color:white;border-radius:10px 10px 0 0}
+body #mapPanel .map-head :is(h2,p,span,.map-legend){color:#e4f2ff}
+body #mapPanel .expandMap{background:#9febdf;color:#0c3845}
+body #mapPanel{background:#102e42;padding-bottom:8px;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){body #mapPanel .node-dot{animation:popNode .6s backwards;transform-origin:0 0}@keyframes popNode{from{transform:scale(.1)}}}
+</style></body>
 </html>

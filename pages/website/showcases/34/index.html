@@ -421,5 +421,32 @@ new MutationObserver(tone).observe(inner,{attributes:true,attributeFilter:['data
 
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#main #heroTitle{font-family:"Songti SC",serif;letter-spacing:.065em}
+#letterForm{box-shadow:0 5px 0 #e7d6b7,0 9px 0 #b49872,0 20px 35px #27060055;border-radius:3px}
+#letterForm .letter-head{border-bottom:3px double #b59665;padding-bottom:12px}
+#letterForm #wishText{font:18px/32px "Songti SC",serif;background:repeating-linear-gradient(#fffaf1 0 31px,#d5bf9d 31px 32px);color:#452116}
+#themeChips button[aria-pressed=true]{outline:2px solid #963d2a;outline-offset:2px}
+#authorInput{font-size:16px}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('#themeChips button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.letter-head').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body:has(.hero[data-tone="1"]) .topbar{background:#123930!important}
+body:has(.hero[data-tone="2"]) .topbar{background:#4b2032!important}
+body #main .hero .hero-intro{background:transparent!important;border:0!important;box-shadow:none!important}
+body #main .hero .hero-intro:before,body #main .hero .hero-intro:after{display:none}
+body #main .hero .hero-veil{background:linear-gradient(110deg,#471319ee,#8c24218f)}
+body #main .hero .hero-inner{--seal:#9e3022;--lining:#efc08d;--paper:#fff8e9}
+body #main .hero .hero-inner[data-paper="1"]{--seal:#255648;--lining:#a9d1bd;--paper:#f4f9ee}
+body #main .hero .hero-inner[data-paper="2"]{--seal:#923753;--lining:#ecadbe;--paper:#fff1ee}
+body #main .hero .hero-inner .letter-wrap .letter{background-color:var(--paper)}
+body #main .hero .hero-inner :is(.revision button[aria-pressed=true],.letter button[type=submit]){background:var(--seal);color:white}
+body #main .hero .hero-inner .revision{position:relative;margin-block:36px 30px;box-shadow:1px 6px var(--lining),2px 10px var(--seal),0 20px 40px #1a0e0b42;isolation:isolate}
+body #main .hero .hero-inner .revision:before{content:"愿";position:absolute;right:5%;top:-26px;background:radial-gradient(circle at 40% 30%,#ffffff30,transparent),var(--seal);border-radius:50%;font:24px/48px "Kaiti SC",serif;color:#ffebc2;text-align:center;height:48px;width:48px;box-shadow:0 0 0 1px #ffc587,0 0 0 5px var(--seal),0 6px 8px 4px #3f100d55,inset 0 -3px #0002;rotate:14deg}
+body #main .hero .hero-inner .revision button{min-height:36px;padding-inline:12px}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=reduced]) .hero .revision:before{animation:wax .65s .35s backwards cubic-bezier(.25,.82,.14,1.35)}@keyframes wax{from{opacity:0;scale:1.85;rotate:-30deg}}}
+</style></body>
 </html>

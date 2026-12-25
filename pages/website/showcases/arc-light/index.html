@@ -67,4 +67,15 @@ body{height:100dvh;display:grid;place-items:center;overflow:hidden;background:#0
 ;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
 let stage=document.createElement('div');stage.className='lightStage';document.body.prepend(stage);stage.append(q('header'),q('main'),q('footer'))
 })();</script>
-</body></html>
+<style media="screen" id="art-direction">
+body .lightStage figure{background:radial-gradient(ellipse,#242630 0%,transparent 69%)}
+body .lightStage nav .active{box-shadow:inset 0 -2px #86e6ff}
+#sample{outline:1px solid #ffffff50;outline-offset:4px}
+#q{font-variant-numeric:tabular-nums;line-height:1.7}#why{border-left:2px solid #94ddfc;padding-left:12px}
+.lightStage input[type=range]{cursor:ew-resize}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('nav button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#q').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body></html>

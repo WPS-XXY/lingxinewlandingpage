@@ -304,5 +304,27 @@ body #mainContent .target-rate{font-family:Georgia,serif;font-variant-numeric:li
 @media(prefers-reduced-motion:no-preference){.dealShare{animation:pipeBar .8s ease-out}@keyframes pipeBar{from{scale:0 1}}}
 
 </style>
-</body>
+<style media="screen" id="art-direction">
+#sidebar .nav-item.active{box-shadow:inset 3px 0 #f1c376;background:#4f4074}
+#mainContent .target-rate{font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+#salesFunnel .funnel-row{border-bottom:1px solid #5b4d8a12}
+#salesFunnel .funnel-row:hover{background:#f5f1fb}
+#salesFunnel .funnel-bar-track{border-radius:2px}
+#details .stage-filter .active{background:#473770;color:white}#details tbody tr:hover{background:#f6f1ff}
+#mainContent .section-heading{border-top:2px solid #473770;padding-top:16px}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.stage-filter button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('#details tbody').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script><style media="screen" id="studio66">
+body #salesFunnel .funnel-bar-track,body #salesFunnel .funnel-bar-cell{height:100%}
+body #salesFunnel .funnel-bar-track i{display:block;height:100%;min-height:38px;border-radius:4px;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);background-image:linear-gradient(110deg,#ffffff42 5%,transparent 39%,#29114633 83%)!important;box-shadow:inset 0 -5px #1605362b;transition:filter .25s,scale .25s}
+body #salesFunnel .funnel-row:hover .funnel-bar-track i{scale:1.03;filter:saturate(1.45)}
+body #salesFunnel .funnel-rate{font-variant-numeric:tabular-nums}
+body .funnel-focus{background:linear-gradient(110deg,#fff,#f1eafa);border-radius:15px}
+body .funnel-focus .funnel-total{color:#492d72}
+body .revision .dealShare{height:7px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){body #salesFunnel .funnel-bar-track i{animation:arriveStage .68s backwards ease-out}body #salesFunnel .funnel-row:nth-child(even) i{animation-delay:.11s}@keyframes arriveStage{from{scale:.3 1;opacity:.4}}}
+</style></body>
 </html>

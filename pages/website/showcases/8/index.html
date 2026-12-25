@@ -298,5 +298,24 @@ body .hero .subject-orbit .subject-card:is(:hover,:focus-visible){transform:tran
 @media(max-width:740px){#shelfNote{font-size:14px}}
 
 </style>
-</body>
+<style media="screen">body #library{background:#f6f0e5;border-top:4px solid #58311f}
+#library h2,#library h3{font-family:var(--font-display);color:#432517}
+#library .filter-panel{background:#f1e8d7;border-color:#d9c7ae}
+#library .library-sidebar{border-left:3px double #a2754e;padding-left:12px}
+#library .resource-card{border-radius:2px;border-color:#dac7ae;background:#fffdf6}
+#library .resource-card:hover{border-color:#965330}
+#library button[aria-pressed=true]{background:#60361d;color:white}</style><style media="screen" id="art-direction">
+#library .filter-panel{background:#f5eee3;border-radius:2px;border-top:3px solid #66432f}
+#library #resource-grid .resource-card{border-radius:2px;box-shadow:inset 4px 0 #b08b64,0 2px 4px #5431200c;padding-left:12px}
+#library #resource-grid .resource-card:nth-child(3n+2){box-shadow:inset 4px 0 #804036}
+#library #resource-grid .resource-card:nth-child(3n){box-shadow:inset 4px 0 #455068}
+#library .resource-open{font-family:"Songti SC",serif;font-weight:650;line-height:1.6}
+#library .resource-card:hover{background:#fff8eb}
+#top #search-input{font-size:17px}#library .view-tabs .active{border-bottom:2px solid #81563a}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.view-tabs button,.type-filters button')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.resource-card').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

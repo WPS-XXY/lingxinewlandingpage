@@ -1,13 +1,13 @@
 /* 工单按车间看板排列，异常摘要用黑黄警示带与流转区区分。 */
 @media screen {
 
-html body{background:#e7eaec}
+html body{background:#ece9e7}
 
-#main #overview{background:#1b2932;color:#fff;margin-bottom:0;padding-inline:22px}
+#main #overview{background:#2d2520;color:#fff;margin-bottom:0;padding-inline:22px}
 
 #overview .hero-workspace__copy :is(h1,p){color:#fff}
 
-#main .revision{border:0;border-bottom:7px solid transparent;background:linear-gradient(#1b2932,#1b2932) padding-box,repeating-linear-gradient(125deg,#f4b639 0 15px,#1b2932 15px 30px) border-box;padding:14px 24px 24px}
+#main .revision{border:0;border-bottom:7px solid transparent;background:linear-gradient(#2d2520,#2d2520) padding-box,repeating-linear-gradient(125deg,#f4b639 0 15px,#2d2520 15px 30px) border-box;padding:14px 24px 24px}
 
 #main .revision label{flex:0 0 168px;font-weight:700;font-size:18px}
 
@@ -15,7 +15,7 @@ html body{background:#e7eaec}
 
 #main .revision small{font-size:16px;color:#ffbf38}
 
-#workspace .kanban__head{background:#324652;color:white;border-radius:0}
+#workspace .kanban__head{background:#4d3f37;color:white;border-radius:0}
 
 #workspace .task-card{border-radius:3px;box-shadow:none}
 
@@ -28,5 +28,5 @@ html body{background:#e7eaec}
 }
 
 @media screen{
-#overview .hero-workspace__meta,#overview .hero-workspace__meta span:not(.local-demo),#overview .hero-workspace__copy .eyebrow{color:#c5d8e4}
+#overview .hero-workspace__meta,#overview .hero-workspace__meta span:not(.local-demo),#overview .hero-workspace__copy .eyebrow{color:#dcd3cd}
 }

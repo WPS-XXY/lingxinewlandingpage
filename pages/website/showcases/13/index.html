@@ -308,5 +308,17 @@ addEventListener('DOMContentLoaded',()=>{
 watch('.revision',()=>list('.revision button').forEach(b=>{if(b.querySelector('small'))b.dataset.side=b.textContent.includes('较整体 -')?'loss':'gain'}))
 })
 </script>
-</body>
+<style media="screen" id="art-direction">
+#main .page-head{background:#f3f7fb;border-left:0;border-top:3px solid #123754;border-radius:0}
+#main .page-head h1{font-size:clamp(26px,2.6vw,40px);letter-spacing:-.04em}
+#main #kpis .kpi{border-radius:0;box-shadow:none}#main .kpi__num,#detailTable td{font-variant-numeric:tabular-nums}
+#main #kpis .kpi--hero{border-left:5px solid #127c9b;background:#e4f4fa}
+#detailTable thead th{background:#e8f0f8;color:#19334c}#tableBody tr:hover{background:#ebf6fc}
+#insights .insight{border-radius:0;box-shadow:none;border-top:2px solid #367a94}
+</style><script>(()=>{document.addEventListener('click',e=>{
+ if(!e.target.closest('.period__btn')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ requestAnimationFrame(()=>document.querySelectorAll('.kpi__value').forEach((el,i)=>{
+ if(i<8&&el.getClientRects().length)el.animate([{opacity:.66,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:260,delay:24*i,easing:'ease-out'})
+ }))
+})})()</script></body>
 </html>

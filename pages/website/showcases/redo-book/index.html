@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>错题重练本</title>
+<style id="art-direction">
+*{box-sizing:border-box}body{margin:0;background:#e7e2d8;color:#2c2826;font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;--clay:#aa4828;--line:#dcd5c8;--book:"Songti SC","STSong",serif;background-image:repeating-linear-gradient(104deg,#887e6710 0 1px,transparent 1px 5px)}
+button,input,textarea,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;min-height:44px;border-radius:6px;padding:8px 15px;transition:.18s;font-weight:600}
+button:hover{background:#ded5c2}button:active{transform:translateY(2px)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cc7b2b;outline-offset:2px}
+header,.tools,nav,.controls,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{width:92%;max-width:1420px;margin:auto;padding:24px 0}
+header strong{font:900 26px var(--book);display:flex;align-items:center;gap:10px}
+header i{display:inline-block;width:27px;height:32px;border-radius:2px 5px 5px 2px;background:linear-gradient(to right,#873b22 14%,#fff5 14% 18%,#b94f29 18%);box-shadow:inset 0 -3px #fcf3d8,0 1px #974423}
+.tools{font-size:15px}.primary{background:#292623;color:#fffaf2}.primary:hover{background:#49423b}.solid{background:var(--clay);color:white}.solid:hover{background:#843115}
+main{width:90%;max-width:1360px;margin:clamp(25px,5vh,72px) auto 40px;position:relative}
+nav{justify-content:flex-start;padding-left:2%;gap:5px}
+nav button{border-radius:10px 10px 0 0;background:#cbc4b6;font-size:15px;padding:9px 22px;box-shadow:inset 0 -3px 6px #5a371913}
+nav button[aria-pressed=true]{background:#fffdf6;color:var(--clay);box-shadow:none;position:relative;z-index:2}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fffdf6;border-radius:7px 13px 13px 7px;box-shadow:0 3px #e8dfd0,0 5px white,0 7px #cfc5b5,0 10px #f9f6ea,0 14px #59372b,0 22px 38px #604a3838}
+.page{min-width:0;min-height:clamp(505px,65vh,820px);padding:clamp(30px,3.5vw,64px);display:flex;flex-direction:column;position:relative}
+.left{background:linear-gradient(to left,#65503724,transparent 7%)}
+.right{background:linear-gradient(to right,#66523626,transparent 8%),repeating-linear-gradient(transparent 0 35px,#aaa08a33 35px 36px);border-left:1px solid #a9967c}
+.book:before{content:"";position:absolute;z-index:3;left:calc(50% - 13px);top:5%;height:90%;width:26px;background:radial-gradient(ellipse 13px 3px at 50% 50%,#a79b8e 6%,#76624f 63%,transparent 93%) 0 0/26px 31px;pointer-events:none}
+.head{font:600 15px/1.5 system-ui;color:#756b60}.head b{color:var(--clay);letter-spacing:.08em}
+h1{font:900 clamp(33px,3.7vw,58px)/1.2 var(--book);margin:34px 0 20px;letter-spacing:-.03em;overflow-wrap:anywhere}
+p{font-size:clamp(18px,1.52vw,26px);line-height:1.75;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.graph{width:min(100%,370px);align-self:center;display:block;margin:12px auto;transform:rotate(-1deg)}
+.controls{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:15px;color:#6c625a}.controls button{padding:7px 10px}
+.count{font:italic 20px Georgia,serif}
+.note{margin:3px 0 27px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note label{font-weight:700;font-size:16px}
+select,input,textarea{border:1px solid #c6bda9;min-height:44px;padding:8px 12px;border-radius:6px;background:#fffff9;max-width:100%}
+.note select{background:#ffebae;border:0;font-weight:700;color:#744519}
+textarea{resize:vertical;width:100%}
+#work{flex:1;background:transparent;border:none;font:21px/36px var(--book);padding:0;margin-bottom:18px;min-height:155px;resize:none}
+#work::placeholder{color:#736e65}
+.reveal{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.reveal button{flex:1;min-height:52px;font-size:17px}
+.answer{background:#ffefb2;padding:16px 20px;margin-bottom:16px;animation:show .35s ease-out;border-radius:2px;transform:rotate(-1deg);box-shadow:1px 3px 5px #624a2214}
+.answer p{font-size:17px}.answer b{display:block;margin-bottom:6px;color:#823318}
+@keyframes show{from{opacity:0;transform:translateY(8px)}}
+footer{color:#645e57;font-size:14px;text-align:center;padding-top:34px}@media(min-width:781px){main{margin-top:20px}.page{padding:clamp(25px,3vw,52px)}}
+dialog{width:min(92%,540px);border:0;border-radius:12px;padding:30px;background:#fffdf6;color:inherit}
+dialog::backdrop{background:#251c1699}dialog .head{font-size:20px;color:inherit}form label{display:block;margin:14px 0}form input,form textarea{display:block;width:100%;margin-top:5px}dialog form button{width:100%}
+#list{max-height:58vh;overflow:auto}#list button{width:100%;text-align:left;display:flex;gap:20px;justify-content:space-between;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#list span{color:var(--clay);flex:none}
+@media(max-width:780px){
+header{padding:16px 0}header strong{font-size:20px}.tools{gap:1px;font-size:14px}.tools button{padding:6px 10px}
+main{margin-top:12px;width:93%}nav button{padding:8px 11px;font-size:14px}
+.book{display:block}.page{padding:24px 6%;min-height:0}.left{background:none}.right{border-left:none;border-top:1px dashed #968574}
+.book:before{display:none}.graph{height:155px}h1{margin:18px 0 12px;font-size:30px}.controls{margin-top:12px}
+.note{margin:0 0 16px}#work{min-height:106px;font-size:18px}.reveal button{font-size:15px;padding:8px}.head{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><strong><i></i>错题重练本</strong><div class="tools"><button onclick="catalog()">题目索引</button><button class="primary" onclick="editor.showModal()">＋ 录入错题</button></div></header>
+<main><nav aria-label="复习范围"></nav><section class="book"></section><footer id="save">笔记和重练进度保存在当前浏览器</footer></main>
+<dialog id="editor"><div class="head">录入错题<button onclick="editor.close()" aria-label="关闭">×</button></div>
+<form><label>科目<input name="subject" maxlength="12" required placeholder="例如 数学"></label>
+<label>知识点<input name="title" required maxlength="32" placeholder="例如 一元一次方程"></label>
+<label>题目<textarea name="question" required rows="3"></textarea></label>
+<label>答案与解析<textarea name="solution" required rows="3"></textarea></label>
+<button class="primary">保存并重练</button></form></dialog>
+<dialog id="index"><div class="head">题目索引<button onclick="document.querySelector('#index').close()" aria-label="关闭">×</button></div><div id="list"></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const examples=[
+ ['数学','三角形的外角','如图，BC 延长至 D。已知 ∠A = 48°，∠B = 67°，求 ∠ACD 的度数。','115°。三角形的一个外角等于与它不相邻的两个内角之和，所以 ∠ACD = 48° + 67° = 115°。',true],
+ ['英语','现在完成时','She ___ here since 2021.\n用 live 的适当形式填空，表示她现在仍住在这里。','has lived 或 has been living。since 2021 表示从过去持续到现在的时间。主语是第三人称单数，助动词用 has。'],
+ ['物理','平均速度','去程和回程的路程相同，去程速度为 4 m/s，回程速度为 6 m/s，全程的平均速度是多少？','4.8 m/s。假设单程 12 米，去程用时 3 秒，回程 2 秒。总路程 24 米除以总时间 5 秒，得到 4.8 m/s。'],
+ ['数学','去括号','解方程 3 − 2(x − 4) = 7，写出去括号后的第一步。','3 − 2x + 8 = 7。括号前是负数，−2 与 −4 相乘得 +8。移项得 −2x = −4，所以 x = 2。'],
+ ['语文','成语辨析','“这份调查报告的论据十分充分，结论不刊之论。”请找出语病并解释成语的含义。','可改为“结论堪称不刊之论”。不刊之论指正确的、不可修改的言论。刊在这里有削除、更改的意思。'],
+ ['数学','百分数','一件外套先涨价 20%，再降价 20%，现价与原价相比如何？','比原价低 4%。把原价看成 100 元，涨价后是 120 元，再打八折是 96 元。两次计算的基数不同。']
+].map(([subject,title,question,solution,graph])=>({subject,title,question,solution,graph}))
+const reasons=['未标记','概念混淆','审题遗漏','计算失误','思路不清','记忆模糊']
+let items=examples,filter=0,q,shown=false
+if(!window.frameElement?.dataset.motionCover)try{items=JSON.parse(localStorage.getItem('redo.v1'))||examples}catch{}
+const safe=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function save(){try{localStorage.setItem('redo.v1',JSON.stringify(items))}catch{$('#save').textContent='浏览器无法保存，当前改动仅本次可用'}}
+function pool(){return items.filter(t=>!filter||(filter===1?!t.done:t.done))}
+const diagram=`<svg class="graph" viewBox="0 0 370 195" role="img" aria-label="三角形 ABC 的边 BC 向右延长至 D，求 C 点的外角"><path d="M66 158L121 28L182 158Z" fill="#ffedb8" opacity=".6"/><path d="M182 158h46A46 46 0 0 0 162.5 116.3Z" fill="#f5a977"/><path d="M66 158L121 28L182 158M66 158H310M81 123A38 38 0 0 1 104 158M107 61A36 36 0 0 0 136 61" fill="none" stroke="#2b302d" stroke-width="2.6"/><g font-size="21" font-family="Georgia" font-style="italic"><text x="113" y="19">A</text><text x="54" y="183">B</text><text x="175" y="183">C</text><text x="301" y="183">D</text><text x="105" y="91">48°</text><text x="102" y="136">67°</text><text font-size="42" fill="#ac401a" x="209" y="108">?</text></g><path d="M216 75C173 86 203 135 239 112S238 62 208 73" fill="none" stroke="#b4512a" stroke-width="2.5"/></svg>`
+function render(){
+ const a=pool()
+ $('nav').innerHTML=['全部','待重练','已掌握'].map((s,i)=>'<button onclick="filter='+i+';render()" aria-pressed="'+(filter===i)+'">'+s+'　'+items.filter(t=>!i||(i===1?!t.done:t.done)).length+'</button>').join('')
+ if(!a.includes(q))q=a[0]
+ shown=false
+ if(!q){$('.book').innerHTML='<div class="page"><h1>'+(filter===2?'还没有掌握的题':'这轮练完了')+'</h1><button class="primary" onclick="filter=0;render()">回到全部题目</button></div>';return}
+ $('.book').innerHTML=`<article class="page left">
+ <div class="head"><b>${safe(q.subject)}　/　错题回顾</b><span>${q.done?'已掌握':'待重练'} · 已练 ${q.times||0} 次</span></div>
+ <h1>${safe(q.title)}</h1><p>${safe(q.question)}</p>${q.graph?diagram:''}
+ <div class="controls"><button onclick="step(-1)">← 上一题</button><span class="count">${String(a.indexOf(q)+1).padStart(2,'0')} / ${a.length}</span><button onclick="step(1)">下一题 →</button></div></article>
+ <article class="page right"><div class="note"><label for="reason">上次错在哪？</label><select id="reason">${reasons.map((s,i)=>'<option '+(q.reason===i?'selected':'')+'>'+s+'</option>').join('')}</select></div>
+ <textarea id="work" aria-label="我的解题思路" placeholder="先写下思路，再核对答案……">${safe(q.note)}</textarea>
+ <div id="check"><div class="reveal"><button class="primary" onclick="reveal()">查看答案与解析　↓</button></div></div></article>`
+ $('#work').oninput=e=>{q.note=e.target.value;save()}
+ $('#reason').onchange=e=>{q.reason=e.target.selectedIndex;save()}
+}
+function reveal(){
+ if(shown)return
+ shown=true
+ $('#check').innerHTML='<div class="answer"><b>参考答案</b><p>'+safe(q.solution)+'</p></div><div class="reveal"><button onclick="mark(false)">还要再练</button><button class="solid" onclick="mark(true)">已掌握　✓</button></div>'
+ $('#check').scrollIntoView({block:'nearest'})
+}
+function mark(done){let a=pool(),next=a[(a.indexOf(q)+1)%a.length];q.times=(q.times||0)+1;q.done=done;save();q=next;render();topOfBook()}
+function topOfBook(){if(innerWidth<781)$('main').scrollIntoView({block:'start'})}
+function step(n){let a=pool();q=a[(a.indexOf(q)+n+a.length)%a.length];render();topOfBook()}
+function catalog(){
+ $('#list').innerHTML=items.map((t,i)=>'<button onclick="jump('+i+')">'+safe(t.subject)+' · '+safe(t.title)+'<span>'+(t.done?'已掌握':'待重练')+'</span></button>').join('')
+ $('#index').showModal()
+}
+function jump(i){$('#index').close();filter=0;q=items[i];render();topOfBook()}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const fields=Object.fromEntries(new FormData(e.target))
+ for(const k in fields)if(!fields[k].trim()){e.target.elements[k].focus();return}
+ items.unshift(fields);save();$('#editor').close();e.target.reset();jump(0)
+}
+render()
+</script></html>
