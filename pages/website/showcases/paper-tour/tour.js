@@ -55,8 +55,15 @@ stage.onpointerup=e=>{if(start==null)return;let delta=e.clientX-start;start=null
 stage.onpointercancel=()=>{start=null;engine?.rotate(0)}
 onkeydown=e=>{if(!panel.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();show(day+(e.key==='ArrowRight'?1:-1))}}
 show(day,false)
-import('./book.js').then(({build})=>{engine=build(stage,mini,reduce,day)}).catch(error=>{console.warn(String(error));
+const initialPicture=new Image()
+initialPicture.src='day'+day+'.webp';initialPicture.alt=''
+initialPicture.style.cssText='position:absolute;inset:0;pointer-events:none'
+if(!mini)stage.append(initialPicture)
+import('./book.js').then(({build})=>{engine=build(stage,mini,reduce,day);initialPicture.remove()}).catch(error=>{console.warn(String(error));
  const img=new Image();img.alt='苏州立体旅行书';stage.replaceChildren(img)
  engine={show(n){img.src='day'+n+'.webp';if(!reduce)img.animate([{scale:'.8',opacity:.2},{scale:'1',opacity:1}],{duration:600})},rotate(){}}
  engine.show(day);$('#hint').textContent='左右滑动翻页'
-}).finally(()=>{if(mini&&!reduce&&!active)timer=setInterval(()=>{if(!document.hidden)show(day+1)},4950)})
+}).finally(()=>{
+ document.body.dataset.ready='yes'
+ dispatchEvent(new Event('tour-ready'))
+ if(mini&&!reduce&&!active)timer=setInterval(()=>{if(!document.hidden)show(day+1)},4950)})

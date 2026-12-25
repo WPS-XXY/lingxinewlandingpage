@@ -10,7 +10,7 @@
   host.setAttribute('aria-label', '创作专区');
   main.appendChild(host);
   const entry = new URLSearchParams(location.search);
-  const siteParams = new URLSearchParams({ embedded: '1', v: 'suyuan66' });
+  const siteParams = new URLSearchParams({ embedded: '1', v: 'paper66r2' });
   for (const key of ['gallery', 'template', 'banner', 'menu']) {
     if (entry.has(key)) siteParams.set(key, entry.get(key));
   }
