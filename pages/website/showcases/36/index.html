@@ -38,6 +38,10 @@ body header :is(span,b){color:#153634}
 body header button:not(.primary){background:#fff;color:#153634;border-color:#ceded9}
 }
 </style>
+<style>
+#filters{flex-wrap:wrap}#filters:after{content:attr(data-audit);margin-left:auto;font:600 13px/2 system-ui;color:#94501c}.pair.record.selected{animation:reconcile .5s}@keyframes reconcile{from{background:#ffdfab}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <header><svg viewBox="0 0 30 30" style="width:30px;height:30px"><path d="M2 4h10v22H2zM18 4h10v22H18zM3 10h9m6 0h9M3 16h9m6 0h9M3 22h9m6 0h9" /></svg><b>双表对账</b><span><svg viewBox="0 0 24 24"><path d="M12 2L3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"/></svg>文件仅在本机处理</span>
 <button id=import><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>导入两张表</button><button class=primary id=export><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>导出核对结果</button></header>
@@ -72,7 +76,7 @@ let line=(a,n)=>n+'表第 '+a.map(v=>v.row).join('、')+' 行'
 $('explain').innerHTML='<strong>'+esc(r.id)+'</strong>'+[r.a.length?line(r.a,'左'):'',r.b.length?line(r.b,'右'):''].filter(Boolean).join(' 对应 ')+ '　·　'+(r.k===2?(r.d>0?'左表多 ':'右表多 ')+money(Math.abs(r.d))+' 元':r.k===3?(r.a.length?'右':'左')+'表无此单号':r.k===4?'同一单号有多笔记录，请逐笔确认':'金额一致')}
 function draw(){let q=$('q').value.trim().toLowerCase(),all=rows.filter(r=>[r.id,...r.a.concat(r.b).map(x=>x.n)].join(' ').toLowerCase().includes(q)),match=(r,k)=>!k||(k===1?r.k!==5:r.k===k);const rank={3:0,4:1,2:2,5:3};visible=all.filter(r=>match(r,filter)).sort((a,b)=>rank[a.k]-rank[b.k])
 $('filters').replaceChildren(...labels.map((v,i)=>{let b=document.createElement('button');b.className=filter===i?'active':'';b.innerHTML=v+' <b>'+all.filter(r=>match(r,i)).length+'</b>';b.onclick=()=>{filter=i;draw()};return b}))
-if(!visible.includes(active))active=visible[0];detail(active);$('export').disabled=!visible.length
+$('filters').dataset.audit='当前 '+visible.length+' 组　·　一对一金额差异绝对值合计 '+money(visible.filter(x=>x.k===2).reduce((sum,x)=>sum+Math.abs(x.d),0))+' 元';if(!visible.includes(active))active=visible[0];detail(active);$('export').disabled=!visible.length
 $('records').replaceChildren(...visible.map(r=>{let el=document.createElement('div');el.tabIndex=0;el.className='pair record '+classes[r.k]+(active===r?' selected':'');el.innerHTML=side(r.a)+'<div class=middle>'+(r.k===2?(r.d>0?'左多 ':'右多 ')+money(Math.abs(r.d)):r.k===3?(r.a.length?'右表缺单':'左表缺单'):r.k===5?'✓ 一致':labels[r.k])+'</div>'+side(r.b);el.onclick=()=>{document.querySelector('.record.selected')?.classList.remove('selected');el.classList.add('selected');active=r;detail(r)};el.onkeydown=e=>{if(e.key==='Enter')el.click()};return el}))}
 function drop(el,fn){el.ondragover=e=>{e.preventDefault();el.classList.add('drop')};el.ondragleave=()=>el.classList.remove('drop');el.ondrop=e=>{e.preventDefault();el.classList.remove('drop');if(e.dataTransfer.files[0])fn(e.dataTransfer.files[0])}}
 function options(i,init=false){let t=draft[i],h=t.data[0]||[]
@@ -86,4 +90,92 @@ document.querySelector('form').onsubmit=e=>{e.preventDefault();try{draft.forEach
 $('export').onclick=()=>{let a=[['单号','结果','差额','左表行号','左表摘要','左表金额','右表行号','右表摘要','右表金额']],values=r=>r?[r.row,r.n,r.m/100]:['','','']
 visible.forEach(r=>{for(let i=0;i<Math.max(r.a.length,r.b.length);i++)a.push([r.id,labels[r.k],r.d===null?'':r.d/100,...values(r.a[i]),...values(r.b[i])])});let wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=a[0].map(()=>({wch:19}));XLSX.utils.book_append_sheet(wb,ws,'核对明细');XLSX.writeFile(wb,'双表核对结果.xlsx')}
 $('import').onclick=()=>edit();$('q').oninput=draw;$('reset').onclick=reset;reset()
-</script><script src="../sheet/xlsx.js"></script></html>
+</script><script src="../sheet/xlsx.js"></script><style>
+
+body:has(#records){background:#f4f5f8}
+main .work .file{padding:20px;background:#fff}
+main .work .stat{background:#22253b}
+main #explain{background:#22253b;color:#fff;border:0;padding:20px 3%;font-size:14px;overflow-wrap:anywhere}
+main #explain strong{color:#ffc789;margin-right:18px;font:600 17px monospace}
+#reconcile{display:grid;grid-template-columns:1fr 23% 1fr;align-items:center;padding:16px 0;border-bottom:1px dashed #ffffff5c;margin-bottom:14px;gap:12px}
+#reconcile div{min-width:0;font:clamp(18px,2.4vw,40px)/1.25 ui-monospace,monospace;letter-spacing:-.04em}
+#reconcile div:last-child{text-align:right;color:#8bffdd}
+#reconcile div:first-child{color:#bdccff}
+#reconcile small{display:block;font:14px/1.6 system-ui;color:white;letter-spacing:normal}
+#reconcile b{font-size:16px;text-align:center;display:grid;place-items:center;color:#ffcf8a}
+#reconcile b:after{content:'';display:block;width:100%;height:10px;background:linear-gradient(90deg,#abbcff 35%,#ffc67c 35% 65%,#84ebc9 65%) center/100% 2px no-repeat;clip-path:polygon(0 40%,96% 40%,93% 0,100% 50%,93% 100%,96% 60%,0 60%)}
+#reconcile+p{margin:10px 0 0;color:#d9def1}
+@media(max-width:720px){#reconcile{gap:6px}#reconcile small{font-size:12px}#reconcile b{font-size:13px}main .work .file{padding:12px}main .work .stat{color:white}}
+@media(prefers-reduced-motion:no-preference){#reconcile b:after{animation:checkLine .5s ease-out;transform-origin:left}@keyframes checkLine{from{transform:scaleX(0)}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+
+function reconcile(){let r=active,el=q('#explain');if(!r||q('#reconcile'))return
+const block=document.createElement('section');block.id='reconcile'
+const side=(a,label)=>'<div><small>'+label+'　'+(a.length?esc(a[0].n)+(a.length>1?' 等 '+a.length+' 笔':''):'')+'</small>'+(a.length?'¥'+money(a.reduce((n,x)=>n+x.m,0)):'未匹配')+'</div>'
+block.innerHTML=side(r.a,'左表')+'<b>'+labels[r.k]+'</b>'+side(r.b,'右表')
+let note=document.createElement('p');note.textContent=({2:'先核对金额口径，再查找部分收款、折扣或手续费。',3:'检查两表的日期范围和单号前导零，确认是否有跨期记录。',4:'两侧分别显示合计。请检查是否有分笔收款或重复导入，再逐笔确认。',5:'单号和金额相符，仍需核对两侧摘要。'})[r.k]
+el.prepend(block,note)}
+new MutationObserver(reconcile).observe(q('#explain'),{childList:true});reconcile()
+
+})</script>
+<!-- Scene polish -->
+<style>
+
+body #reconcile>b{position:relative;border:1px solid #ffd6a4;color:#ffe5b2;background:#ffffff08;border-radius:1px;padding:6px 12px;rotate:-3deg}
+#reconcile>div{font-variant-numeric:tabular-nums}
+#reconcile>div small{letter-spacing:.04em}
+#records .record:hover{box-shadow:inset 3px 0 #5353b9}
+@media(prefers-reduced-motion:no-preference){#reconcile>b{animation:proof .42s backwards}@keyframes proof{from{scale:1.42;opacity:.1;rotate:8deg}}}
+
+</style>
+<style media="screen">
+
+body{background:#f3f1eb;color:#292521}
+body header{background:#f3f1eb;border-bottom:1px solid #c7c5bc}
+body header .primary{background:#232420;color:white;border:none}
+body main #explain{background:#fffdf7;color:#363326;display:block;border:1px solid #cbc9c0;line-height:1.7;min-width:0;align-content:center}
+body main #explain strong{color:#a93327}
+body #explain #reconcile{border-bottom:1px dashed #b8b5a8;gap:20px;position:relative}
+body #explain #reconcile div{color:#242321;font:500 clamp(25px,3.15vw,74px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+body #explain #reconcile small{font:15px system-ui;color:#685b4c;margin-bottom:14px}
+body #explain #reconcile>b{border:3px double #b63521;color:#b63521;background:none;rotate:-6deg;line-height:1.4;font-size:clamp(16px,1.5vw,30px);padding:12px 6px;letter-spacing:.08em}
+body #explain #reconcile>b:after{display:none}
+body #explain #reconcile+p{color:#494236;font-size:16px;margin:22px 0}
+body main .work .stat{background:#2b2d22}
+body main .work .file{background:#fffdf7}
+body main #filters .active{background:#2c2d26;color:white}
+body .sheet #records .record.selected{background:#fff0d0;box-shadow:inset 4px 0 #aa442d}
+@media(min-width:1010px){
+body main{display:grid;grid-template-columns:28% minmax(0,1fr);gap:20px;width:93%;margin:auto}
+body main>*{grid-column:1/-1;min-width:0}
+body main .work{grid-column:1;grid-row:1;display:flex;flex-direction:column;border-radius:0;gap:0;border:1px solid #cbc9c0}
+body main .work .file{display:flex;align-items:center;gap:8px;padding:18px 5%;flex:1;min-width:0}
+body main .work .file div{min-width:0;overflow-wrap:anywhere}
+body main .work .file b{font-size:15px}
+body main .work .file svg{display:none}
+body main .work .file button{flex:none;margin-left:auto}
+body main .work .stat{display:block;order:-1;text-align:left;padding:18px 6%;border:none}
+body main .work .stat b{display:block;font:500 4vw/1.3 Georgia;color:#ffd7ae}
+body main #explain{grid-area:1/2;padding:2vw 3vw;margin:0}
+body main nav{padding:0;flex-wrap:wrap;gap:8px}
+body main .sheet{margin:0}
+}
+@media(max-width:720px){body #explain #reconcile{gap:5px}body #explain #reconcile div{font-size:18px}body #explain #reconcile small{font-size:12px}body #explain #reconcile>b{font-size:12px}}
+
+
+body header,body header #import,body header b{color:#292a21}
+body header span{color:#5d655b}
+body header #import{border:1px solid #949687;background:white}
+body main .work .stat span{color:#fff}
+body main .work .stat #net{color:#ffe0b9}
+@media(min-width:1010px){
+body main .work{align-items:stretch}
+body main .work .stat{width:100%;height:auto;padding:19px 8%;min-width:0}
+body main .work .stat #net{font:500 clamp(40px,4.5vw,78px)/1.2 Georgia;letter-spacing:-.05em;overflow-wrap:anywhere}
+body main .work .file{padding:20px 7%;border-bottom:1px dashed #bfbdb3}
+body main .work .file b{white-space:normal;overflow-wrap:anywhere}}
+
+</style>
+</body></html>

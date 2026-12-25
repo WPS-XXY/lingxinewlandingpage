@@ -27,6 +27,14 @@ body #main .form-panel .revision{background:#eff4fa;color:#203752;padding:24px}
 #main .form-panel .fields{gap:18px}
 }
 </style>
+<style>
+.revision:after{content:attr(data-ask);display:block;width:100%;grid-column:1/-1;color:#d2e4fd;font-size:13px;margin-top:6px}.queue-panel tbody tr{transition:background .32s}.queue-panel tbody tr:hover{background:#e0edff}#desc:focus{box-shadow:0 0 0 4px #286ed226}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#main .form-panel .revision:after{color:#224061}#main .form-panel .panel-head{background:linear-gradient(115deg,#0c3263,#245a91)}#main .queue-panel tbody tr:hover{background:#e0edff}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -263,5 +271,131 @@ body #main .form-panel .revision{background:#eff4fa;color:#203752;padding:24px}
 
 <noscript><p style="padding:24px;text-align:center">本页面需要启用 JavaScript 才能使用。</p></noscript>
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
-</html>
+<script defer src="revision.js"></script>
+<style>
+
+#main .form-panel #formView .panel-head{position:relative;overflow:hidden;background:#103461;padding-right:96px}
+#formView .panel-head:after{content:'';position:absolute;right:20px;top:18%;width:62px;height:58%;background:linear-gradient(90deg,#b7dbff 6%,transparent 0 12%,#b7dbff 0 15%,transparent 0 25%,#b7dbff 0 56%,transparent 0 65%,#b7dbff 0 80%,transparent 0) 0 0/17px 100%;transform:skew(-8deg)}
+#main #formView .revision{padding:16px 20px;border:0;border-bottom:2px dashed #a8b4c1;background:#fff2cc;color:#382706}
+#formView .revision select{border-color:#ddcba6}
+#main .form-panel .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#main .form-panel .tiles label{min-width:0;display:flex;flex-direction:column;padding:12px 0;gap:6px;font-size:13px;justify-content:center}
+#main .tiles svg{width:28px;height:28px}
+#main .tiles .tile:has(:checked){background:#153a6a;color:white}
+#main .tile:has(:checked) svg{color:#ffcf5f}
+#main .procedure{display:flex;gap:6px;margin:0;padding:13px 20px;background:#103461;color:#e6f2ff;font-size:13px}
+.procedure span{flex:1;border-top:3px solid #41618b;padding-top:7px;transition:.28s}
+.procedure .ok{border-color:#ffcd62;color:#ffdc8e}
+@media(max-width:420px){#main .form-panel .tiles{grid-template-columns:1fr 1fr}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+const ribbon=document.createElement('div');ribbon.className='procedure'
+q('#formView .panel-head').after(ribbon)
+function show(){const state=[q('input[name=type]:checked'),q('#station').value.trim(),q('#desc').value.trim().length>=8]
+ribbon.innerHTML=['故障类别','设备位置','情况描述'].map((t,i)=>'<span class="'+(state[i]?'ok':'')+'">'+(state[i]?'✓ ':'0'+(i+1)+'　')+t+'</span>').join('')}
+for(const type of ['input','change','reset','click'])document.addEventListener(type,()=>requestAnimationFrame(show))
+window.addEventListener('load',show);show()
+
+})();</script>
+<!-- Scene polish -->
+<style>
+
+#main .queue-panel .queue-head{background:#edf2f7}
+#main .queue-panel .ticket-table tbody tr{transition:background .25s}
+#main .queue-panel .ticket-table tbody tr:focus-within{background:#e3edf9}
+#main .queue-panel #queueTitle{font-weight:650;letter-spacing:.05em}
+#main .queue-panel .dispatch{display:flex;height:6px;gap:3px;margin:10px 0}
+.dispatch span{transition:flex .55s}
+#main .queue-panel .legendQueue{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px;color:#3a485a;font-size:12px}
+#main .queue-panel .legendQueue[hidden],#main .queue-panel .dispatch[hidden]{display:none}
+.legendQueue span:before{content:'';display:inline-block;background:var(--key);width:7px;height:7px;margin-right:5px}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const rail=make('div','dispatch',el('.queue-head')),key=make('div','legendQueue',el('.queue-head'));el('.queue-title-row').after(rail,key)
+const states=['待受理','处理中','已完成'],bars=states.map((name,j)=>{const color=['#db8a19','#2165a3','#188368'][j],b=make('span','',rail),l=make('span','',key);l.style.setProperty('--key',color);b.style.background=color;return [b,l]})
+watch('#queueList',()=>{const rows=list('#queueList tr').filter(r=>r.cells.length>1);key.hidden=rail.hidden=!rows.length
+bars.forEach(([b,l],j)=>{const n=rows.filter(r=>r.textContent.includes(states[j])).length;b.style.flex=n+' 1 0';l.textContent=(j?'':'本页　')+states[j]+' '+n})})
+
+})
+</script>
+<style media="screen">
+
+body{background:#f6f4ef}
+body .topbar{background:#fff;border-bottom:1px solid #ddd9ce;box-shadow:none}
+body #main.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;width:min(92%,1480px);padding:32px 0;margin:auto}
+body #main.layout .form-panel{grid-column:1/-1;position:relative;top:auto;max-height:none;overflow:visible;box-shadow:none;border:0;border-radius:0;background:none}
+body #main.layout #formView:not([hidden]){display:grid;grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 5%;background:white}
+body #main.layout .form-panel #formView .panel-head{grid-area:1/1;background:#323983;padding:3.5vw 3vw 18px;color:white;border:0}
+body #main.layout .form-panel #formView .panel-head:after,body #main.layout .form-panel #formView .panel-head:before{display:none}
+body #main #formTitle{color:#fff;font:600 clamp(38px,4.3vw,75px)/1.16 system-ui;max-width:6em;letter-spacing:-.045em}
+body #main.layout #formView .panel-sub{color:#d6dafa;margin:20px 0;font-size:15px}
+body #main.layout #formView .revision{grid-area:2/1;display:flex;flex-direction:column;align-items:start;justify-content:flex-end;gap:16px;background:#323983;color:white;margin:0;padding:3vw;border:none;border-radius:0}
+body #main.layout #formView .revision strong{color:#fff;font-size:19px;font-weight:500;line-height:1.65}
+body #main.layout #formView .revision:after{color:#e6e8ff}
+body #main.layout #formView .revision select{width:100%;background:white;color:#272757;padding:10px}
+body #main.layout #formView .revision button{background:#e3fa80;color:#242345;border:0;border-radius:22px;padding:12px 22px}
+body #main.layout #ticketForm{grid-column:2;grid-row:1/3;padding:32px 4vw 32px 0}
+body #main.layout #formFields{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+body #main.layout #formFields .field{grid-column:1/-1}
+body #main.layout #formFields .field:nth-child(n+4){grid-column:auto}
+body #main.layout .tiles .tile{border:1px solid #cbcbd5;background:white;box-shadow:none;border-radius:4px;font-size:15px}
+body #main.layout .tile:has(:checked){background:#e9e9ff;border-color:#363986}
+body #main.layout .form-actions{padding:18px 0 0;background:none;border:0}
+body #main.layout .form-actions button[type=submit]{background:#333886;border-radius:24px}
+body #main.layout .queue-panel{grid-column:1;grid-row:auto}body #main.layout .stats-panel{grid-column:2;grid-row:auto}
+body #main.layout #formView>:is(#draftBanner,#formError){grid-column:1/-1;grid-row:auto}
+@media(max-width:960px){body #main.layout,body #main.layout #formView:not([hidden]){display:block}body #main.layout #formView .panel-head{padding:24px}body #main.layout #formTitle{max-width:none;font-size:32px}body #main.layout #formView .revision{padding:20px}body #main.layout #ticketForm{padding:20px}body #main.layout #formFields{display:flex;flex-direction:column}body #main.layout .queue-panel{margin:20px 0}}
+
+body #main.layout #formTitle{font-size:clamp(30px,3.5vw,60px);max-width:none;text-wrap:balance}body #main.layout #formView .panel-head .panel-sub{display:block}
+body #main.layout .form-panel:has(#receiptView:not([hidden])) #receiptView{max-width:680px;margin:auto}
+body #main.layout .form-panel #formView .revision:after{color:#eef1ff}
+body #main.layout .form-panel #formView .panel-head{height:auto;min-height:160px}
+@media(max-width:960px){body #main.layout .form-panel #formView .panel-head{min-height:0;padding:22px 20px}}
+
+body #main.layout #formView .panel-head h2{min-height:2.4em;max-width:7em;line-height:1.25}
+body #main.layout #formView .panel-head{padding-bottom:12px}
+body #main.layout #formView .revision{justify-content:center}
+body #main.layout #formView #ticketForm{margin:0}
+@media(max-width:960px){body #main.layout #formView .panel-head h2{min-height:auto;max-width:none}}
+
+body #main.layout #formView .procedure{grid-area:3/1;background:#323983;padding:0 3vw 30px}body #main.layout #formView .procedure span{border-color:#898eca}body #main.layout #formView .procedure span.ok{border-color:#dcf894;color:#dcf894}
+@media(min-width:961px){body #main.layout #ticketForm{grid-row:1/4}body #main.layout #formView:not([hidden]){grid-template-rows:auto 1fr auto}}
+@media(max-width:960px){body #main.layout #formView .procedure{padding:10px 20px}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s)
+ const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+
+q('#formTitle').textContent='哪里需要维修？'
+q('.panel-sub').textContent='选好故障类型，写下位置和现象。提交后可凭工单号查看进度。带 * 的项目必填。'
+
+q('.form-panel').after(Object.assign(document.createElement('a'),{href:'#queueTitle',textContent:'查看已提交的工单 ↓',className:'toQueue'}))
+q('.toQueue').style.cssText='grid-column:1/-1;color:#313781;font-weight:600;display:block;padding:10px 0'
+
+})
+</script>
+<script>
+addEventListener("DOMContentLoaded",()=>{
+
+const title=document.querySelector('#formTitle')
+function reflect(){
+ title.textContent=({pc:'电脑出了什么问题？',net:'哪里连不上网？',door:'哪扇门打不开？',device:'哪台设备需要维修？'})[document.querySelector('[name="type"]:checked')?.value]||'哪里需要维修？'
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)title.animate([{opacity:.3,translate:'0 7px'},{}],320)
+}
+document.querySelector('#ticketForm').addEventListener('reset',()=>requestAnimationFrame(reflect))
+document.querySelector('#ticketForm').addEventListener('change',e=>{if(e.target.name==='type')reflect()})
+reflect()
+
+})
+</script></body></html>

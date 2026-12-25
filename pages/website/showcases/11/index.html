@@ -26,8 +26,26 @@
 #root .study-hero .revision{border-color:#e1c28955}
 }
 </style>
+<style>
+.revision .chain{display:flex;gap:5px;grid-column:1/-1;width:100%}.chain i{height:6px;flex:1;background:#b6b5af}.chain i.filled{background:#c48229;animation:fillTask .55s}@keyframes fillTask{from{scale:.1 1}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
   <body>
     <div id="root"></div>
-  <script defer src="revision.js"></script></body>
+  <script defer src="revision.js"></script>
+<style>
+
+#root .study-hero .revision .chain{display:flex;gap:5px;height:9px;margin:20px 0 8px}
+#root .revision .chain i{flex:1;background:#e9ddc746;border-radius:2px;height:100%;transition:.5s}
+#root .revision .chain .filled{background:#eca956}
+#root .study-hero .revision .timer33{position:relative;display:flex;align-items:center;gap:15px;border:0;padding:15px 0;margin:8px 0;background:linear-gradient(to right,#f1bf74 var(--elapsed,0%),#fff4 0) left bottom/100% 2px no-repeat;transition:.5s}
+#root .study-hero .timer33 time{font:clamp(28px,3.5vw,65px)/1 Georgia;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:#f2cc8c}
+#root .revision .timer33 button{color:white;font-size:15px}
+#root .study-hero .revision .sessionGuide{font-size:14px;line-height:1.5;color:#f4dcb1;margin-top:10px}
+@media(min-width:970px){#root .study-hero .revision{top:34%}#root .study-hero{min-height:790px}}
+@media(prefers-reduced-motion:no-preference){#root .study-hero .revision .chain i:not(.filled){animation:glint 4s ease-in-out infinite alternate}@keyframes glint{to{background:#f7cf8c99}}}
+
+</style>
+</body>
 </html>

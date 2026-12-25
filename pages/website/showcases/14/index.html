@@ -38,6 +38,14 @@ body .chart-grid{gap:24px;margin-top:24px}
 #mainContent .chart-grid .panel{box-shadow:none;border-radius:6px}
 }
 </style>
+<style>
+.revision button i{animation:spread .8s;transform-origin:left}.revision .decline i{transform-origin:right}@keyframes spread{from{scale:0 1}}.revision strong small{display:block;color:#724934;font-size:13px}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#mainContent .heading-title{padding:12px 16px;border-left:5px solid #c96026;background:#ffebd3}#mainContent .revision button{position:relative}#mainContent .revision button:hover{background:#fff6e8}#mainContent .revision button.decline b{color:#a03923}#mainContent .revision button.gain b{color:#126044}#mainContent .revision strong small{font-size:12px;color:#754528}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">跳到主要内容</a>
@@ -270,5 +278,95 @@ body .chart-grid{gap:24px;margin-top:24px}
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span id="toastText"></span></div>
   <noscript><div class="noscript">请启用浏览器脚本功能，以查看图表和筛选联动。</div></noscript>
-<script defer src="enhance.js"></script><script defer src="revision.js"></script></body>
-</html>
+<script defer src="enhance.js"></script><script defer src="revision.js"></script>
+<style>
+
+@media screen and (min-width:960px){body #mainContent #overview .revision{background:#34251f;color:#fff4de;border:0;gap:8px;padding:18px 24px;border-radius:2px}
+body #mainContent #overview .revision strong{color:#fff4de}
+body #mainContent #overview .revision strong b{font-size:26px;color:#ffc586}
+body #mainContent #overview .revision strong small{color:#f9cba5}
+body #mainContent #overview .revision button{background:linear-gradient(90deg,transparent 49.8%,#ffffff66 50%,transparent 50.2%),#fff1;color:#fff;border:0;transition:.22s}
+body #mainContent #overview .revision button:hover{background-color:#fff3}
+body #mainContent #overview .revision .decline b{color:#ffab91}
+body #mainContent #overview .revision .gain b{color:#8ee1b8}
+body #mainContent #overview .revision button i{height:9px;filter:brightness(1.65)}
+body #mainContent #overview .revision .decline i{transform-origin:right!important}}
+
+</style>
+<!-- Scene polish -->
+<style>
+
+#mainContent #overview .heading-title{background:none;border:none;padding:0}
+#mainContent #pageTitle{font-family:'Songti SC',serif;letter-spacing:.025em}
+#overview .peakLine{font-size:13px;color:#8a3421;display:block;margin-top:6px}
+#mainContent #overview .kpi-grid{border-bottom:2px dashed #d8c9b9;position:relative;background:#fff}
+#mainContent #overview .kpi-grid .kpi-card:first-child{background:#ffedcf}
+#mainContent #overview .kpi-grid .kpi-card:nth-child(even){border-inline:1px dashed #d8c9b9}
+@media(prefers-reduced-motion:no-preference){#overview .kpi-grid .kpi-card{animation:till .6s ease-out backwards}#overview .kpi-grid .kpi-card:nth-child(even){animation-delay:.14s}@keyframes till{from{opacity:0;translate:0 -12px}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let peak=make('span','peakLine',el('.heading-title'))
+watch('#trendNote',()=>{peak.textContent=el('#trendNote').textContent.replace('正在汇总分时销售节奏…','')})
+
+})
+</script>
+<style media="screen">
+
+@media(min-width:1060px){
+body{background:#f4f3ef}
+body #mainContent{width:94%;max-width:1780px}
+body #mainContent #overview{display:grid;grid-template-columns:minmax(270px,27%) minmax(0,1fr);gap:22px 2%;background:none}
+body #mainContent #overview .page-heading{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin:0;padding:15px 0;border:0}
+body #mainContent #pageTitle{font:650 clamp(30px,2.9vw,60px) system-ui;letter-spacing:-.05em;color:#272521}
+body #mainContent #overview .kpi-grid{grid-area:2/1;display:flex;flex-direction:column;gap:0;background:#fffdf4;padding:14px 7% 32px;border:none;box-shadow:0 9px 16px #5235170d;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);mask:radial-gradient(7px at 50% 100%,transparent 95%,black) 0 0/16px 100%;border-top:6px solid #231d18;justify-content:space-between}
+body #mainContent #overview .kpi-grid .kpi-card{width:100%;min-height:0;border:0;border-bottom:1px dashed #b6afa0;border-radius:0;box-shadow:none;background:none;padding:15px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}
+body #mainContent #overview .kpi-grid .kpi-card:first-child{display:block;padding-top:0}
+#mainContent #overview .kpi-bottom{grid-column:1/-1;margin:0}
+#mainContent #overview .kpi-value{font:600 clamp(21px,2vw,45px)/1.1 ui-monospace,monospace;letter-spacing:-.06em;margin:0}
+#mainContent #overview #revenueValue{font:500 clamp(37px,4vw,84px)/1.25 Georgia;color:#ce4616;margin-bottom:12px}
+#mainContent #overview .kpi-card:not(:first-child) .kpi-unit{display:none}
+body #mainContent #overview .trend-panel{grid-area:2/2;min-width:0;background:white;border:0;border-radius:0;padding:24px;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between}
+#mainContent #trendChart{height:clamp(310px,27vw,500px)}
+#mainContent #overview .trend-panel h2{font-size:22px;color:#25211c}
+body #mainContent #overview .revision{grid-column:1/-1;margin:0;background:#302921}
+#checkOrders{grid-column:1/-1}
+#mainContent .chart-grid{display:block}
+#mainContent .category-panel{max-width:none;width:auto}
+}
+
+@media(min-width:1060px){
+body #mainContent #overview .heading-title{min-width:31%}
+body #mainContent #overview #pageTitle{font-size:clamp(29px,2.8vw,52px)}
+body #mainContent #overview .kpi-spark{position:static;margin-left:auto}
+body #mainContent #overview .kpi-bottom{flex-wrap:wrap}
+body #mainContent #overview .revenue-card:before{display:none}
+body #mainContent #overview .trend-panel{justify-content:flex-start;gap:14px}
+body #mainContent #overview #trendChart{flex:1;min-height:310px}
+}
+@media(min-width:1060px){body #mainContent #overview .trend-panel{height:auto;min-height:520px}
+body #mainContent #overview .trend-panel #trendChart{min-height:300px;flex:1 1 300px;height:auto}
+body #mainContent #overview .trend-panel .chart-foot{flex:none}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s)
+ const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+
+{
+ const trend=q('.trend-panel'),grid=q('.chart-grid')
+ if(innerWidth>=1060)q('#overview .kpi-grid').after(trend)
+ window.dispatchEvent(new Event('resize'))
+ const mq=matchMedia('(min-width:1060px)')
+ mq.addEventListener('change',()=>{if(mq.matches)q('#overview .kpi-grid').after(trend);else grid.prepend(trend);window.dispatchEvent(new Event('resize'))})
+}
+
+})
+</script>
+</body></html>

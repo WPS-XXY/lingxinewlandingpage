@@ -52,6 +52,10 @@ body main h1{font-weight:600;font-size:28px}
 body #heat button:not(.active){border:2px solid white}
 }
 </style>
+<style>
+.gradeGap{font-size:13px;color:#ffe295;align-self:center}#headline{flex-wrap:wrap}#chart path{animation:trendIn 1s ease-out}@keyframes trendIn{from{clip-path:inset(0 98% 0 0)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <header><strong><svg width="30" height="31" viewBox="0 0 30 31"><path d="M0 7L14 13V30L0 24ZM16 13L30 7V24L16 30Z" fill="#1a4fe7"/><path d="M4 2L15 7L26 2V6L15 11L4 6Z" fill="#121f40"/></svg>学情研究室</strong><span>八年级　 /　 教研组</span><button onclick="openImport()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8L12 3L17 8M3 15V20H21V15"/></svg>导入成绩</button></header>
 <main><div class="row"><div><h1>班级成绩分析</h1><p id="summary"></p></div><nav><select id="term" aria-label="学期" onchange="season()"><option>秋季学期</option><option>春季学期</option></select><select id="cls" aria-label="选择班级"></select><select id="subject" aria-label="选择学科"></select><select id="exam" aria-label="考试批次"></select><button class="dark" onclick="exportData()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M3 15V20H21V15"/></svg>导出明细</button></nav></div>
@@ -93,6 +97,7 @@ if(lo>=hi){lo=0;hi=100}
 let x=i=>exams.length===1?314:47+i*530/(exams.length-1),y=v=>146-117*(v-lo)/(hi-lo)
 $('trend').textContent=C+' · '+S+'均分走势';let period=document.createElement('small');period.textContent=E;$('trend').append(period)
 $('headline').innerHTML='<strong>'+fmt(n)+'<b> 分</b></strong><span>'+(n!=null&&prev!=null?'较上次 <em>'+(delta>=0?'提高 ':'下降 ')+fmt(Math.abs(delta))+' 分</em>':'本次班级均分')+'<br>年级均分　'+fmt(u[idx])+'</span>'
+if(n!=null&&u[idx]!=null){let gap=n-u[idx];$('headline').insertAdjacentHTML('beforeend','<small class="gradeGap">'+(Math.abs(gap)<.05?'与年级持平':(gap>0?'高于':'低于')+'年级 '+fmt(Math.abs(gap))+' 分')+'</small>')}
 let h='<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#205df3" stop-opacity=".22"/><stop offset="1" stop-color="#205df3" stop-opacity=".015"/></linearGradient></defs>'
 for(let j=0;j<4;j++){let val=lo+(hi-lo)*j/3;h+='<path d="M40 '+y(val)+'H602" stroke="#e4eaf2"/><text x="0" y="'+(y(val)+4)+'" fill="#687892" font-size="12">'+fmt(val)+'</text>'}
 for(let [i,r] of series.entries()){let d=r.map((p,j)=>p==null?'':(r[j-1]==null?'M':'L')+x(j)+' '+y(p)).join(' ')
@@ -139,4 +144,80 @@ $('term').hidden=true;document.querySelector('header span').textContent='已导�
 function exportData(){let csv=[['批次','班级','学号',...subjects],...visible.map(r=>[E,C,...r])].map(r=>r.map(v=>'"'+String(v??'缺考').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
 let a=document.createElement('a');a.download=C+E+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('exam').onchange=render;$('band').onchange=table;$('search').oninput=table;init()
-</script></html>
+</script>
+<!-- Scene polish -->
+<style>
+
+body #metrics{border-top:2px solid #183b70;border-bottom:1px solid #c7d1e3;border-radius:0}
+body #metrics>div:last-child{background:#fff0e2}
+body main article:has(#chart){background:linear-gradient(160deg,#132b59,#0e407f);border-radius:2px}
+#dist button{position:relative;transition:background .25s}#dist button:hover{background:#e5edff}
+#dist button:after{display:block;content:attr(data-share);color:#455f89;font:600 13px system-ui;padding-top:3px}
+@media(prefers-reduced-motion:no-preference){#dist u{animation:markDot .45s backwards;animation-delay:var(--lag)}@keyframes markDot{from{opacity:.1;translate:0 -14px}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+watch('#dist',()=>{const total=list('#dist u').length;list('#dist button').forEach(b=>{let dots=b.querySelectorAll('u');b.dataset.share=total?(100*dots.length/total).toFixed(1)+'%':'';dots.forEach((d,j)=>d.style.setProperty('--lag',Math.min(j,18)*28+'ms'))})})
+
+})
+</script>
+<style media="screen">
+
+body{background:#f6f5f1;color:#19242b}
+body main>.row:first-child{padding:8px 0 20px;border-bottom:2px solid #1c2731;margin-bottom:0}
+body main h1{font:700 clamp(28px,3vw,52px)/1.25 "Songti SC",serif}
+body main #metrics{margin:0;background:transparent;border:none;padding:18px 0}
+body main #metrics div{font-weight:400}
+body main>section:first-of-type{display:flex;flex-direction:column-reverse;gap:26px}
+body main>section:first-of-type article:has(#dist){background:#192f42;color:white;padding:clamp(22px,3vw,52px);border-radius:0;min-width:0;border:0}
+body main #distTitle{color:white;font:550 clamp(24px,2.8vw,46px)/1.2 system-ui}
+body #sample{color:white;font-size:16px}
+body main #dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;height:auto;border-bottom:1px solid #ffffff54;margin:24px 0 12px}
+body main #dist button{padding:10px 8%;min-height:0;height:auto;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;background:none;border-radius:0;border:0;border-left:1px solid #ffffff38;color:white;text-align:left}
+body main #dist button:first-child{border:0}
+body main #dist button:is(:hover,:focus-visible){background:#fff1}
+body main #dist button strong{font:500 clamp(25px,2.8vw,54px) Georgia,serif;letter-spacing:-.03em;color:white;white-space:nowrap}
+body main #dist button:after{color:#a6c8d8;font-size:16px;grid-area:1/2}
+body main #dist button small{color:#fff;font:500 16px system-ui;grid-column:1/-1;padding:8px 0}
+body main #dist button i{grid-column:1/-1;width:100%;min-height:148px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:end;justify-items:start;height:auto}
+body main #dist button u{background:#ff996a;width:min(2.45vw,42px);height:auto;aspect-ratio:1;border-radius:100%;box-shadow:none}
+body main #dist button:nth-child(2) u{background:#fcd48f}
+body main #dist button:nth-child(3) u{background:#73d9c7}
+body main #dist button:nth-child(4) u{background:#b4b6ff}
+body main #caption,body main #caption b{color:white;font-size:clamp(16px,1.45vw,26px);line-height:1.6}
+body main #caption b{color:#81e6ca}
+body main>section:first-of-type article:first-child{background:#193a77;display:grid;grid-template-columns:33% minmax(0,1fr);gap:22px;padding:25px;border-radius:0}
+body main #chart{grid-area:1/2/3;width:100%;height:auto}
+body main #headline{align-self:start}
+@media(max-width:820px){body main #dist{grid-template-columns:1fr 1fr}body main #dist button i{min-height:95px}body main #dist button u{width:4.2vw}body main #dist button:after{font-size:12px}body main #dist button strong{font-size:21px}body main>section:first-of-type article:first-child{display:block}}
+@media(prefers-reduced-motion:no-preference){body main #dist button u{animation:countDots .48s var(--lag) backwards}@keyframes countDots{from{transform:scale(.3) translateY(-22px);opacity:0}}}
+
+body main #dist button{grid-template-rows:auto minmax(148px,1fr) auto}
+body main #dist button i{height:100%;align-content:end;grid-auto-rows:max-content}
+body main #dist button u{align-self:end;display:block}
+body main #dist button small{text-align:left}
+@media(max-width:820px){body main #dist button{grid-template-rows:auto minmax(95px,1fr) auto}}
+
+body main #dist button i{align-content:start;overflow:visible}body main #dist button u{max-width:100%}
+@media(max-width:820px){body main>section:first-of-type article:first-child{background:#193a77;color:white}body main #trend,body main #headline{color:white}}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s)
+ const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+
+const title=q('#distTitle')
+function label(){
+ title.textContent=q('#cls').value+' · '+q('#subject').value+'分数分布'
+ q('#sample').textContent='每点 1 人　/　'+q('#sample').textContent.replace(/^每点 1 人　\/　/,'')
+}
+new MutationObserver(label).observe(q('#dist'),{childList:true});label()
+
+})
+</script>
+</body></html>

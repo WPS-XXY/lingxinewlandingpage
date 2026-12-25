@@ -32,6 +32,10 @@
 #booking .rail{box-shadow:none}
 }
 </style>
+<style>
+.room-pick{transition:box-shadow .25s,transform .25s}.room-pick:hover,.room-pick:focus-visible{box-shadow:inset 4px 0 #bb7328;transform:translateX(3px)}#slot-grid{animation:slots .85s}@keyframes slots{from{clip-path:inset(0 95% 0 0)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#booking" data-nav>跳到预约操作区</a>
@@ -235,5 +239,34 @@
 function filter(){for(const li of list.children)li.style.display=Number(li.dataset.cap)<Number(c.value)?'none':''}
 new MutationObserver(filter).observe(list,{childList:true});c.onchange=()=>{filter();if(!list.querySelector('li:not([style*="none"]) .room-pick[aria-pressed=true]'))list.querySelector('li:not([style*="none"]) .room-pick')?.click()}})()
 
-</script><script defer src="revision.js"></script></body>
+</script><script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #top .hero .hero-mask{background:linear-gradient(90deg,#061e1cec,#071d1944 64%,#193a35a1)}
+body #top .hero .selectedRoom:empty{display:none}body #top .hero .selectedRoom{display:inline-block;margin-top:16px;color:#ffecbc;font-size:14px;letter-spacing:.04em;border-top:1px solid #ffe5b66b;padding-top:10px}
+#top .hero .hero-img{object-fit:cover}
+#room-list .room.is-selected .room-pick{border-left:5px solid #145344}
+#room-list .room-pick img{transition:scale .4s}#room-list .room-pick:hover img{scale:1.05}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const img=el('.hero-img'),line=make('span','selectedRoom',el('.hero-text')),original=img.src,alt=img.alt
+function scene(){let b=el('.room.is-selected .room-pick'),photo=b?.querySelector('img'),url=photo?.src||original
+if(url===line.dataset.photo)return
+line.dataset.photo=url
+img.src=url;img.alt=photo?.alt||alt
+line.textContent=b?'当前空间　'+b.querySelector('.room-name').firstChild.textContent+'　/　'+b.querySelector('.room-loc').textContent:''
+if(!still)img.animate([{opacity:.48,scale:1.045},{}],750)}
+let picked=false
+el('#room-list').addEventListener('click',e=>{if(e.target.closest('.room-pick')){picked=true;requestAnimationFrame(scene)}},true)
+watch('#room-list',()=>{if(picked)scene()})
+
+})
+</script>
+</body>
 </html>

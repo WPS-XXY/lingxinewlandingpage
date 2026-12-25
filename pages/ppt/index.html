@@ -2,6 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<script>
+  // Legacy bookmarks use the same navigation as the main demo.
+  if (window.top === window.self) {
+    const home = new URL('../../index.html', location.href);
+    home.search = location.search;
+    home.searchParams.delete('embedded');
+    home.hash = location.hash === '#home' ? 'home' : 'ppt';
+    location.replace(home.href);
+  }
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>幻灯片 - Manus</title>
   <link rel="stylesheet" href="tokens.css">

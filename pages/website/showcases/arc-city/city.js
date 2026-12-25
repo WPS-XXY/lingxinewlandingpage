@@ -21,6 +21,12 @@ for(let i=0;i<100;i++){
 flatten(skyline)
 const sun=mesh(scene,new T.CircleGeometry(2.34,80),basic(0xfff4c7),-8,0,-19)
 const blocks=group(scene)
+const flight=group(scene)
+for(let j=0;j<7;j++){
+ const bird=group(flight);bird.position.set(-j*.85,Math.sin(j)*.24,Math.abs(3-j)*.55)
+ for(let side of [-1,1])box(bird,0x6a3644,side*.16,0,0,.34,.04,.08).rotation.z=side*.36
+}
+
 let last,moving,axis,time,score,playing=false,over=false,perfect=0,flash=0,ycam=0,fall=[],drift
 function floor(x,y,z,w,d,n){
  const a=group(blocks,x,y,z)
@@ -39,7 +45,7 @@ function drop(a){a.traverse(m=>{if(m.isInstancedMesh)m.dispose()});blocks.remove
 function spawn(){time=0;axis=score%2?'z':'x';moving=floor(last.x,last.y+.9,last.z,last.w,last.d,score+6);drift=score%4<2?-1:1;moving.a.position[axis]+=drift*5.9}
 function reset(){
  while(blocks.children.length)drop(blocks.children[0])
- fall=[];score=perfect=flash=0;over=false;ycam=0
+ $('header strong').textContent='云端公寓';fall=[];score=perfect=flash=0;over=false;ycam=0
  for(let i=0;i<13;i++)last=floor(0,(i-12)*.9,0,5.25,5.25,i)
  $('header b').textContent='00 F';spawn()
 }
@@ -55,6 +61,7 @@ function place(){
   let tile=floor(piece.x,moving.y,piece.z,piece.w,piece.d,score+6);fall.push({a:tile.a,v:0})
  }
  last=floor(dims.x,moving.y,dims.z,dims.w,dims.d,score+6)
+ if(playing){$('header strong').textContent='楼面保留 '+Math.round(last.w*last.d/5.25**2*100)+'% · 完美 '+perfect}
  score++;$('header b').textContent=String(score).padStart(2,'0')+' F'
  if(blocks.children.length>28)drop(blocks.children[0])
  if(!playing&&score===10)reset();else spawn()
@@ -66,11 +73,35 @@ function tap(){
 el.onpointerdown=tap;document.querySelectorAll('button').forEach(b=>b.onclick=tap)
 onkeydown=e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();tap()}}
 reset()
+// Scenic detail
+
+// A sunset balloon drifting behind the tower, its basket hanging below the envelope.
+const aerostat=group(scene)
+const gore=new T.SphereGeometry(1,5,16,0,Math.PI/5)
+for(let j=0;j<10;j++){
+ const panel=mesh(aerostat,gore,j%2?0xffe9bf:0xd44b35,0,0,0,.76,.92,.76)
+ panel.rotation.y=j*Math.PI/5
+}
+mesh(aerostat,new T.CylinderGeometry(.54,.18,.54,10),0xd25339,0,-.88,0)
+box(aerostat,0x7c4438,0,-1.53,0,.42,.33,.42)
+for(let s of [-1,1])box(aerostat,0x753e31,s*.15,-1.24,0,.024,.46,.024)
+flatten(aerostat)
+
 loop((dt,t)=>{
+
+const driftTime=less?0:t
+aerostat.position.set(-5+1.9*Math.sin(driftTime*.16),ycam-1.5+.38*Math.cos(driftTime*.7),-14)
+aerostat.rotation.z=.055*Math.sin(driftTime*.57)
+
+
  const mobile=innerWidth<740
  blocks.position.set(mobile?0:1.9,0,mobile?0:-1.9)
  ycam+=(last.y-ycam)*(1-Math.exp(-dt*5))
  cam.position.set(18,14+ycam,18);cam.lookAt(0,ycam,0)
+ if(!less){
+ flight.position.set((t*1.9)%46-23,5+ycam,-9)
+ flight.children.forEach((b,j)=>b.children.forEach((w,k)=>{w.rotation.z=(k?1:-1)*(.25+.58*Math.sin(t*6+j));w.position.y=Math.sin(w.rotation.z)*(k?1:-1)*.16}))
+}
  sun.position.set(-10,2+ycam,-19);sun.quaternion.copy(cam.quaternion)
  skyline.position.y=ycam*.95
  if(!over){

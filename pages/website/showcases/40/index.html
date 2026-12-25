@@ -25,28 +25,37 @@ main{position:relative;display:block;background:radial-gradient(ellipse at 46% 4
 #nav button{font-weight:500}
 }
 </style>
+<style>
+#feedback{border-left:3px solid #8ae8ee;padding-left:14px}#prompt button{transition:background .3s}#prompt button:focus{background:#f7dc98;color:#123}#lakeTitle{animation:lake .9s}@keyframes lake{from{opacity:.3;translate:0 12px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <main><header><b><svg viewBox="0 0 36 36" width="2.3em"><path d="M18 3L34 31H2Z" fill="#70d8fa14" stroke="#87f6ff" stroke-width="2"/><path d="M0 13L17 21L36 17" fill="none" stroke="#ffc067" stroke-width="2"/></svg>物理实验室</b><nav id="nav"></nav><small>八年级　/　光现象</small></header>
 <section><figure><canvas id="view" aria-label="光的折射探究，可使用角度滑杆"></canvas></figure>
 <aside><div><small id="sub"></small><h1>光的折射</h1><p id="lead"></p></div>
 <div class="row"><select id="from" aria-label="入射介质"></select><button style="border:0;padding:.5em" onclick="swap()" title="交换介质">⇄</button><select id="to" aria-label="折射介质"></select></div>
 <div class="metrics"><div>入射角<b id="inc"></b></div><div>折射角<b id="ref"></b></div></div>
-<div><div class="row"><label for="angle">入射角度</label><small>拖动光源或滑杆</small></div><input id="angle" type="range" min="0" max="85" value="45"><div class="row"><small>0°</small><small>85°</small></div></div><p id="note"></p><div id="quiz"></div></aside><div id="story"><div class="intro"><small>八年级物理　 /　 光的折射</small><h2 id="lakeTitle"></h2></div><div class="question"><p id="feedback"></p><div id="prompt"><button onclick="predict(0)">更浅</button> <button onclick="predict(1)">更深</button> <button onclick="predict(2)">一样深</button></div></div><div class="observer"><div class="row"><label for="watch">观察角度</label><strong id="deg">52°</strong></div><input type="range" min="40" max="62" value="52" id="watch" aria-label="水面上方视线与法线的夹角" oninput="observation=+this.value;$('deg').textContent=this.value+'°';draw()"><p>虚线为视线的反向延长线</p></div></div><div id="bench"><button onclick="saveRay()">＋ 记录光路</button><div id="log"></div></div></section>
+<div><div class="row"><label for="angle">入射角度</label><small>拖动光源或滑杆</small></div><input id="angle" type="range" min="0" max="85" value="45"><div class="row"><small>0°</small><small>85°</small></div></div><p id="note"></p><div id="quiz"></div></aside><div id="story"><div class="intro"><small>八年级物理　 /　 光现象</small><h2 id="lakeTitle"></h2></div><div class="question"><p id="feedback"></p><div id="prompt"><button onclick="predict(0)">更浅</button> <button onclick="predict(1)">更深</button> <button onclick="predict(2)">一样深</button></div></div><div class="observer"><div class="row"><label for="watch">观察角度</label><strong id="deg">52°</strong></div><input type="range" min="40" max="62" value="52" id="watch" aria-label="水面上方视线与法线的夹角" oninput="observation=+this.value;$('deg').textContent=this.value+'°';draw()"><p>虚线为视线的反向延长线</p></div></div><div id="bench"><button onclick="saveRay()">＋ 记录光路</button><div id="log"></div></div></section>
 <footer><button onclick="reset()">↺　重置实验</button><b id="step"></b><div><button id="prev" onclick="stage(-1)">上一幕</button>　<button id="next" class="cta" onclick="stage(1)">查看结论　→</button></div></footer></main>
 <script>
 const $=s=>document.getElementById(s),cv=$('view'),ctx=cv.getContext('2d'),names=['空气','水','玻璃'],ns=[1,1.33,1.5],a=$('angle'),f=$('from'),t=$('to'),rad=Math.PI/180
 let page=0,T=0,oX,oY,S,answer=''
 f.innerHTML=t.innerHTML=names.map((n,i)=>'<option value="'+i+'">'+n+'　'+ns[i]+'</option>').join('');t.value=1
 const pages=['湖边观察','光路实验','解释现象','随堂练习']
-function show(){let lake=page===0||page===2;document.querySelector('main').classList.toggle('lake',lake);$('prompt').hidden=page===2;$('lakeTitle').innerHTML=page===0?'水下的鱼，<br>究竟在哪里？':'为什么鱼看起来<br>比实际位置浅？';$('feedback').textContent=page===0?'与看到的位置相比，真鱼的位置会怎样？':'光从水中斜射入空气时远离法线。沿折射光反向延长，看到的鱼在实际位置上方。';$('bench').hidden=page!==1;$('next').textContent='下一幕';for(let el of [a,f,t,document.querySelector("[onclick=\"swap()\"]")])el.disabled=page===3; $('nav').innerHTML=pages.map((v,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
-$('sub').textContent='第 '+(page+1)+' 幕　/　'+pages[page];$('step').textContent='0'+(page+1)+'　━━━━　04'
+function cover(){
+ document.querySelector('main').classList.toggle('cover',page===0&&!guess)
+ $('lakeTitle').innerHTML=page===2?'为什么鱼看起来<br>比实际位置浅？':guess?'实物与虚像':'光的折射'
+ $('prompt').hidden=page!==0||!!guess
+}
+function show(){let lake=page===0||page===2;document.querySelector('main').classList.toggle('lake',lake);$('prompt').hidden=page===2;$('feedback').innerHTML=page===0?'从岸边斜看水中的鱼，<br>鱼的实际位置比你看到的……':'光从水中斜射入空气时远离法线。沿折射光反向延长，看到的鱼在实际位置上方。';cover();$('bench').hidden=page!==1;$('next').textContent='下一幕';for(let el of [a,f,t,document.querySelector("[onclick=\"swap()\"]")])el.disabled=page===3; $('nav').innerHTML=pages.map((v,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
+$('sub').textContent='第 '+(page+1)+' 幕　/　'+pages[page];$('step').innerHTML='0'+(page+1)+pages.map((x,j)=>'<i class="'+(j<page?'past':j===page?'on':'')+'"></i>').join('')+'04'
 $('prev').disabled=!page;$('next').textContent=['动手验证 →','回到湖边 →','随堂练习 →','重新开始'][page]
-$('lead').textContent=['光从空气斜射入水，方向会改变吗？','改变入射角，观察光线穿过界面后的方向。','比较两侧介质的折射率与光线方向。','从水射向空气，入射角为 60° 时会怎样？'][page]
+$('lead').textContent=['光从空气斜射入水，方向会改变吗？','保持介质不变，分别记录 20° 和 40° 时的光路。','比较两侧介质的折射率与光线方向。','从水射向空气，入射角为 60° 时会怎样？'][page]
 $('quiz').innerHTML=page==3?['靠近法线','远离法线','全反射'].map((v,i)=>'<button onclick="grade('+i+')">'+v+'</button>').join(''):'';update()}
-function grade(i){answer=i===2?'正确。60° 大于临界角，光全部反射回水中。':'再想想，入射角超过临界角时还有折射光吗？';update()}
+function grade(i){answer=i===2?'正确。水到空气的临界角约为 48.8°，60° 已超过临界角。':'再想想，入射角超过临界角时还有折射光吗？';update()}
 function go(i){page=i;answer='';if(i===1){f.value=1;t.value=0;a.value=Math.round(Math.asin(Math.sin(observation*rad)/1.33)/rad)}if(i===3){f.value=1;t.value=0;a.value=60}if(!i)reset();show()}
 function stage(k){go((page+k)%4)}
-function reset(){if(page===1){records=[];$('log').innerHTML=""}guess='';observation=52;$('watch').value=52;$('deg').textContent='52°';if(!page)$('feedback').textContent='与看到的位置相比，真鱼的位置会怎样？';f.value=page===3?1:0;t.value=page===3?0:1;a.value=page===3?60:45;answer='';update()}
+function reset(){if(page===1){records=[];$('log').innerHTML=""}guess='';cover();observation=52;$('watch').value=52;$('deg').textContent='52°';if(!page)$('feedback').innerHTML='从岸边斜看水中的鱼，<br>鱼的实际位置比你看到的……';f.value=page===3?1:0;t.value=page===3?0:1;a.value=page===3?60:45;answer='';update()}
 function swap(){let v=f.value;f.value=t.value;t.value=v;update()}
 function state(){let i=+a.value,n=ns[f.value],m=ns[t.value],ratio=n*Math.sin(i*rad)/m;return {i,n,m,r:ratio>1?null:Math.asin(ratio)/rad}}
 function update(){let {i,n,m,r}=state();$('inc').textContent=i+'°';$('ref').textContent=page===0||page===3&&!answer?'？':r===null?'全反射':r.toFixed(1)+'°'
@@ -85,13 +94,32 @@ label('视深约 '+(ap/100).toFixed(2)+' 米',118,151,'#ffe3a7');label('实际�
 for(let [ang,start,col] of [[R,-Math.PI/2,'#70f3ff'],...(reveal?[[I,Math.PI/2,'#ffbd55']]:[])]){c.beginPath();c.arc(0,0,66,start,start+ang);c.strokeStyle=col;c.lineWidth=2;c.stroke();let mid=start+ang/2;label((ang/rad).toFixed(1)+'°',Math.cos(mid)*99,Math.sin(mid)*99+5,col)}
 c.save();c.translate(ex,ey);c.fillStyle='white';c.fill(new Path2D('M-22 0Q0 -22 22 0Q0 22 -22 0'));c.beginPath();c.arc(-2,1,8,0,7);c.fillStyle='#043453';c.fill();c.restore();label('观察者',ex,ey-22)
 }
-function predict(v){guess=true;$('feedback').textContent=(v===1?'判断正确。':'再看一次。')+'光从水中斜射入空气，折射光远离法线。逆着光线看，鱼显得更浅。';draw()}
+function predict(v){guess=true;cover();$('feedback').textContent=['看到的是虚像。','判断正确。','斜看时方向会变。'][v]+'光从水中斜射入空气，折射光远离法线。逆着光线看，鱼显得更浅。';draw()}
 function saveRay(){let {i,r}=state(),v=[f.value,t.value,i,r],k=v.slice(0,3).join();records=[v,...records.filter(a=>a.slice(0,3).join()!==k)].slice(0,3);$('log').innerHTML=records.map(([from,to,i,r],j)=>'<button onclick="recall('+j+')">'+names[from]+' → '+names[to]+'　'+i+'° / '+(r==null?'全反射':r.toFixed(1)+'°')+'</button>').join('')}
 function recall(j){[f.value,t.value,a.value]=records[j];update()}
 function draw(){let w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio,2)
 if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
 let c=ctx,{i,n,m,r}=state(),A=i*rad,B=r*rad,R=168;let wide=w/h>1.7;S=Math.min(w/810,h/540);oX=w/2;oY=h*.53
 c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.translate(oX,oY);c.scale(S,S)
+if(page===0&&!guess){
+ c.save();c.translate(-9,160);c.scale(1,.85)
+ for(let j=0;j<4;j++){
+  const phase=(T*.32+j/4)%1
+  c.beginPath();c.arc(0,0,9+phase*170,0,Math.PI*2)
+  c.strokeStyle='rgba(202,255,241,'+(.5*Math.sin(Math.PI*phase)*(1-phase))+')'
+  c.lineWidth=1.8*(1-phase);c.stroke()
+ }
+ c.restore()
+ for(let j=0;j<32;j++){
+  const x=55+(j*173%400), y=(j*113%490)-242
+  const glow=Math.pow(Math.max(0,Math.sin(T*1.6+j*33)),9)
+  if(glow<.1)continue
+  let g=c.createRadialGradient(x,y,0,x,y,8)
+  g.addColorStop(0,'rgba(255,255,235,'+glow+')');g.addColorStop(.25,'rgba(250,249,188,'+glow*.4+')');g.addColorStop(1,'transparent')
+  c.fillStyle=g;c.fillRect(x-8,y-8,16,16)
+ }
+ return
+}
 if(page===0||page===2){c.translate(wide?25:0,h*.504/S-oY/S);pond(c,w,h);return}let W=w/2/S,H=h/S
 function line(x,y,u,v,color,width=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
 function label(str,x,y,color,size=w<600?22:15){c.fillStyle=color;c.font=size+'px system-ui';c.textAlign='center';c.fillText(str,x,y)}
@@ -116,4 +144,40 @@ cv.onpointerdown=e=>{let b=cv.getBoundingClientRect();if(e.clientX>b.left+oX+10|
 for(let el of [a,t,f])el.oninput=update
 new ResizeObserver(draw).observe(cv);show()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden){T+=.045;draw()}},45)
-</script></html>
+</script>
+<style>
+
+body main #step{display:flex;gap:.9cqw;align-items:center;font-size:1.15cqw}
+#step i{width:1.8cqw;height:.31cqw;background:#ffffff36;border-radius:6px;transition:background .4s}
+#step i.past{background:#93efff}
+#step i.on{width:3cqw;background:#ffcb6a}
+body main #story .question #feedback{font-size:1.35cqw;line-height:1.6}
+body main #story .question{width:24%}
+
+</style>
+<style>
+main.cover figure{background:linear-gradient(180deg,#00181299,transparent 18%,transparent 78%,#001713da),url(koi.png) center/cover}
+main.cover .observer{display:none}
+.cover #nav .active{border-color:#ff995e}
+.cover #nav button{text-shadow:0 1px 6px #031d1c}
+.cover .cta{background:#fff8e7;color:#143532}
+.cover #story #lakeTitle{font:600 7.4cqw/1.2 "Songti SC","STSong","Noto Serif CJK SC",serif;color:#fff9e8;letter-spacing:.025em;margin:1.9cqw 0}
+.cover .intro small{color:#ffc18c;letter-spacing:.18em;font-size:1.28cqw}
+.cover #story .intro,.cover #story .question{left:6%;width:41%}
+.cover #story .intro{top:22%}
+.cover #story .question{top:48%;bottom:auto}
+body main.cover #story .question #feedback{border:0;padding:0;margin:0 0 2.4cqw;font-size:1.88cqw;line-height:1.65;letter-spacing:.04em;text-shadow:none;color:#e2efe9}
+.cover #prompt{display:flex;gap:1cqw}
+.cover #prompt button{font-size:1.4cqw;border:1px solid #cce6d680;border-radius:3em;padding:.62em 1.65em;background:#001f1b77}
+.cover #prompt button:hover,.cover #prompt button:focus-visible{background:#ffb47b;color:#06231e}
+@media(max-aspect-ratio:6/5){
+body main #story .question{width:100%}
+body main #story .question #feedback,body main.cover #story .question #feedback{font-size:17px}
+.cover #story .intro,.cover #story .question{width:100%}
+.cover .intro small,.cover #prompt button{font-size:14px}
+main.cover figure{height:56.25vw}
+#nav{display:flex;justify-content:space-between;gap:0}
+#nav button{padding:5px}
+footer button{padding:7px;font-size:13px}
+}
+</style></html>

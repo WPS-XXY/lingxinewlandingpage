@@ -371,6 +371,11 @@ body{background:#f6f7f9}
 #main .revision{border-radius:12px;background:#edf2fb}
 #main .revision>div:first-child{padding:40px 34px}
 #main .revision h1{font-weight:620;letter-spacing:0}
+@media(min-width:1120px){
+#main .revision>div:first-child{position:relative}
+#main .revision>div:first-child:after{content:attr(data-stamp);position:absolute;right:7%;top:16%;rotate:12deg;color:#8b3516;border:4px double;border-radius:50%;width:clamp(74px,7vw,106px);aspect-ratio:1;display:grid;place-content:center;font:bold clamp(15px,1.34vw,22px) Georgia;white-space:pre;text-align:center;line-height:1.5;box-shadow:0 0 0 4px #ffc74b,0 0 0 5px #8b3516;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#main .revision>div:first-child:after{animation:pressStamp .45s backwards ease-out}@keyframes pressStamp{from{opacity:0;scale:1.48;rotate:23deg}}}
+}
 #main .revision .queue{background:#203552;padding:32px}
 #main .queue button{background:#304765;border-radius:5px}
 #main .stats{gap:0;background:white;border-bottom:1px solid #dde4eb}
@@ -378,12 +383,20 @@ body{background:#f6f7f9}
 #main .revision{grid-template-columns:1fr 1fr;min-height:262px;margin-bottom:0;border-radius:12px 12px 0 0}
 #main .revision>div:first-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
 #main .revision .queue{background:#edf2fb;border-left:1px solid #d3deed;color:#213957}
-#main .revision .queue b:nth-of-type(n){color:#253a57;font-size:15px}
+#main .revision .queue b:nth-of-type(n){color:#fed781;font-size:15px}
 #main .revision .queue b:after{background:#d4dfed}
 #main .revision .queue button:not([aria-pressed=true]){background:white;color:#214371;border:1px solid #d0ddec}
 #main .stats{border-radius:0 0 10px 10px;margin-bottom:28px}
 #main .list-panel,#main .side-block{box-shadow:none}
 }
+</style>
+<style>
+.fileTabs{display:flex;gap:4px;margin:16px 0 0;width:65%}.fileTabs i{flex:1;height:7px;background:#d5573c;animation:fileIn .65s both;transform-origin:left}.fileTabs [data-state=ready]{background:#158061}.fileTabs [data-state=review]{background:#ecab35}@keyframes fileIn{from{transform:scaleX(0)}}.queue output{display:block;padding-top:10px;border-top:1px dashed #91a6cb;font-size:13px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#main .revision .queue{background:#193364!important;color:white!important;border-radius:0 12px 12px 0}#main .revision .queue button{background:#ffffff19;color:white}#main .revision .queue button[aria-pressed=true]{background:#ffcf6c;color:#162f55}#main .revision .queue output{color:#dbeaff;font-size:14px}#main .revision .queue b{color:#fed781}@media(max-width:700px){#main .revision .queue{border-radius:0 0 12px 12px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
 </head>
 <body>
@@ -1084,5 +1097,65 @@ renderScene(true);
 renderQuickref();
 logAction(`载入「${SCENES[curScene].name}」清单`, "b");
 </script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><style>
+
+body:has(#main){background:#f4f2ec}
+#main .revision{background:#ffc748;border-radius:0 24px 24px 24px;overflow:visible;position:relative;margin:38px 0 26px;box-shadow:0 6px 0 #dda037}
+#main .revision:before{content:'归 档 夹　 /　 材 料 核 对';position:absolute;top:-28px;left:0;font:600 12px/32px system-ui;color:#493608;padding:0 46px 0 24px;background:#ffc748;clip-path:polygon(0 0,89% 0,100% 100%,0 100%);border-radius:10px 0 0}
+#main .revision>div:first-child{position:relative;background:none!important;color:#392b16;padding:42px 6%;align-self:center}
+#main .revision h1{font:bold clamp(26px,3vw,53px)/1.25 system-ui;color:#20190b;letter-spacing:-.04em}
+#main .revision small{color:#583908}
+#main .revision .fileTabs{height:10px;width:100%;gap:6px}
+#main .revision .fileTabs i{background:#fff8db;box-shadow:inset 0 0 0 1px #54411833}
+#main .revision .fileTabs i[data-state=ready]{background:#193f36}
+#main .revision .fileTabs i[data-state=review]{background:repeating-linear-gradient(-45deg,#704d10 0 2px,transparent 2px 5px)}
+#main .revision .note{color:white;background:#242015;border-radius:28px;padding:12px 19px}
+#main .revision .queue{align-self:stretch;position:relative;background:#fffef9!important;color:#332716!important;margin:22px 26px 22px 0;box-shadow:0 4px 12px #71430f30,4px 5px #fff1c5,8px 9px #edb341;border-radius:3px;transform:rotate(-.7deg);padding:22px 28px}
+#main .revision .queue:before{content:'';position:absolute;top:-11px;right:32px;width:14px;height:43px;border:3px solid #777870;border-radius:20px;transform:rotate(9deg)}
+#main .revision .queue b:nth-of-type(n){color:#a63722}
+#main .revision .queue b:after{background:#d5cbb5}
+#main .revision .queue button{background:#f3efe5;color:#352e23;box-shadow:none;border:0;border-left:3px solid #cfb787;padding:7px 10px}
+#main .revision .queue button:is(:hover,[aria-pressed=true]){background:#ffdf8d;border-color:#a63722;transform:translateY(-2px)}
+#main .revision .queue output{color:#51493a;border-top:1px dashed #c3b69c;background:none}
+#main .board{margin-top:14px}
+@media(max-width:780px){#main .revision{display:block}#main .revision .queue{margin:0 12px;padding:18px}#main .revision>div:first-child{padding:22px}}
+@media(prefers-reduced-motion:no-preference){#main .queue{animation:unfile .65s ease-out}@keyframes unfile{from{transform:rotate(3deg) translateY(14px)}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+q('#main .board').after(q('.stats'))
+})</script>
+
+<style>
+
+@media(prefers-reduced-motion:no-preference){.fileTabs i{animation:tabStamp .5s both;transform-origin:bottom}.fileTabs i:nth-child(2){animation-delay:.08s}.fileTabs i:nth-child(3){animation-delay:.16s}.fileTabs i:nth-child(4){animation-delay:.24s}.fileTabs i:nth-child(5){animation-delay:.32s}.fileTabs i:nth-child(n+6){animation-delay:.4s}@keyframes tabStamp{from{opacity:.3;scale:1 .25}}}
+#main .queue button[aria-pressed=true]{box-shadow:inset 0 -3px #ffd672}
+
+</style>
+<!-- Scene polish -->
+<style>
+
+#main .revision .queue{background:repeating-linear-gradient(90deg,#34574e 0 7px,#34574e00 7px 12px) top/100% 2px no-repeat,#f0f3ed;box-shadow:-6px 6px 0 #132f2526;position:relative}
+#main .queue b{font-size:15px;color:#244943}
+#main .queue .row33 button{border:1px solid #bbbdb6;background:white;color:#292f2c;border-radius:2px;box-shadow:1px 3px 0 #28382712;padding:8px}
+#main .queue .row33 button:before{content:'↳';margin-right:6px;color:#c5472c}
+#main .queue .row33 button:is(:hover,[aria-pressed=true]){background:#ffdf7e;transform:translateY(-2px)}
+#main .revision .queue output{border:0;border-top:1px dashed #80978f;color:#29524a;font-size:14px}
+#main .revision .queue b:after{content:attr(data-n);font:italic 18px Georgia;margin-left:10px;color:#ad452b}
+@media(prefers-reduced-motion:no-preference){#main .queue .row33 button{animation:arrive .55s backwards;transition:.25s}#main .queue button:nth-child(2){animation-delay:.12s}#main .queue button:nth-child(3){animation-delay:.24s}@keyframes arrive{from{translate:15px -8px;rotate:-5deg;opacity:.1}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+watch('.revision',()=>{
+const items=SCENES[curScene].items,n=items.filter(x=>x.status==='ready').length
+el('.revision>div').dataset.stamp=(n===items.length?'已齐备':'齐备率')+'\n'+Math.round(n/items.length*100)+'%'
+})
+watch('.revision',()=>list('.queue b').forEach(b=>b.dataset.n=b.nextElementSibling?.querySelectorAll('button').length||''))
+})
+</script>
+</body>
 </html>

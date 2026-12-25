@@ -53,4 +53,25 @@ function drawPlan(){
 go(0);
 if(motion){$('main').classList.add('auto');for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>$('main').classList.remove('auto'),{once:true})}
 
-</script></body></html>
+</script><!-- Scene polish -->
+<style>
+
+body main section .annotation{max-width:27em;font:16px/1.9 'Songti SC',serif;letter-spacing:.04em;text-shadow:0 1px 8px #151912;margin:16px 0;color:white}
+body main .plan{background:#1c241dc4;border:1px solid #fff8;backdrop-filter:blur(6px);padding:20px}
+main figure:after{background:linear-gradient(90deg,#100e0ca6,transparent 68%),linear-gradient(0deg,#150e0966,transparent 42%)}
+@media(max-width:700px){body main section .annotation{font:14px/1.65 system-ui;max-width:85vw}}
+@media(min-width:1150px){body main .plan{width:17vw;max-width:315px}body main section h1{font-weight:400;letter-spacing:.08em}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let caption=document.createElement('p');caption.className='annotation';el('#info').before(caption)
+watch('main h1',()=>{caption.textContent=data[i][3];if(!still)caption.animate([{opacity:0,translate:'0 12px'},{}],900)})
+
+})
+</script>
+</body></html>

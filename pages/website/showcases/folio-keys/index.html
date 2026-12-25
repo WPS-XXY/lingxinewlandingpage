@@ -1,13 +1,43 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英文盲打练习室</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
 body{background:#ffc945;color:#2a221d;--accent:#242020}main{padding:2vh 6vw;text-align:center}h1{font:900 clamp(44px,7vw,112px)/1 Arial;letter-spacing:-.08em}section{font:600 clamp(22px,3.3vw,62px)/1.5 monospace;margin:3vh auto;max-width:26em}mark{background:#25221e;color:white}i{font-style:normal;color:#19674a}article{width:fit-content;margin:4vh auto;background:#322c26;border-radius:20px;padding:1.2vw;box-shadow:0 10px #171513;transform:perspective(950px) rotateX(10deg)}kbd{display:inline-block;background:#fff9de;width:min(6vw,85px);margin:.35vw;line-height:min(4.6vw,56px);border-radius:.7vw;box-shadow:0 .35vw #c3a375;font-weight:bold;font-size:2vw}kbd.on{background:#ff6034;translate:0 3px;box-shadow:none;color:white}input{width:min(85vw,510px);text-align:center;background:#ffe198}p{margin:2vh} @media(max-width:700px){kbd{width:7vw;font-size:14px;line-height:36px;margin:2px}article{padding:6px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><header><strong>KEY CLUB / 盲打</strong><button onclick="go(i+1)">换一句　→</button></header><main><h1>Type it right.</h1><section></section><input aria-label="输入练习句子" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="点击这里，照着上方句子输入"><p></p><article></article><button onclick="go(i)">重新练习 ↺</button></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
+#lesson{font:600 14px/2 monospace;margin:12px auto}kbd.missed{box-shadow:inset 0 -6px #ec5627}kbd.on{animation:pressKey .26s}@keyframes pressKey{50%{translate:0 5px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><header><strong>KEY CLUB / 盲打</strong><button onclick="go(i+1)">换一句　→</button></header><main><h1>Type it right.</h1><section></section><input aria-label="输入练习句子" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="点击这里，照着上方句子输入"><p></p><article></article><div id='lesson'></div><button onclick="go(i)">重新练习 ↺</button></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
 function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
 function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
-const lines=['a little rain makes the garden grow','follow the river to the sea','slow down and watch the clouds','practice makes progress'],inp=$('input');let i,n,bad,start,s;
+const lines=['a little rain makes the garden grow','follow the river to the sea','slow down and watch the clouds','practice makes progress','ask a friend for directions','jazz plays in the quiet plaza','five quick foxes jump over a log','warm light falls on the desk','pack my box with five dozen liquor jugs','the next train leaves at six','press the keys with a light touch','small steps make a long journey'],inp=$('input');let errors={},i,n,bad,start,s;
 $('article').innerHTML=['qwertyuiop','asdfghjkl','zxcvbnm',' '].map(r=>'<div>'+[...r].map(k=>'<kbd style="'+(k==' '?'width:32vw':'')+'">'+(k==' '?'space':k)+'</kbd>').join('')+'</div>').join('');
-function view(){let done=n===s.length;$('section').innerHTML='<i>'+s.slice(0,n)+'</i><mark>'+s.slice(n,n+1)+'</mark>'+s.slice(n+1);all('kbd').forEach(k=>k.classList.toggle('on',k.textContent===(s[n]==' '?'space':s[n])));$('p').textContent=(done?'完成　'+Math.round(n*12000/Math.max(1,Date.now()-start))+' WPM　':n+' / '+s.length+'　')+'准确率 '+(n+bad?Math.round(n*100/(n+bad)):100)+'%';inp.disabled=done}
-function go(k){i=k%lines.length;n=bad=start=0;s=lines[i];inp.value='';view()}function type(key){if(!start)start=Date.now();if(key===s[n])n++;else bad++;view()}inp.oninput=()=>{for(let c of inp.value){if(n<s.length)type(c)}inp.value=''};document.addEventListener('keydown',e=>{if(document.activeElement===inp||e.ctrlKey||e.metaKey||e.altKey||n===s.length)return;if(/^[a-z ]$/.test(e.key)&&document.activeElement===document.body){e.preventDefault();type(e.key)}});go(0);play(()=>n===s.length?go(i+1):type(s[n]),240)
-</script></body></html>
+function view(){let done=n===s.length;$('section').innerHTML='<i>'+s.slice(0,n)+'</i><mark>'+s.slice(n,n+1)+'</mark>'+s.slice(n+1);all('kbd').forEach(k=>k.classList.toggle('on',k.textContent===(s[n]==' '?'space':s[n])));$('p').textContent=(done?'完成　'+Math.round(n*12000/Math.max(1,Date.now()-start))+' WPM　':n+' / '+s.length+'　')+'准确率 '+(n+bad?Math.round(n*100/(n+bad)):100)+'%';inp.disabled=done
+let common=Object.entries(errors).sort((a,b)=>b[1]-a[1]).slice(0,3)
+$('#lesson').textContent='练习 '+(i+1)+' / '+lines.length+'　'+(common.length?'易错键　'+common.map(([k,v])=>(k===' '?'空格':k.toUpperCase())+' × '+v).join('　'):'左手 ASDF　/　右手 JKL;')
+all('kbd').forEach(k=>k.classList.toggle('missed',Boolean(errors[k.textContent==='space'?' ':k.textContent])))}
+function go(k){i=k%lines.length;errors={};n=bad=start=0;s=lines[i];inp.value='';view()}function type(key){if(!start)start=Date.now();if(key===s[n])n++;else {bad++;errors[s[n]]=(errors[s[n]]||0)+1}view()}inp.oninput=()=>{for(let c of inp.value){if(n<s.length)type(c)}inp.value=''};document.addEventListener('keydown',e=>{if(document.activeElement===inp||e.ctrlKey||e.metaKey||e.altKey||n===s.length)return;if(/^[a-z ]$/.test(e.key)&&document.activeElement===document.body){e.preventDefault();type(e.key)}});go(0);play(()=>n===s.length?go(i+1):type(s[n]),240)
+</script>
+<style>
+
+#fingerGuide{display:flex;align-items:center;justify-content:center;gap:15px;font:600 16px/1.6 monospace;margin:12px auto;color:#302602}
+#fingerGuide b{font:800 18px/1.6 monospace;background:#1f1b14;color:#fff1c0;min-width:38px;padding:0 10px;border-radius:6px}
+main article kbd{transition:transform .14s,background .14s}
+main article kbd.on{transform:translateY(4px);box-shadow:0 1px #361411}
+main article kbd.homeKey{position:relative}
+kbd.homeKey:after{content:'';position:absolute;width:25%;height:3px;bottom:9%;left:37%;border-radius:6px;background:currentColor;opacity:.4}
+@media(max-width:700px){#fingerGuide{font-size:13px}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+const hint=document.createElement('div');hint.id='fingerGuide';q('article').before(hint)
+for(let k of many('kbd'))if(['f','j'].includes(k.textContent))k.classList.add('homeKey')
+const zones=['qaz','wsx','edc','rtfgvb','yuhjnm','ik','ol','p',' ']
+function fingers(){let key=s[n],j=zones.findIndex(g=>g.includes(key))
+hint.innerHTML=key?'<b>'+(key===' '?'SPACE':key.toUpperCase())+'</b>'+['左手小指','左手无名指','左手中指','左手食指','右手食指','右手中指','右手无名指','右手小指','拇指'][j]+'　·　'+(j===8?'轻按空格':'击键后回到基准位'):'练习完成　·　换一句继续'}
+new MutationObserver(fingers).observe(q('main section'),{childList:true});fingers()
+
+})();</script>
+</body></html>

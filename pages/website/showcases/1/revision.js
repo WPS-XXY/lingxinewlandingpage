@@ -15,6 +15,10 @@ box.onclick=e=>{let id=e.target.dataset.id;if(!id)return;let item=SCENES[curScen
 watch('.list-panel',()=>{
  let s=SCENES[curScene],a=s.items.filter(x=>x.status!=='ready'),host=box.firstElementChild
  let d=document.createElement('div');host.append(d)
+ let track=document.createElement('div');track.className='fileTabs'
+ for(const x of s.items){let tab=document.createElement('i');tab.title=x.name;tab.dataset.state=x.status;track.append(tab)}
+ d.before(track)
+ let hint=document.createElement('output');hint.textContent=a.length?'先看要求 · '+a[0].name+'：'+a[0].req:'材料已全部核对，可整理归档';Q('.queue',box).append(hint)
  d.innerHTML='<button class="note">整理补件通知　↗</button><textarea aria-label="补件通知" hidden readonly></textarea>'
  let t=Q('textarea',d);t.value=s.name+'材料核对\n'+(a.length?'请在'+s.due+'前处理以下材料：\n'+a.map((x,i)=>(i+1)+'. '+(x.status==='missing'?'补交':'核对')+x.name+'：'+x.req).join('\n'):'材料已齐，谢谢配合。')
  Q('button',d).onclick=()=>{t.hidden=!t.hidden;if(!t.hidden)t.select()}

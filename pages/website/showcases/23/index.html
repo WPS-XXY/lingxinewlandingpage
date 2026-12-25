@@ -34,6 +34,10 @@ body #top .hero{gap:22px}
 #top .hero__main .revision button[aria-pressed=true]{background:#174f46;color:white}
 }
 </style>
+<style>
+.revision:after{content:attr(data-prep);display:block;width:100%;grid-column:1/-1;background:#fff7df;color:#60421d;border-left:3px solid #df8831;font-size:14px;padding:8px;box-sizing:border-box}.revision button[aria-pressed=true]{animation:stopIn .5s}@keyframes stopIn{from{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -923,5 +927,18 @@ body #top .hero{gap:22px}
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#top .route .route__list{counter-reset:station}
+#top .route .stop{counter-increment:station}
+#top .route .stop__dot{display:grid;place-items:center;background:#fff5d9;color:#724122;width:24px;height:24px;border:1px solid #9e7754;border-radius:50%}
+#top .route .stop__dot:before{content:counter(station);font:14px Georgia}
+#top .route .stop.is-active .stop__dot{color:white;background:#ad3923}
+#top .hero__main .revision{border-radius:0;padding:16px 22px;border-inline:6px dotted #f6edde}
+#top .hero__main .revision a{font-size:16px;text-decoration:underline;text-underline-offset:5px}
+@media(prefers-reduced-motion:no-preference){#top .postcard{animation:swingMail 7s ease-in-out infinite;transform-origin:50% 0}@keyframes swingMail{25%{rotate:-2deg}65%{rotate:2deg}}}
+
+</style>
+</body>
 </html>

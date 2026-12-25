@@ -34,6 +34,10 @@ body #overview .revision{background:#15374c;border-radius:6px;padding:26px 32px}
 body #overview .revision article i{height:5px}
 }
 </style>
+<style>
+.revision article i{transition:width .7s}.revision article small{white-space:normal!important}#chinaMap circle{animation:site 2.8s ease-in-out infinite}@keyframes site{50%{stroke-width:5px;stroke:#64d3ea}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -414,5 +418,16 @@ body #overview .revision article i{height:5px}
 
 <script src="assets/china-map.js"></script>
 <script src="app.js"></script>
-<script defer src="edition.js"></script><script defer src="revision.js"></script></body>
+<script defer src="edition.js"></script><script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #overview #mapPanel{background:linear-gradient(#7babbd22 1px,transparent 1px),linear-gradient(90deg,#7babbd22 1px,transparent 1px),radial-gradient(ellipse at 64% 55%,#f9ffff,#d6e8ec);background-size:42px 42px,42px 42px,cover;border:1px solid #adcbd4}
+#mapPanel .map-wrap{position:relative}
+#mapPanel .map-wrap:after{content:'N';position:absolute;top:9%;left:5%;border:1px solid #6e919e;border-radius:50%;width:43px;height:43px;text-align:center;color:#254e5c;font:15px/42px Georgia;background:linear-gradient(90deg,transparent 49%,#467080 49% 51%,transparent 51%) center top/100% 9px no-repeat;pointer-events:none}
+body #overview .revision article i{background:repeating-linear-gradient(90deg,#70dbdb 0 9px,transparent 9px 11px);height:8px}
+#mapPanel #chinaMap circle{filter:drop-shadow(0 2px 5px #026cb855)}
+@media(prefers-reduced-motion:no-preference){#mapPanel #chinaMap circle:nth-child(odd){animation-delay:-1.2s}}
+
+</style>
+</body>
 </html>

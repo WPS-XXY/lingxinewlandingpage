@@ -10,6 +10,7 @@ let box=panel('.hero-content','<div class="row33"><b>纪念票查座</b> XN2026-
 Q('button',box).onclick=()=>Q('output',box).textContent=window.seat33(Q('input',box).value);Q('input',box).oninput=()=>Q('output',box).textContent='输入票号查看分区与接驳安排';Q('input',box).onkeydown=e=>{if(e.key==='Enter')Q('button',box).click()}
 
 
+box.insertAdjacentHTML('beforebegin','<div class="showtime"><span>18:30 签到</span><span>19:00 颁奖</span><span>20:10 新品首发</span></div>')
 let seats=document.createElement('div');seats.className='seats';box.append(seats);watch('.revision output',()=>{let m=Q('output',box).textContent.match(/(\d+) 号/);seats.innerHTML=m?Array.from({length:12},(_,i)=>'<span class="'+(i+1===+m[1]?'on':'')+'">'+(i+1)+'</span>').join(''):''})
 
 })()

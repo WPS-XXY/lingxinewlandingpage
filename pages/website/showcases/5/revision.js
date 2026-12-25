@@ -14,6 +14,6 @@ watch('.metrics',assess);box.oninput=assess
 
 
 let ribbon=document.createElement('section');ribbon.className='costRibbon';Q('meter',box).after(ribbon)
-watch('.metrics',()=>{let x=totals(),a=[x.cost,x.profit,x.tax],c=['#dfb688','#9dd4ba','#ee8c79'];ribbon.innerHTML='<div>'+a.map((v,i)=>'<i style="background:'+c[i]+';width:'+Math.max(0,v)/(x.gross||1)*100+'%"></i>').join('')+'</div>'+a.map((v,i)=>'<small style="color:'+c[i]+'">'+['成本','毛利','税额'][i]+' ¥'+money(v)+'</small>').join('')})
+watch('.metrics',()=>{let x=totals(),a=[x.cost,x.profit,x.tax],c=['#dfb688','#9dd4ba','#ee8c79'];ribbon.innerHTML='<header class="marginRate">未税毛利率　'+(x.cost+x.profit>0?(100*x.profit/(x.cost+x.profit)).toFixed(1)+'%':'—')+'</header><div>'+a.map((v,i)=>'<i style="background:'+c[i]+';width:'+Math.max(0,v)/(x.gross||1)*100+'%"></i>').join('')+'</div>'+a.map((v,i)=>'<small style="color:'+c[i]+'">'+['成本','毛利','税额'][i]+' ¥'+money(v)+'</small>').join('')})
 
 })()

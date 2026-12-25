@@ -1,12 +1,44 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库安全库存预警</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
 body{background:#131a1e;color:#ecf0ea;--accent:#c7fd58;--ink:#142020}header{border-bottom:1px solid #ffffff33}main{margin:4vh 5vw}section{display:grid;grid-template-columns:31% 1fr;gap:5vw;align-items:center;margin:4vh 0}h1{font:700 10vw/1 Arial;letter-spacing:-.06em;color:#c7fd58}nav button{padding:7px 16px;border-radius:6px}.on{background:#38454a}article{display:grid;grid-template-columns:7em 1fr 6em;gap:14px;align-items:center;margin:12px 0}figure{background:#364147;height:22px}i{display:block;height:100%;background:#b8e9e4;transition:width .6s;animation:grow 1s;transform-origin:left}@keyframes grow{from{scale:0 1}}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}th,td{border-top:1px solid #fff2;padding:12px 0}th{color:#a7b6bf;font-weight:400}td:first-child,th:first-child{text-align:left}input{accent-color:#c7fd58;vertical-align:middle} @media(max-width:700px){section{display:block}h1{font-size:62px}article,table{font-size:13px}article{grid-template-columns:6em 1fr 5em}nav button{padding:6px 9px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><header><strong>SUPPLY / 库存预警</strong><button class="btn" id="download">导出补货单 ↓</button></header><main><div class="row"><nav><button>全部仓库</button><button>东仓</button><button>西仓</button></nav><label>备货 <b></b> 天　<input type="range" min="1" max="30" value="10"></label></div><section><div>建议补货总件数<h1></h1><p></p></div><div id="bars"></div></section><table><thead><tr><th>物料</th><th>仓库</th><th>库存</th><th>日均用量</th><th>建议补货</th></tr></thead><tbody></tbody></table></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
+
+#priority{color:#c7fd58;font-size:clamp(14px,1.25vw,20px);max-width:21em}
+#bars i{transform-origin:left;animation:stock .7s}td.alert{color:#ff9d70;font-weight:700;background:linear-gradient(90deg,transparent,#ff916413)}
+@keyframes stock{from{scale:0 1}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><header><strong>SUPPLY / 库存预警</strong><button class="btn" id="download">导出补货单 ↓</button></header><main><div class="row"><nav><button>全部仓库</button><button>东仓</button><button>西仓</button></nav><label>备货 <b></b> 天　<input type="range" min="1" max="30" value="10"></label></div><section><div>建议补货总件数<h1></h1><div id='priority'></div><p></p></div><div id="bars"></div></section><table><thead><tr><th>物料</th><th>仓库</th><th>库存</th><th>日均用量</th><th>建议补货</th></tr></thead><tbody></tbody></table></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
 function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
 function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 let a=[['牛皮纸袋','东仓',450,85],['缓冲纸盒','西仓',320,42],['封箱胶带','东仓',144,12],['纸质吊牌','西仓',960,62],['防水标签','东仓',168,40],['瓦楞纸箱','西仓',430,50]],mode=0,rows;
-function calc(k){mode=k;let d=+$('input').value;$('b').textContent=d;all('nav button').forEach((b,i)=>b.classList.toggle('on',k===i));rows=a.filter(x=>!k||x[1]===['','东仓','西仓'][k]).map(x=>[...x,Math.max(0,d*x[3]-x[2])]);$('h1').textContent=rows.reduce((s,x)=>s+x[4],0);$('p').textContent=rows.filter(x=>x[4]).length+' 项低于备货目标';$('#bars').innerHTML=rows.map(([t,w,n,m,q])=>'<article>'+t+'<figure><i style="width:'+Math.min(100,100*n/m/d)+'%;background:'+(q?'#ff9164':'#c7fd58')+'"></i></figure>'+ (n/m).toFixed(1)+' 天</article>').join('');$('tbody').innerHTML=rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function calc(k){mode=k;let d=+$('input').value;$('b').textContent=d;all('nav button').forEach((b,i)=>b.classList.toggle('on',k===i));rows=a.filter(x=>!k||x[1]===['','东仓','西仓'][k]).map(x=>[...x,Math.max(0,d*x[3]-x[2])]);$('h1').textContent=rows.reduce((s,x)=>s+x[4],0);$('p').textContent=rows.filter(x=>x[4]).length+' 项低于备货目标';let order=rows.filter(r=>r[4]).sort((x,y)=>x[2]/x[3]-y[2]/y[3])
+$('#priority').textContent=order.length?'优先补货　'+order[0][1]+' / '+order[0][0]+'　缺 '+order[0][4]+' 件':'当前仓库已达到目标库存'
+$('#bars').innerHTML=rows.map(([t,w,n,m,q])=>'<article>'+t+'<figure><i style="width:'+Math.min(100,100*n/m/d)+'%;background:'+(q?'#ff9164':'#c7fd58')+'"></i></figure>'+ (n/m).toFixed(1)+' 天</article>').join('');$('tbody').innerHTML=rows.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===4&&x?'alert':'')+'">'+x+'</td>').join('')+'</tr>').join('')}
 all('nav button').forEach((b,i)=>b.onclick=()=>calc(i));$('input').oninput=()=>calc(mode);$('#download').onclick=()=>save('\ufeff物料,仓库,库存,日均用量,建议补货\n'+rows.filter(r=>r[4]).join('\n'),'补货单.csv');calc(0);play(()=>calc((mode+1)%3),3200)
-</script></body></html>
+</script><!-- Scene polish -->
+<style>
+
+body #bars figure{position:relative;background:#313837}
+body #bars figure:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#131819 calc(5% - 2px) 5%);pointer-events:none}
+body #bars article:hover{background:#fff1}
+#priority{padding-left:12px;border-left:3px solid #ff936c}
+body main section h1{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.stockFoot{font:13px/1.6 system-ui;color:#bec7c1}
+@media(prefers-reduced-motion:no-preference){#bars i{animation-duration:.75s}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let caption=make('div','stockFoot',el('#priority').parentElement)
+watch('#bars',()=>{const r=list('tbody tr').filter(r=>+r.cells[4]?.textContent>0);let m=r.reduce((s,x)=>s+Number(x.cells[4].textContent),0);caption.textContent=m?'最紧缺一项占补货量 '+Math.round(Math.max(...r.map(x=>+x.cells[4].textContent))/m*100)+'%　·　每格为目标的 5%':'每格为目标的 5%'})
+
+})
+</script>
+</body></html>

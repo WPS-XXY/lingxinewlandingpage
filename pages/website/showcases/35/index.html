@@ -52,6 +52,10 @@ body header .primary{background:#24493f}
 body header input{border-radius:6px}
 }
 </style>
+<style>
+[data-id] rect{transition:stroke .3s,fill .3s}[data-id]:hover rect{stroke:#1c5950;stroke-width:2px}#tree svg{animation:plant .8s}@keyframes plant{from{opacity:.2;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <header><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#6641cd" rx="10"/><path d="M9 17H14Q17 17 17 12T24 8M14 17Q17 17 17 22T24 26M14 17H26" stroke="white" stroke-width="2" fill="none"/><g fill="white"><circle cx="9" cy="17" r="3"/><circle cx="24" cy="8" r="2.5"/><circle cx="24" cy="26" r="2.5"/><circle cx="26" cy="17" r="2.5"/></g></svg><b>枝页</b><strong>文档导图</strong><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6"/></svg><input id="find" placeholder="搜索节点…" type="search" aria-label="搜索节点"></label><button id="compare" onclick="compare()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H21V20H3Z M13 4V20"/></svg><span>原文对照</span></button><button class="line" onclick="editor()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8L12 3L17 8M3 15V20H21V15"/></svg>导入提纲</button><button class="primary" onclick="save()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M3 15V20H21V15"/></svg>导出导图</button></header>
 <main><section><footer><span id="info"></span><span id="status"></span></footer><div id="canvas"></div><div id="tree"></div>
@@ -64,18 +68,18 @@ const init=`新员工安全培训
 消防安全
   消防器材：熟悉灭火器的位置与适用范围。
   疏散路线：确认最近的两处安全出口，按指示标志撤离。
-  火情报警：说明地址、起火物和被困情况。\n  火场避险：低姿撤离，不乘电梯。
+  火情报警：说清地址、起火物和被困情况，安排人员在安全处接应。\n  火场避险：低姿撤离，不乘电梯。
 用电规范
   日常检查：使用前检查电线与插头是否完好。
   设备断电：下班前关闭非必要电源。
   故障报修：发现焦味立即停用并通知维修人员。
 通行安全
-  人车分流：沿标线通行，注意叉车盲区。
+  人车分流：走人行标线，经过叉车通道先停、看、确认再通过。
   安全标识：遵守现场禁入与警示标识。
   防护穿戴：进入车间前戴好安全帽。
 应急处置
   现场急救：确认周边安全后呼叫急救人员。
-  集合清点：抵达集合点后向组长报到。
+  集合清点：到集合点向组长报到，发现缺员立即报告，切勿擅自返回。
   事故上报：记录时间、地点与现场情况。\n  伤情记录：按现场情况记录伤情与救助经过。\n个人防护\n  护目镜：磨削前确认镜片完好。\n  防护鞋：进入指定区域穿防砸安全鞋。\n  听力保护：高噪声区域佩戴耳塞。`
 const $=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let raw=localStorage.factoryOutline||init,isPlant=localStorage.factoryCustom!=='yes',root,groups,closed=new Set,selected='0:1',z=1,x=0,y=0,drag
@@ -197,4 +201,36 @@ localStorage.factoryOutline=raw;$('modal').close();render();$('status').textCont
 function rename(){editor(true)}
 function save(){let s=$('canvas').firstChild.cloneNode(true);s.removeAttribute('style');s.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));let a=document.createElement('a');a.download=root+'.svg';a.href=URL.createObjectURL(new Blob([s.outerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 parse(raw);render()
-</script></html>
+</script><style>
+
+#fieldGuide{background:#203f3a;color:white;display:flex;align-items:center;gap:20px;padding:12px 3%;min-height:62px;border-bottom:3px solid #e7b85e;font-size:16px}
+#fieldGuide strong{color:#ffdd8e;font-size:18px;white-space:nowrap}
+#fieldGuide span{font-size:14px;color:#c5ddd1;margin-left:auto}
+#fieldGuide[hidden]{display:none}
+@media(min-width:761px){body:has(#fieldGuide:not([hidden])) main{height:calc(100dvh - 70px - var(--guide,62px))}}
+@media(max-width:950px){#fieldGuide span{display:none}#fieldGuide{gap:12px;padding:12px;font-size:14px}#fieldGuide strong{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#canvas [data-pin] circle:first-of-type{animation:radar 3.4s infinite;transform-box:fill-box;transform-origin:center}#canvas [data-pin="1"] circle{animation-delay:.5s}#canvas [data-pin="2"] circle{animation-delay:1s}#canvas [data-pin="3"] circle{animation-delay:1.5s}#canvas [data-pin="4"] circle{animation-delay:2s}@keyframes radar{0%,80%,100%{opacity:.15}40%{opacity:.52}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+
+let guide=document.createElement('div');guide.id='fieldGuide';q('header').after(guide)
+let questions=['如果常走的出口被烟雾封住，你从哪里撤离？','发现配电柜有焦糊味，应该通知谁？','走到叉车通道交叉口，怎样确认可以通过？','报告事故时，怎样说清你所在的位置？','进入作业区前，怎样检查防护用品？']
+function guideText(){guide.hidden=!isPlant;if(!isPlant)return
+ let i=parseInt(selected)||0;if(!sites[i])return
+ guide.innerHTML='<strong>现场提问　0'+(i+1)+'</strong>'+questions[i]+'<span>'+sites[i][3]+'　/　选择图中编号查看原文</span>'}
+new ResizeObserver(()=>document.body.style.setProperty('--guide',guide.offsetHeight+'px')).observe(guide)
+new MutationObserver(guideText).observe(q('#canvas'),{childList:true});guideText()
+
+})</script>
+<!-- Scene polish -->
+<style>
+
+body #plant button{box-shadow:0 0 0 4px #fff9,0 2px 16px #37493870;transition:scale .25s}
+body #plant button:hover{scale:1.24}
+#fieldGuide strong{padding-right:18px;border-right:1px solid #fff4}
+body #canvas{background-color:#f7f4e9;background-image:radial-gradient(#a4ae9d77 .8px,transparent 1px);background-size:17px 17px}
+@media(prefers-reduced-motion:no-preference){body #plant button{animation:beacon 6s infinite}#plant button:nth-of-type(2){animation-delay:1.2s}#plant button:nth-of-type(3){animation-delay:2.4s}#plant button:nth-of-type(4){animation-delay:3.6s}#plant button:nth-of-type(5){animation-delay:4.8s}@keyframes beacon{14%{box-shadow:0 0 0 13px #ffbf4444,0 0 0 6px #ffcf6f99}}}
+
+</style>
+</body></html>

@@ -42,4 +42,42 @@ const endings=[
 ];
 $('#pages').innerHTML=a.map(([n,t,p,d],j)=>`<article class="story" id="essay${j}"><img src="${n}.webp" loading="lazy" alt="${t.replace('<br>','')}"><div><small>周日小报　/　0${j+1}</small><h2>${t.replace('<br>','')}</h2><p>${p}\n\n${d}\n\n${endings[j]}</p><button onclick="go(${(j+1)%3});scrollTo(0,0)">翻到下一篇封面 →</button></div></article>`).join('');
 
-</script></body></html>
+</script>
+<style>
+
+.story p{line-height:1.95;text-align:justify;max-width:34em}
+.story p:first-of-type:first-letter{float:left;font:700 3.3em/.95 'Songti SC',serif;padding:.12em .16em .04em 0}
+.story small{letter-spacing:.14em}
+@media(prefers-reduced-motion:no-preference){.story img{transition:clip-path 1.1s cubic-bezier(.15,.65,.2,1)}.story.wait img{clip-path:inset(0 95% 0 0)}.story:not(.wait) img{clip-path:inset(0)}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+if('IntersectionObserver' in window){const watcher=new IntersectionObserver(records=>records.forEach(r=>{if(r.isIntersecting){r.target.classList.remove('wait');watcher.unobserve(r.target)}}));many('.story').forEach(s=>{s.classList.add('wait');watcher.observe(s)})}
+
+})();</script>
+<!-- Scene polish -->
+<style>
+
+body>header{border-bottom:4px double currentColor}
+main figure{box-shadow:0 16px 32px #152e491e}
+main figure img{filter:saturate(.88) contrast(1.04)}
+main section>small{font:14px Georgia;letter-spacing:.12em}
+main section h1{font-family:STSong,'Songti SC',serif}
+@media(min-width:950px){body main section .byline{display:block;padding:12px 0 0;border-top:1px solid #20457655;width:69%;font:14px/1.5 system-ui;letter-spacing:.05em;margin-top:3vh}}
+@media(max-width:949px){.byline{display:none}}
+@media(prefers-reduced-motion:no-preference){main figure img{animation:broadsheet 1s ease-out,zoom 16s infinite alternate}@keyframes broadsheet{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let line=make('span','byline',el('main section'));watch('main h1',()=>{line.textContent='本篇　/　'+a[i][3].replace(/\s/g,'').length+' 字　　'+['厨房随笔','室内观察','海边通信'][i]})
+
+})
+</script>
+</body></html>

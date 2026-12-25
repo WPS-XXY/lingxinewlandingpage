@@ -9,9 +9,14 @@
   host.hidden = true;
   host.setAttribute('aria-label', '创作专区');
   main.appendChild(host);
+  const entry = new URLSearchParams(location.search);
+  const siteParams = new URLSearchParams({ embedded: '1', v: 'koi63v2' });
+  for (const key of ['gallery', 'template', 'banner', 'menu']) {
+    if (entry.has(key)) siteParams.set(key, entry.get(key));
+  }
   const pages = {
     ppt: { title: 'PPT 创作专区', src: 'pages/ppt/index.html?embedded=1' },
-    site: { title: '网站开发专区', src: 'pages/website/index.html?embedded=1&v=linx66#website' }
+    site: { title: '网站开发专区', src: 'pages/website/index.html?' + siteParams + '#website' }
   };
   const frames = new Map();
   let activeMode = 'home';
@@ -124,9 +129,9 @@
     if (event.data?.type === 'lingxi:navigate' && ['home', 'ppt', 'site'].includes(event.data.mode)) navigate(event.data.mode);
   });
   window.addEventListener('hashchange', () => {
-    const mode = ({ '#ppt': 'ppt', '#website': 'site', '#home': 'home' })[location.hash];
+    const mode = ({ '#ppt': 'ppt', '#video': 'video', '#website': 'site', '#home': 'home' })[location.hash];
     if (mode && mode !== activeMode) navigate(mode);
   });
-  const initialMode = ({ '#ppt': 'ppt', '#website': 'site' })[location.hash];
+  const initialMode = ({ '#ppt': 'ppt', '#video': 'video', '#website': 'site' })[location.hash];
   if (initialMode) navigate(initialMode);
 })();

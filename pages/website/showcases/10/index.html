@@ -36,8 +36,47 @@ body .practice-body .block-group:last-child {color:#144992}
 #root .split33 button{box-shadow:none}
 }
 </style>
+<style>
+.hero-visual .revision:after{content:attr(data-words);display:block;text-align:center;font-weight:bold;color:#563017;margin-top:10px}.revision article div button{animation:cube .4s ease-out}@keyframes cube{0%{translate:0 -12px}65%{translate:0 2px}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
   <body>
     <div id="root"></div>
-  <script defer src="revision.js"></script></body>
+  <script defer src="revision.js"></script>
+<style>
+
+#blocksShow{margin-left:18px;background:#56348a;color:white;border:0;border-radius:30px;padding:9px 18px;cursor:pointer;font:600 15px system-ui}
+body:has(#mathShow[open]){overflow:hidden}
+#mathShow{position:fixed;inset:0;width:min(100vw,177.77778dvh);aspect-ratio:16/9;margin:auto;box-sizing:border-box;padding:0;max-width:none;max-height:none;overflow:hidden;border:0;container-type:inline-size;background:radial-gradient(#fff9d2,#ffd47b);color:#4f305d}
+#mathShow::backdrop{background:#241a30}
+#mathShow .hero{display:flex;align-items:center;height:100%;background:none;padding:0;min-height:0}
+#mathShow .hero .revision{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:1.2cqw;position:static;width:100%;max-width:none;min-height:0;background:none;box-shadow:none;border:0;margin:0}
+#mathShow .revision .hint10{font-size:2cqw;order:0}
+#mathShow .revision article{width:90cqw;display:grid;grid-template-columns:1fr 1fr;gap:6cqw;order:1}
+#mathShow .revision article div{height:20cqw;min-height:0;--size:7.35cqw;padding:1cqw;gap:.6cqw;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center}
+#mathShow .revision article div:has(:nth-child(5)){--size:6cqw}
+#mathShow .revision article button{margin:0;width:var(--size);height:var(--size)}
+#mathShow .revision strong{font:bold 5cqw/1.1 system-ui;margin:0;order:2}
+#mathShow .split33{order:3;display:flex;gap:.5cqw;margin:0;max-width:none}
+#mathShow .split33 button{font-size:1.65cqw;padding:.55cqw 1.05cqw;min-width:0}
+#mathShow .revision:after{content:attr(data-words);font:bold 2cqw system-ui;order:4}
+#mathShow .leave{position:absolute;top:2cqw;right:3cqw;background:#fff9df;color:#582c73;z-index:10;font-size:1.55cqw;padding:.6cqw 1.4cqw;border-radius:2cqw}
+@media(max-width:720px){#blocksShow{font-size:12px;padding:7px 10px;margin-left:7px}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+function prepare(){let box=q('#root .revision');if(!box)return requestAnimationFrame(prepare)
+let b=document.createElement('button');b.id='blocksShow';b.textContent='课堂投屏';q('.hint10').after(b)
+let d=document.createElement('dialog');d.id='mathShow';d.innerHTML='<div class="hero"></div><button class="leave">退出投屏</button>';document.body.append(d)
+let parent=box.parentNode,next=box.nextSibling
+b.onclick=()=>{b.hidden=true;d.firstChild.append(box);d.showModal()}
+d.lastChild.onclick=()=>d.close()
+d.onclose=()=>{parent.insertBefore(box,next);b.hidden=false;b.focus({preventScroll:true})}
+}prepare()
+
+})();</script>
+</body>
 </html>

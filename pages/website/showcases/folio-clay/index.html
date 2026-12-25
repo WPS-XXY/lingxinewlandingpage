@@ -42,4 +42,27 @@ const weeks=[
 $('#course').innerHTML+=a.map(([n,t],j)=>`<div class="lesson"><img src="${n}.webp" loading="lazy" alt="${t}"><div>${weeks.slice(2*j,2*j+2).map(([h,p],k)=>`<div class="week"><strong>0${2*j+k+1}</strong><div><b>${h}</b><p>${p}</p></div></div>`).join('')}</div></div>`).join('')+'<button id="fees">费用与入学须知 ↗</button>';
 $('#fees').onclick=()=>$('article .btn').click();
 
-</script></body></html>
+</script><!-- Scene polish -->
+<style>
+
+main article{background:radial-gradient(#65311517 .7px,transparent .85px) 0 0/5px 5px,#f5e7cf}
+main nav button{position:relative}
+main nav .vessel{flex:none;display:block;width:40px;height:38px;margin-right:10px;color:#873514}
+main nav button.on .vessel{color:#c85624}
+main nav button.on{background:#e8cdab}
+main #photo img{filter:contrast(1.06) saturate(.87)}
+@media(prefers-reduced-motion:no-preference){.vessel path{stroke-dasharray:180;stroke-dashoffset:180;animation:sketchPot 1.9s ease-out forwards}main nav button:hover .vessel{rotate:-7deg;transition:.3s}@keyframes sketchPot{to{stroke-dashoffset:0}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+list('main nav button').forEach((b,j)=>{let outline=['M9 9H31L28 32H12ZM31 13C43 12 38 25 30 25M10 13H30','M4 14Q9 32 20 31Q31 32 36 14ZM14 31V34H26V31M6 18H34','M15 4H25Q21 14 29 19Q36 25 29 35H11Q4 25 11 19Q19 14 15 4ZM10 23Q20 31 30 23'][j]
+b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="vessel" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+outline+'"/></svg>')})
+
+})
+</script>
+</body></html>

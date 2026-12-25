@@ -5,16 +5,25 @@ main{display:grid;grid-template-columns:40% 60%;align-items:center;min-height:ca
 p{font-size:18px;min-height:3em}section{display:grid;gap:12px;margin:4vh 0}label{font:700 16px monospace}input{flex:1;accent-color:var(--c);min-width:40px;cursor:pointer}output{width:3em;text-align:right}nav{justify-content:flex-start;flex-wrap:wrap}nav button{border:1px solid #fff6;border-radius:40px;padding:9px 19px}nav .active{background:#fff9ec;color:#111}
 figure{position:relative;height:min(54vw,77vh);margin:0;isolation:isolate;background:#000;border-radius:50%;aspect-ratio:1;justify-self:center;box-shadow:0 0 0 1px #fff2,0 0 0 17px #15151c,0 0 0 18px #fff1}figure i{position:absolute;left:25%;top:25%;border-radius:50%;width:50%;height:50%;background:var(--c);mix-blend-mode:screen;translate:var(--x) var(--y);cursor:grab;touch-action:none;box-shadow:0 0 8px var(--c);transition:opacity .12s}figure i:active{cursor:grabbing}figure i:focus-visible{outline:2px dashed white}figure:before{content:'';position:absolute;inset:0;background:radial-gradient(#fff2 1px,transparent 1px) 0 0 / 18px 18px;border-radius:50%;opacity:.4}
 @media(max-width:760px){header,footer{padding:12px 0}main{display:flex;flex-direction:column-reverse;gap:30px;padding:22px 5vw}article{width:100%}figure{height:76vw}h1{font-size:34px}h1 br{display:none}h1 b{font-size:35px;margin-right:15px}p{font-size:16px}section{margin:20px 0}nav button{padding:8px 15px}footer{font-size:12px}}
-</style><body><header><strong>物理实验　/　光学</strong><button id="reset">恢复初始位置 ↺</button></header><main><article><small>EXPERIMENT　03</small><h1><b>RGB.</b><br>光的三原色</h1><p id="q"></p><section></section><nav><button>自由混光</button><button>挑战配色</button><button id="why">看原理 ↗</button></nav></article><figure aria-label="可拖动的三束色光"></figure></main><footer><span>拖动光斑改变重叠区域，滑动调节亮度</span><small id="value"></small></footer>
+</style><style>
+#sample{display:inline-block;padding:5px 12px;border-radius:4px;font:13px monospace;transition:background .18s}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><header><strong>物理实验　/　光学</strong><button id="reset">恢复初始位置 ↺</button></header><main><article><small>EXPERIMENT　03</small><h1><b>RGB.</b><br>光的三原色</h1><p id="q"></p><section></section><nav><button>自由混光</button><button>挑战配色</button><button id="why">看原理 ↗</button></nav></article><figure aria-label="可拖动的三束色光"></figure></main><footer><span>拖动光斑改变重叠区域，滑动调节亮度</span><small id="value"></small></footer>
 <script>
 const $=s=>document.querySelector(s),mini=window.frameElement?.dataset.motionCover==='1',names=['红','绿','蓝'],colors=['#f00','#0f0','#00f'],base=[[0,-36],[-31,18],[31,18]],circles=[],inputs=[]
 let quiz=-1,targets=[['黄',[255,255,0]],['青',[0,255,255]],['品红',[255,0,255]],['白',[255,255,255]]],answer=false
 function setPos(i,x,y){let f=Math.max(1,Math.hypot(x,y)/49);let c=circles[i];c.style.setProperty('--x',x/f+'%');c.style.setProperty('--y',y/f+'%')}
 function position(a=0){base.forEach(([x,y],i)=>setPos(i,x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)))}
+$('#value').insertAdjacentHTML('afterend','<span id="sample" title="三束光完全重合时的合成色"></span>')
 function update(){
  let rgb=inputs.map(n=>+n.value);rgb.forEach((n,i)=>{circles[i].style.opacity=n/255;inputs[i].nextSibling.value=n})
  $('#value').textContent='RGB ('+rgb.join(', ')+')'
- $('#q').textContent=answer?'光的混合遵循加色法。红光与绿光叠加呈黄色，三束等强度原色光叠加时呈白色或灰色。':quiz<0?'红光和绿光重叠的地方是什么颜色？试着关掉蓝光，再观察一次。':rgb.join()===targets[quiz][1].join()?'配对成功！再点「挑战配色」进入下一题。':'把中心调成'+targets[quiz][0]+'色。每束光只用 0 或 255 两档。'
+ const key=rgb.map(x=>x.toString(16).padStart(2,'0')).join('')
+ $('#sample').style.background='#'+key
+ $('#sample').textContent='#'+key.toUpperCase()+'　'+({ffff00:'黄光','00ffff':'青光',ff00ff:'品红光',ffffff:'白光','000000':'无光',ff0000:'红光','00ff00':'绿光','0000ff':'蓝光'}[key]||'')
+ $('#sample').style.color=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>145?'black':'white'
+ $('#q').textContent=answer?'红＋绿＝黄，绿＋蓝＝青，蓝＋红＝品红。三束等强度的原色光叠加呈白色或灰色。':quiz<0?'红光和绿光重叠的地方是什么颜色？试着关掉蓝光，再观察一次。':rgb.join()===targets[quiz][1].join()?'配对成功！再点「挑战配色」进入下一题。':'把中心调成'+targets[quiz][0]+'色。每束光只用 0 或 255 两档。'
  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===(answer?2:quiz<0?0:1)))
 }
 colors.forEach((color,i)=>{
@@ -32,4 +41,30 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  let moving=true;onpointerdown=onkeydown=()=>{moving=false}
  function frame(t){if(!moving)return;position(Math.sin(t/2300)*.25);if(mini){inputs[2].value=Math.round(133+122*Math.cos(t/700));update()};requestAnimationFrame(frame)}requestAnimationFrame(frame)
 }
-</script></body></html>
+</script>
+<style>
+
+@media(min-aspect-ratio:1/1){
+body{height:100dvh;display:grid;place-items:center;overflow:hidden;background:#07070b}
+.lightStage{width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;display:grid;grid-template-rows:11% 78% 11%;background:#111116}
+.lightStage :is(header,footer){margin:0 4cqw;font-size:1.35cqw;padding:0}
+.lightStage main{padding:0 4cqw;display:grid;grid-template-columns:46% 54%;min-height:0;gap:0}
+.lightStage article{width:98%;max-width:none}
+.lightStage h1{font-size:3.8cqw;margin:1cqw 0}.lightStage h1 b{font-size:4.8cqw}
+.lightStage p{font-size:1.45cqw;min-height:3.2em;margin:1cqw 0}
+.lightStage figure{height:41cqw;width:41cqw}
+.lightStage label,.lightStage nav button{font-size:1.4cqw}
+.lightStage nav{gap:1cqw}.lightStage nav button{padding:.6cqw 1cqw}
+.lightStage section{margin:1.6cqw 0;gap:.65cqw}
+.lightStage small{font-size:1.1cqw}
+.lightStage input{height:1.8cqw}
+}
+.lightStage figure{box-shadow:0 0 0 1px #ffffff25,0 0 0 8px #17171d,0 0 0 9px #ffffff10}
+.lightStage h1 b{background:linear-gradient(115deg,#ff8584,#f6ffa3,#68e9ff);background-clip:text;color:transparent}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+let stage=document.createElement('div');stage.className='lightStage';document.body.prepend(stage);stage.append(q('header'),q('main'),q('footer'))
+})();</script>
+</body></html>

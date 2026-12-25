@@ -41,6 +41,10 @@
 #main .hero-glow{opacity:.4}
 }
 </style>
+<style>
+.showtime{display:flex;gap:10px;justify-content:space-between;color:#ffedba;font-size:clamp(12px,1vw,16px);border-top:1px solid #ddaa62;margin:18px 0}.showtime span:before{content:'';display:block;width:7px;height:7px;background:#ffe497;border-radius:50%;margin:-4px 0 8px;animation:star 3s infinite}.showtime span:nth-child(2):before{animation-delay:1s}.showtime span:last-child:before{animation-delay:2s}@keyframes star{30%{box-shadow:0 0 12px 4px #ffb449}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#register">跳到报名表</a>
@@ -255,5 +259,30 @@
 </div>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#main .hero-card{position:relative;overflow:hidden}
+#main .hero-card .hero-content{z-index:3}
+#main .hero-card .showtime{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #edcd9588;padding-top:12px}
+#main .hero-card .showtime span{position:relative;font-variant-numeric:tabular-nums}
+#main .showtime span:before{content:'✦';position:absolute;top:-21px;color:#ffdf9d}
+#main .invitation .hero-card h1{font-family:'Songti SC',serif;letter-spacing:.04em}
+#main .premiere{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.premiere i{position:absolute;top:-8px;width:5px;height:11px;background:linear-gradient(#fff3c1,#c99a43);opacity:0}
+@media(prefers-reduced-motion:no-preference){.premiere i{animation:streamer var(--speed) linear infinite}@keyframes streamer{10%{opacity:.85}70%{opacity:.6}100%{translate:55px 53vh;rotate:640deg;opacity:0}}}
+#main .register-col #register{border-top:4px double #a77639}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+if(!still){let sky=make('div','premiere',el('.hero-card'));sky.setAttribute('aria-hidden','true');for(let j=0;j<21;j++){let t=make('i','',sky);t.style.cssText='left:'+j*4.8+'%;--speed:'+(7+j%6)+'s;animation-delay:-'+j*1.83+'s'}}
+
+})
+</script>
+</body>
 </html>

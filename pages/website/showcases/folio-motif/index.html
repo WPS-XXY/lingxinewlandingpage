@@ -1,13 +1,42 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中国传统纹样图鉴</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
 body{background:#982919;color:#fff2d0;transition:background .7s}main{display:flex;flex-direction:column;min-height:100svh;justify-content:space-between;position:relative;overflow:hidden}header strong{letter-spacing:.22em}figure{position:absolute;width:min(60vw,80vh);right:5vw;top:50%;transform:translateY(-50%)}svg{display:block;width:100%;animation:spin 90s infinite linear}@keyframes spin{to{rotate:360deg}}section{width:34vw;margin-left:6vw;position:relative}h1{font:500 clamp(60px,8vw,160px)/1.5 'Songti SC',serif}p{font:20px/1.9 'Songti SC',serif}input{accent-color:#ffd076;width:100%;padding:0;margin:26px 0 0}footer{border-top:1px solid #ffeabc77;margin:0 5vw;padding:3vh 0}footer button{font:20px 'Songti SC',serif;padding:8px}.on{border-bottom:2px solid}@media(max-width:700px){figure{position:relative;width:98vw;transform:none;top:auto;right:auto}section{width:auto;margin:10px 6vw}p{font-size:16px}h1{font-size:44px}footer button{font-size:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><main><header><strong>纹 样 志</strong><small>东方几何　/　卷一</small></header><figure></figure><section><small></small><h1></h1><p></p><input type="range" aria-label="重复单元" min="3" max="20"><div class="row"><label></label><button onclick="go(i)">还原纹样 ↺</button></div></section><footer></footer></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
+footer button.on{border-bottom:2px solid #ffd28e}footer{gap:8px;flex-wrap:wrap}figure svg>g:first-of-type{animation:openBloom .85s;transform-origin:center;transform-box:fill-box}@keyframes openBloom{from{scale:.8;opacity:.2}}@media(max-width:700px){footer button{flex:0 0 30%}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><main><header><strong>纹 样 志</strong><small>东方几何　/　卷一</small></header><figure></figure><section><small></small><h1></h1><p></p><input type="range" aria-label="重复单元" min="3" max="20"><div class="row"><label></label><button onclick="go(i)">还原纹样 ↺</button></div></section><footer></footer></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
 function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
 function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
-const a=[['团花','#982919',12,'花瓣环绕一个中心层层铺开。试着改变花瓣数量，观察相邻两瓣的夹角。','M0 -128 Q-55 -89 0 -39 Q55 -89 0 -128Z'],['莲瓣','#114d54',8,'尖端向外，宽阔的瓣身向内收束。两层莲瓣错开半个角度，填满外圈的留白。','M0 -130 C-4 -112 -68 -73 0 -37 C68 -73 4 -112 0 -130Z'],['星纹','#243261',6,'菱形的尖角沿圆周重复，形成放射状星芒。数一数，转过多少度能与原图重合？','M0 -136 L-29 -83 L0 -39 L29 -83Z']];let i=0;const slider=$('input');$('footer').innerHTML=a.map((x,j)=>'<button onclick="go('+j+')">0'+(j+1)+'　'+x[0]+'</button>').join('');
+const a=[['团花','#982919',12,'花瓣环绕一个中心层层铺开。试着改变花瓣数量，观察相邻两瓣的夹角。','M0 -128 Q-55 -89 0 -39 Q55 -89 0 -128Z'],['莲瓣','#114d54',8,'尖端向外，宽阔的瓣身向内收束。两层莲瓣错开半个角度，填满外圈的留白。','M0 -130 C-4 -112 -68 -73 0 -37 C68 -73 4 -112 0 -130Z'],['星纹','#243261',6,'菱形的尖角沿圆周重复，形成放射状星芒。数一数，转过多少度能与原图重合？','M0 -136 L-29 -83 L0 -39 L29 -83Z'],
+['如意','#603367',9,'如意头的两端向内卷，围合成云朵状的外缘。试着减少单元，观察两侧弧线的变化。','M0 -140 C-10 -107 -59 -133 -39 -90 Q-26 -71 0 -44 Q26 -71 39 -90 C59 -133 10 -107 0 -140Z'],
+['扇纹','#78451c',10,'两条直边朝向圆心，外侧弧线首尾相接。重复数越大，每一扇分到的角度越小。','M-31 -119 Q0 -143 31 -119 L7 -38 H-7Z'],
+['柳叶','#2e5037',15,'叶尖偏向一侧，连续排列后，静止的叶片也有了回旋的方向。','M14 -138 Q-55 -90 0 -32 Q18 -89 14 -138Z']];let i=0;const slider=$('input');$('footer').innerHTML=a.map((x,j)=>'<button onclick="go('+j+')">0'+(j+1)+'　'+x[0]+'</button>').join('');
 function render(){let n=+slider.value,m=a[i],s='';for(let j=0;j<n;j++){s+='<g transform="rotate('+360*j/n+') scale('+(11/n)+',1)"><path d="'+m[4]+'" fill="#e9ae5a"/><path transform="translate(0 -19) scale(.71)" d="'+m[4]+'" fill="'+m[1]+'"/><path d="M0 -98Q-14 -82 0 -65Q14 -82 0 -98" fill="#fff1be"/><circle cy="-143" r="3"/></g>'}
 $('figure').innerHTML='<svg viewBox="-165 -165 330 330" fill="#ffebae" stroke="#ffda91" stroke-width=".8"><circle r="155" fill="none"/><circle r="151" fill="none" stroke-width="4" stroke-dasharray="1 3"/>'+s+'<g transform="scale(.63) rotate('+180/n+')">'+s+'</g><g transform="scale(.34)">'+s+'</g><circle r="12"/></svg>';$('label').textContent=n+' 个单元　·　间隔 '+ +(360/n).toFixed(1)+'°'}
-function go(k){i=k%3;let [t,c,n,d]=a[i];document.body.style.background=c;$('section small').textContent='旋转对称　/　0'+(i+1);$('h1').textContent=t;$('p').textContent=d;slider.value=n;render();swap($('section'));all('footer button').forEach((b,j)=>b.classList.toggle('on',j===i))}slider.oninput=render;go(0);play(()=>go(i+1),4200)
-</script></body></html>
+function go(k){i=k%a.length;let [t,c,n,d]=a[i];document.body.style.background=c;$('section small').textContent='旋转对称　/　0'+(i+1);$('h1').textContent=t;$('p').textContent=d;slider.value=n;render();swap($('section'));all('footer button').forEach((b,j)=>b.classList.toggle('on',j===i))}slider.oninput=render;go(0);play(()=>go(i+1),4200)
+</script><!-- Scene polish -->
+<style>
+
+body main{background:radial-gradient(ellipse at 72% 49%,#ffc25624,transparent 50%),radial-gradient(#fff1 .7px,transparent .9px) 0 0/5px 5px}
+body main figure svg{filter:drop-shadow(2px 5px 2px #370f1444)}
+body main figure:before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#ffdf92 0 .35deg,transparent .35deg 3deg);mask:radial-gradient(closest-side,transparent 98%,black 98%);opacity:.7}
+#unitArt{display:flex;gap:8px;align-items:center;margin-top:18px;font:13px system-ui;color:#ffedc4}
+#unitArt svg{animation:none;width:52px;height:55px;border:1px solid #ffffff55}
+@media(max-width:800px),(max-height:630px){#unitArt{display:none}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let unit=make('div','',el('main section'));unit.id='unitArt'
+watch('figure',()=>{let p=el('figure path').getAttribute('d');unit.innerHTML='<svg viewBox="-70 -150 140 150"><path fill="#ffda91" d="'+p+'"/></svg><span>单元形　×　'+el('input').value+'　/　绕中心旋转</span>'})
+
+})
+</script>
+</body></html>

@@ -43,6 +43,7 @@ for(let i=0;i<10;i++){
 const bob=group(scene);orb(bob,0xf64421,0,.27,0,.42,.52,.42);orb(bob,0xfff8d8,0,.14,0,.45,.28,.45);box(bob,0xff4320,0,.65,0,.055,.43,.055)
 const ripple=new T.RingGeometry(.98,1,48),rings=Array.from({length:3},()=>{let m=mesh(bob,ripple,basic(0xeaffeb,.6),0,.12,0);m.rotation.x=-Math.PI/2;return m})
 const line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xfff8d7,transparent:true,opacity:.8}));scene.add(line)
+const glints=Array.from({length:30},(_,i)=>orb(scene,basic(0xfff3bc),Math.sin(i*15)*10,.15,Math.cos(i*7)*6,.07,.02,.04))
 let phase='idle',age=0,nearest=null,counts=[0,0,0],pin=0,center=.5,width=.25,clock=0
 const tip=$('#tip'),btn=$('#pull'),meter=$('#meter')
 function cast(x,z){
@@ -66,9 +67,28 @@ el.onpointerdown=e=>{
  if(phase==='idle')cast(v.x,v.z);else if(phase==='bite')pull()
 }
 btn.onclick=pull
-$('#book').onclick=()=>{$('dialog p').textContent=names.map((n,i)=>n+' × '+counts[i]).join('　');$('dialog').showModal()}
+$('#book').onclick=()=>{$('dialog p').style.whiteSpace='pre-line';$('dialog p').style.lineHeight='2.5';$('dialog p').textContent=names.map((n,i)=>n+' × '+counts[i]+'　'+['白底，朱红背斑','金黄通体，浅色尾鳍','黑斑在白鳞间交错'][i]).join('\n');$('dialog').showModal()}
 $('dialog button').onclick=()=>$('dialog').close()
+// Scenic detail
+
+const drifters=Array.from({length:12},(_,j)=>{
+ const bloom=group(scene)
+ for(let k=0;k<5;k++){
+   const petal=group(bloom);petal.rotation.y=k*Math.PI*.4
+   orb(petal,j%2?0xffb4ae:0xffe8dc,.11,0,0,.26,.05,.15)
+ }
+ orb(bloom,0xffbd47,0,.03,0,.14,.08,.14);flatten(bloom);return bloom
+})
+
 loop((dt,t)=>{
+
+drifters.forEach((b,j)=>{
+ const age=less?0:t
+ b.position.set((j%2?1:-1)*(3.35+1.8*Math.sin(j*2.3+age*.18)),.13,((j*3.7+age*.22)%18)-9)
+ b.rotation.y=age*.3+j
+})
+
+
  if($('dialog').open)return
  clock+=dt;age+=dt
  let radius=Math.min(7,cam.right*.74)
@@ -92,6 +112,7 @@ loop((dt,t)=>{
   if(mini&&age>1&&Math.abs(pin-center)<width/2)pull()
   else if(age>4)idle('鱼儿游走了，再试一次')
  }else if(mini&&age>1.6)pull()
+ if(!less)glints.forEach((m,i)=>{let f=Math.max(0,Math.sin(t*1.6+i*14))**8;m.scale.set(.16*f,.015,.055*f);m.position.x=Math.sin(i*15)*10+.5*Math.sin(t*.6+i)})
  bob.visible=line.visible=phase!=='idle'
  bob.position.y=phase==='bite'?-.25+Math.sin(t*15)*.13:Math.sin(t*4)*.08
  rings.forEach((m,j)=>{let f=(t*.7+j/3)%1;m.scale.setScalar(.26+f*1.4);m.material.opacity=1-f;m.position.y=.09-bob.position.y})

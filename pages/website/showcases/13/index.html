@@ -50,6 +50,14 @@ body #main{gap:26px;padding-top:36px}
 #main .kpi__num{font-variant-numeric:tabular-nums}
 }
 </style>
+<style>
+#kpis{border-left:4px solid #42b7c9;padding-left:14px}#kpis svg{animation:plot 1.2s}@keyframes plot{from{clip-path:inset(0 100% 0 0)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#main .page-head{padding:clamp(16px,2vw,32px);background:linear-gradient(108deg,#dcecf0,#f6fafb 70%);border-left:5px solid #0b627b}#main .page-head h1{font-size:clamp(26px,2.6vw,44px)}#main #kpis svg{overflow:visible}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -273,5 +281,32 @@ body #main{gap:26px;padding-top:36px}
 <script src="assets/data.js?v=20261222i"></script>
 <script src="assets/charts.js?v=20261222i"></script>
 <script src="assets/app.js?v=20261222i"></script>
-<script defer src="edition.js"></script><script defer src="revision.js"></script></body>
+<script defer src="edition.js"></script><script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+@media screen and (min-width:980px){
+body #main .charts .chart-card{border-radius:0;background:radial-gradient(ellipse at 95% 0,#164e64,transparent 63%),#0b2136;border-top:5px solid #51d8c2}
+#main .chart-card .card__title{font:600 26px 'Songti SC',serif}
+body #kpis .kpi--hero{padding-left:16px;border-left:4px solid #126b6a;background:#dbedea}
+body #kpis .kpi--hero .kpi__num{color:#08504a}
+#main .chart-card .chart-foot{border-top:1px dashed #d4ffff55}
+}
+#main .revision button[data-side] small{font-weight:600}
+#main .revision button[data-side=loss] small{color:#a53b19}
+#main #kpis .kpi__body{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#main #kpis .kpi__spark{flex:0 1 24%;min-width:0;width:24%;max-width:24%;overflow:hidden}
+#main #kpis .kpi__spark svg{width:100%;height:auto;max-height:32px}
+#main #kpis .kpi--hero .kpi__num{font-size:clamp(30px,3vw,56px)}
+@media(prefers-reduced-motion:no-preference){#lineChart svg{animation:plotIn 1s ease-out}@keyframes plotIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+watch('.revision',()=>list('.revision button').forEach(b=>{if(b.querySelector('small'))b.dataset.side=b.textContent.includes('较整体 -')?'loss':'gain'}))
+})
+</script>
+</body>
 </html>

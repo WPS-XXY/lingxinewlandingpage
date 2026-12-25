@@ -27,6 +27,10 @@ body #letterDesk{box-shadow:0 16px 38px #42230e1a;border-radius:4px}
 body .intro-essay{background:transparent;border-left:2px solid #ad382d;padding-left:22px}
 }
 </style>
+<style>
+.post:after{content:attr(data-mark);display:block;font-size:17px;letter-spacing:.18em;color:#aa472d}.dear33{font:italic 22px/1.65 'Songti SC',serif;color:#914425}#letterDesk .envelope{transition:translate .35s}#letterDesk .envelope:hover{translate:0 -8px}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#letterDesk">跳到来信</a>
@@ -268,5 +272,26 @@ body .intro-essay{background:transparent;border-left:2px solid #ad382d;padding-l
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="app.js" defer></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#mainContent #letterDesk .envelope{filter:drop-shadow(1px 9px 6px #15281942);transition:translate .35s,filter .35s}
+#mainContent #letterDesk .envelope:hover{translate:0 -7px;filter:drop-shadow(2px 16px 11px #15281977)}
+#letterDesk .envelope .envelope-index{letter-spacing:.14em}
+#letterDesk .letter-pair:nth-child(2) .envelope-theme{color:#743020}
+#mainContent .intro .post{background:repeating-linear-gradient(120deg,#b54733 0 8px,#eedec4 8px 16px,#34646a 16px 24px,#eedec4 24px 32px) left top/100% 4px no-repeat,#f6ead3;padding:17px}
+@media(prefers-reduced-motion:no-preference){#letterDesk .envelope:not(.is-read) .letter-peek{animation:peekMail 7.8s infinite;animation-delay:var(--lag)}@keyframes peekMail{0%,20%,100%{translate:0}9%{translate:0 -12px;rotate:1deg}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+watch('#letterDesk',()=>list('.envelope').forEach((b,j)=>{b.style.setProperty('--lag',j*1.3+'s');let tag=b.querySelector('.envelope-index');if(tag&&!tag.dataset.no){tag.dataset.no=j+1;tag.textContent='NO. 0'+(j+1)+'　/　亲启'}}))
+
+})
+</script>
+</body>
 </html>

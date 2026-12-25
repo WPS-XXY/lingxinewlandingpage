@@ -33,6 +33,14 @@ body #main .revision{padding:8px 32px 28px;background:#1a2a35;border-bottom:3px 
 #main .task-card:not(:hover){box-shadow:none;border-radius:4px}
 }
 </style>
+<style>
+.revision[data-mode="0"] button{border-left:3px solid #ffad45!important;background:linear-gradient(115deg,#f5ad4026,transparent 62%)}.revision button small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;animation:signal 2.4s infinite}@keyframes signal{50%{box-shadow:0 0 0 4px #ffbd4544}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#main #overview{background:linear-gradient(112deg,#12232d 56%,#273e48)}#main .revision[data-mode="0"] button{border-left:4px solid #f9bb36;background:linear-gradient(125deg,#67491b75,transparent)}#main .revision label{line-height:1.6}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -771,5 +779,54 @@ body #main .revision{padding:8px 32px 28px;background:#1a2a35;border-bottom:3px 
 
   <script src="assets/echarts.min.js"></script>
   <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
-</html>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #main #overview{background:linear-gradient(101deg,#101c26 38%,#12243177),repeating-linear-gradient(115deg,#58708033 0 1px,transparent 1px 18px),#274253;border-bottom:4px solid #ffad39}
+#main .hero-workspace h1{letter-spacing:.045em}
+body #main .revision[data-mode="0"] button{position:relative;border:0!important;border-radius:0;padding-left:26px;background:linear-gradient(105deg,#4a3721,#212932);color:#fff}
+#main .revision[data-mode="0"] button:before{content:'';position:absolute;inset:0 auto 0 0;width:8px;background:repeating-linear-gradient(-45deg,#e7a433 0 6px,#1c2429 6px 12px);background-size:100% 34px}
+#main .revision button:hover small{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){#main .revision button:before{animation:conveyor 3s linear infinite}@keyframes conveyor{to{background-position:0 34px}}}
+
+</style>
+<style media="screen">
+
+body #main #overview{padding:24px 3%;background:#f3f2ee;border:0;min-height:0;color:#191914;box-shadow:none}
+body #main #overview h1{font:700 clamp(32px,3.35vw,69px)/1.15 system-ui;letter-spacing:-.055em;color:#201e18}
+body #main #overview :is(.hero-workspace__meta,.hero-workspace__sub,.eyebrow,.hero-workspace__actions p){color:#56564e}
+body #main #overview .hero-workspace__meta span{color:#53544d;background:none;padding:0}
+body #main #overview .btn--primary{background:#25241f;color:white}
+body #main #overview .btn--ghost{color:#25241f;border:1px solid #888;background:white}
+body #main .revision[data-mode]{display:grid;grid-template-columns:27% minmax(0,1fr);gap:0;background:#201f1d;border:0;color:#fff;padding:0;margin:0}
+body #main .revision[data-mode] label{grid-column:1;grid-row:1/span var(--n,2);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:#ff6030;color:#1c1913;padding:clamp(15px,2vw,40px);font:600 17px system-ui;gap:10px}
+body #main .revision[data-mode] label:before{content:attr(data-total);font:600 clamp(84px,11vw,186px)/1 Arial;letter-spacing:-.075em;order:1}
+body #main .revision[data-mode] label select{order:2;background:none;color:#161614;border:0;border-radius:0;border-bottom:2px solid;width:100%;max-width:100%;padding:10px 0;font:600 clamp(15px,1.65vw,32px) system-ui}
+body #main .revision[data-mode] button{grid-column:2;display:block;position:relative;text-align:left;border:0!important;border-bottom:1px solid #ffffff40!important;background:none;border-radius:0;padding:24px 3vw;color:#f9f7f2;font:500 clamp(17px,1.55vw,26px)/1.65 system-ui;transition:background .2s}
+body #main .revision[data-mode] button small{display:block;color:#f4ab84;letter-spacing:.05em;font:15px monospace;margin-bottom:14px}
+#main .revision[data-mode] button small b{color:white}
+body #main .revision[data-mode] button:before,body #main .revision[data-mode] button small:before{display:none}
+body #main .revision[data-mode] button:hover{background:#393731}
+@media(max-width:800px){body #main .revision[data-mode]{display:block}body #main .revision[data-mode] label{display:grid;grid-template-columns:1fr auto}body #main .revision[data-mode] label:before{font-size:45px}body #main .revision[data-mode] label select{grid-column:1/-1}body #main .revision[data-mode] button{width:100%}}
+@media(prefers-reduced-motion:no-preference){#main .revision button{animation:dispatchIn .6s backwards}#main .revision button+button{animation-delay:.15s}@keyframes dispatchIn{from{opacity:0;translate:0 10px}}}
+
+body #main .revision[data-mode]{height:auto;max-height:none;align-items:stretch;grid-auto-rows:minmax(min-content,auto)}
+body #main .revision[data-mode] button{height:auto;max-height:none;white-space:normal;overflow:visible}
+body #main .revision[data-mode] label{height:auto;min-height:0;box-sizing:border-box}
+body #main .revision[data-mode] label:before{font-size:clamp(65px,9vw,142px)}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s)
+ const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+
+const tickets=q('.revision')
+function format(){const label=tickets.querySelector('label'),n=tickets.querySelectorAll('button').length
+label.firstChild.nodeValue=tickets.dataset.mode==='0'?'需优先排除的阻塞':'最近到期的工单'
+label.dataset.total=String(n).padStart(2,'0')
+tickets.style.setProperty('--n',Math.max(n,1))}
+new MutationObserver(format).observe(tickets,{childList:true});format()
+
+})
+</script>
+</body></html>

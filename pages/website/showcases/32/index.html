@@ -36,6 +36,10 @@ body .hero .chips button{border-radius:5px}
 body .hero .revision{background:transparent;border-left:2px solid #c78a57}
 }
 </style>
+<style>
+.night33 .filmStamp{position:absolute;bottom:4%;left:6%;font:13px monospace;color:#ffc488}#film-img{animation:filmDrift 18s ease-in-out infinite alternate}@keyframes filmDrift{to{scale:1.055;translate:-1% 0}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -359,5 +363,28 @@ body .hero .revision{background:transparent;border-left:2px solid #c78a57}
 
   <script src="./assets/js/data.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#film-frame .film-photo{position:relative}
+#film-frame .radioDial{display:flex;align-items:center;gap:3px;position:absolute;left:6%;bottom:9%;z-index:4;height:42px;width:42%;pointer-events:none;color:#ffc789;filter:drop-shadow(0 2px 4px #000)}
+.radioDial i{width:2px;flex:1;max-width:4px;background:currentColor;height:var(--level);border-radius:4px}
+body #main .hero .stage-quote{border:0;padding-left:0;background:none}
+body #main .hero .stage-quote figcaption{padding-top:12px;border-top:1px solid #ffedce42}
+@media(prefers-reduced-motion:no-preference){.radioDial i{animation:rainBand 1.8s ease infinite alternate;animation-delay:var(--speed)}@keyframes rainBand{to{scale:1 .22}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const dial=make('div','radioDial',el('.film-photo'));dial.setAttribute('aria-hidden','true')
+for(let j=0;j<43;j++)make('i','',dial).style.cssText='--level:'+(12+85*Math.abs(Math.sin(j*1.8)*Math.cos(j*.4)))+'%;--speed:'+(-2.6+Math.cos(j*.63)*.8)+'s'
+watch('#stage-quote-text',()=>{if(!still)el('#stage-quote-text').animate([{opacity:.1,translate:'0 10px'},{}],550)})
+
+})
+</script>
+</body>
 </html>

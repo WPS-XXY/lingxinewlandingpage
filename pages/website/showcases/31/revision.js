@@ -11,6 +11,6 @@ Q('input',box).oninput=e=>{dear.textContent=e.target.value.trim()?e.target.value
 Q('button',box).onclick=()=>{let list=A('#letterDesk .envelope:not(.is-read)');if(!list.length)list=A('#letterDesk .envelope');list[Math.floor(Math.random()*list.length)]?.click()}
 
 
-let post=document.createElement('output');post.className='post';box.append(post);function update(){post.textContent='已拆阅　'+A('#letterDesk .is-read.envelope').length+' / '+A('#letterDesk .envelope').length+' 封'}new MutationObserver(update).observe(Q('#letterDesk'),{attributes:true,attributeFilter:['class'],childList:true,subtree:true});update()
+let post=document.createElement('output');post.className='post';box.append(post);function update(){post.dataset.mark=A('#letterDesk .envelope').map(x=>x.classList.contains('is-read')?'●':'○').join(' ');post.textContent='已拆阅　'+A('#letterDesk .is-read.envelope').length+' / '+A('#letterDesk .envelope').length+' 封'}new MutationObserver(update).observe(Q('#letterDesk'),{attributes:true,attributeFilter:['class'],childList:true,subtree:true});update()
 
 })()

@@ -842,6 +842,10 @@ body .home .toc .chapter{border-color:#e6dfd4}
 body .home .toc .chapter:hover{background:#f4eee3}
 }
 </style>
+<style>
+.readMeter{display:flex;gap:5px;max-width:22%;align-items:center}.readMeter i{width:12px;height:25px;background:#e5dbcd;transform:skew(-9deg)}.readMeter i.read{background:#ac4936;animation:readInk .45s}.essay-shell .para-paper{background:repeating-linear-gradient(transparent 0 1.88em,#ae93631a 1.88em 1.93em)}.essay-shell .para-note.locked-note{font-style:italic;color:#775339}.chapter:hover .num{transform:rotate(-8deg);transition:.3s}@keyframes readInk{from{scale:1 0}}@media(max-width:780px){.readMeter{display:none}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <header class="topbar" role="banner">
@@ -1273,6 +1277,20 @@ function setModalOpenClass() {
  * 01 · 路由、首页、单元页与四板块渲染
  * ============================================================ */
 function getUnit(id) { return state.units.find(u => u.id === id) || null; }
+
+window.lessonSelection=()=>{
+ const u=currentUnit()||getUnit(document.querySelector('.chapter')?.dataset.id)||state.units[0]
+ const prompt=getMainPrompt(u)||u.prompts[0]
+ let items=[],add=(title,ask,answer)=>{if(ask)items.push({title,ask,answer,ref:prompt?.text})}
+ add(u.title,u.coreQuestion,u.exam.summary)
+ for(const b of u.exam.breakdown)add('审题意','「'+b.quote+'」\n'+b.ask,b.todo)
+ add('明立意',u.theme.formula.sentence,[u.theme.formula.content,u.theme.formula.meaning].join('\n'))
+ for(const c of u.materials.categories)add('选材料 · '+c.name,u.materials.angleTip,c.items.join('\n'))
+ for(const m of u.methods)add('讲方法',m.name+'\n'+m.oneLine,m.steps.join('\n'))
+ for(const [j,p] of u.essay.paragraphs.entries())add(u.essay.title+' · 第 '+(j+1)+' 段',p.text,p.role+'\n'+p.comment)
+ for(const step of u.flow)add('动笔修改',step.step,step.tip)
+ return {writing:true,items,start:0}
+}
 function currentUnit() { return ui.route.view === 'unit' ? getUnit(ui.route.unitId) : null; }
 function getMainPrompt(u) { return (u.prompts || []).find(p => p.no === u.mainPromptNo) || (u.prompts || [])[0] || null; }
 function getSelectedPrompt(u) {
@@ -1436,8 +1454,8 @@ function renderHome() {
       <div class="jacket ${group?.volume==='七下'?'spring':''}">
         <div class="stamp">七 年 级　 /　 写 作 实 践</div>
         <h1>作文讲评<span>集</span></h1>
-        <div class="verse">从日常里取材，把感受写具体。</div>
-        <i></i><i></i><i></i>
+        <div class="verse">${group?.volume==='七下'?'在细节里写人，在景物里寄情。':'从日常里取材，把感受写具体。'}</div>
+        <button class="cinema">放映第一课　↗</button><i></i><i></i><i></i>
       </div>
       <div class="toc">
        <div class="terms">${groups.map(g=>`<button class="${group===g?'chosen':''}" data-action="term" data-term="${escAttr(g.volume)}">${esc(g.volume==='七上'?'七年级上册':g.volume==='七下'?'七年级下册':g.volume)}</button>`).join('')}<small>${group?.units.length||0} 个单元</small></div>
@@ -1477,7 +1495,7 @@ function renderUnit(unit, secKey) {
         <div class="eyebrow">${esc(unit.volume)} · 第${cnNum(unit.no)}单元 · 写作 · 教材 ${esc(unit.page || '待补充')}</div>
         <div class="unit-title-line"><h1>${esc(unit.title)}</h1><span class="unit-q">${esc(unit.coreQuestion)}</span></div>
       </div>
-      <div class="unit-abilities">${(unit.ability || []).slice(0, 4).map(a => `<span>${esc(a)}</span>`).join('')}</div>
+      <button class="cinema">16:9 放映</button><div class="unit-abilities">${(unit.ability || []).slice(0, 4).map(a => `<span>${esc(a)}</span>`).join('')}</div>
     </header>
     ${renderPromptCard(unit)}
     <div class="unit-body">
@@ -1699,7 +1717,8 @@ function boardEssay(unit) {
     </div>
     <div class="essay-title-row">
       <div><h3>${esc(e.title)}</h3><p class="essay-summary">${esc(e.summary || '')}</p></div>
-      <div class="essay-seal" aria-hidden="true">逐段<br>批注</div>
+      <div class="readMeter" aria-label="已揭示段落">${e.paragraphs.map((_,j)=>`<i class="${j<revealed?'read':''}"></i>`).join('')}</div>
+      <div class="essay-seal"  aria-hidden="true">逐段<br>批注</div>
     </div>
     <div class="para-list">
       ${e.paragraphs.map((p, i) => {
@@ -1724,14 +1743,14 @@ function boardEssay(unit) {
             <span class="locked-text">${pLabel(n)} · 待揭示</span>
             <button data-action="reveal-to" data-n="${n}" type="button">${ic('eye', 13)} 揭示到${pLabel(n)}</button>
           </div>
-          <aside class="para-note locked-note" aria-hidden="true"><span>方法与批注将同步出现</span></aside>
+          <aside class="para-note locked-note" aria-hidden="true"><span>${n===1?'读题猜一猜，作者会从哪个场景起笔？':n===total?'试着用开头的一个物件或动作收尾。':'如果你来写，下一段会接住上文哪个细节？'}</span></aside>
         </article>`;
       }).join('')}
     </div>
     ${revealed < total ? `
       <div class="reveal-next-wrap">
         <button class="btn primary big" data-action="reveal-next">${ic('eye', 17)} 揭示下一段（${revealed + 1}/${total}）</button>
-        <span>课堂节奏建议：读一段 → 停一停 → 让学生先说“好在哪里” → 再点开批注</span>
+        <span>课堂节奏建议：${revealed===0?'先把标题读两遍，猜一猜文中会出现什么。':revealed===1?'圈出开头最能抓住你的一个词，试着换一个词读读。':revealed===total-1?'先自己写一句结尾，再和原文对读。':'找一句写得最慢的地方，说说为什么这里值得停一下。'}</span>
       </div>` : ''}
     <div class="borrow-grid">
       <div class="borrow card">
@@ -3660,5 +3679,95 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else initApp();
 
 </script>
+
+<style>
+
+button.cinema{position:relative;z-index:2;background:#163c68;color:white;border:0;font:600 15px/1.2 system-ui;padding:12px 18px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.land button.cinema{margin:8px 0 0 12px;color:white;background:#103f68;border:1px solid #fff9}
+.jacket button.cinema{margin-top:16px;background:#833b21}
+body:has(#cinema[open]){overflow:hidden}
+dialog#cinema{--ink:#143960;--mark:#1169b5;--paper:#f6fafc;position:fixed;inset:0;margin:auto;background:var(--paper);width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;max-width:none;max-height:none;padding:0;box-sizing:border-box;border:none;overflow:hidden;color:var(--ink);container-type:inline-size}
+dialog#cinema::backdrop{background:#10141b}
+dialog#cinema.writing{--ink:#422719;--mark:#a24622;--paper:#fff9eb;background:linear-gradient(90deg,transparent 6%,#b9553026 6% 6.1%,transparent 6.1%),repeating-linear-gradient(#fff9ed 0 3.95cqw,#e7dcc7 3.95cqw 4cqw)}
+#cinema .frame{position:absolute;inset:0;display:grid;grid-template-rows:7cqw 1fr 7cqw;padding:0 5cqw;box-shadow:inset 0 .55cqw var(--mark)}
+#cinema.writing .frame{padding-inline:8cqw;box-shadow:none}
+#cinema .strip{display:flex;align-items:center;gap:1cqw;font:600 1.55cqw/1.3 system-ui;color:var(--mark);border-bottom:1px solid currentColor}
+#cinema .strip:last-child{border:0;border-top:1px solid currentColor}
+#cinema .strip b{margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cinema .strip button{border:1px solid currentColor;cursor:pointer;border-radius:.45cqw;padding:.78cqw 1.12cqw;white-space:nowrap;font:600 1.45cqw/1.2 system-ui;background:var(--paper);color:var(--ink);height:auto;min-width:0}
+#cinema button:is(.lit,:hover:not(:disabled)){background:var(--mark);color:white}
+#cinema button:disabled{opacity:.35}
+#cinema .read{align-self:center;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;letter-spacing:.02em;font:550 var(--size,2.55cqw)/1.54 system-ui}
+#cinema.writing .frame[data-number]:after{content:attr(data-number);position:absolute;right:8cqw;bottom:8cqw;color:#a1462012;font:italic 21cqw/1 Georgia;pointer-events:none}
+#cinema.writing .read{font-family:STSong,"Songti SC",serif;font-weight:600}
+#cinema canvas{position:absolute;top:7cqw;left:0;width:100%;height:42.25cqw;touch-action:none;cursor:crosshair;pointer-events:none}
+#cinema canvas.draw{pointer-events:auto}
+@media(prefers-reduced-motion:no-preference){#cinema .read{animation:turnLeaf .35s ease-out}@keyframes turnLeaf{from{translate:0 1cqw;opacity:.3}}}
+@media(max-width:800px){button.cinema{font-size:12px;padding:9px}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+document.addEventListener('click',e=>{
+ const launch=e.target.closest('.cinema');if(!launch)return
+ e.preventDefault();e.stopImmediatePropagation()
+ const {items,start,writing}=window.lessonSelection(launch)
+ if(!items.length)return
+ const d=document.createElement('dialog');d.id='cinema';d.classList.toggle('writing',!!writing)
+ d.innerHTML='<div class="frame"><div class="strip"><b></b><button>字−</button><button>字＋</button><button>圈画</button><button>清除</button><button>退出</button></div><div class="read"></div><div class="strip"><button>上一屏</button><b></b><button>原文</button><button class="lit">讲解</button><button>下一屏</button></div></div><canvas width="1920" height="811"></canvas>'
+ document.body.append(d);d.showModal()
+ const [minus,plus,pen,clear,exit,prev,source,explain,next]=d.querySelectorAll('button'),[head,count]=d.querySelectorAll('b'),read=d.querySelector('.read'),c=d.querySelector('canvas'),ctx=c.getContext('2d')
+ let pos=Math.max(0,start),kind='ask',page=0,scale=2.55,parts=[],down=false,home=0
+ function chunk(){
+  const t=items[pos][kind]||'暂无内容';parts=[]
+  read.style.setProperty('--size',(writing&&t.trim().length<38&&!t.includes('\n')?scale+1:scale)+'cqw')
+  const h=d.clientWidth*.399
+  let rest=t.trim()
+  while(rest){
+   let lo=1,hi=Math.min(560,rest.length)
+   while(lo<hi){let m=Math.ceil((lo+hi)/2);read.textContent=rest.slice(0,m);if(read.scrollHeight<=h)lo=m;else hi=m-1}
+   if(lo<rest.length){let cut=Math.max(...['。','！','？','；','，','\n'].map(x=>rest.lastIndexOf(x,lo-1)));if(cut>lo*.62)lo=cut+1}
+   parts.push(rest.slice(0,lo));rest=rest.slice(lo).trimStart()
+  }
+  if(!parts.length)parts=['—']
+  paint()
+ }
+ function paint(){
+  page=Math.min(parts.length-1,Math.max(0,page))
+  let a=items[pos]
+  head.textContent=a.title+'　/　'+({ask:writing?'研读':'思考',ref:'原文',answer:'讲解'})[kind]
+  count.textContent=(pos+1)+' / '+items.length+'　·　'+(page+1)+' / '+parts.length+' 屏'
+  read.textContent=parts[page];clearInk()
+  const sheet=read.parentElement
+  if(writing&&kind==='ask'&&read.scrollHeight<d.clientWidth*.18)sheet.dataset.number=String(pos+1).padStart(2,'0')
+  else delete sheet.dataset.number
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)read.animate([{opacity:.3,translate:'0 .7cqw'},{}],{duration:290})
+  source.hidden=!a.ref;source.textContent=kind==='ref'?'返回':'原文'
+  explain.hidden=!a.answer;explain.textContent=kind==='answer'?'返回':'揭晓讲解'
+  prev.disabled=!pos&&!page;next.disabled=pos===items.length-1&&page===parts.length-1
+  next.textContent=page+1<parts.length?'下一屏':writing?'下一节':'下一题'
+ }
+ function step(dir){
+  if(page+dir>=0&&page+dir<parts.length){page+=dir;paint();return}
+  if(!items[pos+dir])return
+  pos+=dir;kind='ask';page=dir>0?0:999;chunk()
+ }
+ function toggle(k){if(!items[pos][k])return
+  if(kind==='ask')home=page
+  kind=kind===k?'ask':k;page=kind==='ask'?home:0;chunk()}
+ function clearInk(){ctx.clearRect(0,0,c.width,c.height)}
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);source.onclick=()=>toggle('ref');explain.onclick=()=>toggle('answer')
+ minus.onclick=()=>{scale=Math.max(2,scale-.3);chunk()};plus.onclick=()=>{scale=Math.min(4,scale+.3);chunk()}
+ exit.onclick=()=>d.close();clear.onclick=clearInk;pen.onclick=()=>pen.classList.toggle('lit',c.classList.toggle('draw'))
+ function xy(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=true;ctx.beginPath();ctx.moveTo(...xy(e));ctx.lineWidth=6;ctx.strokeStyle='#d43f28';ctx.lineCap='round'}
+ c.onpointermove=e=>{if(down){ctx.lineTo(...xy(e));ctx.stroke()}};c.onlostpointercapture=()=>down=false
+ const keys=e=>{if(!d.open)return;e.stopImmediatePropagation();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}if(e.key==='Escape'){e.preventDefault();d.close()}}
+ window.addEventListener('keydown',keys,true)
+ const obs=new ResizeObserver(chunk);obs.observe(d);d.onclose=()=>{obs.disconnect();window.removeEventListener('keydown',keys,true);d.remove()};chunk()
+},true)
+
+})();</script>
 </body>
 </html>

@@ -29,6 +29,10 @@ body .editor,body .preview{box-shadow:none;border-radius:4px}
 body .metric-value{font-variant-numeric:tabular-nums}
 }
 </style>
+<style>
+.costRibbon .marginRate{font:500 16px/2 Georgia,serif;color:#fff3d4}.costRibbon>div{animation:wipe .65s ease-out}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}.preview .pv-head{border-bottom:3px double #923848;padding-bottom:16px}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -285,5 +289,62 @@ body .metric-value{font-variant-numeric:tabular-nums}
 </div>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><style>
+
+@media screen{
+body:has(.workspace){background:repeating-linear-gradient(90deg,#d3cec3 0 1px,transparent 1px 32px),repeating-linear-gradient(0deg,#d3cec3 0 1px,#dfdcd3 1px 32px)}
+body:has(.workspace) .topbar{background:#fffdf6;border:0}
+body:has(.workspace)>.revision{width:100%;max-width:none;margin:0;background:#711828;padding:24px 4%;display:flex;gap:3vw;justify-content:space-between;align-items:center;border:0;flex-wrap:wrap;border-radius:0}
+body>.revision label{display:grid;gap:6px;font-size:13px}
+body>.revision label input{font:24px Georgia;width:170px;padding:5px 0;color:white;border:0;border-bottom:1px solid #ffffff85;background:none;border-radius:0}
+body>.revision span strong{font:clamp(36px,4vw,72px)/1 Georgia}
+body>.revision .costRibbon{flex:1;max-width:480px;min-width:250px}
+body>.revision output{font-size:18px}
+body>.revision .primary33:not([hidden]){background:#fff1d5;color:#681823}
+body main.workspace{gap:3%;padding:0;width:93%;max-width:1540px;margin:36px auto}
+body main.workspace .editor{background:#fcfaf4;border:0;border-radius:0;box-shadow:0 8px 24px #39210f1a}
+body main.workspace .editor-head{padding:16px 20px;border-bottom:2px solid #2e2824}
+body main.workspace .editor-head h2{font:700 21px Georgia,serif}
+body main.workspace .preview{background:none;border:none;box-shadow:none;padding:0}
+body .workspace .preview .preview-paper{background:#fffefa;border:0;border-radius:0;box-shadow:0 12px 30px #34251921,4px 5px #e6e2d7,7px 9px #fffbf1;transform:rotate(1deg);transition:transform .3s}
+@media(max-width:760px){body .editor-head:after{content:'左右滑动查看数量和小计';font-size:12px;color:#744736}}
+body .workspace .preview:hover .preview-paper{transform:none}
+body .preview-body .pv-head{border-top:4px double #852339;padding-top:16px}
+body .preview-body .pv-head:before{content:'报价单';font:700 22px/1.3 Georgia,serif;letter-spacing:.12em;color:#771b2a;white-space:nowrap}
+body .preview-body .pv-head{flex-wrap:wrap;gap:10px}
+body .preview-body .pv-line{padding-block:11px;border-bottom:1px dotted #a99781}
+body .workspace #lineBody tr.is-checked{background:#f7e7dc}
+body .workspace #lineBody tr:hover{background:#fceac9}
+body .metrics{background:#fffdf6}
+@media(max-width:760px){body:has(.workspace)>.revision{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:18px}body>.revision .costRibbon,body>.revision output,body>.revision .primary33{grid-column:1/-1;grid-row:auto;min-width:0}body>.revision span strong{font-size:28px}body>.revision label input{width:100%;min-width:0}body main.workspace{margin:16px auto}}
+@media(prefers-reduced-motion:no-preference){body .preview-body .pv-stamp{animation:seal .6s backwards .32s}@keyframes seal{from{scale:1.7;opacity:0}to{scale:1;opacity:1}}}
+}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+q('main.workspace').after(q('.metrics'))
+})</script>
+<!-- Scene polish -->
+<style>
+
+body .revision .costRibbon{position:relative;padding-inline:18px;border-inline:1px dashed #fff7}
+body .revision .costRibbon div i{transition:width .45s}
+body .revision>span>strong{font-variant-numeric:tabular-nums}
+body .revision>output{position:relative;line-height:1.45}
+body .revision>output:after{display:block;content:attr(data-used);font:13px system-ui;color:#ffdfbf;margin-top:4px}
+#tableScroll tr:focus-within{box-shadow:inset 4px 0 #942c38;background:#fff5db}
+@media(max-width:700px){body .revision .costRibbon{border:0;padding-inline:0}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+watch('.revision',()=>{let d=el('.revision output'),n=Number(el('.revision>span strong')?.textContent.replace(/[^.0-9]/g,'')),limit=+el('.revision label input')?.value;if(d)d.dataset.used=limit>0&&Number.isFinite(n)?'预算使用 '+(100*n/limit).toFixed(1)+'%':''})
+
+})
+</script>
+</body>
 </html>

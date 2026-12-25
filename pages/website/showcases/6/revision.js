@@ -12,7 +12,7 @@ watch('.kpis',paint);sel.onchange=paint;Q('button',box).onclick=async e=>{try{aw
 
 
 let rows=document.createElement('article');box.append(rows)
-function grid(){let a=curMeeting().actions.filter(x=>!x.done&&(!sel.value||(x.owner||'待分配')===sel.value)).sort((a,b)=>(a.due||'末').localeCompare(b.due||'末'));rows.innerHTML=a.map(x=>'<div class="handoff"><strong>'+esc33(x.owner||'待分配')+'</strong><time>'+esc33(x.due||'日期待定')+'</time><span>'+esc33(x.title)+'<small>'+esc33(x.deliverable||'交付物待定')+'</small></span></div>').join('')||'待办已全部完成'}
+function grid(){let a=curMeeting().actions.filter(x=>!x.done&&(!sel.value||(x.owner||'待分配')===sel.value)).sort((a,b)=>(a.due||'末').localeCompare(b.due||'末'));rows.innerHTML=(a.length?'<div class="dueSummary">'+new Set(a.map(x=>x.owner).filter(Boolean)).size+' 位负责人　/　'+a.length+' 项待交付　·　'+a.filter(x=>!x.due||!x.owner||!x.deliverable).length+' 项信息待补</div>':'')+a.map(x=>'<div class="handoff"><strong>'+esc33(x.owner||'待分配')+'</strong><time>'+esc33(x.due||'日期待定')+'</time><span>'+esc33(x.title)+'<small>'+esc33(x.deliverable||'交付物待定')+'</small></span></div>').join('')||'待办已全部完成'}
 watch('.kpis',grid);sel.addEventListener('change',grid)
 
 })()

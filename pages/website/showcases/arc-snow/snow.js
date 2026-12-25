@@ -115,7 +115,35 @@ el.onpointerdown=e=>{if(state!=='run')start();el.setPointerCapture(e.pointerId);
 el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)}
 function move(e){target=clamp((e.clientX/innerWidth-.5)*13,-5.8,5.8)}
 const lane=n=>Math.sin(n*1.8)*3.55
+// Scenic detail
+
+// Cableway crosses the piste above the flags.
+const wire=group(scene,0,7.5,-29)
+for(let s of [-1,1]){
+ box(wire,dark,s*12,-4,0,.32,8,.33)
+ box(wire,dark,s*12,-.14,0,1,.25,1.6)
+ box(wire,dark,0,0,.55*s,54,.052,.052)
+}
+flatten(wire)
+const gondolas=Array.from({length:6},(_,j)=>{
+ const cab=group(scene)
+ box(cab,dark,0,-.46,0,.07,1,.08)
+ box(cab,j%2?red:0x135a9c,0,-1.55,0,1.72,1.38,1.38)
+ box(cab,snow,0,-.86,0,1.86,.13,1.48)
+ box(cab,dark,0,-1.37,0,1.76,.7,1.4)
+ box(cab,snow,0,-1.34,.72,.072,.68,.06)
+ flatten(cab);return cab
+})
+
 loop((dt,t)=>{
+
+gondolas.forEach((cab,j)=>{
+ const side=j%2?1:-1
+ cab.position.set(side*((j*7+(less?0:t*1.7))%42-21),7.5,-29+.55*side)
+ cab.rotation.z=less?0:.05*Math.sin(t*1.4+j)
+})
+
+
  if(state==="end")return
  if(state==='tour'&&less){dt=0;t=0}
  distance+=dt*(state==='tour'?7:11+(45-time)*.15)

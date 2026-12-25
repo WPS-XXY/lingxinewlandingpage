@@ -325,6 +325,14 @@ body .revision .shelf label input{background:white;color:#132c2c}
 body .revision .shelf label:not([data-diff=true]) input{color:#132c2c}
 }
 </style>
+<style>
+.revision .row33 output{display:block;padding:5px 0 13px;background:linear-gradient(90deg,#ffc477 var(--count),#ffffff35 0) left bottom/100% 6px no-repeat}.shelf label[data-diff=true]{box-shadow:inset 5px 0 #df6926;background:#ffefe1!important}.shelf label:focus-within{transform:translateX(4px)}.shelf label{transition:transform .25s}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+body .wrap .page-head{padding:20px 22px;border-top:8px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#f3af41 0 14px,#25372f 14px 28px) border-box}body .wrap .shelf label:has(input:focus){background:#fff2ca!important}body .wrap .shelf label[data-diff=true]{background:#ffe8ce!important}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -1169,5 +1177,135 @@ $('#btnExport').addEventListener('click', () => {
 })();
 renderAll();
 </script>
-<script defer src="revision.js"></script></body>
-</html>
+<script defer src="revision.js"></script><style>
+
+body:has(#tableScroll){background:#e8ebef}
+body main.wrap:has(.revision){display:block;width:95%;margin:auto;max-width:1540px;padding:14px 0}
+body main.wrap .page-head{border:0;background:none;padding-inline:0}
+body main.wrap .page-head h1{font-size:clamp(24px,3vw,52px)}
+body main.wrap .revision{background:#183da1;color:white;border:none;border-radius:0;padding:20px;margin-bottom:24px}
+body main.wrap .revision .row33{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:none;padding:0}
+body main.wrap .revision .row33 select{width:auto}
+body main.wrap .revision .row33 :is(small,output){color:#e2edff}
+body main.wrap .revision .row33 button{background:#d4ff38;color:#142957}
+body main.wrap .revision .row33 button+button{background:none;border:1px solid #ffffff75;color:white}
+body main.wrap .revision .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#c8ced8;max-height:none;overflow:visible;padding:0;margin:20px 0 0}
+body main.wrap .shelf label:not([hidden]){position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;gap:6px;padding:14px;background:#f9fbff;color:#132e67;border:none;border-radius:0;margin:0}
+body main.wrap .shelf label[hidden]{display:none}
+body main.wrap .shelf label[data-diff=true]{background:#ffe1b6}
+body main.wrap .shelf label:focus-within{background:#e3edff}
+body main.wrap .shelf label span{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+body main.wrap .shelf label small{font-size:12px;color:#4d5975}
+body main.wrap .shelf label input{background:white;color:#153474;width:100%;border:1px solid #92a4bf;padding:9px 4px}
+.shelf .specimen{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font:11px/1.4 monospace;overflow-wrap:anywhere;color:#4b6188}
+.specimen svg{width:100%;height:94px;background:radial-gradient(#ccd9ed 1px,transparent 1px) center/10px 10px;transition:transform .4s}
+.shelf label:hover svg,.shelf label:focus-within svg{transform:translateY(-5px)}
+@media(max-width:1050px){body main.wrap .revision .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){body main.wrap .revision{padding:10px}body main.wrap .revision .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}body main.wrap .shelf label:not([hidden]){padding:9px;grid-template-columns:1fr}body main.wrap .revision .row33 small{order:5}.specimen svg{height:72px}}
+@media(prefers-reduced-motion:no-preference){.specimen path{stroke-dasharray:800;animation:trace 1.6s ease-out}@keyframes trace{from{stroke-dashoffset:800}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+
+const shapes=[
+'M26 67V13H113V67ZM26 67L8 80H130L113 67M31 19H108V61H31ZM60 74H78',
+'M46 17L70 6L100 14V77L72 86L46 76ZM46 17L72 25L100 14M72 25V86M52 30L66 34M52 37L66 41M52 44L66 48M52 62L66 66',
+'M14 10H126V68H14ZM20 16H120V62H20ZM64 68V81H42H98H76V68M34 48L52 30M42 49L70 21',
+'M16 41L40 19H122V56L99 73H16ZM16 41H99L122 19M99 41V73M25 51H48M25 57H48M25 63H48',
+'M47 43Q33 5 51 5H87Q105 5 91 43ZM47 43L29 54V60H109V54L91 43M29 54H109M69 60V76L36 83M69 76L103 83M69 76V87M30 53L24 33H38M108 53L114 33H100',
+'M10 39L41 15H130V55L100 78H10ZM10 39H100L130 15M100 39V78M23 47V69M36 47V69M49 47V69M62 47V69M75 47V69M88 47V69',
+'M18 38L66 9L126 32V60L79 86L18 64ZM18 38L79 60L126 32M79 60V86M18 46L79 68M18 54L79 76']
+function sketch(){all('.shelf label').forEach((el,i)=>{
+ if(el.querySelector('.specimen'))return
+ let a=assets[i],k=/MacBook|ThinkPad/.test(a.name)?0:/工作站/.test(a.name)?1:/平板/.test(a.name)?2:/投影/.test(a.name)?3:/椅/.test(a.name)?4:/NAS/.test(a.name)?5:6
+ let art=document.createElement('div');art.className='specimen'
+ art.innerHTML='<svg aria-hidden="true" viewBox="0 0 140 94" fill="#d6e6ff" stroke="#1745b6" stroke-width="2" stroke-linejoin="round"><path d="'+shapes[k]+'"/>'+(k===3?'<circle cx="75" cy="57" r="12" fill="#1745b6"/><circle cx="75" cy="57" r="6" fill="#abdcff"/>':'')+'</svg>'
+ art.prepend(document.createTextNode(a.id+' / '+a.loc));art.title=a.spec;el.prepend(art)
+})}
+sketch();new MutationObserver(sketch).observe(q('.shelf'),{childList:true})
+
+})</script>
+<!-- Scene polish -->
+<style>
+
+#main .shelf label:focus-within,.shelf label:focus-within{outline:2px solid #2552be;background:#f3f8ff}
+body .shelf .specimen{position:relative;background:linear-gradient(135deg,#fff,#dbe4f4);border-bottom:1px solid #c9d3e1}
+.shelf label:not([hidden]) .specimen:after{content:'';position:absolute;top:0;left:6%;width:88%;height:2px;background:#3a65f7;opacity:0;box-shadow:0 2px 8px #5889ff}
+@media(prefers-reduced-motion:no-preference){.shelf label:is(:focus-within,:hover) .specimen:after,.shelf label:first-child .specimen:after{animation:scanTag 2.8s ease-in-out infinite}@keyframes scanTag{0%,75%,100%{opacity:0}15%,55%{opacity:.85}65%,100%{top:98%}}}
+.shelf label[data-diff=true] .specimen{background:#ffe3bf}
+body .shelf label:has(input:not(:placeholder-shown)) input:focus{font-weight:bold}
+
+</style>
+<style media="screen">
+
+body{background:#f6f5ef}
+body main.wrap .page-head{background:none;border:0;align-items:center;padding:8px 0 18px}
+body main.wrap .page-head h1{font-size:26px;padding:0}
+.page-head h1:before{display:none}
+body main.wrap .revision{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;padding:0;gap:0;color:#172223;border:1px solid #cccfc9}
+body main.wrap .revision .row33{display:flex;align-items:start;align-content:flex-start;gap:14px;background:#123e36;color:white;padding:clamp(20px,2.5vw,56px);flex-wrap:wrap}
+body main.wrap .revision .row33 strong{font:600 18px system-ui;color:#e0fc82;letter-spacing:.05em}
+body main.wrap .revision .row33 small{width:100%;color:#cee3db}
+body main.wrap .revision .row33 output{display:block;width:100%;margin:0;padding:16px 0 8px;border-top:1px solid #ffffff42;background:none;color:#fff;font-size:15px}
+body main.wrap .revision .row33 button{margin:0;background:#d5fb73;color:#162c22;border:0;border-radius:3px;padding:10px 14px}
+body main.wrap .revision .row33 button+button{background:transparent;color:white;border:1px solid #ffffff66}
+body main.wrap .revision .row33 select{width:100%;background:#18483f;color:white;border:1px solid #fffa;padding:9px}
+#countSlip{width:100%;margin:16px 0;color:#fff}
+#countSlip h2{font:550 clamp(25px,2.5vw,52px)/1.2 system-ui;letter-spacing:-.04em;margin:14px 0;color:white}
+#countSlip p{color:#c3ded1;line-height:1.7;margin:0}
+#countSlip b{display:block;color:#d5fb73;font:500 clamp(92px,10vw,178px)/1.2 Georgia;letter-spacing:-.08em;font-variant-numeric:tabular-nums}
+#countSlip b:after{content:" 件 · 账面";font:15px system-ui;letter-spacing:0;margin-left:20px}
+#countSlip i{display:block;height:5px;background:linear-gradient(90deg,#d5fb73 var(--count),#ffffff38 0);margin-top:28px;transition:background .35s}
+body main.wrap .revision .shelf{display:block;padding:16px 2%;background:white;max-height:none}
+body main.wrap .revision .shelf label:not([hidden]){display:grid;grid-template-columns:1fr 1.4fr 78px;align-items:center;gap:12px;background:white;border:0;border-bottom:1px solid #e1e3dd;padding:10px 12px;box-shadow:none;border-radius:0;color:#182724;outline:none;cursor:pointer}
+body main.wrap .revision .shelf label:is(.current,:focus-within){background:#ecf7d1;box-shadow:inset 4px 0 #124334}
+body main.wrap .revision .shelf label .specimen{grid-area:auto;background:none;height:auto;display:block;font:12px/1.55 monospace;color:#536259;border:0;padding:0;overflow-wrap:anywhere}
+.shelf .specimen svg,.shelf .specimen:after{display:none}
+body main.wrap .revision .shelf label span{font-size:16px}
+body main.wrap .revision .shelf label input{width:100%;height:40px;padding:5px;border:1px solid #c7cfc6;border-radius:3px;font-size:16px}
+@media(max-width:920px){body main.wrap .revision{grid-template-columns:100%}#countSlip{margin:0}#countSlip b{font-size:54px;float:right}#countSlip i{clear:both}body main.wrap .revision .shelf label:not([hidden]){grid-template-columns:1fr 66px;gap:4px}body main.wrap .revision .shelf label .specimen{grid-column:1/-1}}
+
+body main.wrap .revision .row33 #variance{display:block;font-size:17px;line-height:1.4;color:#e4ffa5;margin-top:12px}body main.wrap .revision .shelf label[data-diff=true] input{color:#962e1e;border-color:#c45436;background:#fff6ee}
+@media(max-width:920px){#countSlip b{float:none;display:block}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const q=s=>document.querySelector(s)
+ const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+
+const box=q('.revision'),shelf=q('.shelf'),card=document.createElement('div')
+card.id='countSlip'
+card.innerHTML='<p></p><h2></h2><b></b><p></p><i></i>'
+q('.revision output').before(card)
+function show(label){
+ shelf.querySelector('.current')?.classList.remove('current')
+ const item=label&&assets.find(a=>a.id===label.querySelector('input').dataset.id)
+ card.hidden=!item
+ if(!item)return
+ label.classList.add('current')
+ const [id,name,count,spec]=card.children
+ id.textContent=item.id+'　/　'+item.loc;name.textContent=item.name;count.textContent=item.qty;spec.textContent=item.spec
+ if(motion)count.animate([{opacity:.4,translate:'0 8px'},{}],290)
+}
+const first=()=>show(shelf.querySelector('label:not([hidden])'))
+first()
+shelf.addEventListener('focusin',e=>show(e.target.closest('label')))
+new MutationObserver(()=>{if(!shelf.querySelector('.current:not([hidden])'))first()}).observe(shelf,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true})
+
+})
+</script>
+<script>
+addEventListener("DOMContentLoaded",()=>{
+
+const field=document.createElement('span'),shelf=document.querySelector('.shelf')
+field.id='variance';document.querySelector('#countSlip i').before(field)
+function update(){let input=shelf.querySelector('.current input')
+ if(!input)return
+ const delta=input.valueAsNumber-Number(document.querySelector('#countSlip b').textContent)
+ field.textContent=!input.validity.valid?'请填写非负整数':isNaN(delta)?'待录入实盘数':delta===0?'账实相符':(delta<0?'盘亏 ':'盘盈 ')+Math.abs(delta)+' 件'}
+new MutationObserver(update).observe(document.querySelector('#countSlip b'),{childList:true})
+shelf.addEventListener('input',update);document.querySelector('.row33').addEventListener('click',()=>requestAnimationFrame(update));update()
+
+})
+</script></body></html>

@@ -262,6 +262,14 @@ body .machine-sign{letter-spacing:.06em}
 }
 </style>
 <style>
+.revision:after{content:attr(data-pos);font:600 13px/2 monospace;letter-spacing:.08em;color:inherit}.rail{background-image:repeating-linear-gradient(90deg,#fff8 0 1px,transparent 1px 10%)}#prizeLayer .cap-badge{animation:glint 3s infinite alternate}@keyframes glint{to{filter:brightness(1.17)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+.revision:after{display:block;text-align:center}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
 .plush{filter:drop-shadow(0 2px 2px #57200944)}
 .capsule .plush{transition:translate .18s ease}
 .capsule.aimed .plush{translate:0 -6px}
@@ -1161,5 +1169,28 @@ renderAll();
 applyClaw();
 requestAnimationFrame(loop);
 </script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body .side-col #poolList .pool-row{position:relative;border-bottom:1px dotted #b7684555;border-top:0}
+#poolList .pool-stock:after{content:'';height:4px;display:block;width:var(--bar,0);max-width:100%;background:repeating-linear-gradient(90deg,#c57721 0 7px,transparent 7px 9px);transition:width .5s;margin-top:3px}
+body #machineSvg{filter:drop-shadow(0 14px 15px #5013204d)}
+.machine-wrap .bulbs{position:absolute;pointer-events:none;top:14%;height:51%;display:flex;flex-direction:column;justify-content:space-around;left:3.2%}
+.machine-wrap .bulbs:last-child{left:auto;right:3.2%}
+.bulbs i{width:6px;height:6px;border-radius:50%;background:#fff4bf;box-shadow:0 0 5px 2px #ffb100}
+@media(prefers-reduced-motion:no-preference){.bulbs i{animation:marqueeLight 1.2s infinite alternate;animation-delay:var(--offset)}@keyframes marqueeLight{0%,30%{opacity:.2}70%,100%{opacity:1}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+for(let j=0;j<2;j++){const rail=make('div','bulbs',el('.machine-wrap'));for(let k=0;k<13;k++)make('i','',rail).style.setProperty('--offset',-k*.16+'s')}
+watch('#poolList',()=>list('.pool-stock').forEach(t=>t.style.setProperty('--bar',9*Number(t.textContent.match(/[0-9]+/)?.[0]||0)+'px')))
+
+})
+</script>
+</body>
 </html>

@@ -307,6 +307,14 @@ body .week-grid .day-col.today{background:#fff9ec}
 body .summary{padding-block:16px}
 }
 </style>
+<style>
+body .weekBars{position:relative;margin-bottom:33px}.weekBars:after{content:attr(data-peak);position:absolute;top:105%;left:0;color:#ffda96;font-size:12px}.weekBars i{transform-origin:bottom;animation:weekrise .8s both}.weekBars div:nth-child(even) i{animation-delay:.16s}@keyframes weekrise{from{transform:scaleY(.05)}}#weekGrid{background-image:linear-gradient(90deg,#788baf12 1px,transparent 1px);background-size:14.2857% 100%}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+body .weekBars:after{color:#30446e;font-size:13px}body>.revision>div:first-child{background:linear-gradient(128deg,#1b2c64 65%,#254695)}body .weekday{border-top:3px solid #859cce}body .weekday:nth-child(6),body .weekday:nth-child(7){border-color:#eab973;background:#fff4e4}body .revision textarea{background:repeating-linear-gradient(transparent 0 25px,#566ea921 25px 26px);line-height:26px}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -657,7 +665,7 @@ function buildRow(t){
   const tip=t.title+' · '+PRI[t.pri].label+'优先 · '+t.cat+(t.time?' · '+t.time:'')+(t.due!=null?' · 截止 '+fmtMD(dayDate(t.due)):'')+' · '+t.owner;
   row.innerHTML='<span class="check">'+statusGlyph(t,12)+'</span>'+
     '<span class="row-time">'+(t.time||'—')+'</span>'+
-    '<span class="row-main"><span class="row-title" title="'+esc(tip)+'">'+esc(t.title)+'</span></span>'+
+    '<span class="row-main"><span class="row-title" title="'+esc(tip)+'">'+esc(t.title)+'</span><small>'+esc([t.time,t.owner].filter(Boolean).join(' · '))+'</small></span>'+
     '<button class="link-btn res-btn" data-id="'+t.id+'" aria-label="改期：'+esc(t.title)+'">改期</button>';
   return row;
 }
@@ -685,10 +693,10 @@ function taskCard(t){
   b.className='task'+(t.done?' done':'')+(isOverdue(t)?' overdue':'');
   b.setAttribute('role','button');b.tabIndex=0;
   b.setAttribute('aria-pressed',t.done);
-  b.dataset.id=t.id;b.draggable=true;
+  b.dataset.id=t.id;b.dataset.pri=t.pri;b.draggable=true;
   b.setAttribute('aria-label',t.title+'，'+DAY_NAMES[t.day]+'，'+(t.done?'已完成':'进行中')+'，点击切换完成，按 Tab 查看详情');
   b.innerHTML='<span class="check">'+statusGlyph(t)+'</span>'+
-    '<span class="task-main"><span class="task-title">'+esc(t.title)+'</span></span>'+
+    '<span class="task-main"><span class="task-title">'+esc(t.title)+'</span><small>'+esc([t.time,t.owner].filter(Boolean).join(' · '))+'</small></span>'+
     '<button class="chip-more" type="button" data-id="'+t.id+'" aria-label="查看任务详情">⋯</button>';
   return b;
 }
@@ -1177,5 +1185,68 @@ document.querySelectorAll('#segFilter button').forEach(x=>{
 });
 renderAll();
 </script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><style>
+
+#weekGrid .task-main{display:block}
+#weekGrid .task-main small{display:block;color:#665f53;font:11px/1.4 system-ui;margin-top:4px;overflow-wrap:anywhere}
+#weekGrid .task{box-shadow:none;border:none;border-left:3px solid #7ca89d;background:#edf4ef;border-radius:2px}
+#weekGrid .task[data-pri=high]{background:#ffedc2;border-left-color:#dba431}
+#weekGrid .task.overdue{background:#fbe3da;border-left-color:#ce5021}
+#weekGrid .task.done{background:#efefea;border-left-color:#b7b8b0}
+#weekGrid .task:hover{box-shadow:0 3px 7px #3426001a}
+#weekGrid .today .day-head .d-date{background:transparent;color:#cc5028}
+body:has(#weekGrid){display:block;background:#f6f5ef;max-width:1700px;margin:auto;--edge:4vw}
+body:has(#weekGrid)>.container:is(.hero,.summary,.toolbar,.main-view,.table-sec){width:92%;margin:16px auto;padding-inline:0;max-width:none}
+body:has(#weekGrid) .hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:15px;background:none;border:none;padding:14px 0}
+body .hero h1{font:bold clamp(30px,4vw,65px)/1.1 system-ui;letter-spacing:-.06em;color:#1d232a}
+body .hero .week-range{font:500 clamp(18px,2.2vw,34px) Georgia,serif;color:#ca4e21}
+body:has(#weekGrid) .grid-shell{border:1px solid #cac7bf;box-shadow:0 6px #e4e2da,0 7px #c6c2b9;border-radius:4px;background:white;position:relative}
+body #weekGrid{background:#dedbd4;gap:1px;border:none}
+body #weekGrid .weekday{background:#242927;color:white;padding:17px 6px 10px;border:0;font-weight:500}
+body #weekGrid .day-col{background:#fffefa;border:0;min-height:320px}
+body #weekGrid .day-col:has(.day-head):hover{background:#fff6e6}
+body #weekGrid .day-head{height:auto;padding:14px 12px;font:500 36px Georgia;color:#2c2c23;border-bottom:1px dashed #dad7c8}
+body #weekGrid .day-head>*:first-child{font:inherit}
+body #weekGrid .day-col:has(.day-head).today,body #weekGrid .weekday:has(.today-dot){background:#eb5828;color:white}
+body #weekGrid .day-col.today{background:#fff1db!important}
+body:has(#weekGrid) .container .today-panel{margin-top:18px;background:#ffefcc;border:0;color:#3b2913}
+body:has(#weekGrid)>.revision{width:92%;margin:32px auto;display:grid;grid-template-columns:1fr 2fr 1fr;background:#252c28;border-radius:5px;padding:24px;gap:16px}
+body>.revision>div:first-child{background:none;padding:0}
+body>.revision textarea{background:#fffcf3;color:#1d2622;height:175px;min-height:0;grid-row:1/3;grid-column:2}
+body>.revision .weekBars:after,body>.revision .due-title,body>.revision .due-title span,body>.revision .weekBars *{color:#fff5df}body>.revision .weekBars{grid-column:3;background:none}
+body:has(#weekGrid)>.summary{padding:18px!important}
+@media(max-width:900px){body:has(#weekGrid)>.revision{display:flex;flex-direction:column}body .hero .hero-meta{margin:0}body #weekGrid .day-col{min-height:235px}}
+@media(prefers-reduced-motion:no-preference){.day-body>*{animation:placeNote .45s backwards}.day-body>*:nth-child(even){animation-delay:.2s}@keyframes placeNote{from{transform:translateY(-9px) rotate(-2deg);opacity:.2}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+q('.main-view').after(q('.revision'),q('.summary'))
+q('.hero h1').textContent='本周排程' 
+})</script>
+<!-- Scene polish -->
+<style>
+
+body .hero .loadprint{display:flex;align-items:end;height:52px;gap:5px;margin-inline:auto}
+.loadprint i{position:relative;width:clamp(18px,2.5vw,44px);height:var(--h);background:#292921;transition:height .45s}
+.loadprint i.peak{background:#d34620}.loadprint i:after{content:attr(data-count);position:absolute;bottom:100%;width:100%;text-align:center;font:12px system-ui;color:#342c21}
+body .hero .loadprint b{font-size:13px;color:#7d4730;padding-left:8px;font-weight:500}
+@media(max-width:1050px){body .hero .loadprint{display:none}}
+body #weekGrid .day-body .task-main{line-height:1.55}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const rail=make('div','loadprint',el('.hero'));rail.setAttribute('aria-label','按周一至周日统计当前显示的任务数')
+const bars=Array.from({length:7},()=>make('i','',rail)),note=make('b','',rail)
+watch('#weekGrid',()=>{let ns=list('.day-body').map(x=>x.querySelectorAll('.task-main').length+Number(x.querySelector('.more-btn')?.textContent.match(/[0-9]+/)?.[0]||0)),m=Math.max(1,...ns)
+bars.forEach((b,j)=>{let n=ns[j]||0;b.dataset.count=n;b.style.setProperty('--h',(2+n/m*30)+'px');b.classList.toggle('peak',n===m)})
+note.textContent=ns.some(Boolean)?'最忙 · 周'+'一二三四五六日'[ns.indexOf(m)]+'　'+m+' 项':'本周暂无任务'})
+
+})
+</script>
+</body>
 </html>

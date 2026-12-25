@@ -36,6 +36,10 @@
 #top .hero-art img{filter:saturate(.85)}
 }
 </style>
+<style>
+.hero-copy .revision:after{content:attr(data-voice);display:block;width:100%;margin-top:10px;color:#71301c;font:16px/1.6 'Songti SC',serif}.hero-copy .revision button[aria-pressed=true]{animation:seal .5s}@keyframes seal{from{transform:scale(1.25) rotate(-12deg);opacity:.4}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#reading">跳至课文精读</a>
@@ -252,10 +256,35 @@
 <script>
 
 (()=>{
-const d=document.querySelector('.lesson'),a=[['清风徐来，水波不兴。','哪两个词写出江面的宁静？','“徐来”写风缓，“不兴”写水平。动与静之间，泛舟之乐自然流露。'],['寄蜉蝣于天地，渺沧海之一粟。','客人因何而悲？','蜉蝣与天地、一粟与沧海形成对照，写生命短暂、个体渺小。'],['逝者如斯，而未尝往也。','苏轼如何借水解开客人的心结？','从变化看，水不断流逝。从不变看，江流始终存在。换个角度看人生，便能走出悲叹。']];
-let n=0;const b=d.querySelectorAll('button');function show(){d.querySelector('small').textContent='赤壁赋　／　课堂研读　0'+(n+1)+'　共三问';d.querySelector('h2').textContent=a[n][0];d.querySelector('p').textContent=a[n][1];b[0].disabled=!n;b[1].textContent='揭晓讲解';b[2].textContent=n===2?'随堂小测':'下一步'}
-document.querySelector('#boardOpen').onclick=()=>{n=0;show();d.showModal()};b[0].onclick=()=>{n--;show()};b[1].onclick=()=>{let open=b[1].textContent==='揭晓讲解';d.querySelector('p').textContent=a[n][open?2:1];b[1].textContent=open?'返回问题':'揭晓讲解'};b[2].onclick=()=>{if(n===2){d.close();document.querySelector('#open-quiz').click()}else{n++;show()}};b[3].onclick=()=>d.close()
+const d=document.querySelector('.lesson'),a=[['清风徐来，水波不兴。','哪两个词写出江面的宁静？','“徐来”写风缓，“不兴”写水平。动与静之间，泛舟之乐自然流露。'],['其声呜呜然，如怨如慕，如泣如诉。','为什么不直接说箫声悲凉？','连用四个“如”，把难以捉摸的声音写成人的情态。试着读慢一点，听一听“乐”怎样转为“悲”。'],['寄蜉蝣于天地，渺沧海之一粟。','客人因何而悲？','蜉蝣与天地、一粟与沧海形成对照，写生命短暂、个体渺小。'],['逝者如斯，而未尝往也。','苏轼如何借水解开客人的心结？','从变化看，水不断流逝。从不变看，江流始终存在。换个角度看人生，便能走出悲叹。'],['惟江上之清风，与山间之明月。','开头的风月，到了这里有什么不同？','开篇写泛舟所见，这里谈人与天地如何相处。风月可以共同享用，回应了客人对人生短暂的感叹。']];
+let n=0;const b=d.querySelectorAll('button');function show(){d.querySelector('small').textContent='赤壁赋　／　课堂研读　0'+(n+1)+'　共五问';d.querySelector('h2').textContent=a[n][0];d.querySelector('p').textContent=a[n][1];b[0].disabled=!n;b[1].textContent='揭晓讲解';b[2].textContent=n===a.length-1?'随堂小测':'下一步'}
+document.querySelector('#boardOpen').onclick=()=>{n=0;show();d.showModal()};b[0].onclick=()=>{n--;show()};b[1].onclick=()=>{let open=b[1].textContent==='揭晓讲解';d.querySelector('p').textContent=a[n][open?2:1];b[1].textContent=open?'返回问题':'揭晓讲解'};b[2].onclick=()=>{if(n===a.length-1){d.close();document.querySelector('#open-quiz').click()}else{n++;show()}};b[3].onclick=()=>d.close()
 })()
 
-</script><script defer src="revision.js"></script></body>
+</script><script defer src="revision.js"></script>
+<style>
+
+body:has(dialog.lesson[open]){overflow:hidden}
+dialog.lesson{inset:0;position:fixed;margin:auto;box-sizing:border-box;max-width:none;max-height:none;width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;padding:0;overflow:hidden;container-type:inline-size;background:linear-gradient(90deg,#faf6e9 3%,#faf6e9f5 46%,#faf6e926 95%),url(assets/chibi-hero.webp) center/cover}
+dialog.lesson[open]{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+dialog.lesson h2,dialog.lesson p,dialog.lesson small{margin:0 7cqw;max-width:62cqw;text-align:left}
+dialog.lesson small{font:600 1.6cqw system-ui;color:#92442e;letter-spacing:.12em}
+dialog.lesson h2{font:700 4.1cqw/1.45 STSong,"Songti SC",serif;color:#133931;margin-block:2.4cqw;max-width:80cqw;text-shadow:0 1px 8px #fff}
+dialog.lesson p{font:550 2.35cqw/1.65 STSong,"Songti SC",serif;min-height:12cqw;max-width:55cqw}
+dialog.lesson footer{position:absolute;inset:auto 0 0;background:#14372f;color:#fffbeb;border:0;padding:1.3cqw 6cqw;display:flex;gap:1cqw}
+dialog.lesson footer button{border:1px solid #e2cf984d;font:550 1.65cqw system-ui;color:inherit;padding:.72cqw 1.6cqw}
+dialog.lesson button:nth-child(2){background:#f6dfa4;color:#14372f}
+dialog.lesson button:last-child{margin-left:auto}
+dialog.lesson button:disabled{opacity:.4}
+@media(prefers-reduced-motion:no-preference){dialog.lesson[open] h2{animation:unroll 1s ease-out}@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+const d=q('dialog.lesson'),b=many('dialog.lesson button')
+d.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();b[e.key==='ArrowLeft'?0:2].click()}})
+new MutationObserver(()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)q('dialog.lesson p').animate([{opacity:.1,transform:'translateY(12px)'},{}],{duration:450})}).observe(q('dialog.lesson p'),{childList:true})
+
+})();</script>
+</body>
 </html>

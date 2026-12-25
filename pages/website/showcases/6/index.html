@@ -286,6 +286,14 @@ body .main #work .pane{border-radius:6px;box-shadow:none}
 body .main #work .pane-head{background:#fff;padding-block:18px}
 }
 </style>
+<style>
+.dueSummary{color:#285c48;font-size:14px;padding:9px 12px;background:#e1efde}.handoff{border-left:3px solid #24614b;animation:handoffIn .42s both}.handoff:nth-child(odd){animation-delay:.1s}@keyframes handoffIn{from{transform:translateX(-10px);opacity:.3}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+body .main .revision .dueSummary{background:#174338;color:#e6f5cc;padding:13px 18px;border-radius:8px;font-weight:600;letter-spacing:.035em}body .main .revision .handoff{padding-left:12px;border-left:2px solid #93b3a3}body .main .revision .handoff strong{color:#1d5948}body .main .revision .handoff strong:before{content:'●';font-size:10px;margin-right:8px;color:#389174}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 
@@ -1096,5 +1104,57 @@ document.querySelector(".table-scroll").addEventListener("scroll",()=>requestAni
 renderAll();
 setTimeout(drawLinks,90);
 </script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><style>
+
+body:has(#meetingSeg){background:#f1f0ec}
+body main.main:has(#meetingSeg){display:flex;flex-direction:column;gap:22px;max-width:1560px;width:94%;margin:18px auto;padding:0}
+body .main .toolbar{width:100%;align-self:stretch}
+body main.main .revision{display:grid;grid-template-columns:36% 1fr;align-items:stretch;border-radius:0;background:#fffef8;width:100%;box-shadow:0 6px 18px #362d1610}
+body main.main .revision>div:first-child{display:block;padding:clamp(18px,3vw,54px);background:#fede52;color:#25251f}
+body main.main .revision b{font:800 clamp(32px,3.3vw,62px)/1.15 system-ui;letter-spacing:-.05em}
+#brief{margin:22px 0;border-block:1px solid #55460f;padding:18px 0;overflow-wrap:anywhere}
+#brief h2{font:700 21px/1.4 system-ui;margin:0 0 12px}
+#brief p{font:16px/1.8 Georgia,serif;white-space:pre-wrap;margin:0}
+#brief small{display:block;color:#4a3b04;margin-top:18px;font-size:13px;line-height:1.8}
+body main.main .revision select{display:inline-block;color:#25251f;background:none;border:1px solid #5e531b;border-radius:0;width:45%;margin:0 12px 0 0;height:44px}
+body main.main .revision button{color:#fff;background:#232320;border-radius:0;height:44px}
+body main.main .revision article{max-height:560px;padding:24px 4%;background:linear-gradient(90deg,transparent 45px,#d5564338 45px 46px,transparent 46px);padding-left:60px}
+body main.main .dueSummary{background:none;color:#6e6251;border-bottom:2px solid #1f201e;border-radius:0;padding:8px 0 16px}
+body main.main .handoff{position:relative;grid-template-columns:16% 22% 1fr;border-bottom:1px solid #c9c4b8;gap:0;padding:18px 0;font-size:15px;line-height:1.5}
+body main.main .handoff strong{color:#26271f}
+body main.main .handoff strong:before{position:absolute;left:-35px;top:26px;width:10px;height:10px;background:#dcdad3;box-shadow:inset 1px 1px 2px #0003}
+body main.main .handoff time{color:#9e411b;border:none;padding:0;font:15px/1.6 monospace}
+body main.main .handoff small{margin-top:6px;font-size:14px;color:#685e49}
+body main.main .handoff:hover{background:#fff7c9}
+body main.main .kpis{display:flex;flex-wrap:wrap;width:100%}
+body main.main .kpis .kpi{flex:1;min-width:195px}
+body main.main #work{width:100%}
+@media(max-width:840px){body main.main .revision{display:block}body main.main .revision article{padding:15px;background:none;max-height:none}body main.main .handoff{grid-template-columns:auto 1fr;gap:5px 20px}body main.main .handoff span{grid-column:1/-1}body main.main .handoff strong:before{display:none}}
+@media(prefers-reduced-motion:no-preference){#brief h2{background:linear-gradient(#fff6 0 0) left bottom/100% 45% no-repeat;width:fit-content;animation:mark .85s}@keyframes mark{from{background-size:0 45%}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+
+const brief=document.createElement('section');brief.id='brief';q('.revision b').after(brief)
+function report(){let m=curMeeting(),first=m.minutes.find(x=>x.ps.some(y=>y.trim()))
+brief.replaceChildren()
+for(let [tag,t] of [['h2',first?.h||m.name],['p',first?.ps.find(y=>y.trim())||'尚未记录会议内容'],['small',m.info.time+' · '+m.info.duration]]){
+ let node=document.createElement(tag);node.textContent=t;brief.append(node)
+}}
+new MutationObserver(report).observe(q('#minutesBody'),{childList:true,subtree:true,characterData:true});report()
+q('#work').after(q('.kpis'));requestAnimationFrame(drawLinks)
+
+})</script>
+<!-- Scene polish -->
+<style>
+
+body .revision article .handoff{position:relative;border-left:2px solid #b8cec0;padding-left:20px;margin-left:8px;transition:background .25s}
+body .revision article .handoff:before{content:'';position:absolute;top:19px;left:-6px;border:2px solid #fff;background:#1c584a;box-shadow:0 0 0 1px #1c584a;border-radius:50%;height:7px;width:7px}
+body .revision article .handoff:hover{background:#e7eee4}
+body .revision article .handoff time{font-variant-numeric:tabular-nums;color:#80461e}
+body #brief h2{font-family:'Songti SC',serif;letter-spacing:.03em}
+@media(prefers-reduced-motion:no-preference){.handoff:before{animation:dropPin .5s backwards}.handoff:nth-child(odd):before{animation-delay:.3s}@keyframes dropPin{from{scale:2.6;opacity:0}}}
+
+</style>
+</body>
 </html>

@@ -7,7 +7,7 @@ const money=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2})
 const jump=el=>el.scrollIntoView({block:'center'})
 
 let box=panel('.hero-lede','<small>新年亲启</small><div></div><footer></footer>','afterend')
-function paint(){Q('div',box).textContent=Q('#wishText').value.trim()||'愿明年此时，记得今天想去的地方。';Q('footer',box).textContent='—— '+(Q('#authorInput').disabled||Q('#anonBtn').getAttribute('aria-pressed')==='true'?'匿名':Q('#authorInput').value.trim()||'未署名')}
+function paint(){let text=Q('#wishText').value.trim();Q('div',box).textContent=text||({1:'明年春天，想和同桌把窗边那盆薄荷养到开花。',2:'毕业前，想和全班在操场拍一张跳起来的照片。'})[box.dataset.paper]||'愿明年此时，记得今天想去的地方。';Q('footer',box).textContent='—— '+(Q('#authorInput').disabled||Q('#anonBtn').getAttribute('aria-pressed')==='true'?'匿名':Q('#authorInput').value.trim()||'未署名')}
 document.addEventListener('input',paint);document.addEventListener('click',()=>setTimeout(paint,80));paint()
 
 
@@ -16,7 +16,7 @@ let choices=['米宣','竹青','桃笺'];let nav=document.createElement('section
     box.animate([{translate:'0 0'},{translate:'3% -9%',rotate:'5deg',offset:.42},{translate:'0 0'}],{duration:590,easing:'ease-in-out'})
   }
   Q('.hero-inner').dataset.paper=i
-  box.dataset.paper=i
+  box.dataset.paper=i;paint()
   document.dispatchEvent(new Event('scenechange'))
   A('button',nav).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}choices.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;nav.append(b);b.onclick=()=>{choose(i);localStorage.paper34=i}});const paperParam = new URLSearchParams(location.search).get('paper')
 const initial = Number(paperParam ?? localStorage.paper34)

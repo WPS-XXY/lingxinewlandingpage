@@ -22,7 +22,10 @@ Q('button',box).onclick=async()=>{try{await navigator.clipboard.writeText(txt.va
 
 box.insertAdjacentHTML('beforeend','<div class="due-title">每日到期任务<span>逾期</span></div>');let bars=document.createElement('section');bars.className='weekBars';box.append(bars)
 function chart(){let {tasks,isOverdue}=window.week33(),days=[...'一二三四五六日'].map((n,i)=>tasks.filter(x=>(!sel.value||x.owner===sel.value)&&x.due===i)),max=Math.max(1,...days.map(d=>d.length))
-bars.innerHTML=days.map((d,i)=>{let late=d.filter(isOverdue).length;return '<div title="逾期 '+late+' 项"><b>'+d.length+'</b><i style="height:'+Math.max(2,d.length*74/max)+'px;background:linear-gradient(to top,#e47746 '+late*100/(d.length||1)+'%,#607fdb 0)"></i>周'+'一二三四五六日'[i]+'</div>'}).join('');bars.setAttribute('aria-label','每日到期任务数，橙色为逾期')}
+let peak=days.findIndex(d=>d.length===max)
+ bars.previousElementSibling.title='按到期日统计'
+ bars.dataset.peak=peak<0?'本周没有排期':'周'+'一二三四五六日'[peak]+' 最集中 · '+max+' 项到期，'+days[peak].filter(x=>!x.done).length+' 项未完成'
+ bars.innerHTML=days.map((d,i)=>{let late=d.filter(isOverdue).length;return '<div title="逾期 '+late+' 项"><b>'+d.length+'</b><i style="height:'+Math.max(2,d.length*74/max)+'px;background:linear-gradient(to top,#e47746 '+late*100/(d.length||1)+'%,#607fdb 0)"></i>周'+'一二三四五六日'[i]+'</div>'}).join('');bars.setAttribute('aria-label','每日到期任务数，橙色为逾期')}
 watch('#weekGrid',chart);sel.addEventListener('change',chart)
 
 })()

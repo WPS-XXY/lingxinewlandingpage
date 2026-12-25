@@ -82,7 +82,25 @@ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>walk(pos+mo
 el.onpointerdown=e=>{down=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
 el.onpointermove=e=>{if(!down)return;let x=e.clientX-down[0],y=e.clientY-down[1];if(Math.hypot(x,y)>32){walk(pos+(Math.abs(x)>Math.abs(y)?Math.sign(x):9*Math.sign(y)));down=[e.clientX,e.clientY]}}
 el.onpointerup=el.onpointercancel=()=>down=null
+// Scenic detail
+
+const exitBeacon=group(board,4,.12,4)
+const beacons=Array.from({length:3},(_,j)=>{
+ const hoop=mesh(exitBeacon,ring,basic(0x65ffdd,.65),0,.1,0)
+ hoop.rotation.x=Math.PI/2;return hoop
+})
+
 loop((dt,t)=>{
+
+const unlocked=gems.every(g=>!g.visible)
+beacons.forEach((b,j)=>{
+ const f=less?j/3:(t*(unlocked?.85:.5)+j/3)%1
+ b.position.y=f*(unlocked?2.1:.75)
+ b.scale.setScalar(.8+f*.47)
+ b.material.opacity=(1-f)*(unlocked?.95:.46)
+})
+
+
  let now=performance.now()
  if(now>next&&(held||mini)){walk(held?pos+held:best());next=now+(mini?260:155)}
  let r=innerWidth/innerHeight;const wide=innerWidth>760

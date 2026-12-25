@@ -38,6 +38,14 @@ body .funnel-row{margin-block:10px}
 body .stage-filter{border-radius:5px}
 }
 </style>
+<style>
+.dealShare{display:block;height:4px;background:#a186de;margin:6px 0;transform-origin:left;animation:deal .75s}@keyframes deal{from{scale:0 1}}.funnel-bar-track i{transition:width .6s}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+body #mainContent .target-focus{background:radial-gradient(ellipse at right bottom,#54387f,#211839 78%);position:relative}#mainContent .funnel-focus{background:repeating-linear-gradient(90deg,#e3ddf233 0 1px,transparent 1px 10%),#fffcfa}#mainContent .revision button .dealShare{height:5px;background:linear-gradient(90deg,#6550a6,#b7a6f4)}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">跳到主要内容</a>
@@ -283,5 +291,18 @@ body .stage-filter{border-radius:5px}
 
   <script src="assets/echarts.min.js"></script>
   <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #mainContent .revision{counter-reset:deal;background:#efeaf9;gap:0}
+body #mainContent .revision button{counter-increment:deal;border-left:1px solid #ccc2df;border-radius:0;position:relative;padding:15px 18px;background:none;transition:background .2s}
+body #mainContent .revision button:before{content:'0' counter(deal);float:right;font:italic 22px Georgia;color:#8169a8}
+body #mainContent .revision button:hover{background:#fff}
+body #mainContent .revision .dealShare{transform-origin:left;background:#764197;height:4px}
+body #mainContent .target-focus{overflow:hidden;background:repeating-radial-gradient(circle at 96% 5%,#c0a4ff24 0 1px,transparent 2px 23px),linear-gradient(135deg,#22143b,#492372)}
+body #mainContent .target-rate{font-family:Georgia,serif;font-variant-numeric:lining-nums;color:#ffdf96}
+@media(prefers-reduced-motion:no-preference){.dealShare{animation:pipeBar .8s ease-out}@keyframes pipeBar{from{scale:0 1}}}
+
+</style>
+</body>
 </html>

@@ -51,4 +51,27 @@ all('#field input').forEach((el,k)=>el.oninput=()=>{
 });
 $('#study').onclick=()=>$(i<2?'#field':'#shot'+(i-2)).scrollIntoView({behavior:motion?'smooth':'auto'});
 
-</script></body></html>
+</script><!-- Scene polish -->
+<style>
+
+main .shootInfo{display:flex;align-items:center;gap:14px;margin-top:24px;font:13px monospace;color:#ffe4d6}
+main .shootInfo i{width:60px;height:18px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px);mask:linear-gradient(25deg,#000 55%,transparent 56%);opacity:.75}
+main .shootInfo b{font-weight:500;color:#fff}
+main figure .reticle{z-index:1}
+main footer nav button.on{outline:1px solid #ff693f;outline-offset:4px}
+@media(max-width:660px){main .shootInfo{font-size:12px;gap:6px;margin-top:14px}.shootInfo i{display:none}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const strip=make('div','shootInfo',el('main section'));strip.innerHTML='<i></i><b></b>'
+watch('main figure',()=>{strip.querySelector('b').textContent='0'+(i+1)+' / 06　'+['全幅传感器 · 查看细节','握持与拨轮布局','夜景 · 保留高光层次','风景 · 观察山脊明暗','街头 · 跟随主体','微距 · 观察边缘焦点'][i]
+if(!still)strip.animate([{opacity:.1,translate:'-10px 0'},{}],600)})
+
+})
+</script>
+</body></html>

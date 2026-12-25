@@ -76,6 +76,10 @@ body .hero .hero-copy h1{font-size:clamp(32px,3.35vw,58px)}
 body .library{padding-top:42px}
 }
 </style>
+<style>
+.bookCount{margin-left:14px;color:#ffdfaa;font-size:14px}.hero-copy .revision button{animation:book .5s both;transform-origin:left}.hero-copy .revision button:nth-child(2){animation-delay:.1s}.hero-copy .revision button:nth-child(3){animation-delay:.2s}@keyframes book{from{transform:perspective(500px) rotateY(48deg)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#library">跳到资料检索</a>
@@ -281,5 +285,18 @@ body .library{padding-top:42px}
   <script src="./resources.js"></script>
   <script src="./learning-data.js"></script>
   <script src="./app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script>
+<style>
+
+body .hero .subject-orbit{gap:24px 10px;transform:none;position:relative}
+body .hero .subject-orbit .subject-card{border:0;border-radius:1px 6px 6px 1px;transform:rotate(-3deg);border-left:8px solid #ab7746;box-shadow:0 2px #eee5d3,0 4px #b5a594,0 5px #fff9ef,0 12px 20px #20110060;transition:.35s}
+body .hero .subject-orbit .subject-card:nth-child(2n){transform:rotate(3deg);border-left-color:#7f413e}
+body .hero .subject-orbit .subject-card:nth-child(3){border-left-color:#4d6657}
+body .hero .subject-orbit .subject-card:is(:hover,:focus-visible){transform:translateY(-9px);z-index:2}
+.hero .revision button{transition:transform .25s}.hero .revision button:hover{transform:translateY(-4px)}
+#shelfNote{border-top:1px solid #fce4bd7a;padding:12px 0 0;margin:14px 0 0;font:15px/1.7 system-ui;min-height:4em;max-width:53em;color:#fff5d6}
+@media(max-width:740px){#shelfNote{font-size:14px}}
+
+</style>
+</body>
 </html>

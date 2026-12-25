@@ -27,6 +27,10 @@ body #top .revision>div:last-child{background:#f6eddc;border:0}
 #top .stats-inner{box-shadow:none;border-radius:0}
 }
 </style>
+<style>
+.taxNote{font-size:14px;line-height:1.7;margin-top:14px;max-width:36em}.revision>div:last-child i{transform-origin:left;animation:tax .5s ease-out}@keyframes tax{from{transform:scaleX(.2)}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <!-- 顶栏 -->
@@ -410,5 +414,64 @@ body #top .revision>div:last-child{background:#f6eddc;border:0}
   </div>
 
   <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><style>
+
+#fan{display:flex;gap:18px;align-items:center;margin-top:24px;color:#264933}
+#fan svg{width:38%;max-width:200px}
+#fan span{font:15px/1.7 system-ui}
+#top .revision #fan span b{color:#124633!important;display:block;font:36px/1.3 Georgia}
+@media(prefers-reduced-motion:no-preference){#fan line{animation:sweep .45s backwards}@keyframes sweep{from{opacity:0}}}
+body #top .revision{position:relative;background:#d8f7b9;color:#102e29;max-width:none;width:100%;margin:0;border:none;align-items:stretch}
+body #top .revision>div:first-child{background:radial-gradient(ellipse at 0% 100%,#ecfcba,transparent 75%);color:#112e28;padding:clamp(26px,4.5vw,88px)}
+body #top .revision h1{font-weight:800;font-size:clamp(27px,3.2vw,62px);color:#10382c;letter-spacing:-.04em;margin:22px 0}
+body #top .revision .tax-year,body #top .revision label{color:#245038}
+body #top .revision label strong{font:550 clamp(42px,5.5vw,92px) Georgia;color:#104532;letter-spacing:-.04em}
+body #top .revision input{accent-color:#144931}
+body #top .revision .row33 button{background:none;color:#133527;border:1px solid #245b4860;border-radius:30px;padding:8px 13px}
+body #top .revision .row33 button[aria-pressed=true]{background:#103d32;color:white}
+body #top .revision>div:last-child{background:#103d32;color:#eefff2;border:0;padding:clamp(24px,3vw,64px);position:relative}
+body #top .revision>div:last-child strong{font:500 clamp(32px,3.3vw,72px) Georgia;color:white;letter-spacing:-.03em}
+body #top .revision i{background:#b5fa6d;height:9px}
+body #top .revision i:last-of-type{background:#79c6ab}
+body #top .revision>div:last-child b,body #top .revision .taxNote{color:#e0ffbe;background:transparent;padding:0}
+#taxCut{font-size:14px;line-height:1.8;border-top:1px solid #386d59;padding-top:16px;margin-top:15px;color:#e1efea;font-variant-numeric:tabular-nums}
+#taxCut div{display:flex;justify-content:space-between}
+#taxCut em{font-style:normal;color:#b9ff80}
+@media(prefers-reduced-motion:no-preference){#top .revision i{animation:measure .75s;transform-origin:left}@keyframes measure{from{transform:scaleX(.1)}}}
+
+</style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+
+const sheet=document.createElement('section');sheet.id='taxCut'
+const fan=document.createElement('section');fan.id='fan';q('.revision>div:first-child').append(fan)
+function detail(){let {r,v}=tax33(),fmt=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2})
+let part=r.income?r.bonus/r.income:0
+fan.innerHTML='<svg aria-hidden="true" viewBox="-106 -106 212 113">'+Array.from({length:61},(_,j)=>'<line style="animation-delay:'+j*7+'ms" x1="0" x2="0" y1="-42" y2="'+(j%5?-92:-102)+'" stroke-width="3.1" stroke="'+(j<Math.round(part*61)?'#165137':'#a0c68b')+'" transform="rotate('+(j*3-90)+')"/>').join('')+'<path d="M-4 4L0 -77L4 4Z" fill="#d75c22" transform="rotate('+(part*180-90)+')"/><circle r="5" fill="#d75c22"/></svg><span>奖金占全年税前收入<b>'+(r.income?(part*100).toFixed(1)+'%':'—')+'</b></span>'
+sheet.innerHTML='<div>全年工资收入 <span>'+fmt(v.salary*12)+'</span></div><div>全年个人社保公积金 <span>'+fmt(v.social*12)+'</span></div><div>奖金单独计税 <em>'+fmt(r.bonus)+' × '+Math.round(r.bonusRateLvl.rate*100)+'% − '+fmt(r.bonusRateLvl.quick)+' = '+fmt(r.bonusTax)+'</em></div>'
+q('.revision>div:last-child').append(sheet)}
+new MutationObserver(detail).observe(q('#statIncome'),{childList:true,subtree:true,characterData:true});detail()
+
+})</script>
+<!-- Scene polish -->
+<style>
+
+#top .revision>div:nth-child(2){position:relative;background-image:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 10%)}
+#top .revision .taxNote{line-height:1.6}
+#top .revision>div:nth-child(2)>i{transition:width .45s}
+#top .revision>div:nth-child(2)>b{padding:9px 12px;background:#dfff9e;color:#0c412d;border-radius:2px;display:inline-block;font-variant-numeric:tabular-nums}
+#top .revision .row33 button:focus-visible{outline:2px solid #19412f}
+@media(prefers-reduced-motion:no-preference){#fan{animation:turnFan .8s cubic-bezier(.18,.72,.26,1)}@keyframes turnFan{from{rotate:-9deg;opacity:.2}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+watch('#taxCut',()=>{let b=el('#top .revision>div:nth-child(2)>b');if(b&&!still)b.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],320)})
+
+})
+</script>
+</body>
 </html>

@@ -1,6 +1,24 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>海港电车夜游指南</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
 body{background:#0d1c2b;color:#fff3ce}main{min-height:max(100svh,570px);position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}figure,figure img,figure:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}figure img:first-child{animation:zoom 14s alternate infinite}figure img:nth-child(2){animation:ride 12s alternate infinite ease-in-out}figure img:nth-child(3){animation:swing 5s alternate infinite;transform-origin:top}figure:after{content:'';background:linear-gradient(0deg,#091a2cf5,transparent 38%,#091a2c11 68%,#091a2c70)}@keyframes ride{from{translate:-4%}to{translate:6%}}@keyframes swing{to{rotate:1.3deg;scale:1.04}}section{position:relative;text-align:right;margin:0 7vw;text-shadow:0 4px 25px #07101b,0 1px 4px #091522}h1{font:500 clamp(52px,8vw,170px)/1.3 'Songti SC',serif;margin:12px 0}section button{margin-top:24px;padding:10px 22px;background:#af411c;border-radius:50px}footer{padding:6vh 7vw}footer button{position:relative;flex:1;border-top:1px solid;padding-top:20px}footer button:before{position:absolute;top:-6px;left:50%;content:'';width:10px;height:10px;background:#fff4cf;border-radius:50%}.on:before{box-shadow:0 0 0 6px #ffad5977,0 0 24px #ffaf44;background:orange}.on{color:#ffbf72}@media(max-width:700px){figure img{object-position:28% center}section{margin-top:30vh}footer{padding:5vh 2vw}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><main><figure></figure><header><strong>山海夜行　✧</strong><button onclick="show('傍晚出发，沿海入城',a.map(x=>x[1]+'　'+x[2]+'\n'+x[3]).join('\n\n'))">完整路线　↗</button></header><section><small></small><h1></h1><p></p><button id="walk">本站漫步　→</button></section><footer></footer></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
+
+#walkbook{padding:6vw 7vw;background:#efe5ca;color:#1a3140}
+.ticket{border-block:3px double;padding:32px 0}
+.ticket strong{font:500 clamp(32px,5vw,96px)/1.4 'Songti SC',serif;display:block;margin:15px 0}
+.stop{padding:7vw 0;display:grid;grid-template-columns:5fr 3fr;gap:6vw;align-items:center;border-bottom:1px solid #938c76}
+.stop:nth-child(odd){grid-template-columns:3fr 5fr}
+.stop:nth-child(odd) .scenery{order:2}
+.scenery{position:relative;aspect-ratio:1.3;isolation:isolate;overflow:hidden;border:8px solid #fff9e7;box-shadow:0 12px 24px #43210025;transform:rotate(-1.5deg)}.stop:nth-child(odd) .scenery{transform:rotate(1deg)}.scenery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scenery img:nth-child(2){animation:ride 14s alternate infinite ease-in-out}.scenery img:nth-child(3){animation:swing 5s alternate infinite;transform-origin:top}
+.stop h2{font:500 clamp(32px,4.5vw,76px)/1.4 'Songti SC',serif;margin:16px 0}
+.stop p{line-height:2;font-size:18px;margin:18px 0}
+.stop small,.stop button{color:#99401f}
+.stop button{border-bottom:1px solid}
+@media(max-width:700px){.stop,.stop:nth-child(odd){display:flex;flex-direction:column;padding:48px 0;gap:35px}.stop:nth-child(odd) .scenery{order:0}.scenery{width:100%}.stop p{font-size:16px}}
+
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><main><figure></figure><header><strong>山海夜行　✧</strong><button onclick="show('傍晚出发，沿海入城',a.map(x=>x[1]+'　'+x[2]+'\n'+x[3]).join('\n\n'))">完整路线　↗</button></header><section><small></small><h1></h1><p></p><button id="walk">本站漫步　→</button></section><footer></footer></main>
+<div id="walkbook"><div class="ticket"><small>LINE 04　 /　17:30 — 20:30</small><strong>沿着海岸，等一城灯亮。</strong>四站散步手记　·　从码头到山城</div></div><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
 function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
@@ -8,5 +26,43 @@ function save(text,name){const a=document.createElement('a');a.href=URL.createOb
 
 const a=[[[79,81,80],'17:30','海风码头','从栈桥西侧出发，留二十分钟拍下亮灯的第一班电车。'],[[82,84,83],'18:15','旧城街巷','沿石板路上坡，穿过老招牌下的小巷。雨天可改走有顶的骑楼。'],[[85],'19:00','山城夜市','顺着暖黄的灯光走到观景台。留四十分钟吃晚餐，看山城亮灯。'],[[88,90,89],'20:30','归途灯火','在弯道外侧的人行道拍摄返程电车，沿原路返回码头。']];let i=0;
 $('footer').innerHTML=a.map((x,k)=>'<button onclick="go('+k+')">'+x[1]+'<br>'+x[2]+'</button>').join('');
-function go(k){i=k%4;let [pics,time,t,d]=a[i];$('figure').innerHTML=pics.map(n=>'<img src="'+n+'.webp" alt="">').join('');$('h1').textContent=t;$('small').textContent='NIGHT TRAM　 /　 '+time;$('section p').textContent='山海之间，第四路电车　·　0'+(i+1);$('#walk').onclick=()=>show(time+'　'+t,d);all('footer button').forEach((b,j)=>b.classList.toggle('on',i===j));swap($('section'))}go(0);play(()=>go(i+1),4800,true)
-</script></body></html>
+function go(k){i=k%4;let [pics,time,t,d]=a[i];$('figure').innerHTML=pics.map(n=>'<img src="'+n+'.webp" alt="">').join('');$('h1').textContent=t;$('small').textContent='NIGHT TRAM　 /　 '+time;$('section p').textContent='山海之间，第四路电车　·　0'+(i+1);$('#walk').onclick=()=>$('#walk'+i).scrollIntoView({behavior:motion?'smooth':'auto'});all('footer button').forEach((b,j)=>b.classList.toggle('on',i===j));swap($('section'))}go(0);play(()=>go(i+1),4800,true)
+</script><script>
+(()=>{
+
+const detours=[
+ '沿防波堤内侧慢走，找一处能同时看见电线和海面的地方。等车头驶进路灯下，再把栈桥的栏杆收进画面。',
+ '从坡底回望，几条电线在屋檐之间交叉。先别急着上山，在有灯的橱窗前停一停，看看玻璃里倒映的海港。',
+ '在夜市入口约好碰面的位置。先沿摊位走一遍，再挑一份热食带到长椅边，等最后一线天光退到山后。',
+ '把镜头往下移一点，收进湿漉漉的石板路和车灯的倒影。拍完沿人行道返回，提前核对当晚末班车时间。'
+]
+$('#walkbook').insertAdjacentHTML('beforeend',a.map(([images,time,title,tip],j)=>`
+<article class="stop" id="walk${j}"><div class="scenery">${images.map(id=>`<img loading="lazy" alt="${title}" src="${id}.webp">`).join('')}</div>
+<div><small>0${j+1}　 /　 ${time}</small><h2>${title}</h2><p>${tip}</p><p>${detours[j]}</p><button data-station="${j}">回到本站 ↑</button></div></article>`).join(''))
+all('[data-station]').forEach((button,k)=>button.onclick=()=>{go(k);scrollTo(0,0)})
+
+})();
+</script><!-- Scene polish -->
+<style>
+
+body main footer{position:relative}
+main footer .routeLine{position:absolute;left:16%;right:16%;height:2px;top:-5px;background:#fff7}
+main footer .routeLine i{display:block;position:absolute;top:-4px;width:11px;height:11px;translate:-50% 0;background:#ffdb92;border:2px solid #3b302b;box-shadow:0 0 12px #ffc675;transition:left 1s;border-radius:50%}
+main section .walkNote{max-width:24em;margin:0 0 21px auto;font:17px/1.8 'Songti SC',serif;text-shadow:0 1px 7px #130e0a}
+body main section h1{letter-spacing:.04em}
+@media(max-width:700px){main section .walkNote{font:14px/1.7 system-ui;margin:12px 0}}
+@media(prefers-reduced-motion:reduce){main footer .routeLine i{transition:none}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const dot=make('i','',make('div','routeLine',el('main footer'))),note=document.createElement('div');note.className='walkNote';el('#walk').before(note)
+watch('main h1',()=>{dot.style.left=(i*100/3)+'%';note.textContent=a[i][3];if(!still)note.animate([{opacity:0,translate:'14px 0'},{}],700)})
+
+})
+</script>
+</body></html>

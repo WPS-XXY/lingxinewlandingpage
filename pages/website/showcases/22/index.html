@@ -34,6 +34,10 @@ body .hero .gallery button{box-shadow:none}
 body .hero .folio{letter-spacing:.12em}
 }
 </style>
+<style>
+.foreword .revision i{transform-origin:left;animation:funnel .85s ease-out both}.foreword .revision div:nth-child(2) i{animation-delay:.15s}.foreword .revision div:nth-child(3) i{animation-delay:.3s}@keyframes funnel{from{scale:0 1}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <!-- 页面人物、企业与数据均为虚构示例，仅用于版式展示 -->
@@ -450,5 +454,17 @@ body .hero .folio{letter-spacing:.12em}
     next.onclick = () => { paused = true; schedule(); move(1); };
     schedule();
   </script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #main .spread .gallery{overflow:hidden}
+body #main .spread #sceneImage{filter:saturate(.82);object-position:center 44%}
+#main .gallery .folio{font:italic 26px Georgia;letter-spacing:.07em;color:#fff5c5;text-shadow:0 2px 7px #222}
+#main .foreword .revision{background:#071f1866;padding:12px 15px;border-left:2px solid #f1d599}
+#main .foreword .revision strong{line-height:1.7}
+#main .gallery figcaption{border-top:1px solid #fff6}
+@media(prefers-reduced-motion:no-preference){#main .gallery #sceneImage{animation:zoomInto 14s ease-in-out infinite alternate}@keyframes zoomInto{to{scale:1.065}}}
+
+</style>
+</body>
 </html>

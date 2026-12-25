@@ -14,15 +14,30 @@ window.playCover = function(frame,id) {
  const lift=(s,dy=18)=>animate(s,[{},{translate:'0 -'+dy+'px',rotate:'-2deg',offset:.14},{offset:.35},{}],6400,890)
  function cycle(ms,fn){let n=0;const step=()=>{if(frame.contentDocument!==d)return;fn(n++);w.setTimeout(step,Math.round(ms*1.28))};w.setTimeout(step,1400+id%7*370)}
  const pick=(s,i)=>{const a=all(s);a[i%a.length]?.click()}
+ // Show a second spread in long-form covers, without scrolling the outer gallery.
+ const spread={
+   'folio-tram':'#walk0','folio-forum':'#agenda','folio-folio':'.series',
+   'folio-care':'#visit','folio-space':'#work0','folio-lens':'#field',
+   'folio-journal':'#essay0','folio-clay':'#course'
+ }[d.location.pathname.split('/').at(-2)]
+ if(spread){
+   const delay=6400+spread.length%4*1300
+   const tour=()=>{
+     if(frame.contentDocument!==d)return
+     const block=one(spread)
+     if(block && !d.hidden){
+       const top=block.getBoundingClientRect().top+w.scrollY
+       w.scrollTo({top,behavior:'smooth'})
+       w.setTimeout(()=>{if(frame.contentDocument===d)w.scrollTo({top:0,behavior:'smooth'})},3900)
+     }
+     w.setTimeout(tour,15500)
+   }
+   w.setTimeout(tour,delay)
+ }
  switch(id){
  case 36:cycle(3600,n=>{const rows=all('.record:not(.ok)');rows[n%rows.length]?.click()});break
- case 39:cycle(3100,n=>{const names=all('.student.called,.student.current');if(!names.length)return;const i=(n+1)%names.length;one('#hero').textContent=names[i].textContent;names.forEach((b,j)=>{b.classList.toggle('called',j!==i);b.classList.toggle('current',j===i)})});break
- case 40:{
-   const input=one('#watch')
-   let start
-   function move(t){if(!input.isConnected||frame.contentDocument!==d)return;start??=t;input.value=52+9*Math.sin((t-start)/1850);input.dispatchEvent(new w.Event('input'));w.requestAnimationFrame(move)}
-   w.requestAnimationFrame(move);break
- }
+ case 39:cycle(3100,n=>{const names=all('.student.called,.student.current');if(!names.length)return;const i=(n+1)%names.length;one('#hero').textContent=names[i].textContent;const group=all('.group').indexOf(names[i].closest('.group'));all('#partners span').forEach((e,k)=>e.classList.toggle('now',k===group));names.forEach((b,j)=>{b.classList.toggle('called',j!==i);b.classList.toggle('current',j===i)})});break
+ case 40:break // The pond animates independently until the learner answers.
  case 35:{
    // Trace each branch to its location without opening the source panel.
    const routes=all('#canvas g[opacity] > path[stroke-linejoin="round"]:last-child')
@@ -48,9 +63,12 @@ window.playCover = function(frame,id) {
    subject.dispatchEvent(new w.Event('change'))
    one('#chart')?.animate([{clipPath:'inset(0 96% 0 0)'},{clipPath:'inset(0)'}],{duration:750,easing:'ease-out'})
  });break
- case 1:pulse('.queue button','#856431');break
- case 2:if(w.innerWidth<1080)grow('.summary .stack');else grow('.weekBars i','y');break
- case 3:pulse('.shelf label','#ffd79c');break
+ case 1:cycle(2650,n=>pick('.queue button[data-id]',n));break
+ case 2:pulse('#weekGrid .day-head','#ffdda4');break
+ case 3:cycle(2900,n=>{
+ const row=all('.shelf label:not([hidden]) input')[(n+1)%4]
+ row?.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}))
+ });break
  case 4:cycle(3500,n=>pick('.revision .row33 button',[3,4,2][n%3]));break
  case 5:grow('.costRibbon div');break
  case 6:{
@@ -62,10 +80,13 @@ window.playCover = function(frame,id) {
   break
  }
  case 7:cycle(2100,n=>pick('.revision button',[5,8,11][n%3]));break
+ case 8:lift('.subject-card',7);cycle(3000,n=>all('.revision button')[n%3]?.dispatchEvent(new w.Event('pointerover',{bubbles:true})));break
+ case 9:cycle(3100,n=>pick('.revision>button:not(.memo)',n+1));break
+ case 11:animate('.timer33 time',[{},{color:'#fff3ce'},{}],3900);break
  case 10:cycle(1750,n=>pick('.split33 button',[3,4,5,4,3,2,1,2][n%8]));break
- case 12:cycle(2500,n=>{const next=one('.revision output button');if(next)next.click();else pick('.revision>button',2-Math.floor(n/2)%3)});break
+ case 12:cycle(2500,n=>{const next=one('.revision output button');if(next)next.click();else pick('.revision>button',[2,1,0,1,0,2,0,1,2][Math.floor(n/2)%9])});break
  case 13:cycle(3300,n=>pick('.period__btn',[1,2,3,4,0][n%5]));break
- case 14:grow('.revision button i');break
+ case 14:animate('#trendChart',[{clipPath:'inset(0 92% 0 0)'},{clipPath:'inset(0)',offset:.23},{clipPath:'inset(0)',offset:.97}],9000);break
  case 15:grow('.funnel-bar-track i');break
  case 16:pulse('.revision button','#815910');break
  case 17:animate('#chinaMap circle',[{opacity:.55},{opacity:1,stroke:'#33a7f2',strokeWidth:'7px'},{opacity:.7}],3600,430);break
@@ -76,7 +97,7 @@ window.playCover = function(frame,id) {
  case 23:lift('.badge-card',10);break
  case 24:lift('.mood-btn',12);break
  case 25:pulse('.room-pick','#fee6a8');break
- case 27:pulse('.queue-panel tbody tr','#d4e8ff');break
+ case 27:pulse('.tiles label','#d9d9fa');break
  }
 }
 

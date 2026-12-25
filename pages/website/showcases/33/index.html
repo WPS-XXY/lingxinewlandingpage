@@ -27,6 +27,10 @@ body #main .hero-visual{height:clamp(460px,min(78svh,49vw),900px)}
 #main .primary-row button{border-radius:7px;box-shadow:none}
 }
 </style>
+<style>
+.lunchTime{width:fit-content;max-width:100%;font:500 14px/1.6 system-ui;margin-top:10px;padding:0 0 10px;background:linear-gradient(90deg,currentColor var(--walk),#8884 0) left bottom/100% 4px no-repeat;animation:plateIn .8s}@keyframes plateIn{from{translate:-12px 0;opacity:.3}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -205,5 +209,28 @@ body #main .hero-visual{height:clamp(460px,min(78svh,49vw),900px)}
 </dialog>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#main .hero .dish-card[data-pos="0"]{outline:1px dashed #ffe6baaa;outline-offset:12px}
+#main .hero .dish-card[data-pos="0"] img{filter:contrast(1.04) saturate(1.06)}
+#main .hero #dish-price{font:bold 28px Georgia;color:#8a2b0b}
+#main .hero #dish-title{line-height:1.18}
+#main .hero-visual{position:relative}
+#main .hero-visual .sealPrice{display:grid;place-items:center;position:absolute;pointer-events:none;top:9%;right:8%;width:clamp(75px,8.5vw,120px);aspect-ratio:1;z-index:6;border-radius:50%;background:#ffda74;border:5px double #8b391b;color:#753116;rotate:12deg;font:italic bold clamp(23px,2.6vw,34px) Georgia;box-shadow:0 5px 16px #21190925}
+@media(max-width:800px){#main .hero-visual .sealPrice{width:62px;right:6%;top:6%;font-size:20px}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const price=make('div','sealPrice',el('.hero-visual'));price.setAttribute('aria-hidden','true')
+watch('#dish-price',()=>{price.textContent=el('#dish-price').textContent;if(!still)price.animate([{scale:1.3,opacity:0,rotate:'-8deg'},{}],430)})
+
+})
+</script>
+</body>
 </html>

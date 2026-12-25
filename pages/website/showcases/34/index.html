@@ -28,6 +28,10 @@ body #main .hero-glow{opacity:.44}
 body .topbar{box-shadow:none}
 }
 </style>
+<style>
+.revision footer:before{content:'愿';display:inline-grid;place-items:center;width:26px;height:26px;color:#a62820;border:2px solid;margin:0 12px;rotate:-8deg;font:700 18px serif;animation:stamp .6s}@keyframes stamp{from{scale:2;opacity:0}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#wall">跳到祝福墙</a>
@@ -385,5 +389,37 @@ body .topbar{box-shadow:none}
 <script>window.__WISHBOOK_SEED__ = {"themes":[{"id":"xueye","name":"学业"},{"id":"shiye","name":"事业"},{"id":"jiaren","name":"家人"},{"id":"jiankang","name":"健康"},{"id":"xinyi","name":"心意"},{"id":"yuanxing","name":"远行"}],"wishes":[{"id":"s1","no":1,"theme":"xueye","author":"夜读的阿棠","createdAt":"2026-12-16T21:12:00+08:00","likes":12,"text":"愿今年答辩顺利，导师的红笔少一点，图书馆靠窗的那个位置永远留给我。"},{"id":"s2","theme":"shiye","author":"工位上的小满","createdAt":"2026-12-17T09:40:00+08:00","likes":9,"text":"希望接手的项目能按时上线，也希望上线那天能准时下班，吃上一口热饭。","no":2},{"id":"s3","theme":"jiaren","author":"远嫁的阿枝","createdAt":"2026-12-17T22:05:00+08:00","likes":21,"text":"愿爸妈的体检报告一切正常，愿他们学会视频通话以后，每周都舍得打给我。","no":3},{"id":"s4","theme":"jiankang","author":"凌晨三点的老周","createdAt":"2026-12-18T03:26:00+08:00","likes":7,"text":"愿失眠的夜里少一些，愿这副膝盖还能陪我再爬一次山，山顶的风我想再吹一回。","no":4},{"id":"s5","theme":"xinyi","author":"匿名","createdAt":"2026-12-19T13:58:00+08:00","likes":15,"text":"想把没说出口的那句谢谢补上：谢谢那年在车站替我垫付车票的人，我一直记得。","no":5},{"id":"s6","theme":"yuanxing","author":"攒假的林一","createdAt":"2026-12-20T18:31:00+08:00","likes":6,"text":"愿今年能去看一次海。不是出差路过隔着车窗看一眼，是专门去，待到日落再走。","no":6},{"id":"s7","theme":"xueye","author":"写字的阿宁","createdAt":"2026-12-21T10:07:00+08:00","likes":18,"text":"愿我把拖了三年的那本书写完。不求出版，只求打印一份装订好，寄给当年在自习室借我橡皮、听我讲完整本书构思的同桌。她在扉页写过「等你写完」，我想让这四个字有着落，也想让自己知道，说过的话是可以算数的。","no":7},{"id":"s8","theme":"jiaren","author":"第七车厢的乘客","createdAt":"2026-12-22T08:15:00+08:00","likes":11,"text":"愿奶奶记得按时吃药，愿我周末回家的那趟车不再改签，愿门口的灯一直为我留着。","no":8}],"inspirations":["愿今年有一件小事，是我坚持了三百天的。","愿爸妈的白发慢一点，我的电话勤一点。","愿我把「改天约」变成具体的某一天。","愿存款和睡眠一起变多。","愿我敢在会上把不同意见说完。","愿体检单上全是「未见异常」。","愿我学会拒绝，也学会求助。","愿今年的行李箱里装的是风景，不是加班。","愿我读过的书，能变成写给别人的信。","愿厨房的灯常亮，冰箱里有菜，桌上有人。"]};</script>
 <!--SEED:END-->
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script>
+<style>
+
+.hero .letter-wrap:focus-within{box-shadow:0 18px 48px #2b07074d}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=reduced]) .letter-wrap{animation:paperSettle .9s ease-out;transition:box-shadow .45s}@keyframes paperSettle{from{translate:0 32px;rotate:2deg;opacity:.35}}}
+.hero .hero-title{font-family:'Songti SC',STSong,serif;letter-spacing:.04em}
+
+</style>
+<!-- Scene polish -->
+<style>
+
+#main .hero .hero-inner{position:relative}
+#main #letterForm{box-shadow:0 18px 42px #23030247,0 8px 0 -3px #e3c6a5,0 15px 0 -6px #f3e3bf}
+#main #wishText{font-family:STKaiti,Kaiti,'Songti SC',serif;font-size:18px}
+body #main .hero[data-tone="1"] .hero-veil{background:linear-gradient(110deg,#092c26ec,#204940bb)}
+body #main .hero[data-tone="2"] .hero-veil{background:linear-gradient(110deg,#411629eb,#94332999)}
+body #main .hero .hero-veil{transition:background 1s}
+#main .hero .hero-title{line-height:1.24}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=reduced]) #main .hero-inner .letter{transition:background .8s}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const inner=el('.hero-inner');const tone=()=>el('.hero').dataset.tone=inner.dataset.paper||0
+new MutationObserver(tone).observe(inner,{attributes:true,attributeFilter:['data-paper']});tone()
+
+})
+</script>
+</body>
 </html>

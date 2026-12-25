@@ -27,6 +27,10 @@ body #main .hero-photo{border-radius:4px 42% 42% 4px;box-shadow:none}
 #main .date-band{padding-block:24px}
 }
 </style>
+<style>
+.revision:after{content:attr(data-tally);display:block;font-size:14px;margin-top:10px;letter-spacing:.05em}.revision>div button{animation:agenda .48s both}.revision>div button:nth-child(even){animation-delay:.09s}@keyframes agenda{from{opacity:.15;translate:14px 0}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -192,5 +196,18 @@ body #main .hero-photo{border-radius:4px 42% 42% 4px;box-shadow:none}
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   <noscript><p class="noscript">请启用 JavaScript，以查看场次并完成报名。</p></noscript>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+@media(min-width:940px){body #main .hero-photo{border-radius:50% 50% 0 0;aspect-ratio:1.14;border:9px solid #fff8e9;outline:1px solid #87612c}
+#main .hero-figure{padding:20px;position:relative}
+#main .hero-figure figcaption{margin:4px 0 0;border-top:2px solid #9d6c31}
+body #main #page-title{font-family:STSong,'Songti SC',serif;letter-spacing:.07em}
+}
+#main .hero .revision>div time{font-family:monospace;color:#99501f;font-size:14px}
+body #main .hero .revision>div button:hover{background:#fff4db}
+@media(prefers-reduced-motion:no-preference){#main .hero .revision>div button{animation:leafIn .44s backwards}#main .hero .revision>div button:nth-of-type(2){animation-delay:.1s}@keyframes leafIn{from{opacity:.2;translate:-10px 0}}}
+
+</style>
+</body>
 </html>

@@ -1,11 +1,62 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>牙科初诊预约计划</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
 body{background:#fffaf4;color:#292723;--accent:#c24712}main{min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between}figure{position:absolute;inset:0;overflow:hidden;z-index:-1}figure:before{content:'';position:absolute;inset:0;background:url(100.webp) center/cover;animation:zoom 15s alternate infinite}figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fffcf3f2,transparent 75%)}section{margin:4vh 5vw}h1{font-size:clamp(48px,7vw,155px);line-height:1.16;letter-spacing:-.05em;margin-bottom:4vh}em{color:#d84d14}article{margin:0 5vw 5vh;background:#fffdf7;padding:22px;border-radius:20px;width:fit-content;max-width:90vw;box-shadow:0 10px 50px #4b341820}label{display:grid;font-size:14px;gap:6px}article p{margin-top:14px;font-size:14px}.row{flex-wrap:wrap;align-items:end} @media(max-width:700px){figure{height:48vh}figure:after{background:linear-gradient(90deg,#fff9,transparent)}section{margin-top:14vh}h1{font-size:42px}article{margin-top:7vh}label{width:100%}section p{display:none}header{background:#fff9}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><main><figure></figure><header><strong>弧光<span style="color:#d84d14">＋</span> 口腔</strong><button onclick="show('初诊准备','带上身份证件、过往牙片和用药清单。提前十分钟抵达，如有过敏史请告知医生。')">就诊须知 ↗</button></header><section><h1>初次看牙，<br>从容一点<em>.</em></h1><p>周一至周六　09:00 – 18:00</p></section><article><div class="row"><label>就诊项目<select id="service"><option>口腔检查</option><option>洁牙咨询</option><option>儿童初诊</option></select></label><label>计划日期<select id="date"></select></label><label>到诊时间<select id="time"><option>09:30</option><option>11:00</option><option>14:30</option><option>16:00</option></select></label><button class="btn" id="add">下载日历提醒 ↓</button></div><p>仅保存个人计划，未向门诊提交预约。请提前确认号源。</p></article></main><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
+
+#visit{padding:6vw;background:#fff8ef;color:#332417}
+#visit h2{font:700 clamp(40px,5vw,86px)/1.25 system-ui;margin-bottom:32px}
+#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+#steps div{border-top:1px solid #944016;position:relative}
+#steps div:before{content:'';position:absolute;width:12px;height:12px;top:-6px;background:#c24712;border-radius:50%}
+#steps time{display:block;font:500 clamp(36px,4.6vw,90px)/1.6 Georgia;color:#ab390e}
+#steps p{font-size:17px;line-height:1.8;margin-top:12px}
+#visitLink{color:#933811;display:inline-block;margin-top:8px;border-bottom:1px solid}
+@media(max-width:700px){#steps{grid-template-columns:1fr}#visit{padding-block:48px}}
+
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><main><figure></figure><header><strong>弧光<span style="color:#d84d14">＋</span> 口腔</strong><button onclick="show('初诊准备','带上身份证件、过往牙片和用药清单。提前十分钟抵达，如有过敏史请告知医生。')">就诊须知 ↗</button></header><section><h1>初次看牙，<br>从容一点<em>.</em></h1><p>周一至周六　09:00 – 18:00</p></section><article><div class="row"><label>就诊项目<select id="service"><option>口腔检查</option><option>洁牙咨询</option><option>儿童初诊</option></select></label><label>计划日期<select id="date"></select></label><label>到诊时间<select id="time"><option>09:30</option><option>11:00</option><option>14:30</option><option>16:00</option></select></label><button class="btn" id="add">下载日历提醒 ↓</button></div><p>仅保存个人计划，未向门诊提交预约。请提前确认号源。</p></article></main><div id="visit"><h2>初诊当天</h2><div id="steps"></div></div><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
 function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
 function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 const pad=x=>String(x).padStart(2,'0');for(let i=1;i<=14;i++){let d=new Date();d.setDate(d.getDate()+i);if(d.getDay())$('#date').add(new Option((d.getMonth()+1)+' 月 '+d.getDate()+' 日　周'+'日一二三四五六'[d.getDay()],''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())))}
-$('#add').onclick=()=>{let t=$('#date').value+'T'+$('#time').value.replace(':','')+'00';save(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Arc//Visit//CN','BEGIN:VEVENT','UID:'+t+'@arc.invalid','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+t,'DURATION:PT30M','SUMMARY:待确认 · '+$('#service').value,'DESCRIPTION:请先向门诊确认号源','END:VEVENT','END:VCALENDAR'].join('\r\n'),'就诊计划.ics')};play(()=>{for(let s of all('select'))s.selectedIndex=(s.selectedIndex+1)%s.length;swap($('article'))},2800)
-</script></body></html>
+$('#add').onclick=()=>{let t=$('#date').value+'T'+$('#time').value.replace(':','')+'00';save(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Arc//Visit//CN','BEGIN:VEVENT','UID:'+t+'@arc.invalid','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+t,'DURATION:PT30M','SUMMARY:待确认 · '+$('#service').value,'DESCRIPTION:请先向门诊确认号源','END:VEVENT','END:VCALENDAR'].join('\r\n'),'就诊计划.ics')};play(()=>{for(let s of all('select'))s.selectedIndex=(s.selectedIndex+1)%s.length;swap($('article'));$('#time').dispatchEvent(new Event('change'))},2800)
+</script><script>
+(()=>{
+
+$('article').insertAdjacentHTML('beforeend','<a id="visitLink" href="#visit"></a>')
+function visitPlan(){
+ let [h,m]=$('#time').value.split(':').map(Number)
+ const at=n=>pad(Math.floor((h*60+m+n)/60))+':'+pad((m+n)%60)
+ $('#visitLink').textContent='建议 '+at(-10)+' 抵达　·　查看初诊流程 ↓'
+ $('#visit h2').textContent=$('#date').selectedOptions[0].text+'　初诊计划'
+ $('#steps').innerHTML=[[at(-10),'到诊登记','带上身份证件、过往牙片和用药清单。登记时说明过敏史。'],[at(0),$('#service').value,['记下不适的位置、出现时间和诱因，方便面诊时描述。','说明近期牙龈出血或牙齿敏感情况，先由医生评估是否适合洁牙。','由监护人陪同，带上以往的检查记录和孩子常用的牙刷。'][$('#service').selectedIndex]],['离院前','确认下一步','核对检查项目与费用，记下医生建议的复诊时间。实际就诊安排以门诊确认为准。']].map(([t,label,desc])=>`<div><time>${t}</time><strong>${label}</strong><p>${desc}</p></div>`).join('')
+}
+all('select').forEach(x=>x.addEventListener('change',visitPlan));visitPlan()
+
+})();
+</script><!-- Scene polish -->
+<style>
+
+body main article{border-radius:2px;box-shadow:0 14px 35px #35210921;border-top:4px solid #ce4918}
+main .preparation{max-width:32em;line-height:1.55;font-size:14px;margin:6px 0;color:#80320f}
+main #visitLink{border-bottom:1px dotted currentColor}
+body #steps time{font-variant-numeric:tabular-nums}
+@media(min-width:1024px){main section h1{letter-spacing:-.05em}}
+@media(prefers-reduced-motion:no-preference){#steps div{animation:arriveAt .55s ease-out}@keyframes arriveAt{from{translate:0 10px;opacity:.4}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const tip=make('p','preparation',el('main article'));tip.setAttribute('aria-live','polite')
+function ready(){tip.textContent=['就诊前，记下不适位置、开始时间和诱因。','带上既往洁牙记录，说明是否有牙龈出血。','请监护人陪同，带上孩子的既往就诊记录。'][el('#service').selectedIndex];if(!still)tip.animate([{opacity:0},{}],400)}
+el('#service').addEventListener('change',ready);ready()
+
+})
+</script>
+</body></html>

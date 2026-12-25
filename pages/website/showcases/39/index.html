@@ -28,6 +28,10 @@ body .group+.group{border-color:#e8e6df}
 body nav{padding-block:17px}
 }
 </style>
+<style>
+#stat{padding-bottom:9px;background:linear-gradient(90deg,#ffdf9c var(--ratio),#fff4 0) left bottom/100% 4px no-repeat}#hero{animation:chalk .75s}@keyframes chalk{from{clip-path:inset(0 100% 0 0)}}.score button:active{scale:.85}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <header><svg style="width:30px;height:30px;color:#225245" viewBox="0 0 24 24"><path d="M4 4h15q2 0 2 2v14H5q-2 0-2-2V6q0-2 2-2M7 4v16M11 11l2 2 5-5"/></svg><b>课堂点名册</b><span id=title></span><button id=edit><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>导入名单</button><button id=full title="全屏投影" aria-label="全屏投影"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
 <section><div class=note>本轮已点<strong id=stat></strong><small id=abs></small></div>
@@ -43,7 +47,7 @@ const available=()=>s.order.filter(i=>!s.off.includes(i)),pool=()=>available().f
 function render(store=true){
 if(store&&!mini)try{localStorage[key]=JSON.stringify(s)}catch{$('save').textContent='浏览器未能保存，请勿关闭页面'}
 let a=available(),p=pool(),last=s.done.filter(i=>a.includes(i)).at(-1),k=a.length-p.length
-$('title').textContent=s.cls;$('stat').textContent=k+' / '+a.length;$('abs').textContent='到课 '+a.length+' 人　缺席 '+s.off.length+' 人';$('caption').textContent='第 '+s.round+' 轮　·　'+(last==null?'课堂问答':'请回答')
+$('title').textContent=s.cls;$('stat').textContent=k+' / '+a.length;$('stat').style.setProperty('--ratio',(k/(a.length||1)*100)+'%');$('abs').textContent='本轮剩余 '+p.length+' 人　·　到课 '+a.length+' 人　缺席 '+s.off.length+' 人';$('caption').textContent='第 '+s.round+' 轮　·　'+(last==null?'课堂问答':'请回答')
 $('hero').textContent=s.names[last]||(a.length?'谁来回答？':'暂无到课');$('hero').style.fontSize=$('hero').textContent.length>4?'min(9vw,60px)':''
 $('draw').textContent=!p.length&&a.length?'开始下一轮':k?'点下一位':'开始点名';$('draw').disabled=!a.length;$('undo').disabled=!s.ops.length
 $('count').replaceChildren(...Array.from({length:Math.min(12,s.names.length)},(_,i)=>new Option(i+1+' 组',i+1)));$('count').value=s.groups
@@ -61,4 +65,27 @@ $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{if(/\.txt
 let wb=XLSX.read(await f.arrayBuffer(),{codepage:65001}),r=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}),c=$('column');c.hidden=false;c.replaceChildren(...r[0].map((v,i)=>new Option('第'+(i+1)+'列 '+v,i)));c.selectedIndex=Math.max(0,r[0].findIndex(v=>v.includes('姓名')));c.onchange=()=>{$('names').value=r.slice(/姓名|名字|学生|学员/.test(r[0][c.selectedIndex])?1:0).map(v=>v[c.selectedIndex]).filter(Boolean).join('\n')};c.onchange()}catch{$('error').textContent='未读取到名单，请粘贴姓名列'}}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();let n=$('names').value.split(/[\n,，、\t]+/).map(v=>v.trim()).filter(Boolean);if(!n.length||new Set(n).size!==n.length){$('error').textContent='请检查空名单，同名学生请补上学号';return}if(JSON.stringify(n)!==JSON.stringify(s.names))s={names:n,order:n.map((_,i)=>i),groups:Math.min(6,n.length),ops:[],done:[],off:[],round:1};s.cls=$('cls').value;$('modal').close();render()}
 document.onkeydown=e=>{if(e.code==='Space'&&!$('modal').open&&(e.target===document.body||e.target===$('draw'))){e.preventDefault();if(!e.repeat)pick()}};render(false)
-</script><script src="../sheet/xlsx.js"></script></html>
+</script><script src="../sheet/xlsx.js"></script>
+<style>
+
+body section #partners{display:flex;gap:7px;margin-top:18px;flex-wrap:wrap;max-width:22vw}
+#partners span{display:grid;place-items:center;color:#fff4c7;font:16px/1.6 Georgia;border:1px solid #fff6;border-radius:50%;width:30px;height:30px}
+#partners span.now{color:#264338;background:#ffd57b;transform:rotate(-8deg)}
+body section .groupPrompt{position:absolute;right:5%;bottom:16%;max-width:22%;color:#fff6d6;font:20px/1.55 STKaiti,KaiTi,serif;transform:rotate(-3deg);text-align:center}
+body section .groupPrompt:before{content:'小组接力';display:block;color:#ffda84;font:15px system-ui;letter-spacing:.2em;margin-bottom:6px}
+@media(max-width:960px){body section .groupPrompt,#partners{display:none!important}}
+@media(prefers-reduced-motion:no-preference){#partners .now{animation:tapScore .4s}@keyframes tapScore{from{scale:1.45}}}
+
+</style>
+<script>
+;(()=>{const q=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+
+const ring=document.createElement('div');ring.id='partners';q('.note').append(ring)
+const cue=document.createElement('div');cue.className='groupPrompt';q('section').append(cue)
+function presentation(){let last=s.done.filter(i=>available().includes(i)).at(-1),j=s.order.indexOf(last)%s.groups
+ring.innerHTML=Array.from({length:s.groups},(_,k)=>'<span class="'+(k===j?'now':'')+'">'+(k+1)+'</span>').join('')
+cue.textContent=['先说出你的判断。','找一处证据支持它。','换一种方法说明。','请举一个反例。','补充同学的观点。','用一句话概括。'][s.done.length%6]}
+new MutationObserver(presentation).observe(q('#teams'),{childList:true});presentation()
+
+})();</script>
+</html>

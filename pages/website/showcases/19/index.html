@@ -34,6 +34,14 @@ body #main #top .hero-stat .hero-stat-value{color:#98e0ca}
 body #main #top .revision button[aria-pressed=true]{color:#092a27;background:#b6e6d6}
 }
 </style>
+<style>
+.revision:after{content:attr(data-test);display:block;grid-column:1/-1;font-size:13px;padding:10px 0;border-top:1px solid #61908e;color:inherit}.revision button[aria-pressed=true]{box-shadow:inset 0 -3px #62bfa1;transition:.4s}.revision output{line-height:1.6}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#top .hero-stat{position:relative;overflow:hidden}#top .hero-stat:after{content:'';display:block;margin-top:18px;height:6px;background:linear-gradient(90deg,#83d8bb 39.7%,#d1fff330 0);transform-origin:left;animation:ratioIn 1.2s}@keyframes ratioIn{from{scale:0 1}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
@@ -649,5 +657,28 @@ body #main #top .revision button[aria-pressed=true]{color:#092a27;background:#b6
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+body #main #top .hero-stat:after{display:none}
+body #main #top .hero-stat{border:1px solid #98e0ca55;border-radius:0;backdrop-filter:blur(12px);background:#0b2022d6}
+#top .hero-stat .shareDial{position:relative;display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;font:21px Georgia;color:#bcf6de;margin-bottom:15px}
+.shareDial:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#a1eccb 39.7%,#e8fff026 0);mask:radial-gradient(closest-side,transparent 84%,black 85%)}
+@media(min-width:980px){body #main #top{background:linear-gradient(90deg,#06191fe0 8%,#07141622 68%,#04151780),url(assets/hero-hardware.jpg) 60% 40%/cover}
+body #main #top .hero-title{font-size:clamp(50px,5.6vw,100px)}}
+@media(max-width:800px){#top .hero-stat .shareDial{display:none}}
+@media(prefers-reduced-motion:no-preference){.shareDial:after{animation:rollDial 1.4s ease-out}@keyframes rollDial{from{rotate:-185deg;opacity:.1}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+const dial=make('div','shareDial',el('.hero-stat'));dial.textContent='39.7%';dial.setAttribute('aria-hidden','true');el('.hero-stat').prepend(dial)
+
+})
+</script>
+</body>
 </html>

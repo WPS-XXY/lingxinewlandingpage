@@ -31,6 +31,14 @@ body #view-survey .brief{background:#43253d;padding:28px 36px;border-radius:12px
 #view-survey .mood-btn{border-radius:10px}
 }
 </style>
+<style>
+.revision{border-left:4px solid #ae7684;transition:border-color .35s}.revision:is([data-level='4'],[data-level='5']){border-color:#398468}.mood-btn{transition:transform .3s}.mood-btn:is(:focus,[aria-pressed=true]){transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<style>
+#main .brief{background:radial-gradient(circle at 96% -8%,transparent 0 42px,#fbbc8f44 43px 45px,transparent 46px 74px,#fbbc8f33 75px 77px,transparent 78px),#48233e}#main .mood-btn[aria-checked=true]{transform:translateY(-5px)}#main .revision{border-left:4px solid #b66553}#main .revision:is([data-level='4'],[data-level='5']){border-left-color:#398468}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -206,5 +214,52 @@ body #view-survey .brief{background:#43253d;padding:28px 36px;border-radius:12px
 </div>
 
 <script src="app.js"></script>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script>
+<style>
+
+@media screen and (min-width:1060px){
+body #main #view-survey:not([hidden]){display:grid;grid-template-columns:32% minmax(0,1fr);align-items:stretch;max-width:1150px;box-shadow:0 20px 55px #6f331613;border-radius:22px;background:white}
+body #main #view-survey .brief{display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:32px;border-radius:20px 0 0 20px;background:radial-gradient(circle at 100% 0,#914034,transparent 60%),#391830}
+#view-survey .brief .brief-title{font-size:clamp(26px,2.25vw,34px);letter-spacing:.01em}
+body #main .brief #stepList{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:6px}
+body #main #stepList .step-btn{width:100%;justify-content:flex-start;padding:8px 12px;font-size:15px;gap:14px;border-radius:30px}
+body #main .brief .brief-foot{width:100%;margin-top:auto;justify-content:space-between}
+body #main .brief .brief-meta{flex-wrap:wrap;gap:4px}
+body #main .brief .brief-meta li{font-size:12px;padding:5px 8px}
+#main #focusCard{border-radius:0 20px 20px 0;box-shadow:none}
+#main #focusCard .card-body{padding:36px 5% 24px}
+#main .q-head h2{font-size:clamp(24px,2.2vw,36px);line-height:1.38}
+#main #starGroup{margin:28px 0 14px}
+#main #starGroup .mood-btn{min-height:126px;border-radius:66px 66px 18px 18px}
+#main .revision:not([hidden]){padding:20px}
+}
+@media(prefers-reduced-motion:no-preference){#qBody>*{animation:turnSheet .38s ease-out}@keyframes turnSheet{from{translate:0 10px;opacity:.35}}}
+
+</style>
+<!-- Scene polish -->
+<style>
+
+body #main .brief .voicePrint{width:100%;height:68px;display:flex;gap:3px;align-items:center;margin-top:auto}
+.voicePrint i{background:#ffbd93;flex:1;border-radius:4px;height:var(--height);transition:height .45s,background .45s}
+#main .brief .voicePrint[data-tone=high] i{background:#c7e2b2}
+body #main .brief .voicePrint+.brief-foot{margin-top:0}
+body #focusCard .mood-btn[aria-checked=true] .mood-face{scale:1.22}
+@media(max-width:1059px),(max-height:660px){body #main .brief .voicePrint{display:none}}
+@media(prefers-reduced-motion:no-preference){.voicePrint i{animation:speak 2.2s ease-in-out infinite alternate;animation-delay:var(--t)}@keyframes speak{to{scale:1 .34}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+let wave=make('div','voicePrint',el('.brief'));wave.setAttribute('aria-hidden','true');el('.brief-foot').before(wave)
+const parts=Array.from({length:44},(_,i)=>{let t=make('i','',wave);t.style.setProperty('--t',-Math.sin(i*.5)*2-2+'s');return t})
+function mood(){let stars=+el('.mood-btn[aria-checked=true]')?.dataset.value||0;wave.dataset.tone=stars>3?'high':'';parts.forEach((t,j)=>t.style.setProperty('--height',4+Math.abs(Math.sin(j*.5+stars)*Math.cos(j*.23))*(32+stars*6)+'px'))}
+document.addEventListener('click',mood);watch('#qBody',mood)
+
+})
+</script>
+</body>
 </html>

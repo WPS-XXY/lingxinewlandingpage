@@ -54,6 +54,10 @@ body #wardrobe{border-radius:15px;background:#0b1425b8;backdrop-filter:blur(24px
 body footer button{letter-spacing:.07em}
 }
 </style>
+<style>
+#card[open]{animation:letterIn .65s cubic-bezier(.16,.75,.26,1)}@keyframes letterIn{from{transform:perspective(700px) rotateX(-20deg) translateY(36px);opacity:.2}}#letter{line-height:1.95;border-block:1px solid #f6da9344;padding:20px 0}#colors button:hover{filter:brightness(1.4);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <link rel="stylesheet" href="direction.css">
 <canvas aria-label="星光圣诞树，左右拖动或用方向键旋转，按回车展开祝福" tabindex="0"></canvas>
@@ -68,3 +72,25 @@ body footer button{letter-spacing:.07em}
 <dialog id="looks"><button class="close" aria-label="关闭">×</button><h2>选择夜景</h2><div id="skies"></div><div class="row"><button id="burst">放烟花</button><button id="archive">我的贺卡</button><button class="gold closeLook">完成</button></div></dialog>
 <dialog id="saved"><button class="close" aria-label="关闭">×</button><h2>我的贺卡</h2><div id="list"></div><button id="resetTree">清除贺卡记录</button></dialog>
 <script src="scene.js"></script></html>
+<!-- Scene polish -->
+<style>
+
+#wardrobe #colors button{transition:background .35s}
+#wardrobe #colors button i{position:relative}
+#wardrobe #colors button i:before{position:absolute;content:'';inset:8% 16% 52%;border-radius:100%;background:linear-gradient(white,transparent);opacity:.56;rotate:-22deg}
+#wardrobe #colors button[aria-pressed=true] i{box-shadow:0 0 0 2px #091323,0 0 0 3px #ffe7b1,0 0 18px #ffe59e88;outline:none}
+#wardrobe strong:after{content:attr(data-combo);float:right;font:12px system-ui;color:#d9e3f4;letter-spacing:.03em}
+@media(prefers-reduced-motion:no-preference){#wardrobe #colors button[aria-pressed=true] i{animation:lightUp .58s ease-out}@keyframes lightUp{40%{scale:1.23}}}
+
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
+ const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
+
+function label(){const tone=el('#colors [aria-pressed=true]'),night=el('#skies [aria-pressed=true]');if(tone&&night)el('#wardrobe strong').dataset.combo=night.textContent+' · '+tone.textContent}
+for(let s of ['#colors','#skies'])new MutationObserver(label).observe(el(s),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});label()
+
+})
+</script>

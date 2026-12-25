@@ -31,6 +31,10 @@ body #top h1{font-weight:600;letter-spacing:-.025em}
 body #top .hero-copy{padding-block:22px}
 }
 </style>
+<style>
+.revision div i{transform-origin:left;animation:benchmark 1.9s linear both}.revision div+div i{animation-duration:.6s}@keyframes benchmark{from{scale:0 1}}.revision label input{accent-color:#ff874b}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -484,5 +488,16 @@ body #top .hero-copy{padding-block:22px}
   </dialog>
 
   <div class="toast" role="status" aria-live="polite" aria-atomic="true" hidden><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span data-toast-text></span></div>
-<script defer src="revision.js"></script></body>
+<script defer src="revision.js"></script><!-- Scene polish -->
+<style>
+
+#main #top .hero-version{color:#ffa270;font-variant-numeric:tabular-nums}
+body #main #top .revision>div{position:relative;font:14px/1.7 system-ui;margin-block:10px}
+body #main #top .revision>div i{height:7px;background:repeating-linear-gradient(90deg,#93a1bf 0 8px,transparent 8px 10px);transition:width .2s}
+body #main #top .revision>div+div i{background:repeating-linear-gradient(90deg,#ffa270 0 8px,transparent 8px 10px)}
+#main #top .revision output{color:#ffccab}
+@media(prefers-reduced-motion:no-preference){#main .revision div i{transform-origin:left;animation:opening 3.8s linear}#main .revision div+div i{animation-duration:1.2s}@keyframes opening{from{scale:0 1}}}
+
+</style>
+</body>
 </html>
