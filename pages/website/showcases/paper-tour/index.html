@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>苏州三日 · 江南立体旅行书</title><link rel="icon" href="data:,"><link rel="stylesheet" href="tour.css"></head>
+<body><main>
+<div id="ground"></div><div id="stage" aria-label="苏州立体旅行书，拖动可转动视角，左右滑动可翻页"></div>
+<div id="grain"></div>
+<header><div><svg width="29" height="26" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 32 25"><path d="M16 6L2 2v16l14 5 14-5V2L16 6v17M7 4v11l6 2m12-13v11l-6 2"/></svg>在地旅行志</div>
+<div class="controls"><button id="again" aria-label="重播立体书展开动画">↻　重播</button><button id="plan">三日行程　↗</button></div></header>
+<section class="type"><div class="title">苏州三日<i>姑<br>苏</i></div><h1></h1><p id="poem"></p><button id="view">看今日路线 <span>→</span></button></section>
+<nav aria-label="行程翻页"><button class="arrow" aria-label="前一天">←</button><div id="days"></div><button class="arrow" aria-label="后一天">→</button></nav>
+<footer><span id="count"></span><span id="hint">拖动看全景　·　左右翻页</span></footer>
+</main>
+<dialog><div class="bar"><b>苏州三日　/　随行手册</b><button id="close" aria-label="关闭行程">×</button></div>
+<div class="inside"><small>以平江路为落脚点　·　自由行参考</small>
+<h2></h2><div id="pills"><button>慢游</button><button>少走路</button><button>雨天</button></div>
+<div id="routes"></div><p class="note">所列时刻为建议出发时间。出行前请核对景区预约、开放时间与当天交通。园林多石阶和窄桥，行动不便时请先咨询景区无障碍路线。</p></div>
+<div class="bar end"><button id="all"></button><button id="save">保存三日行程 ↓</button></div></dialog>
+<script src="tour.js"></script></body></html>

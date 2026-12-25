@@ -121,9 +121,9 @@ window.showcaseLink = function(src, frame) {
   if (target.origin !== location.origin) return src
   const page = frame?.contentDocument
   if (!page || page.location.pathname !== target.pathname) return src
-  if (target.pathname.endsWith('/showcases/fruit-pop/index.html')) {
-    const flavor=page.querySelector('#dots button[aria-pressed=true]')
-    if(flavor)target.searchParams.set('flavor',String([...flavor.parentNode.children].indexOf(flavor)))
+  if (target.pathname.endsWith('/showcases/paper-tour/index.html')) {
+    const day=page.body?.dataset.day
+    if(day)target.searchParams.set('day',day)
   } else if (target.pathname.endsWith('/showcases/33/index.html')) target.hash = page.location.hash
   else if (target.pathname.endsWith('/showcases/21/index.html')) {
     const day = page.querySelector('.hero')?.dataset.day
