@@ -11,7 +11,7 @@
   main.appendChild(host);
   const pages = {
     ppt: { title: 'PPT 创作专区', src: 'pages/ppt/index.html?embedded=1' },
-    site: { title: '网站开发专区', src: 'pages/website/index.html?embedded=1&v=sites65#website' }
+    site: { title: '网站开发专区', src: 'pages/website/index.html?embedded=1&v=linx66#website' }
   };
   const frames = new Map();
   let activeMode = 'home';

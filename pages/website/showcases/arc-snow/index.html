@@ -7,4 +7,8 @@ h1{font:italic 1000 clamp(68px,9vw,165px)/.85 Arial;letter-spacing:-.08em;color:
 footer p{background:#fffefaed;border-radius:14px;padding:12px 18px;font-weight:600}
 #flash{position:absolute;top:28%;width:100%;text-align:center;font:bold italic 40px Arial;color:#ff5520;text-shadow:0 3px white;pointer-events:none}
 @media(max-width:700px){section{top:13%}h1{font-size:15vw}footer{flex-direction:column}footer p{font-size:13px;padding:8px 14px}header b{font-size:20px}}
-</style><body><header><b>❄ ALPINE / 07</b><span id="score">限时穿旗　45 s</span></header><section><h1>SNOW<br><i>LINE.</i></h1><h2>雪线之下</h2></section><div id="flash"></div><footer><p>左右拖动或按 ← →，穿过同色旗门</p><button class="action">出发　↗</button></footer><dialog><h1 style="font-size:42px">FINISH!</h1><p></p><button class="action">再滑一次</button></dialog><script type="module" src="snow.js"></script></body></html>
+</style><style>
+#tracks{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}#tracks i{width:12px;height:20px;transform:skew(-14deg);background:#ed542a;border:1px solid white;animation:pass .35s}#tracks .hit{background:#13468e}@keyframes pass{from{translate:0 -18px;opacity:.2}}
+@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+</style>
+<body><header><b>❄ ALPINE / 07</b><span id="score">限时穿旗　45 s</span></header><section><h1>SNOW<br><i>LINE.</i></h1><h2>雪线之下</h2></section><div id="flash"></div><footer><p>拖动或按 ← →，带 Linx 穿过旗门</p><button class="action">出发　↗</button></footer><dialog><h1 style="font-size:42px">FINISH!</h1><p></p><button class="action">再滑一次</button></dialog><script type="module" src="snow.js?v=linx"></script></body></html>

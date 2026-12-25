@@ -1,3 +1,4 @@
+import {kitten,cord} from '../arc-engine/linx.js'
 import {T,$,mini,less,stage,group,mesh,orb,basic,box,flatten,mix,clamp,record} from '../arc-engine/stage.js'
 const {scene,cam,el,loop,light}=stage()
 scene.fog=new T.FogExp2(0xc8e4fc,.023)
@@ -54,29 +55,59 @@ function gate(k){
  return g
 }
 for(let j=0;j<6;j++)gates.push(gate(j))
-const skier=group(scene),body=group(skier),hat=0xffb30e
-orb(skier,basic(0x6e9bcd,.46),.4,.018,0,1.9,.025,1.45)
-for(let s of [-1,1]){
- box(body,dark,s*.26,.09,0,.19,.1,2.3)
- box(body,red,s*.26,.14,.99,.2,.08,.4)
- box(body,0x152843,s*.26,.44,0,.31,.68,.36).rotation.x=.3
- orb(body,red,s*.55,1.12,0,.37,.94,.4).rotation.z=s*.62
- orb(body,dark,s*.78,.8,0,.3,.28,.31)
- box(body,0x34476b,s*.83,.47,.52,.045,.045,1.55).rotation.x=.61
+const skier=group(scene),body=group(skier),cat=kitten(body,0,true)
+const shade=orb(skier,basic(0x648bc0,.38),.23,.018,.06,1.95,.025,1.27)
+// A recessed zip, two padded seams and a pull tab on the racing jacket.
+cord(cat.torso,0x7b1e28,.018,[[0,-.34,.32],[0,0,.412],[0,.33,.334]])
+orb(cat.torso,0xffcf4c,0,.165,.409,.057,.097,.027)
+for(let side of [-1,1]){
+ cord(cat.torso,0xffb140,.023,[[side*.19,.26,.33],[side*.31,.155,.3],[side*.42,.13,.192]])
 }
-orb(body,red,0,1.05,0,1.09,1.18,.8)
-box(body,hat,0,1.13,.36,.53,.63,.23)
-box(body,0xff6923,0,1.13,.49,.5,.12,.05)
-orb(body,dark,0,1.89,-.12,.81,.78,.81)
-orb(body,hat,0,2.04,-.12,.84,.59,.84)
-orb(body,snow,0,2.36,-.12,.23,.23,.23)
-orb(body,red,0,1.58,0,.88,.25,.8)
+const gear=group(cat.head,0,.307,.435)
+const lens=new T.MeshStandardMaterial({color:0x095285,roughness:.17,metalness:.34})
+for(let s of [-1,1]){
+ const ski=group(body,s*.25,.085,0)
+ box(ski,dark,0,0,0,.21,.09,2.12)
+ for(let end of [-1,1]){
+   box(ski,red,0,.027,end*.95,.22,.08,.37)
+   box(ski,red,0,.09,end*1.2,.21,.085,.21).rotation.x=-end*.62
+ }
+ const arm=cat.arms[s>0?1:0]
+ const pole=group(arm,0,-.56,0)
+ box(pole,dark,0,-.4,0,.038,1.65,.038)
+ orb(pole,red,0,-1.1,0,.19,.065,.19)
+ arm.pole=pole
+ const glass=group(gear,s*.206,0,0)
+ glass.rotation.y=s*.28
+ orb(glass,0xfc5f29,0,0,0,.485,.274,.204)
+ orb(glass,lens,0,.008,.041,.424,.213,.177)
+ orb(glass,basic(0x9ce7ff),-.044,.046,.12,.18,.019,.016)
+}
+box(gear,red,0,0,0,.15,.065,.18)
+cord(cat.head,dark,.048,[[-.4,.34,.41],[-.69,.22,.04],[-.53,.17,-.4],[0,.18,-.61],[.53,.17,-.4],[.69,.22,.04],[.4,.34,.41]])
+const scarf=group(cat.torso,-.28,.32,-.31)
+cord(scarf,red,.098,[[0,0,0],[-.12,.12,-.4],[-.22,.09,-.75],[-.4,.16,-1]])
+let turn=0,bank=0
 const flakes=new T.BufferGeometry(),pos=new Float32Array(600*3)
 for(let i=0;i<pos.length;i++)pos[i]=Math.random()*32-16
 flakes.setAttribute('position',new T.BufferAttribute(pos,3));let particles=new T.Points(flakes,new T.PointsMaterial({color:0xffffff,size:.064}));scene.add(particles)
-const trail=Array.from({length:38},()=>orb(scene,basic(0xffffff,.8),0,0,0,.12,.12,.12))
+const spray=basic(0xffffff,.8)
+const trail=Array.from({length:mini?28:88},()=>{
+ const particle=orb(scene,spray,0,0,0,.12,.12,.12)
+ return {particle,seed:Math.random(),height:Math.random(),drift:Math.random(),start:0}
+})
+let streak=0
+const tracks=document.createElement('div');tracks.id='tracks';document.body.append(tracks)
 let distance=0,x=0,target=0,state='tour',time=45,points=0,hits=0,combo=0,last=-1,until=0,keys={}
-function start(){if($('dialog').open)$('dialog').close();state='run';time=45;distance=x=target=points=hits=combo=until=0;last=-1;$('section').hidden=true;$('footer').hidden=true}
+function start(){
+ if($('dialog').open)$('dialog').close()
+ state='run';time=45;streak=0;tracks.replaceChildren()
+ distance=target=points=hits=combo=until=0;last=-1;keys={}
+ $('#score').textContent='45 s　/　0 分　连过 0'
+ $('#flash').hidden=true
+ $('section').hidden=true;$('footer').hidden=true
+}
+addEventListener('blur',()=>keys={})
 document.querySelectorAll('button').forEach(b=>b.onclick=start)
 addEventListener('keydown',e=>{if(e.key===' '&&state!=='run'){e.preventDefault();start()}keys[e.key]=true})
 addEventListener('keyup',e=>keys[e.key]=false)
@@ -86,28 +117,51 @@ function move(e){target=clamp((e.clientX/innerWidth-.5)*13,-5.8,5.8)}
 const lane=n=>Math.sin(n*1.8)*3.55
 loop((dt,t)=>{
  if(state==="end")return
- if(state==='tour'&&less)dt=0
+ if(state==='tour'&&less){dt=0;t=0}
  distance+=dt*(state==='tour'?7:11+(45-time)*.15)
  const n=Math.floor((distance+7)/14),f=(distance+7)/14-n
  if(state==='tour')target=mix(lane(n-1),lane(n),clamp(f*1.5,0,1))
  else{
   time=Math.max(0,time-dt)
   target=clamp(target+((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0))*dt*10,-5.8,5.8)
-  $('#score').textContent=Math.ceil(time)+' s　/　'+points+' 分　×'+combo
-  if(!time){state='end';$('dialog p').textContent='穿过 '+hits+' 道旗门，获得 '+points+' 分。个人最佳 '+record('snow',points)+' 分。';$('dialog').showModal()}
+  $('#score').textContent=Math.ceil(time)+' s　/　'+points+' 分　连过 '+combo
+  if(!time){state='end';$('dialog p').textContent='穿过 '+hits+' 道旗门，获得 '+points+' 分。最长连过 '+streak+' 道旗门，个人最佳 '+record('snow',points)+' 分。';$('dialog').showModal();return}
  }
- x=mix(x,target,1-Math.exp(-dt*9));skier.position.x=x;body.rotation.z=clamp((x-target)*.2,-.4,.4);body.rotation.y=body.rotation.z
- cam.position.x=x*.63;cam.lookAt(x*.46,.58,-4)
+ x=mix(x,target,1-Math.exp(-dt*9));skier.position.x=x;
+ const tour=state==='tour'
+ turn=mix(turn,tour?0:Math.PI,less?1:1-Math.exp(-dt*9))
+ bank=mix(bank,clamp((x-target)*.32,-.45,.45),1-Math.exp(-dt*12))
+ body.rotation.y=turn+bank*.72
+ const zoom=1+.32*(1-turn/Math.PI)
+ body.scale.setScalar(zoom)
+ body.position.y=less?0:Math.sin(turn)*.39
+ cat.pose(t,bank*Math.cos(turn))
+ cat.head.rotation.x-=tour?.22:0
+ cat.arms.forEach(a=>{a.pole.rotation.z=-a.rotation.z-cat.torso.rotation.z;a.pole.rotation.x=1.12+.07*Math.sin(t*7)})
+ scarf.visible=!tour
+ scarf.rotation.y=bank*1.5+.16*Math.sin(t*9)
+ scarf.rotation.x=.18*Math.sin(t*13)
+ shade.scale.x=zoom*1.95
+
+ cam.position.x=x*.79;cam.lookAt(x*.66,.58,-4)
  strips.forEach((g,j)=>g.position.z=(distance+j*21+63)%84-63+10)
  gates.forEach((g,j)=>{
   let k=j+6*Math.floor((distance-7-6-j*14)/84+1)
   g.position.set(lane(k),0,distance-7-k*14)
   if(state==='run'&&k>=0&&k>last&&g.position.z>=0&&g.position.z<2){
-   last=k;let hit=Math.abs(x-g.position.x)<1.72;combo=hit?combo+1:0;let add=Math.min(5,combo)*10;points+=add;hits+=Number(hit);until=t+.68;$('#flash').textContent=hit?'+'+add:'MISS'
+   last=k;let hit=Math.abs(x-g.position.x)<1.72;combo=hit?combo+1:0;streak=Math.max(combo,streak)
+   let flag=document.createElement('i');flag.className=hit?'hit':'miss';tracks.append(flag);if(tracks.children.length>16)tracks.firstChild.remove()
+   let add=Math.min(5,combo)*10;points+=add;hits+=Number(hit);until=t+.68;$('#flash').textContent=hit?'+'+add:'MISS'
   }
  })
  $('#flash').hidden=t>until
  particles.position.z=distance%14-8;particles.position.y=-(t%12)*.5+4
- trail.forEach((p,j)=>{let f=(t*2+j/38)%1;p.position.set(x+(j%2?1:-1)*(.3+f*.8),.15+Math.sin(f*3)*.34,.45+f*3);p.scale.setScalar(.13*(1-f))})
+ trail.forEach((q,j)=>{
+  const f=(t*2+q.seed)%1,side=j%2?1:-1
+  if(q.age===undefined||f<q.age)q.start=x
+  q.age=f
+  const force=.65+Math.max(0,side*bank)*2.4
+  q.particle.position.set(q.start+side*(zoom*.34+f*(.26+q.drift*force)),.05+4*f*(1-f)*force*q.height*.52,.35+f*(1.8+q.height))
+  q.particle.scale.setScalar(.095*(1-f)*(.4+q.drift))
+ })
 })
-

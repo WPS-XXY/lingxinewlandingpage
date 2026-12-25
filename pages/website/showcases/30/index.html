@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFB08A">
-<meta name="description" content="公司年会 / 节日抓娃娃机抽奖 H5：操作奶油白抓娃娃机抓取礼券扭蛋，战绩可复制分享。">
+<meta name="description" content="公司年会 / 节日抓娃娃机抽奖 H5：操作奶油白抓娃娃机抓取毛绒猫，战绩可复制分享。">
 <title>年会幸运抓娃娃机 · 公司年会节日抽奖 H5</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FFF7EE'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23F58BA0'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23FFC94D'/%3E%3C/svg%3E">
 <style>
@@ -261,7 +261,12 @@ body .stats-strip{background:#fff3dc}
 body .machine-sign{letter-spacing:.06em}
 }
 </style>
-</head>
+<style>
+.plush{filter:drop-shadow(0 2px 2px #57200944)}
+.capsule .plush{transition:translate .18s ease}
+.capsule.aimed .plush{translate:0 -6px}
+@media(prefers-reduced-motion:reduce){.capsule .plush{transition:none}}
+</style></head>
 <body>
 
 <div class="bg-scene" aria-hidden="true"></div>
@@ -272,7 +277,7 @@ body .machine-sign{letter-spacing:.06em}
     <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FFF7EE" stroke="#E2C3A4"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#F58BA0"/><rect x="2" y="14.6" width="28" height="2.8" fill="#FFC94D"/><circle cx="16" cy="16" r="5.5" fill="#FFF7EE" stroke="#E2C3A4"/><path d="M13.5 16h5M16 13.5v5" stroke="#C73E1D" stroke-width="1.6" stroke-linecap="round"/></svg>
     <div>
       <h1>年会幸运抓娃娃机</h1>
-      <p>公司年会 · 节日互动抽奖 · 抓一枚礼券扭蛋回家</p>
+      <p>公司年会 · 节日互动抽奖 · 抓一只小猫，赢一张礼券</p>
     </div>
   </div>
   <div class="top-actions">
@@ -290,7 +295,7 @@ body .machine-sign{letter-spacing:.06em}
 <main class="layout">
   <section class="stage-col" aria-label="抓娃娃机操作区">
     <div class="machine-wrap">
-      <svg id="machineSvg" viewBox="0 0 460 620" role="img" aria-label="奶油白抓娃娃机：玻璃柜内有 6 枚礼券扭蛋，机械爪可在轨道上左右移动">
+      <svg id="machineSvg" viewBox="0 0 460 620" role="img" aria-label="奶油白抓娃娃机：玻璃柜内有 6 只毛绒猫，机械爪可在轨道上左右移动">
         <defs>
           <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#F8EADA"/><stop offset="1" stop-color="#EFD8C0"/>
@@ -327,7 +332,7 @@ body .machine-sign{letter-spacing:.06em}
         <!-- 灯箱招牌 -->
         <rect x="30" y="16" width="400" height="66" rx="16" fill="url(#marqueeGrad)" stroke="#8E2338" stroke-width="1.5"/>
         <g id="bulbs" aria-hidden="true"></g>
-        <text x="230" y="55" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="5" fill="#FFF7EE">幸运礼券机</text>
+        <text x="230" y="55" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="5" fill="#FFF7EE">猫咪抓娃娃机</text>
         <text x="230" y="73" text-anchor="middle" font-size="11" letter-spacing="3" fill="#FFE9C9">2027 年会特别版</text>
 
         <!-- 橱窗框 -->
@@ -352,8 +357,8 @@ body .machine-sign{letter-spacing:.06em}
           <rect x="134" y="398" width="294" height="3" fill="#E2C3A4"/>
           <!-- 奖品层 -->
           <g id="prizeLayer"></g>
-          <ellipse id="aimRing" cx="0" cy="399" rx="31" ry="7.5" fill="rgba(245,179,1,.26)" stroke="#F5B301" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
-          <!-- 落蛋 -->
+          <ellipse id="aimRing" cx="0" cy="393" rx="21" ry="4" fill="rgba(245,179,1,.26)" stroke="#F5B301" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+          <!-- 落下玩偶 -->
           <g id="fallG" opacity="0"></g>
           <!-- 机械爪（滑车不摆，吊挂部分随动） -->
           <g id="clawRoot">
@@ -362,7 +367,7 @@ body .machine-sign{letter-spacing:.06em}
             <g id="swayG">
               <rect id="cableRect" x="-1.6" y="119" width="3.2" height="46" fill="#6E5B50"/>
               <g id="headG">
-                <g id="heldG" opacity="0" transform="translate(0,64)"></g>
+                <g id="heldG" opacity="0" transform="translate(0,78)"></g>
                 <rect x="-16" y="0" width="32" height="20" rx="6" fill="url(#steelGrad)" stroke="#5E4C42"/>
                 <rect x="-16" y="8" width="32" height="2.4" fill="#5E4C42" opacity=".4"/>
                 <circle cx="0" cy="4" r="2.2" fill="#E8DDD2"/>
@@ -376,7 +381,7 @@ body .machine-sign{letter-spacing:.06em}
                     <path d="M-10 18 C-26 28 -32 44 -27 58 C-24 66 -17 71 -9 73" fill="none" stroke="url(#steelGrad)" stroke-width="6" stroke-linecap="round"/>
                   </g>
                 </g>
-                <path d="M0 20 L0 52" stroke="#6E5B50" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0 20 L0 34" stroke="#6E5B50" stroke-width="5" stroke-linecap="round"/>
               </g>
             </g>
           </g>
@@ -394,7 +399,7 @@ body .machine-sign{letter-spacing:.06em}
         <rect x="96" y="524" width="30" height="4" rx="2" fill="#FFC94D"/>
         <text x="111" y="551" text-anchor="middle" font-size="12" letter-spacing="2" fill="#FFC94D">奖品袋</text>
         <rect x="200" y="470" width="204" height="54" rx="10" fill="#FFF7EE" stroke="#E9CFB6"/>
-        <text x="302" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#46251A">年会限定 · 礼券扭蛋</text>
+        <text id="targetLabel" x="302" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#46251A">Linx 和小伙伴</text>
         <text x="302" y="510" text-anchor="middle" font-size="10.5" fill="#6E5A4C">虚拟礼券 · 不可兑换</text>
         <rect x="214" y="538" width="54" height="8" rx="4" fill="#C9A176"/>
         <g aria-hidden="true"><circle cx="380" cy="542" r="15" fill="url(#goldGrad)" stroke="#C98A12" stroke-width="1.4"/><circle cx="380" cy="542" r="11.5" fill="none" stroke="#A86C08" stroke-width=".8"/><text x="380" y="545.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6B4500">年会</text></g>
@@ -458,7 +463,7 @@ body .machine-sign{letter-spacing:.06em}
   </div>
   <div class="ticket">
     <div class="ticket-stamp" aria-hidden="true">收藏</div>
-    <svg class="cap-icon" id="ticketIcon" width="72" height="72" viewBox="-36 -36 72 72" aria-hidden="true"></svg>
+    <svg class="cap-icon" id="ticketIcon" width="122" height="136" viewBox="-36 -48 72 86" aria-hidden="true"></svg>
     <h4 id="ticketName"></h4>
     <p class="desc" id="ticketDesc"></p>
   </div>
@@ -539,19 +544,25 @@ const PRIZES = [
 const SLOTS = [162, 208, 254, 300, 346, 392];
 const HOME_X = 88, MIN_X = 88, MAX_X = 396, GRAB_RADIUS = 34;
 const KEY = "clawH5:v1";
-const ICONS = {
-  clock:'<circle cx="0" cy="0" r="8" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -4.5V0l3 2.2" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linecap="round"/>',
-  coffee:'<path d="M-7 -3h11v5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 -2h2a2.4 2.4 0 0 1 0 4.8H4" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M-4 -8c0 1.6 1 1.6 1 3.2M0 -8c0 1.6 1 1.6 1 3.2" fill="none" stroke="#46251A" stroke-width="1.6" stroke-linecap="round"/>',
-  cake:'<path d="M-7 1h14v7h-14z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 1c0-3 3-4.4 7-4.4S7 -2 7 1" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -3.4V-6" stroke="#46251A" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="-7.4" r="1.5" fill="#C73E1D"/>',
-  shield:'<path d="M0 -9l7 2.8v4.6c0 4.8-3.4 7.8-7 9.6-3.6-1.8-7-4.8-7-9.6v-4.6z" fill="none" stroke="#46251A" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -3v3l2.4 1.6" fill="none" stroke="#46251A" stroke-width="1.7" stroke-linecap="round"/>',
-  film:'<rect x="-8" y="-6" width="16" height="12" rx="1.6" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M-4.5 -6v12M4.5 -6v12M-8 0h3.5M-8 -3.4h3.5M-8 3.4h3.5M4.5 0H8M4.5 -3.4H8M4.5 3.4H8" stroke="#46251A" stroke-width="1.4"/>',
-  gift:'<rect x="-7" y="-2" width="14" height="9" rx="1.4" fill="none" stroke="#46251A" stroke-width="1.8"/><rect x="-8" y="-5.4" width="16" height="3.4" rx="1" fill="none" stroke="#46251A" stroke-width="1.8"/><path d="M0 -5.4V7" stroke="#46251A" stroke-width="1.6"/><path d="M0 -5.4c-1.8-3-5.6-2-4.6 0M0 -5.4c1.8-3 5.6-2 4.6 0" fill="none" stroke="#46251A" stroke-width="1.6"/>',
+// The supplied character lineup is one sheet. Reuse the same figure in every prize view.
+const plush = {
+  early:[828,291,'皇冠 Linx'], coffee:[1151,284,'暹罗猫'], tea:[513,282,'三花猫'],
+  late:[1457,291,'银灰猫'], movie:[828,291,'Linx'], snack:[202,280,'小橘猫']
 };
 function capsuleSVG(p, withBadge){
-  const badge = withBadge ? `<g class="cap-badge"><rect x="12" y="-34" width="30" height="17" rx="8.5" fill="url(#goldGrad)" stroke="#D99A16"/><text id="badge-${p.id}" x="27" y="-21.5" text-anchor="middle" font-size="11" font-weight="800" fill="#4A2B00" class="num">×${state ? state.stocks[p.id] : p.init}</text></g>` : "";
-  return `<g class="cap-inner"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="1.5"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE" opacity=".9"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}<path d="M-18 -14a22 22 0 0 1 10 -7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".65" fill="none"/></g>${badge}`;
+  const [x,y,name] = plush[p.id];
+  const badge = withBadge ? `<g class="cap-badge"><rect x="-14" y="37" width="28" height="15" rx="7" fill="#723424"/><text id="badge-${p.id}" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff3cd">×${state.stocks[p.id]}</text></g>` : "";
+  const crown = p.id==='early' ? '<path d="M-10 -31L-12 -42L-5 -37L0 -46L5 -37L12 -42L10 -31Z" stroke="#b66012" fill="#ffcf37" stroke-linejoin="round"/><circle cy="-35" r="2" fill="#ce2844"/>' : '';
+  return `<g class="cap-inner"><title>${name} · ${p.name}</title>
+    <g class="plush"><image href="assets/linx-friends.png" width="1672" height="941" transform="scale(.17) translate(${-x},${-y-185})" clip-path="url(#cat-${p.id})"/>${crown}</g></g>${badge}`;
 }
-
+function installFigures(){
+ const defs=$("machineSvg").querySelector('defs');
+ defs.insertAdjacentHTML('beforeend', PRIZES.map(p=>{
+   const [x,y]=plush[p.id];
+   return `<clipPath id="cat-${p.id}"><path transform="translate(${x} ${y})" d="M-98 72 Q-95 -23 -45 37 Q0 25 48 41 Q113 -15 108 80 C143 138 111 184 74 197 Q98 224 100 261 Q115 199 140 209 Q165 227 104 287 Q102 305 85 299 L79 348 Q75 366 15 362 L0 316 L-15 361 Q-76 371 -80 350 L-83 291 Q-129 315 -111 251 L-76 198 C-141 162 -119 106 -98 72Z"/></clipPath>`;
+ }).join(''));
+}
 /* ================= 状态 ================= */
 let storageOK = true;
 function seedState(){
@@ -628,6 +639,7 @@ function applyClaw(){
   prongR.setAttribute("transform", `rotate(${(-a).toFixed(1)} 10 18)`);
 }
 function buildMachine(){
+  installFigures();
   const bulbs = $("bulbs");
   let b = "";
   for(let i = 0; i < 11; i++){ b += `<circle class="bulb" cx="${52 + i * 35.6}" cy="25" r="3.4"/>`; }
@@ -643,8 +655,7 @@ function buildMachine(){
   }
   $("bunting").innerHTML = fl;
   prizeLayer.innerHTML = PRIZES.map((p, i) => {
-    const rot = [-5, 4, -3, 6, -4, 3][i], dy = [0, -3, 2, -2, 1, -1][i];
-    return `<g class="capsule" id="cap-${p.id}" transform="translate(${SLOTS[i]},${370 + dy}) rotate(${rot})">${capsuleSVG(p, true)}</g>`;
+    return `<g class="capsule" id="cap-${p.id}" transform="translate(${SLOTS[i]},365)">${capsuleSVG(p, true)}</g>`;
   }).join("");
 }
 function nearestTarget(){
@@ -694,7 +705,7 @@ function renderPool(){
     const cls = n <= 0 ? "out" : (n <= 2 ? "low" : "");
     const label = n <= 0 ? "已抽完" : `剩 <span class="num">${n}</span> 份${n <= 2 ? " · 紧张" : ""}`;
     return `<li class="pool-row ${n <= 0 ? "is-out" : ""}">
-      <svg width="34" height="34" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="2"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}</svg>
+      <svg width="40" height="44" viewBox="-32 -45 64 80" aria-hidden="true">${capsuleSVG(p,false)}</svg>
       <div class="pool-name"><b>${p.name}</b><span class="rarity rarity-${p.rarity}">${p.rarity}</span></div>
       <span class="pool-stock num ${cls}">${label}</span></li>`;
   }).join("");
@@ -702,7 +713,7 @@ function renderPool(){
 function renderRecords(){
   const list = $("recordsList");
   if(!state.records.length){
-    list.innerHTML = '<div class="empty-note" style="text-align:center"><img class="empty-illustration" style="width:84px;height:84px" src="assets/empty-bag.jpg" alt=""><p style="margin:0">还没有战绩，移动爪子抓第一枚扭蛋吧。</p></div>';
+    list.innerHTML = '<div class="empty-note" style="text-align:center"><img class="empty-illustration" style="width:84px;height:84px" src="assets/empty-bag.jpg" alt=""><p style="margin:0">还没有战绩，移动爪子抓第一只小猫吧。</p></div>';
   }else{
     list.innerHTML = state.records.slice().reverse().map(r => {
       if(!r.prizeId){
@@ -763,7 +774,7 @@ function jostle(target){
 async function dropFall(p){
   fallG.innerHTML = `<g transform="scale(.92)">${capsuleSVG(p, false)}</g>`;
   fallG.setAttribute("opacity", "1");
-  const y0 = 119 + 46 + 64;
+  const y0 = 119 + 46 + 78;
   await tween(v => fallG.setAttribute("transform", `translate(${HOME_X},${v.toFixed(1)})`), y0, 398, 520, easeIn);
   fallG.setAttribute("opacity", "0");
   const wrap = document.querySelector(".machine-wrap");
@@ -809,7 +820,7 @@ async function doGrab(){
   const target = nearestTarget(), boost = boostActive();
   const spot = $("spotlight");
   spot.setAttribute("cx", target ? target.x : clawX);
-  const jobs = [tween(v => cableLen = v, cableLen, 189, 950),
+  const jobs = [tween(v => cableLen = v, cableLen, 168, 950),
                 tween(v => spot.setAttribute("opacity", v.toFixed(2)), 0, .55, 420)];
   if(target) jobs.push(tween(v => clawX = v, clawX, target.x, 460));
   await Promise.all(jobs);
@@ -850,7 +861,7 @@ async function doGrab(){
     await tween(v => cableLen = v, cableLen, 46, 850);
     await tween(v => grip = v, 1, 0, 200);
     busy = false; updateControls();
-    toast(target ? "爪尖打滑了，差一点！对准扭蛋正上方更容易抓中" : "爪下空空，先把爪子移到扭蛋正上方再抓");
+    toast(target ? "爪尖打滑了，差一点！对准小猫正上方更容易抓中" : "爪下空空，先把爪子移到小猫正上方再抓");
   }
 }
 
@@ -905,10 +916,10 @@ function renderBag(){
   $("bagList").innerHTML = bag.length ? bag.map(r => {
     const p = prizeOf(r.prizeId);
     return `<li class="bag-item">
-      <svg width="40" height="40" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="#FFFDF8" stroke="#E8CDB4" stroke-width="2"/><path d="M-27 0a27 27 0 0 1 54 0z" fill="${p.color}"/><rect x="-27" y="-1.6" width="54" height="3.2" fill="#FFF7EE"/><circle r="12.5" fill="#FFFDF8" stroke="#E8CDB4"/>${ICONS[p.icon]}</svg>
+      <svg width="40" height="44" viewBox="-32 -45 64 80" aria-hidden="true">${capsuleSVG(p,false)}</svg>
       <div class="bi-name"><b>${p.name}</b><span class="num">${r.serial} · ${fmtTime(r.ts)} 抓中</span></div>
       <span class="rarity rarity-${p.rarity}">${p.rarity}</span></li>`;
-  }).join("") : '<div class="empty-note" style="text-align:center"><img class="empty-illustration" src="assets/empty-bag.jpg" alt=""><p style="margin:0">奖品袋还空着，去抓一枚礼券扭蛋吧。</p></div>';
+  }).join("") : '<div class="empty-note" style="text-align:center"><img class="empty-illustration" src="assets/empty-bag.jpg" alt=""><p style="margin:0">奖品袋还空着，去抓一只小猫吧。</p></div>';
 }
 
 /* ================= 分享 ================= */
@@ -1129,6 +1140,7 @@ function loop(t){
   if(aimId !== lastAimed){
     if(lastAimed) $("cap-" + lastAimed)?.classList.remove("aimed");
     if(aimId) $("cap-" + aimId).classList.add("aimed");
+    $("targetLabel").textContent = aim ? plush[aimId][2] + " · " + aim.prize.name : "Linx 和小伙伴";
     lastAimed = aimId;
   }
   const goal = reduced ? 0 : cruising && !busy ? Math.sin(idleTime*.00078)*-4 : holdDir * 4 + (tapTarget != null ? Math.sign(tapTarget - clawX) * 3 : 0);
