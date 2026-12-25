@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建筑事务所项目官网</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
+body{--fg:#fff;background:#24241e}figure,figure:after{position:absolute;inset:0;overflow:hidden}figure:after{content:'';background:linear-gradient(90deg,#13130985,transparent 65%),linear-gradient(0deg,#18120985,transparent 35%,#0003)}figure img{width:100%;height:100%;object-fit:cover;animation:zoom 12s alternate infinite,open 1s}@keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}main{position:relative;min-height:max(100svh,590px);display:flex;flex-direction:column;justify-content:space-between}header strong{font: bold 32px Georgia}section{position:relative;padding:6vh 5vw}h1{font:500 clamp(68px,9.5vw,185px)/1.18 'Songti SC',serif;margin:2vh 0 4vh;letter-spacing:.05em}section button{border-bottom:1px solid;padding:8px 0}footer{margin:0 5vw;border-top:1px solid #fff7;padding:4vh 0}nav img{width:9vw;height:6vw;object-fit:cover;display:block}nav button{border:2px solid transparent}nav button.on{border-color:white}footer b{font:italic 44px Georgia}@media(max-width:700px){nav img{width:13vw;height:12vw}footer .row{flex-wrap:nowrap}footer .circle{width:34px;height:34px}footer nav{white-space:nowrap}footer b{font-size:24px}}
+
+#works{background:#f4f2ec;color:#24241e;padding:0 5vw}
+.project{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;padding:8vw 0;border-bottom:1px solid #bab7af;align-items:center}
+.project:nth-child(even){grid-template-columns:1fr 1.3fr}
+.project:nth-child(even) img{order:1}
+.project img{width:100%;height:clamp(360px,45vw,740px);object-fit:cover}
+.project h2{font:500 clamp(42px,5vw,88px)/1.2 'Songti SC',serif;margin:32px 0 14px}
+.project p{max-width:31em;line-height:2;margin:24px 0}
+.project svg{width:100%;height:110px;border-block:1px solid #ccc;padding:12px 0}
+.project button{margin-top:24px;border-bottom:1px solid}
+main figure img{animation:zoom 13s alternate infinite,fade .9s}
+@keyframes fade{from{opacity:.35}}
+footer nav{display:flex;gap:7px}
+nav .on{position:relative}
+nav .on:after{content:"";position:absolute;bottom:0;left:0;height:4px;background:white;width:100%}
+.auto nav .on:after{animation:timer 5.6s linear}
+@keyframes timer{from{width:0}}
+@media(max-width:700px){.project,.project:nth-child(even){display:block;padding:48px 0}.project img{height:68vw;margin-bottom:24px}footer{gap:4px}footer nav{gap:3px}h1{font-size:16vw}footer .row{gap:4px}}
+
+
+.plan{position:absolute;right:5vw;bottom:25%;width:clamp(120px,13vw,240px);padding:16px;background:#1919139c;backdrop-filter:blur(12px);font:12px monospace;letter-spacing:.1em}
+.plan svg{display:block;width:100%;margin-bottom:12px}
+.plan path:first-child{stroke-dasharray:400;animation:trace 3s ease both}
+@keyframes trace{from{stroke-dashoffset:400}}
+@media(max-width:700px){.plan{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><main><figure></figure><header><strong>YUAN.</strong><span>远间建筑事务所</span><button onclick="show('远间建筑事务所','我们从场地、气候与材料出发，设计小尺度的居住空间与公共建筑。工作范围涵盖建筑方案、室内更新与家具设计。')">关于我们 ↗</button></header><section><small></small><h1></h1><button id="info">查看项目　↗</button></section><div class="plan" aria-hidden="true"></div><footer><div><b></b>　/ 03</div><nav></nav><div class="row"><button class="circle" onclick="go(i-1)">←</button><button class="circle" onclick="go(i+1)">→</button></div></footer></main><div id="works"></div>
+<dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
+function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
+function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
+function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+let i=0;const data=[[57,'日光庭院','杭州　2026　/　320 m²','两片木墙围出一方安静的院子。向西的长檐遮住午后的直射光，入口只留一道窄缝。'],[58,'留白之间','苏州　2025　/　185 m²','把隔墙换成可移动的木格，光线从一端穿过共享客厅。浅色水磨石把窗影带进室内深处。'],[49,'林间小屋','湖州　2024　/　96 m²','陡坡屋面伸出立面，保护木构件免受雨水侵蚀。檐下留出一条面向树林的回廊。']];
+$('nav').innerHTML=data.map(([n,t],j)=>'<button onclick="go('+j+')"><img alt="'+t+'" src="'+n+'.webp"></button>').join('');
+function go(j){i=(j+3)%3;let [n,t,s,d]=data[i];$('figure').innerHTML='<img alt="'+t+'" src="'+n+'.webp">';$('h1').textContent=t;$('small').textContent='SELECTED WORKS　 /　 '+s;$('b').textContent='0'+(i+1);$('#info').onclick=()=>$('#work'+i).scrollIntoView({behavior:motion?'smooth':'auto'});all('nav button').forEach((a,k)=>a.classList.toggle('on',i===k));swap($('section'));drawPlan()}play(()=>go(i+1),5600,true)
+
+const notes=[
+ ['沿墙入院','入口退后一步，访客沿木墙转身，才看见院子。午后，檐口的影子落在竖向板缝上，可以一格一格地读出时间。','M12 12H98V65H42V28H79V50H61 M12 12V65H27','M3 74H34V21H88V57H52V39'],
+ ['借来一扇窗','在客厅和书房之间留出整面开口。独处时合上木格，聚餐时把它们推到两端，餐桌就能顺着光线再摆长一点。','M12 10H108V68H12Z M54 10V25M54 52V68 M60 10V25M60 52V68','M3 39H118M3 30H44M3 48H44'],
+ ['檐下的一米','从林道回家，先在檐下放下背包、抖掉雨水。把走廊留在室外，也给低处的窗子留了一段遮雨的位置。','M4 53L61 7L119 53M28 34V69H94V34 M9 69H116','M8 60H23V39M99 39V60H114']
+];
+$('#works').innerHTML=data.map(([n,t,s,d],j)=>{
+ const [title,story,lines,accent]=notes[j];
+ return `<article class="project" id="work${j}"><img loading="lazy" src="${n}.webp" alt="${t}"><div><small>0${j+1}　/　${s}</small><h2>${t}</h2><p>${d}</p><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" aria-label="${title}空间示意"><path d="${lines}"/><path stroke="#b35429" stroke-width="2" stroke-dasharray="4 2" d="${accent}"/></svg><b>${title}　/　概念草图</b><p>${story}</p><button onclick="go(${j});document.querySelector('main').scrollIntoView()">返回画廊 ↑</button></div></article>`
+}).join('');
+function drawPlan(){
+ $('.plan').innerHTML=$('#work'+i+' svg').outerHTML+notes[i][0]+'　0'+(i+1);
+ $('.plan path:last-child').setAttribute('stroke','#ffb075')
+}
+go(0);
+if(motion){$('main').classList.add('auto');for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>$('main').classList.remove('auto'),{once:true})}
+
+</script></body></html>

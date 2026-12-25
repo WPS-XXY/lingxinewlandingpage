@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微单相机新品发布页</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
+body{background:#060606;color:white;--accent:#ff582d;overflow-x:hidden}main{position:relative;min-height:max(100svh,610px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}figure{position:absolute;inset:0;background:#000}figure img{width:100%;height:100%;object-fit:cover;animation:focus .8s,zoom 9s alternate infinite}@keyframes focus{from{opacity:.2;filter:blur(9px)}}figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000c,transparent 78%),linear-gradient(0deg,#0009,transparent 30%)}header strong{font:900 30px Arial;letter-spacing:-2px}em{color:#ff5528}section{position:relative;padding:0 5vw}h1{font:900 16vw/.96 Arial;letter-spacing:-.09em;margin:12px 0}h2{font-size:clamp(25px,3vw,52px);margin-bottom:32px}nav{display:flex;gap:8px}nav img{width:8vw;height:5vw;object-fit:cover;display:block}nav button{border-bottom:3px solid transparent;padding-bottom:5px}nav .on{border-color:#ff582d}footer{background:linear-gradient(transparent,#080808)}@media(max-width:700px){figure{height:63%}figure img{object-position:75% center}figure:after{background:linear-gradient(#0006,transparent 52%,#060606)}section{margin-top:47svh}h1{font-size:25vw}nav img{width:13vw;height:10vw}h2{margin-bottom:14px}}
+
+#field{background:#111;padding:6vw 5vw}
+#field>strong{font:900 clamp(42px,8vw,160px)/1 Arial;letter-spacing:-.07em}
+#field>p{margin:18px 0 44px;color:#ccc}
+#field article{border-top:1px solid #444;padding:34px 0 64px;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:5vw}
+#field h3{font-size:clamp(24px,2.5vw,56px);margin:12px 0}
+#field p{color:#ccc;line-height:1.9}
+#field small,#field output{color:#ff7346}
+#field output{display:block;font:18px monospace;margin:24px 0 10px}
+#field input{width:100%;padding:0;accent-color:#ff582d}
+.crop{overflow:hidden;aspect-ratio:1.65;position:relative}
+.crop img{width:100%;height:100%;object-fit:cover}
+.crop:after{content:'';position:absolute;inset:5%;background:linear-gradient(90deg,#fff7 1px,transparent 1px) 0 0/33.33% 100%,linear-gradient(#fff7 1px,transparent 1px) 0 0/100% 33.33%;border:1px solid #fff6;opacity:0;transition:.25s}
+article:focus-within .crop:after{opacity:.7}
+#field button{border-bottom:1px solid}
+#study{margin-left:20px;border-bottom:1px solid}
+main .reticle{position:absolute;left:68%;top:46%;width:8vw;aspect-ratio:1.5;border:2px solid #ff582d;clip-path:polygon(0 0,22% 0,22% 100%,78% 100%,78% 0,100% 0,100% 100%,0 100%);animation:lock 2.4s both;pointer-events:none}
+@keyframes lock{0%{transform:scale(2);opacity:0}30%,65%{transform:scale(1);opacity:1}100%{opacity:0}}
+@media(max-width:700px){#field article{display:block}.crop{margin-bottom:20px}nav{gap:3px}nav img{width:11.6vw}footer .circle{flex-shrink:0}#study{margin-left:12px}main .reticle{top:28%;width:16vw}}
+
+
+main.sample h1{display:none}
+main.sample section{margin-top:auto;padding-bottom:5vh}
+main.sample h2{font:700 clamp(30px,4vw,76px)/1.25 sans-serif;margin:16px 0 24px}
+main.sample figure:after{background:linear-gradient(#0007,transparent 28%,transparent 48%,#000c)}
+@media(max-width:700px){main.sample section{margin-top:44vh}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><main><figure></figure><header><strong>FOCAL<em>●</em></strong><span class="wide">全画幅无反相机</span><button onclick="show('F1 / 机身规格','传感器　全画幅 CMOS，约 3300 万像素\n感光度　ISO 100–51200\n连拍　　最高 10 张 / 秒\n短片　　4K 60p\n机身　　约 520 克（不含镜头）')">技术规格　＋</button></header><section><small></small><h1>F1<em>.</em></h1><h2></h2><button class="btn" id="next"></button><button id="study">拍摄手记 ↓</button></section><footer><nav></nav><button class="circle" onclick="go(i-1)">←</button></footer></main><div id="field"><strong>FIELD NOTES<em>.</em></strong><p>四个拍摄现场　/　拖动滑杆，放大观察画面细节。</p></div>
+<dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
+function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
+function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
+function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+let i=0;const a=[28,29,30,32,33,34],titles=['留住光的纹理','直觉操控，轻装上阵','雨夜的霓虹','山脊上的第一束光','追上城市的速度','一滴水的世界'];$('nav').innerHTML=a.map((n,j)=>'<button onclick="go('+j+')"><img src="'+n+'.webp" alt="'+titles[j]+'"></button>').join('');
+function go(j){i=(j+6)%6;$('main').classList.toggle('sample',i>=2);$('figure').innerHTML='<img src="'+a[i]+'.webp" alt=""><div class="reticle"></div>';$('small').textContent=['FULL FRAME　 /　 33 MP','BODY　 /　 520 G','NIGHT　 /　 35 MM','LANDSCAPE　 /　 70 MM','MOTION　 /　 50 MM','MACRO　 /　 90 MM'][i];$('h2').textContent=titles[i];$('#next').textContent=['查看机身','探索样片','下一张','下一张','下一张','返回产品'][i]+'　→';all('nav button').forEach((b,k)=>b.classList.toggle('on',i===k))}$('#next').onclick=()=>go(i+1);go(0);play(()=>go(i+1),3000)
+
+const shots=[
+ ['35 MM','雨夜街头','先找一块能反光的路面。等行人经过两盏灯之间，压低一点曝光，让伞沿和背景分开。','观察地面倒影','50% 78%'],
+ ['70 MM','山间日出','用长焦把几层山势收进画面。测光时对准受光的雪峰，留住山顶那条很窄的金边。','观察晨光与山脊','53% 26%'],
+ ['50 MM','沿河追拍','从 1/30 秒起试，转动上身跟随骑手。按下快门后再跟一段，背景的线条会更连贯。','观察骑手轮廓','42% 50%'],
+ ['90 MM','叶尖微距','把焦点移到水珠边缘。等风停下来，微微前后移动相机，找到倒影最清楚的那一刻。','观察水滴里的倒影','52% 65%']
+];
+$('#field').innerHTML+=shots.map(([mm,title,copy,label,pos],k)=>`
+<article id="shot${k}"><div class="crop"><img loading="lazy" src="${a[k+2]}.webp" alt="${title}" style="transform-origin:${pos}"></div><div><small>0${k+1}　/　${mm}</small><h3>${title}</h3><p>${copy}</p><output>1.0×</output><label>${label}<input type="range" min="1" max="3" step=".1" value="1"></label></div></article>`).join('')+'<button onclick="go(0);scrollTo(0,0)">返回 F1 ↑</button>';
+all('#field input').forEach((el,k)=>el.oninput=()=>{
+ all('.crop img')[k].style.transform='scale('+el.value+')';
+ all('output')[k].textContent=Number(el.value).toFixed(1)+'×'
+});
+$('#study').onclick=()=>$(i<2?'#field':'#shot'+(i-2)).scrollIntoView({behavior:motion?'smooth':'auto'});
+
+</script></body></html>

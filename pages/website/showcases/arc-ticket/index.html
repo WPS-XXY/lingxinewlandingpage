@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>票根印刷所 · 活动纪念票制作</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e5e2d9;color:#201f1d;font:16px/1.5 'PingFang SC',sans-serif}main{display:grid;grid-template-columns:1fr minmax(325px,28%);min-height:100svh}article{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(#776c5d38 1px,transparent 1px) 0 0 / 16px 16px;padding:4vh 4vw;overflow:hidden}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header b{font:1000 24px Arial;letter-spacing:-1px}small{font:13px monospace;letter-spacing:.08em}figure{margin:12vh auto;position:relative;width:96%;transform:rotate(-8deg)}canvas{width:100%;display:block;position:relative;filter:drop-shadow(0 22px 24px #39241140)}figure:before{content:'';position:absolute;inset:0;background:var(--card,#fdf8ea);transform:rotate(12deg) translate(1%,4%);box-shadow:0 9px 27px #443f3540}
+.print{animation:print .68s cubic-bezier(.22,.7,.2,1)}@keyframes print{from{transform:rotate(5deg) translateY(-45px);opacity:.44}}
+aside{padding:5vh 2.6vw;background:#fcfaf4;display:flex;flex-direction:column;justify-content:center;gap:18px;border-left:1px solid #9997}label{font-size:14px}input{font:600 17px/1.6 inherit;font-family:inherit;font-size:17px;display:block;width:100%;border:none;border-bottom:1px solid #bbb;background:transparent;padding:9px 0;border-radius:0}h1{font-size:30px;margin:0}button{font:inherit;border:0;cursor:pointer}nav{justify-content:flex-start;margin:7px 0}nav button{width:36px;height:36px;border-radius:50%;border:3px solid #fcfaf4}nav .on{outline:1px solid black}#download{padding:16px;background:#181716;color:#fff;border-radius:7px;font-weight:bold}button:active{transform:scale(.97)}footer{font-size:13px}
+@media(max-width:760px){main{display:block}figure{margin:6vh auto}article,aside{padding:24px}header b{font-size:18px}footer{font-size:11px}aside{gap:10px;padding-block:12px}input{padding:6px 0}h1{font-size:24px}}
+</style><body><main><article><header><b>STUB / PRESS</b><small>№　01　✳</small></header><figure><canvas width="2100" height="900"></canvas></figure><footer>活动纪念票　·　非入场凭证<small>2100 × 900 PNG</small></footer></article><aside><h1>票根印刷所</h1><label>活动名称<input maxlength="22" value="夏夜放映会"></label><label>活动时间<input type="datetime-local" value="2027-08-21T19:30"></label><label>地点<input maxlength="25" value="海岸公园 · 露天剧场"></label><label>票号<input maxlength="10" value="0086"></label><div>选纸色<nav></nav></div><button id="download">导出高清票根　↓</button></aside></main>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),fields=[...document.querySelectorAll('input')],paper=['#ff502f','#ffd62c','#8ae4bc','#abb2ff','#fff8db'],ink='#171717'
+let n=0
+function circle(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function rect(x,y,w,h){g.fillStyle=ink;g.fillRect(x,y,w,h)}
+function txt(s,x,y,z,max=1400){g.fillStyle=ink;g.font='900 '+z+'px Arial,"PingFang SC",sans-serif';g.fillText(s,x,y,max)}
+function paint(){
+ let [title,when,place,num]=fields.map(n=>n.value.trim()),clr=paper[n];g.clearRect(0,0,2100,900);g.fillStyle=clr;g.fillRect(0,0,2100,900)
+ g.globalCompositeOperation='destination-out'
+ for(let j=0;j<2;j++){for(let y=0;y<920;y+=36)circle(j*2100,y,10,ink);circle(1640,j*900,50,ink)}
+ g.globalCompositeOperation='source-over'
+ for(let y=75;y<840;y+=26)rect(1638,y,4,14)
+ txt('ADMIT ONE    ✳    SPECIAL EVENT',80,108,43);txt('纪 念 票',1300,108,45);rect(80,150,1485,6)
+ txt(title,70,448,207,1480);rect(80,528,1485,6)
+ for(let j=0;j<3;j++){
+  let x=218+j*138;circle(x,695,123,ink);circle(x,695,89,clr);circle(x,695,74,ink);circle(x,695,24,clr)
+  for(let k=0;k<6;k++)circle(x+Math.cos(k*Math.PI/3)*51,695+Math.sin(k*Math.PI/3)*51,15,clr)
+ }
+ txt(when.replace('T','   /   ').replaceAll('-','.'),683,675,74,855);txt(place,683,788,57,850)
+ txt('NO.',1720,120,50);txt(num,1720,222,91,295)
+ g.save();g.translate(1932,810);g.rotate(-Math.PI/2);txt('SOUVENIR',0,0,98,548);g.restore()
+ for(let j=0;j<46;j++)rect(1720,275+j*12,85,3+(j*13)%8)
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n))
+}
+function choose(i){n=i;paint();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){c.classList.remove('print');void c.offsetWidth;c.classList.add('print')}}
+paper.forEach((v,i)=>{let b=document.createElement('button');b.style.background=v;b.ariaLabel=['朱红','柠檬黄','薄荷','丁香','米白'][i];b.onclick=()=>choose(i);document.querySelector('nav').append(b)})
+fields.forEach(f=>f.oninput=paint);choose(0)
+document.querySelector('#download').onclick=()=>{let a=document.createElement('a');a.download='纪念票-'+fields[3].value+'.png';a.href=c.toDataURL();a.click()}
+if(window.frameElement?.dataset.motionCover==='1')setInterval(()=>{let i=(n+1)%paper.length;fields[0].value=['夏夜放映会','落日音乐节','周末市集','星空观测夜','诗歌朗读会'][i];choose(i)},2450)
+</script></body></html>

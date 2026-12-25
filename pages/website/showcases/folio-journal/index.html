@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>城市生活公众号专题</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
+body{background:#fff5de;color:#811f14}header{padding:2vh 0;border-bottom:2px solid;margin:0 5vw}header strong{font:italic bold 34px Georgia}main{position:relative;margin:4vh 5vw;height:72svh;min-height:510px}figure{position:absolute;right:0;top:0;width:62%;height:100%;overflow:hidden;border-radius:50% 50% 0 0/72% 72% 0 0}img{width:100%;height:100%;object-fit:cover;animation:zoom 14s infinite alternate}section{position:relative;padding-top:7vh;width:51%}h1{font:900 clamp(50px,7.5vw,144px)/1.16 'Songti SC',serif;margin:3vh 0;letter-spacing:-.05em;text-shadow:1px 1px #ffeac8}section p{width:61%;font-size:18px}section button{border-bottom:1px solid;margin-top:3vh;font-weight:bold}footer{padding:0 5vw 24px}progress{width:35%;accent-color:#811f14;height:5px}@media(max-width:700px){main{height:auto}section{width:100%;padding:14px 0}section p{width:100%}figure{position:relative;width:100%;height:38vh}h1{font-size:11vw;margin:10px 0}h1 br{display:none}header strong{font-size:25px}}
+
+#pages{margin:5vw;border-top:4px double}
+.story{padding:6vw 0;border-bottom:1px solid;display:grid;grid-template-columns:39% 1fr;gap:7vw;align-items:start}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover;position:sticky;top:5vh}
+.story h2{font:600 clamp(32px,4vw,80px)/1.3 'Songti SC',serif;margin:22px 0}
+.story p{font:clamp(18px,1.45vw,25px)/2 'Songti SC',serif;color:#392d25;white-space:pre-line;max-width:29em}
+.story p:first-letter{float:left;font-size:3em;line-height:1.1;color:#811f14;margin:6px 10px 0 0}
+.story button{border-bottom:1px solid;margin-top:24px}
+@media(max-width:700px){.story{display:block;padding:40px 0}.story img{position:static;aspect-ratio:1.55;margin-bottom:24px}header strong{font-size:21px}}
+
+
+body{background:#f7f6ef;color:#173d89}
+header{border-bottom:4px double;align-items:baseline}
+header strong{font:900 italic clamp(30px,5vw,86px)/1 Georgia;letter-spacing:-.065em}
+main{height:68svh;min-height:500px}
+figure{border-radius:0;transform:rotate(-2deg);width:56%;height:95%;top:2%;border:8px solid white;box-shadow:1px 3px 14px #192d4a24}
+main:after{content:'SUN.  /  07';position:absolute;right:-1vw;bottom:2vh;background:#ffdc4b;color:#153779;border-radius:50%;font:bold italic clamp(14px,2vw,32px) Georgia;padding:1.6vw 2vw;transform:rotate(-12deg)}
+section{padding-top:4vh}
+section p{width:76%}
+h1{text-shadow:none;letter-spacing:-.06em}
+section button{background:linear-gradient(transparent 60%,#ffdc4b 60%);border:0}
+progress{accent-color:#173d89}
+.story p:first-letter{color:#173d89}
+@media(max-width:700px){main{height:auto}main:after{top:29vh;bottom:auto;padding:14px}figure{width:100%;height:34vh}section p{width:100%}section{padding-top:24px}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><body><header><strong>Sunday Paper</strong><b>周日小报　·　生活刊</b></header><main><figure></figure><section><small></small><h1></h1><p></p><button id="read">阅读全文　↗</button></section></main><footer><button class="circle" onclick="go(i-1)">←</button><progress max="3"></progress><button class="circle" onclick="go(i+1)">→</button></footer><div id="pages"></div>
+<dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
+function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
+function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
+function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+let i=0;const a=[[44,'留一点时间<br>给早餐','水开之前，把面包切厚一点。窗台上，今天的阳光刚好到第二格。','周日的第一件事是把闹钟关掉。厨房里只剩下水壶的声音，从细碎的嘶嘶响，到壶盖轻轻跳起来。\n\n我把滤纸打湿，慢慢注水。烤好的面包发出一声脆响。这时候，才去叫醒家里的人。'],[45,'屋子里的<br>光阴','一把旧椅子，从书桌边搬到了南窗。','搬家时最舍不得的是这把木椅。靠背有一点松，坐下总要响一声。\n\n我把它搬到窗前。下午三点半，影子从椅背一格格落下来。最近读完的两本书，都在这里。'],[48,'海边的<br>慢邮局','从小镇走到灯塔，刚好够想完一封信。','信纸被海风掀起来好几次，我拿一枚贝壳压住它。路过的孩子问，信要寄到哪里。\n\n寄给山城的朋友。上回他说想看看海，我便把今天的潮汐表也折进了信封。']];
+function go(k){i=(k+3)%3;let [n,t,p,d]=a[i];$('figure').innerHTML='<img src="'+n+'.webp" alt="">';$('h1').innerHTML=t;$('section p').textContent=p;$('small').textContent='VOL. 07　 /　 随笔 0'+(i+1);$('progress').value=i+1;$('#read').onclick=()=>$('#essay'+i).scrollIntoView({behavior:motion?'smooth':'auto'});swap($('section'))}go(0);play(()=>go(i+1),4000)
+
+const endings=[
+ '孩子还穿着睡衣，拿黄油刀在面包上挖出一个小坑，说这是给果酱留的池塘。我给自己的那片也挖了一个。\n\n洗碗的时候，阳光已经爬到窗台第四格。锅里剩下的那一点咖啡，正好添满我的杯子。',
+ '有天傍晚，我把椅子翻过来，打算拧紧那颗松动的螺丝。坐板下面有一行铅笔字，写着我十岁那年的身高。原来那时家里刷墙，父亲把门框上的刻度抄在了这里。\n\n我把螺丝拧好，又在旁边写下今天的日期。',
+ '邮局只有一扇窄窗。柜台后面的人问，要不要盖一枚今天的风景戳。我点头，看他把一座小灯塔按在了信封的右下角。\n\n两个星期后，朋友寄来一张明信片。背面只有一句话，今天涨潮的时候，山里下雨了。'
+];
+$('#pages').innerHTML=a.map(([n,t,p,d],j)=>`<article class="story" id="essay${j}"><img src="${n}.webp" loading="lazy" alt="${t.replace('<br>','')}"><div><small>周日小报　/　0${j+1}</small><h2>${t.replace('<br>','')}</h2><p>${p}\n\n${d}\n\n${endings[j]}</p><button onclick="go(${(j+1)%3});scrollTo(0,0)">翻到下一篇封面 →</button></div></article>`).join('');
+
+</script></body></html>

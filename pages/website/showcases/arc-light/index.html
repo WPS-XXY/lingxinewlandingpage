@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>光的三原色 · 混光实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111116;color:#fcf9ef;font:16px/1.5 'PingFang SC',sans-serif}header,footer,nav,label{display:flex;justify-content:space-between;align-items:center;gap:10px}header,footer{padding:22px 0;border-bottom:1px solid #fff4;margin:0 5vw}footer{border-top:1px solid #fff4;border-bottom:none;font-size:14px}small{font:12px monospace;letter-spacing:.15em}button{font:inherit;color:inherit;border:none;background:transparent;cursor:pointer}button:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:40% 60%;align-items:center;min-height:calc(100svh - 150px);padding:2vh 5vw;overflow:hidden}h1{font-size:clamp(42px,5vw,104px);line-height:1.1;letter-spacing:-.055em;margin:20px 0}h1 b{font:900 1.35em/.98 Arial;letter-spacing:-.09em}article{width:90%;max-width:540px}
+p{font-size:18px;min-height:3em}section{display:grid;gap:12px;margin:4vh 0}label{font:700 16px monospace}input{flex:1;accent-color:var(--c);min-width:40px;cursor:pointer}output{width:3em;text-align:right}nav{justify-content:flex-start;flex-wrap:wrap}nav button{border:1px solid #fff6;border-radius:40px;padding:9px 19px}nav .active{background:#fff9ec;color:#111}
+figure{position:relative;height:min(54vw,77vh);margin:0;isolation:isolate;background:#000;border-radius:50%;aspect-ratio:1;justify-self:center;box-shadow:0 0 0 1px #fff2,0 0 0 17px #15151c,0 0 0 18px #fff1}figure i{position:absolute;left:25%;top:25%;border-radius:50%;width:50%;height:50%;background:var(--c);mix-blend-mode:screen;translate:var(--x) var(--y);cursor:grab;touch-action:none;box-shadow:0 0 8px var(--c);transition:opacity .12s}figure i:active{cursor:grabbing}figure i:focus-visible{outline:2px dashed white}figure:before{content:'';position:absolute;inset:0;background:radial-gradient(#fff2 1px,transparent 1px) 0 0 / 18px 18px;border-radius:50%;opacity:.4}
+@media(max-width:760px){header,footer{padding:12px 0}main{display:flex;flex-direction:column-reverse;gap:30px;padding:22px 5vw}article{width:100%}figure{height:76vw}h1{font-size:34px}h1 br{display:none}h1 b{font-size:35px;margin-right:15px}p{font-size:16px}section{margin:20px 0}nav button{padding:8px 15px}footer{font-size:12px}}
+</style><body><header><strong>物理实验　/　光学</strong><button id="reset">恢复初始位置 ↺</button></header><main><article><small>EXPERIMENT　03</small><h1><b>RGB.</b><br>光的三原色</h1><p id="q"></p><section></section><nav><button>自由混光</button><button>挑战配色</button><button id="why">看原理 ↗</button></nav></article><figure aria-label="可拖动的三束色光"></figure></main><footer><span>拖动光斑改变重叠区域，滑动调节亮度</span><small id="value"></small></footer>
+<script>
+const $=s=>document.querySelector(s),mini=window.frameElement?.dataset.motionCover==='1',names=['红','绿','蓝'],colors=['#f00','#0f0','#00f'],base=[[0,-36],[-31,18],[31,18]],circles=[],inputs=[]
+let quiz=-1,targets=[['黄',[255,255,0]],['青',[0,255,255]],['品红',[255,0,255]],['白',[255,255,255]]],answer=false
+function setPos(i,x,y){let f=Math.max(1,Math.hypot(x,y)/49);let c=circles[i];c.style.setProperty('--x',x/f+'%');c.style.setProperty('--y',y/f+'%')}
+function position(a=0){base.forEach(([x,y],i)=>setPos(i,x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)))}
+function update(){
+ let rgb=inputs.map(n=>+n.value);rgb.forEach((n,i)=>{circles[i].style.opacity=n/255;inputs[i].nextSibling.value=n})
+ $('#value').textContent='RGB ('+rgb.join(', ')+')'
+ $('#q').textContent=answer?'光的混合遵循加色法。红光与绿光叠加呈黄色，三束等强度原色光叠加时呈白色或灰色。':quiz<0?'红光和绿光重叠的地方是什么颜色？试着关掉蓝光，再观察一次。':rgb.join()===targets[quiz][1].join()?'配对成功！再点「挑战配色」进入下一题。':'把中心调成'+targets[quiz][0]+'色。每束光只用 0 或 255 两档。'
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===(answer?2:quiz<0?0:1)))
+}
+colors.forEach((color,i)=>{
+ let c=document.createElement('i');c.style.setProperty('--c',color);circles.push(c);$('figure').append(c)
+ let label=document.createElement('label');label.style.setProperty('--c',['#ff4848','#5ddd72','#597aff'][i]);label.innerHTML=names[i]+'光<input type="range" min="0" value="255" max="255"><output></output>';$('section').append(label)
+ let input=label.querySelector('input');inputs.push(input);input.oninput=()=>{answer=false;update()}
+ c.onpointerdown=e=>{if(quiz<0)c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;let r=$('figure').getBoundingClientRect();setPos(i,(e.clientX-r.left)*200/r.width-100,(e.clientY-r.top)*200/r.height-100)}
+})
+function reset(){quiz=-1;answer=false;inputs.forEach(n=>{n.value=255;n.step=1});position();update()}
+$('#reset').onclick=$('nav button').onclick=reset
+$('nav button:nth-child(2)').onclick=()=>{quiz=(quiz+1)%4;answer=false;position();inputs.forEach(n=>{n.value=0;n.step=255});update()}
+$('#why').onclick=()=>{reset();answer=true;update()};reset()
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ let moving=true;onpointerdown=onkeydown=()=>{moving=false}
+ function frame(t){if(!moving)return;position(Math.sin(t/2300)*.25);if(mini){inputs[2].value=Math.round(133+122*Math.cos(t/700));update()};requestAnimationFrame(frame)}requestAnimationFrame(frame)
+}
+</script></body></html>

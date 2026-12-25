@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>山月诗笺 · 唐诗上下句配对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efe7d0;color:#1c4036;font-family:"Songti SC",STSong,serif}main{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}header,footer,section{display:flex;justify-content:space-between;align-items:center;margin:3.6vh 5vw;gap:12px}header,footer{font-size:17px;font-weight:600}footer{color:#f7efd7}button{cursor:pointer;color:inherit;background:none;border:none;font:inherit}header button{border-bottom:1px solid;padding:8px}
+h1{writing-mode:vertical-rl;font-size:clamp(56px,6.7vw,124px);letter-spacing:.1em;margin:0 0 0 3vw;line-height:1.2}h1 span{background:#ab3821;color:#fff4db;padding:9px 5px;letter-spacing:3px;font:16px serif;align-self:end}section{margin:0 7vw 0 6vw}article{width:67%}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.35vw}#cards button{background:linear-gradient(115deg,#fffdf2,#efe1c4);border-radius:5px;box-shadow:0 7px 12px #103a2938,inset 0 0 0 5px #fcf4dc,inset 0 0 0 6px #a99562;writing-mode:vertical-rl;height:clamp(170px,30vh,360px);font-size:clamp(20px,min(2.5vw,3.6vh),45px);letter-spacing:.16em;display:grid;place-items:center;transition:transform .3s,color .3s}#cards .picked{transform:translateY(-10px) rotate(2deg);color:#b43623;box-shadow:0 0 0 3px #b43623,0 16px 28px #19342d42}#cards .done{background:#164f47;color:#ffefbe;transform:rotateY(360deg);box-shadow:inset 0 0 0 5px #164f47,inset 0 0 0 6px #a99562}#cards .miss{animation:miss .32s}@keyframes miss{33%{translate:-9px}66%{translate:9px}}#birds{animation:wind 20s ease infinite alternate}@keyframes wind{to{translate:170px -40px}}#msg{display:inline-block;font-size:clamp(16px,1.55vw,26px);background:#103e36;color:#fff6db;padding:10px 16px;line-height:1.5;margin:20px 0 0;border-radius:4px}footer button{background:#fbedd5;color:#133e35;padding:11px 19px;border-radius:30px}
+@media(max-width:700px){section{display:block;margin:0 5vw}h1{writing-mode:horizontal-tb;font-size:40px;margin:0 0 24px}h1 span{margin-left:12px}article{width:100%}#cards{gap:12px 8px}#cards button{height:clamp(150px,23vh,220px);font-size:min(5vw,2.6vh)}header,footer{font-size:14px}#msg{font-size:14px}footer button{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><body><main><svg viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#f8edd6"/><stop offset="1" stop-color="#96b8a6"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="1280" height="800" fill="url(#mist)"/><circle cx="242" cy="236" r="122" fill="#d6603d"/><g id="ridges"></g><g id="birds" stroke="#223a2b" stroke-width="2" fill="none"><path d="M58 156q12 0 20 10q6 -12 21 -14M101 125q8 0 14 8q5 -9 14 -10M150 142q6 0 12 6q5 -8 12 -7"/></g><rect width="100%" height="100%" filter="url(#grain)" opacity=".17" style="mix-blend-mode:multiply"/></svg>
+<header><b>唐诗拾趣　/　上下句配对</b><button id="retry">重新洗牌 ↻</button></header><section><h1>山月诗笺<span>唐诗</span></h1><article><div id="cards"></div><p id="msg" aria-live="polite"></p></article></section><footer><span id="score"></span><button id="hint">提示</button><button id="more">换一组　→</button></footer></main><script>
+const $=s=>document.querySelector(s),mini=window.frameElement?.dataset.motionCover==='1'
+let seed=31;const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+;['#c3c8af','#93b6a6','#719b8c','#467a70','#246059','#113f3d'].forEach((c,i)=>{
+ let d='M0,800 ';for(let x=0;x<=1280;x+=4){let y=325+76*i+55*Math.sin(x/107+i*1.8)+18*Math.cos(x/31+i)+rnd()*10;d+='L'+x+','+y}
+ $('#ridges').innerHTML+='<path d="'+d+'L1280 800Z" fill="'+c+'"/>'
+})
+const poems=[
+['白日依山尽','黄河入海流','王之涣《登鹳雀楼》'],['床前明月光','疑是地上霜','李白《静夜思》'],['空山不见人','但闻人语响','王维《鹿柴》'],['春眠不觉晓','处处闻啼鸟','孟浩然《春晓》'],
+['松下问童子','言师采药去','贾岛《寻隐者不遇》'],['千山鸟飞绝','万径人踪灭','柳宗元《江雪》'],['国破山河在','城春草木深','杜甫《春望》'],['独坐幽篁里','弹琴复长啸','王维《竹里馆》'],
+['野火烧不尽','春风吹又生','白居易《赋得古原草送别》'],['举头望明月','低头思故乡','李白《静夜思》'],['海上生明月','天涯共此时','张九龄《望月怀远》'],['明月松间照','清泉石上流','王维《山居秋暝》']]
+let round=0,first,done,count,lock,delay
+const cards=()=>Array.from($('#cards').children)
+function status(){$('#score').textContent='第 '+(round+1)+' 组　·　'+done+' / 4 联　·　'+count+' 次'}
+function start(){
+ clearTimeout(delay);first=null;lock=false;done=count=0;status();$('#msg').textContent='选出同一联的两句诗，先后不限。';$('#cards').replaceChildren()
+ let a=[0,1,2,3,4,5,6,7];for(let k=7;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}
+ a.forEach(v=>{let b=document.createElement('button');b.pair=round*4+Math.floor(v/2);b.textContent=poems[b.pair][v%2];b.onclick=()=>choose(b);$('#cards').append(b)})
+}
+function choose(b){
+ if(lock||b.disabled)return
+ if(first===b){first=null;b.className='';return}
+ b.className='picked'
+ if(!first){first=b;return}
+ count++;let a=first;first=null
+ if(a.pair===b.pair){done++;a.disabled=b.disabled=true;a.className=b.className='done';let [x,y,z]=poems[b.pair];$('#msg').textContent=(done===4?'全部配对！ ':'')+x+'，'+y+'。　'+z}
+ else{lock=true;$('#msg').textContent='再读一遍，想想下一句写了什么。';a.classList.add('miss');b.classList.add('miss');delay=setTimeout(()=>{a.className=b.className='';lock=false},520)}
+ status()
+}
+$('#retry').onclick=start;$('#more').onclick=()=>{round=(round+1)%3;start()}
+$('#hint').onclick=()=>{if(lock||done===4)return;let p=first||cards().find(x=>!x.disabled);if(!first)choose(p);$('#msg').textContent='出自'+poems[p.pair][2]+'，另一句以「'+cards().find(x=>x!==p&&x.pair===p.pair).textContent[0]+'」开头。'}
+start()
+if(mini)setInterval(()=>{if(done===4)$('#more').click();else choose(cards().find(b=>!b.disabled&&(!first||b!==first&&b.pair===first.pair)))},1000)
+</script></body></html>
