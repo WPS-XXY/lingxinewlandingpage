@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尺规作图：作线段的垂直平分线 · 北师大版八年级下册</title>
+<meta name="description" content="北师大版数学八年级下册第一章课堂演示：尺规作图作线段AB的垂直平分线，分步动画讲解。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262A31'/%3E%3Cg fill='none' stroke='%23FBF8F0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='8' r='2.4'/%3E%3Cpath d='M14.6 10.2 10.5 25M17.4 10.2 21.5 25'/%3E%3Cpath d='M11.8 18.5a8.6 8.6 0 0 0 8.4 0'/%3E%3C/g%3E%3Ccircle cx='10.5' cy='25' r='1.7' fill='%23C13B2A'/%3E%3Ccircle cx='21.5' cy='25' r='1.7' fill='%23C13B2A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FBF8F0;
+  --bg:#F1EBDF;
+  --ink:#262A31;
+  --ink-2:#4A4F57;
+  --muted:#6B6557;
+  --graphite:#5B6069;
+  --accent:#C13B2A;
+  --accent-soft:#F7E5E0;
+  --line:rgba(38,42,49,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.m{font-family:'Times New Roman','STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;padding:0 1px}
+.app{
+  max-width:1760px;margin:0 auto;padding:0 28px;height:100dvh;
+  display:grid;grid-template-columns:1fr 400px;grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head head" "board panel" "ctrl ctrl";
+  gap:10px 22px;
+}
+header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 8px}
+.title{display:flex;align-items:center;gap:12px;min-width:0}
+.title svg{width:27px;height:27px;flex:0 0 auto;color:var(--ink)}
+.title h1{font-size:22px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(251,248,240,.65);white-space:nowrap}
+
+.board-area{grid-area:board;display:flex;min-height:0}
+.board-wrap{
+  position:relative;flex:1;min-width:0;min-height:0;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(38,42,49,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(38,42,49,.055) 1px,transparent 1px);
+  background-size:40px 40px;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(38,42,49,.05),0 10px 30px rgba(38,42,49,.07);
+}
+svg#board{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---- SVG 元素状态 ---- */
+.fx{opacity:0;transition:opacity .3s ease}
+.fx.show{opacity:1}
+.lbl{font-family:'Times New Roman','STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;font-size:30px;fill:var(--ink);transition:fill .45s}
+.pt.final circle{fill:var(--accent)}
+.pt.final text{fill:var(--accent)}
+#lineCD{transition:stroke .45s,stroke-width .45s}
+#lineCD.final{stroke:var(--accent);stroke-width:4.5}
+.tool{opacity:0;transition:opacity .28s ease;pointer-events:none}
+.tool.show{opacity:1}
+.c-leg{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.c-handle{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.c-hinge{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.c-pivot{fill:var(--ink)}
+.c-pen{fill:#3D434C}
+.notrans,.notrans *{transition:none!important}
+
+/* ---- 结论横幅 ---- */
+.banner{
+  position:absolute;left:50%;bottom:20px;transform:translate(-50%,14px);opacity:0;
+  display:flex;align-items:center;gap:12px;max-width:calc(100% - 40px);
+  background:var(--ink);color:var(--paper);padding:12px 22px 12px 12px;border-radius:12px;
+  box-shadow:0 10px 30px rgba(38,42,49,.28);pointer-events:none;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.banner.show{opacity:1;transform:translate(-50%,0)}
+.banner .btag{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:7px;letter-spacing:.12em;flex:0 0 auto}
+.banner p{font-size:17px;font-weight:600;white-space:nowrap}
+.banner .m{color:#F2A99B}
+
+/* ---- 右侧面板 ---- */
+.panel{grid-area:panel;display:flex;flex-direction:column;gap:13px;min-height:0;overflow-y:auto;padding:2px 2px 6px}
+.panel::-webkit-scrollbar{width:8px}
+.panel::-webkit-scrollbar-thumb{background:rgba(38,42,49,.18);border-radius:4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(38,42,49,.04)}
+.kv{display:flex;gap:10px;align-items:flex-start}
+.kv + .kv{margin-top:12px}
+.k{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:2px 9px;border-radius:6px;background:rgba(38,42,49,.035);letter-spacing:.06em;margin-top:2px}
+.kv p,.step p{font-size:16px;line-height:1.75}
+.card-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.step{display:flex;gap:12px;padding:11px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.step + .step{margin-top:8px}
+.step .no{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--ink-2);color:var(--ink-2);display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:3px;transition:.2s}
+.step:hover{background:rgba(38,42,49,.045)}
+.step.active{background:var(--accent-soft);border-color:rgba(193,59,42,.35)}
+.step.active .no{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.done{opacity:.6}
+.step.done .no{background:var(--ink-2);border-color:var(--ink-2);color:var(--paper)}
+.concl{cursor:pointer;opacity:.55;transition:opacity .25s,border-color .25s,background .25s}
+.concl.active{opacity:1;border-color:rgba(193,59,42,.45);background:#FDF6F0}
+.concl.active .k{color:var(--accent);border-color:rgba(193,59,42,.4);background:rgba(193,59,42,.06)}
+.why{display:none;margin-top:13px;padding-top:13px;border-top:1px dashed var(--line)}
+.why.show{display:block;animation:fadeUp .45s ease}
+.why p{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+
+/* ---- 控制条 ---- */
+.controls{grid-area:ctrl;display:flex;align-items:center;gap:14px;padding:10px 0 18px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:260px}
+.chip{height:36px;padding:0 16px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.chip.current{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.done{color:var(--accent);border-color:rgba(193,59,42,.4);background:rgba(193,59,42,.06)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:10px;font-size:15.5px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);transition:background .18s,transform .1s,opacity .18s}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.btn:hover:not(:disabled){background:rgba(38,42,49,.06)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover:not(:disabled){background:#3A4049}
+.hint{font-size:13px;color:var(--muted);white-space:nowrap}
+.btn:focus-visible,.chip:focus-visible,.step:focus-visible,.concl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step:focus-visible,.concl:focus-visible{outline-offset:0}
+
+@media (max-width:1280px){.hint{display:none}}
+@media (max-width:960px){
+  .app{height:auto;grid-template-columns:1fr;grid-template-areas:"head" "board" "ctrl" "panel";gap:12px;padding:0 16px}
+  header{padding:14px 0 4px;flex-wrap:wrap}
+  .title h1{font-size:19px;white-space:normal}
+  .board-wrap{aspect-ratio:5/4;height:auto;min-height:0}
+  .controls{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:10px 16px 12px;background:rgba(241,235,223,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .panel{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M10.8 7 6 21"/><path d="M13.2 7 18 21"/><path d="M7.8 15.5a8.8 8.8 0 0 0 8.4 0"/></svg>
+      <h1>尺规作图：作线段的垂直平分线</h1>
+    </div>
+    <div class="tag">北师大版 · 数学 · 八年级下册 · 第一章</div>
+  </header>
+
+  <div class="board-area">
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="尺规作图演示画布：分别以A、B为圆心作弧交于C、D，过C、D作直线CD，即为线段AB的垂直平分线">
+        <!-- 等距辅助虚线（结论阶段） -->
+        <g stroke="#8A8E96" stroke-width="2" stroke-dasharray="5 7" fill="none">
+          <line id="dAC" class="fx"/><line id="dBC" class="fx"/>
+          <line id="dAD" class="fx"/><line id="dBD" class="fx"/>
+        </g>
+        <g stroke="#8A8E96" stroke-width="2.5" stroke-linecap="round">
+          <line id="tAC" class="fx"/>
+          <line id="tBC" class="fx"/>
+          <line id="tAD1" class="fx"/><line id="tAD2" class="fx"/>
+          <line id="tBD1" class="fx"/><line id="tBD2" class="fx"/>
+        </g>
+
+        <!-- 已知线段与作图痕迹 -->
+        <line id="segAB" class="fx" stroke="#262A31" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="arcA" fill="none" stroke="#5B6069" stroke-width="2.6" stroke-linecap="round"/>
+        <path id="arcB" fill="none" stroke="#5B6069" stroke-width="2.6" stroke-linecap="round"/>
+        <line id="lineCD" class="fx" stroke="#5B6069" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- 垂直与等长标记 -->
+        <path id="rightAngle" class="fx" fill="none" stroke="#262A31" stroke-width="2.2" stroke-linejoin="round"/>
+        <line id="tickOA" class="fx" stroke="#262A31" stroke-width="3" stroke-linecap="round"/>
+        <line id="tickOB" class="fx" stroke="#262A31" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- 直尺 -->
+        <g id="ruler" class="tool">
+          <rect id="rulerRect" rx="3" fill="#F6F1E4" stroke="rgba(38,42,49,.4)" stroke-width="1.5"/>
+          <g id="rulerTicks" stroke="rgba(38,42,49,.32)" stroke-width="1.5"></g>
+        </g>
+
+        <!-- 圆规 -->
+        <g id="compassA" class="tool">
+          <line class="c-handle"/><line class="c-leg c-leg1"/><line class="c-leg c-leg2"/>
+          <circle class="c-hinge cA-hinge" r="6"/><circle class="c-pivot cA-pivot" r="3.5"/><circle class="c-pen cA-pen" r="4"/>
+        </g>
+        <g id="compassB" class="tool">
+          <line class="c-handle"/><line class="c-leg c-leg1"/><line class="c-leg c-leg2"/>
+          <circle class="c-hinge cB-hinge" r="6"/><circle class="c-pivot cB-pivot" r="3.5"/><circle class="c-pen cB-pen" r="4"/>
+        </g>
+
+        <!-- 点与标注 -->
+        <g id="ptA" class="pt fx"><circle r="0" fill="#262A31"/><text class="lbl" text-anchor="middle">A</text></g>
+        <g id="ptB" class="pt fx"><circle r="0" fill="#262A31"/><text class="lbl" text-anchor="middle">B</text></g>
+        <g id="ptC" class="pt fx"><circle r="0" fill="#262A31"/><text class="lbl" text-anchor="end">C</text></g>
+        <g id="ptD" class="pt fx"><circle r="0" fill="#262A31"/><text class="lbl" text-anchor="end">D</text></g>
+        <g id="ptO" class="pt fx"><circle r="0" fill="#262A31"/><text class="lbl" text-anchor="start">O</text></g>
+      </svg>
+      <div class="banner" id="banner"><span class="btag">结论</span><p>直线 <i class="m">CD</i> 就是线段 <i class="m">AB</i> 的垂直平分线。</p></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="card" data-stage="0" tabindex="0">
+      <div class="kv"><span class="k">已知</span><p>线段 <i class="m">AB</i>。</p></div>
+      <div class="kv"><span class="k">求作</span><p>线段 <i class="m">AB</i> 的垂直平分线。</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">作法</div>
+      <div class="step" data-stage="1" tabindex="0">
+        <span class="no">1</span>
+        <p>分别以点 <i class="m">A</i> 和 <i class="m">B</i> 为圆心，以大于 <i class="m">AB</i> 一半的长度为半径作弧，两弧相交于点 <i class="m">C</i> 和 <i class="m">D</i>。</p>
+      </div>
+      <div class="step" data-stage="2" tabindex="0">
+        <span class="no">2</span>
+        <p>作直线 <i class="m">CD</i>。直线 <i class="m">CD</i> 就是线段 <i class="m">AB</i> 的垂直平分线。</p>
+      </div>
+    </div>
+    <div class="card concl" data-stage="3" tabindex="0">
+      <span class="k">结论</span>
+      <p style="margin-top:10px">直线 <i class="m">CD</i> 就是线段 <i class="m">AB</i> 的垂直平分线。</p>
+      <div class="why" id="why">
+        <p><span class="k" style="margin-right:8px">依据</span>由作法可知 <i class="m">CA</i> = <i class="m">CB</i>，<i class="m">DA</i> = <i class="m">DB</i>。到线段两个端点距离相等的点在这条线段的垂直平分线上，所以点 <i class="m">C</i>、<i class="m">D</i> 都在线段 <i class="m">AB</i> 的垂直平分线上；两点确定一条直线，所以直线 <i class="m">CD</i> 就是线段 <i class="m">AB</i> 的垂直平分线。</p>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="controls">
+    <div class="chips">
+      <button class="chip" data-stage="0" type="button">已知</button>
+      <button class="chip" data-stage="1" type="button">步骤 1</button>
+      <button class="chip" data-stage="2" type="button">步骤 2</button>
+      <button class="chip" data-stage="3" type="button">结论</button>
+    </div>
+    <div class="btns">
+      <button id="btnReset" class="btn" type="button" title="重置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 4 2 10 8 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L2 10"/></svg>
+        重置
+      </button>
+      <button id="btnPrev" class="btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 18 8.5 12 14.5 6"/></svg>
+        上一步
+      </button>
+      <button id="btnPlay" class="btn" type="button">
+        <svg viewBox="0 0 24 24"><path d="M7.5 5.2v13.6L18.8 12z" fill="currentColor"/></svg>
+        自动播放
+      </button>
+      <button id="btnNext" class="btn primary" type="button">
+        下一步
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4.5" y1="12" x2="19" y2="12"/><polyline points="13 5.5 19.5 12 13 18.5"/></svg>
+      </button>
+    </div>
+    <div class="hint">快捷键：← → 切换步骤 · 空格 播放 / 暂停 · 1–4 跳转</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const board = $('board');
+
+/* ---------- 几何常量 ---------- */
+const A = {x:200, y:320}, B = {x:600, y:320}, R = 280;
+const L = B.x - A.x;
+const O = {x:(A.x+B.x)/2, y:A.y};
+const H = Math.sqrt(R*R - (L/2)*(L/2));
+const C = {x:O.x, y:O.y-H}, D = {x:O.x, y:O.y+H};
+const yTop = C.y - 80, yBot = D.y + 80;
+const EXT = 12*Math.PI/180;
+const aC = Math.atan2(C.y-A.y, C.x-A.x), aD = Math.atan2(D.y-A.y, D.x-A.x);
+const a1 = aC-EXT, a2 = aD+EXT;              // 弧A：a1→a2 递增（sweep=1）
+const b1 = Math.atan2(C.y-B.y, C.x-B.x)+EXT; // 弧B：b1→b2 递减（sweep=0）
+const b2 = b1-(a2-a1);
+const P = (c,t) => ({x:c.x+R*Math.cos(t), y:c.y+R*Math.sin(t)});
+const fmt = n => +n.toFixed(2);
+const arcPath = (c,t1,t2,sw) => {
+  const p = P(c,t1), q = P(c,t2);
+  return `M ${fmt(p.x)} ${fmt(p.y)} A ${R} ${R} 0 0 ${sw} ${fmt(q.x)} ${fmt(q.y)}`;
+};
+
+/* ---------- 元素引用 ---------- */
+const segAB=$('segAB'), arcA=$('arcA'), arcB=$('arcB'), lineCD=$('lineCD');
+const ruler=$('ruler'), rulerRect=$('rulerRect'), rulerTicks=$('rulerTicks');
+const cA=$('compassA'), cB=$('compassB'), banner=$('banner'), why=$('why');
+const pts={A:$('ptA'),B:$('ptB'),C:$('ptC'),D:$('ptD'),O:$('ptO')};
+const ra=$('rightAngle'), tOA=$('tickOA'), tOB=$('tickOB');
+const dash={AC:$('dAC'),BC:$('dBC'),AD:$('dAD'),BD:$('dBD')};
+const dticks={AC:[$('tAC')],BC:[$('tBC')],AD:[$('tAD1'),$('tAD2')],BD:[$('tBD1'),$('tBD2')]};
+const btnPrev=$('btnPrev'), btnNext=$('btnNext'), btnPlay=$('btnPlay'), btnReset=$('btnReset');
+const circ = pt => pt.querySelector('circle');
+const fx = (el,on) => el.classList.toggle('show', on);
+
+/* ---------- 初始化几何坐标 ---------- */
+function tickLine(p,q,off,len){
+  const mx=(p.x+q.x)/2, my=(p.y+q.y)/2;
+  const dx=q.x-p.x, dy=q.y-p.y, dl=Math.hypot(dx,dy);
+  const ux=dx/dl, uy=dy/dl, px=-uy, py=ux;
+  const cx=mx+ux*off, cy=my+uy*off;
+  return {x1:fmt(cx+px*len), y1:fmt(cy+py*len), x2:fmt(cx-px*len), y2:fmt(cy-py*len)};
+}
+function setLine(el,o){el.setAttribute('x1',o.x1);el.setAttribute('y1',o.y1);el.setAttribute('x2',o.x2);el.setAttribute('y2',o.y2);}
+function buildCompass(g,c,startTh){
+  const hinge={x:c.x, y:c.y-120};
+  const set=(sel,o)=>{const e=g.querySelector(sel);setLine(e,o);};
+  set('.c-handle',{x1:hinge.x,y1:hinge.y-20,x2:hinge.x,y2:hinge.y-2});
+  set('.c-leg1', {x1:hinge.x,y1:hinge.y,x2:c.x,y2:c.y});
+  const pen=P(c,startTh);
+  set('.c-leg2', {x1:hinge.x,y1:hinge.y,x2:pen.x,y2:pen.y});
+  const h=g.querySelector('.c-hinge');h.setAttribute('cx',hinge.x);h.setAttribute('cy',hinge.y);
+  const pv=g.querySelector('.c-pivot');pv.setAttribute('cx',c.x);pv.setAttribute('cy',c.y);
+  const pn=g.querySelector('.c-pen');pn.setAttribute('cx',pen.x);pn.setAttribute('cy',pen.y);
+  g._hinge=hinge; g._pen=pn; g._leg2=g.querySelector('.c-leg2');
+}
+function penTo(g,center,th){
+  const p=P(center,th);
+  g._pen.setAttribute('cx',fmt(p.x)); g._pen.setAttribute('cy',fmt(p.y));
+  g._leg2.setAttribute('x2',fmt(p.x)); g._leg2.setAttribute('y2',fmt(p.y));
+}
+function initGeom(){
+  segAB.setAttribute('x1',A.x); segAB.setAttribute('y1',A.y); segAB.setAttribute('x2',A.x); segAB.setAttribute('y2',A.y);
+  lineCD.setAttribute('x1',O.x); lineCD.setAttribute('x2',O.x); lineCD.setAttribute('y1',yTop); lineCD.setAttribute('y2',yTop);
+  ra.setAttribute('d',`M ${O.x} ${O.y-16} L ${O.x+16} ${O.y-16} L ${O.x+16} ${O.y}`);
+  setLine(tOA,{x1:(O.x+A.x)/2,y1:O.y-12,x2:(O.x+A.x)/2,y2:O.y+12});
+  setLine(tOB,{x1:(O.x+B.x)/2,y1:O.y-12,x2:(O.x+B.x)/2,y2:O.y+12});
+  [['AC',A,C],['BC',B,C],['AD',A,D],['BD',B,D]].forEach(([k,p,q])=>{
+    setLine(dash[k],{x1:p.x,y1:p.y,x2:q.x,y2:q.y});
+  });
+  setLine(dticks.AC[0],tickLine(A,C,0,7));
+  setLine(dticks.BC[0],tickLine(B,C,0,7));
+  setLine(dticks.AD[0],tickLine(A,D,-4.5,7)); setLine(dticks.AD[1],tickLine(A,D,4.5,7));
+  setLine(dticks.BD[0],tickLine(B,D,-4.5,7)); setLine(dticks.BD[1],tickLine(B,D,4.5,7));
+  rulerRect.setAttribute('x',O.x+2); rulerRect.setAttribute('y',yTop-8);
+  rulerRect.setAttribute('width',34); rulerRect.setAttribute('height',(yBot-yTop)+16);
+  let ticks='';
+  for(let y=yTop+18; y<=yBot-6; y+=36){
+    ticks+=`<line x1="${O.x+2}" y1="${fmt(y)}" x2="${O.x+11}" y2="${fmt(y)}"/>`;
+  }
+  rulerTicks.innerHTML=ticks;
+  buildCompass(cA,A,a1); buildCompass(cB,B,b1);
+  const place=(pt,pos,lx,ly)=>{const c=pt.querySelector('circle'),t=pt.querySelector('text');
+    c.setAttribute('cx',pos.x);c.setAttribute('cy',pos.y);t.setAttribute('x',lx);t.setAttribute('y',ly);
+    pt.style.transformOrigin=`${pos.x}px ${pos.y}px`;};
+  place(pts.A,A,A.x,A.y+40); place(pts.B,B,B.x,B.y+40);
+  place(pts.C,C,C.x-16,C.y-12); place(pts.D,D,D.x-16,D.y+36);
+  place(pts.O,O,O.x+20,O.y+32);
+}
+
+/* ---------- 动画基础设施 ---------- */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F = RM ? 0.25 : 1;
+const ABORT = Symbol('abort');
+let runId = 0, current = 0, playing = false;
+const sleep = (ms,rid) => new Promise((res,rej)=>{ setTimeout(()=> rid===runId ? res() : rej(ABORT), ms); });
+const easeIO = t => t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const backOut = t => { const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
+function tween(ms,fn,rid){
+  return new Promise((res,rej)=>{
+    const t0=performance.now();
+    (function frame(now){
+      if(rid!==runId) return rej(ABORT);
+      const t=Math.min(1,(now-t0)/ms);
+      fn(t);
+      t<1 ? requestAnimationFrame(frame) : res();
+    })(t0);
+  });
+}
+function applyInstant(fn){
+  board.classList.add('notrans'); fn();
+  void board.getBoundingClientRect(); board.classList.remove('notrans');
+}
+function popDot(pt,rid){
+  pt.classList.add('show');
+  const c=circ(pt);
+  return tween(260*F, t=>c.setAttribute('r',fmt(6.5*backOut(t))), rid);
+}
+
+/* ---------- 各阶段状态 ---------- */
+function setDot(pt,done){ fx(pt,done); circ(pt).setAttribute('r',done?6.5:0); }
+function stateStage(k,done){
+  if(k===0){
+    segAB.setAttribute('x2',done?B.x:A.x);
+    fx(segAB,done); setDot(pts.A,done); setDot(pts.B,done);
+  }else if(k===1){
+    arcA.setAttribute('d',done?arcPath(A,a1,a2,1):'');
+    arcB.setAttribute('d',done?arcPath(B,b1,b2,0):'');
+    penTo(cA,A,a1); penTo(cB,B,b1);
+    fx(cA,false); fx(cB,false);
+    setDot(pts.C,done); setDot(pts.D,done);
+  }else if(k===2){
+    lineCD.setAttribute('y2',done?yBot:yTop);
+    fx(lineCD,done); fx(ruler,false);
+  }else{
+    lineCD.classList.toggle('final',done);
+    pts.C.classList.toggle('final',done); pts.D.classList.toggle('final',done);
+    setDot(pts.O,done);
+    fx(ra,done); fx(tOA,done); fx(tOB,done);
+    ['AC','BC','AD','BD'].forEach(s=>{ fx(dash[s],done); dticks[s].forEach(t=>fx(t,done)); });
+    banner.classList.toggle('show',done);
+  }
+}
+const snapThrough = n => applyInstant(()=>{ for(let k=0;k<4;k++) stateStage(k,k<=n); });
+const clearAll    = () => applyInstant(()=>{ for(let k=0;k<4;k++) stateStage(k,false); });
+
+/* ---------- 各阶段入场动画 ---------- */
+async function entrance(s,rid){
+  applyInstant(()=>stateStage(s,false));
+  if(s===0){
+    fx(segAB,true);
+    await tween(750*F, t=>segAB.setAttribute('x2',fmt(A.x+(B.x-A.x)*easeIO(t))), rid);
+    await popDot(pts.A,rid); await sleep(150*F,rid);
+    await popDot(pts.B,rid); await sleep(280*F,rid);
+  }else if(s===1){
+    fx(cA,true); await sleep(300*F,rid);
+    await tween(1150*F, t=>{ const th=a1+(a2-a1)*easeIO(t); arcA.setAttribute('d',arcPath(A,a1,th,1)); penTo(cA,A,th); }, rid);
+    fx(cA,false); fx(cB,true); await sleep(340*F,rid);
+    await tween(1150*F, t=>{ const th=b1+(b2-b1)*easeIO(t); arcB.setAttribute('d',arcPath(B,b1,th,0)); penTo(cB,B,th); }, rid);
+    fx(cB,false); await sleep(200*F,rid);
+    await popDot(pts.C,rid); await sleep(170*F,rid);
+    await popDot(pts.D,rid); await sleep(300*F,rid);
+  }else if(s===2){
+    fx(ruler,true); await sleep(360*F,rid);
+    fx(lineCD,true);
+    await tween(1150*F, t=>lineCD.setAttribute('y2',fmt(yTop+(yBot-yTop)*easeIO(t))), rid);
+    fx(ruler,false); await sleep(280*F,rid);
+  }else{
+    lineCD.classList.add('final'); pts.C.classList.add('final'); pts.D.classList.add('final');
+    await sleep(450*F,rid);
+    await popDot(pts.O,rid); fx(ra,true); await sleep(380*F,rid);
+    fx(tOA,true); fx(tOB,true); await sleep(340*F,rid);
+    fx(dash.AC,true); fx(dash.BC,true); dticks.AC.forEach(t=>fx(t,true)); dticks.BC.forEach(t=>fx(t,true));
+    await sleep(380*F,rid);
+    fx(dash.AD,true); fx(dash.BD,true); dticks.AD.forEach(t=>fx(t,true)); dticks.BD.forEach(t=>fx(t,true));
+    await sleep(420*F,rid);
+    banner.classList.add('show');
+    await sleep(350*F,rid);
+  }
+}
+
+/* ---------- 流程控制 ---------- */
+function syncUI(){
+  document.querySelectorAll('.panel [data-stage]').forEach(el=>{
+    const k=+el.dataset.stage;
+    el.classList.toggle('active',k===current);
+    el.classList.toggle('done',k<current);
+  });
+  document.querySelectorAll('.chip').forEach(el=>{
+    const k=+el.dataset.stage;
+    el.classList.toggle('current',k===current);
+    el.classList.toggle('done',k<current);
+  });
+  why.classList.toggle('show',current===3);
+  btnPrev.disabled = current<=0;
+  btnNext.disabled = current>=3;
+  btnPlay.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24"><path d="M8 5h3.2v14H8zM12.8 5H16v14h-3.2z" fill="currentColor"/></svg>暂停'
+    : '<svg viewBox="0 0 24 24"><path d="M7.5 5.2v13.6L18.8 12z" fill="currentColor"/></svg>自动播放';
+}
+function jumpTo(k){
+  if(k<0||k>3) return;
+  playing=false;
+  const rid=++runId;
+  if(k<current){
+    current=k;
+    applyInstant(()=>{ for(let m=0;m<4;m++) stateStage(m,m<=k); });
+  }else{
+    applyInstant(()=>{ for(let m=0;m<4;m++) stateStage(m,m<k); });
+    current=k;
+    entrance(k,rid).catch(err=>{ if(err!==ABORT) console.error(err); });
+  }
+  syncUI();
+}
+const next = () => { if(current<3) jumpTo(current+1); };
+const prev = () => { if(current>0) jumpTo(current-1); };
+function reset(){
+  playing=false;
+  const rid=++runId;
+  clearAll();
+  current=0; syncUI();
+  entrance(0,rid).catch(err=>{ if(err!==ABORT) console.error(err); });
+}
+async function togglePlay(){
+  if(playing){ playing=false; runId++; syncUI(); return; }
+  playing=true; syncUI();
+  const rid=++runId;
+  try{
+    let s=current;
+    applyInstant(()=>{ for(let m=0;m<4;m++) stateStage(m,m<s); });
+    await sleep(280*F,rid);
+    for(let k=s;k<=3;k++){
+      current=k; syncUI();
+      await entrance(k,rid);
+      if(k<3) await sleep(750*F,rid);
+    }
+    playing=false; syncUI();
+  }catch(err){ if(err!==ABORT) throw err; }
+}
+
+/* ---------- 事件绑定 ---------- */
+btnNext.addEventListener('click',next);
+btnPrev.addEventListener('click',prev);
+btnReset.addEventListener('click',reset);
+btnPlay.addEventListener('click',togglePlay);
+document.querySelectorAll('[data-stage]').forEach(el=>{
+  el.addEventListener('click',()=>jumpTo(+el.dataset.stage));
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); jumpTo(+el.dataset.stage); } });
+});
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){ e.preventDefault(); next(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+  else if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
+  else if(['1','2','3','4'].includes(e.key)){ jumpTo(+e.key-1); }
+});
+
+/* ---------- 启动 ---------- */
+initGeom();
+clearAll();
+current=0; syncUI();
+const stageParam = new URLSearchParams(location.search).get('stage');
+if(stageParam !== null){
+  const k = Math.min(3, Math.max(0, +stageParam || 0));
+  runId++; applyInstant(()=>{ for(let m=0;m<4;m++) stateStage(m, m<=k); });
+  current = k; syncUI();
+}else{
+  entrance(0,++runId).catch(err=>{ if(err!==ABORT) console.error(err); });
+}
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

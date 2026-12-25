@@ -1,0 +1,5 @@
+body{background:#fae1d2}.topbar{background:#44244a;color:white}.brand-text *{color:white}.stage{background:#fff7e6;border:none;border-radius:50px 0 0 50px}.panel{background:#54254c;color:white;border:none;border-radius:0}.panel h2,.panel p,.panel-step{color:#fff2ba}.lesson{gap:0}.intro-radius{stroke:#882a45!important;stroke-width:5;stroke-dasharray:none!important;opacity:1!important}.disc{fill:#ffac4a}.intro-label{font-size:32px}#panelText{font-size:22px}
+.panel-step{color:#652852}.panel .panel-hint{color:#fff1cf}.topbar .brand-text p{color:#ffe8bc}
+#pieces{margin:auto;width:1220px;background:#fff5de;color:#522445;border:0;border-radius:28px;padding:26px 48px;font-size:22px}#pieces::backdrop{background:#210a20bb}#pieces button{float:right}#pieces h2{font-size:38px}#pieces svg{display:block;margin:10px auto;height:515px}#pieces label{display:block;text-align:center}#pieces input{width:600px;accent-color:#8c2748}
+
+#board .disc{fill:#ffb249;stroke:#972e45;stroke-width:4}#gAnnot text{font-weight:800}.panel-hint{font-size:19px}

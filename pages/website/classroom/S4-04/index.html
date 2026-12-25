@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 数星星的孩子 · 动画课堂</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="stage" id="stage">
+  <div class="sky" aria-hidden="true"></div>
+  <div id="bg-stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <!-- 院子剪影 -->
+    <g id="yard" class="fade-group">
+      <path d="M-400,700 L-400,642 Q260,606 560,620 Q880,634 1600,612 L1600,700 Z" fill="#0a0f20"/>
+      <path d="M60,640 L60,562 L150,506 L240,562 L240,640 Z" fill="#0c1226"/>
+      <path d="M40,568 L150,500 L260,568 L260,582 L40,582 Z" fill="#0e1530"/>
+      <rect x="104" y="588" width="26" height="24" rx="3" fill="#e8b04b" opacity="0.8"/>
+      <path d="M1052,624 L1052,544" stroke="#0c1226" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="1052" cy="522" r="46" fill="#0c1226"/>
+      <circle cx="1014" cy="542" r="30" fill="#0c1226"/>
+      <circle cx="1090" cy="544" r="30" fill="#0c1226"/>
+      <path d="M382,642 L382,614 M422,644 L422,616 M462,646 L462,618 M502,647 L502,620 M372,628 L512,632" stroke="#0c1226" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- 奶奶 -->
+    <g id="grandma" class="fade-group">
+      <path d="M186,628 Q180,578 206,566 Q232,556 248,572 L256,628 Z" fill="#10162a"/>
+      <circle cx="216" cy="548" r="16" fill="#10162a"/>
+      <circle cx="214" cy="529" r="7" fill="#10162a"/>
+      <path d="M246,586 Q262,578 272,588" stroke="#10162a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- 孩子（仰头指星） -->
+    <g id="kid" class="fade-group">
+      <path d="M296,630 Q290,586 308,572 Q326,560 342,570 L350,630 Z" fill="#141b33"/>
+      <path d="M296,630 Q312,616 334,622 L350,630 Z" fill="#141b33"/>
+      <circle cx="344" cy="550" r="17" fill="#141b33"/>
+      <circle cx="352" cy="531" r="4.5" fill="#141b33"/>
+      <path id="arm-down" d="M318,586 Q330,598 344,602" stroke="#141b33" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path id="arm-up" d="M330,578 Q348,558 366,540" stroke="#141b33" stroke-width="8" fill="none" stroke-linecap="round" opacity="0"/>
+      <path id="hand-point" d="M366,540 L377,529" stroke="#141b33" stroke-width="4.5" stroke-linecap="round" opacity="0"/>
+    </g>
+
+    <!-- 视线虚线 -->
+    <line id="sight" x1="377" y1="529" x2="620" y2="150" stroke="#ffd97a" stroke-width="2" stroke-dasharray="6 9" opacity="0"/>
+
+    <!-- 数数气泡 -->
+    <g id="bubble" opacity="0">
+      <g id="bubble-inner">
+        <rect x="300" y="452" width="106" height="46" rx="23" fill="rgba(255,247,222,0.94)"/>
+        <path d="M334,497 L354,497 L341,513 Z" fill="rgba(255,247,222,0.94)"/>
+        <text id="bubble-text" x="353" y="484" text-anchor="middle" font-size="27" fill="#8a5a20">一颗</text>
+      </g>
+    </g>
+
+    <!-- 北斗七星 -->
+    <g id="dipper">
+      <path id="polaris-dash" d="M637,187 L590,84" stroke="rgba(255,217,122,0.55)" stroke-width="2" stroke-dasharray="3 9" fill="none"/>
+      <g transform="translate(620,150)"><g class="star" id="star-a"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(655,225)"><g class="star" id="star-b"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(745,240)"><g class="star" id="star-c"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(735,165)"><g class="star" id="star-d"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(815,185)"><g class="star" id="star-e"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(875,235)"><g class="star" id="star-f"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(940,290)"><g class="star" id="star-g"><circle class="halo" r="17"/><path class="rays" d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z"/><circle class="core" r="5"/></g></g>
+      <g transform="translate(575,70)"><g class="star polaris" id="star-polaris"><circle class="halo" r="23"/><path class="rays" d="M0,-21 L4,-4 L21,0 L4,4 L0,21 L-4,4 L-21,0 L-4,-4 Z"/><circle class="core" r="6.5"/></g></g>
+      <path id="dipper-line" d="M620,150 L655,225 L745,240 L735,165 Z M735,165 L815,185 L875,235 L940,290" fill="none" stroke="#ffd97a" stroke-width="2.5" stroke-linejoin="round" pathLength="1"/>
+      <text id="dipper-label" x="790" y="340" text-anchor="middle">北斗七星</text>
+      <text id="dipper-sub" x="790" y="368" text-anchor="middle">连起来，像一把勺子</text>
+      <text id="polaris-label" x="575" y="42" text-anchor="middle">北极星</text>
+    </g>
+  </svg>
+
+  <header class="lesson-title" id="lesson-title">
+    <span class="unit">统编版语文 · 二年级上册 · 阅读 · 节选</span>
+    <h1>6 <em>数星星</em>的孩子</h1>
+  </header>
+
+  <aside class="char-panel" aria-label="生字描红">
+    <div class="char-card" id="card-shu">
+      <span class="pinyin">shǔ</span>
+      <div class="char-box"><span class="char-outline">数</span><span class="char-fill">数</span><i class="pen"></i></div>
+      <span class="char-note">反文旁 · 数星星</span>
+    </div>
+    <div class="char-card" id="card-ke">
+      <span class="pinyin">kē</span>
+      <div class="char-box"><span class="char-outline">颗</span><span class="char-fill">颗</span><i class="pen"></i></div>
+      <span class="char-note">果 + 页 · 一颗星</span>
+    </div>
+    <div class="char-card" id="card-xing">
+      <span class="pinyin">xīng</span>
+      <div class="char-box"><span class="char-outline">星</span><span class="char-fill">星</span><i class="pen"></i></div>
+      <span class="char-note">日字头 · 北极星</span>
+    </div>
+  </aside>
+
+  <div class="subtitle" id="subtitle" aria-live="polite"><p id="subtitle-text"></p></div>
+
+  <div class="controls">
+    <button id="btn-play" class="ctl" aria-label="暂停">⏸</button>
+    <button id="btn-replay" class="ctl" aria-label="重播">↻</button>
+    <button id="btn-voice" class="ctl ctl-text" aria-label="朗读开关">朗读 开</button>
+  </div>
+
+  <div class="end-hint" id="end-hint">↻ 点击重播，再看一遍</div>
+</div>
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

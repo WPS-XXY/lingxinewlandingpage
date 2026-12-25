@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课题3 制取氧气 · 人教版化学九年级上册（2024）</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<!-- 全局箭头 marker -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arrhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#1d5c96"></path>
+    </marker>
+    <marker id="arrhead-a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#e8590c"></path>
+    </marker>
+    <marker id="arrhead-w" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6b8299"></path>
+    </marker>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="course-meta">
+    <div class="l1">初中化学 · 人教版（2024）· 九年级上册 · 第二单元 空气和氧气</div>
+    <div class="l2">课题3 制取氧气 —— 两种实验室制法对比</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="page-ind">
+    <span class="num" id="pageNum">01</span><span class="total"> / 08</span>
+  </div>
+  <div class="progress-rail"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- ============ P1 封面 ============ -->
+  <section class="page active" id="p1" data-title="封面">
+    <div class="cover">
+      <div>
+        <span class="kicker">🧪 实验探究课 · 讲解课件</span>
+        <h1><span class="thin">人教版化学 · 九年级上册（2024）· 第二单元 空气和氧气</span>课题3 制取氧气</h1>
+        <p class="cover-sub">同一瓶氧气，两条路线：<b>加热高锰酸钾</b> 与 <b>分解过氧化氢溶液</b>。装置拆成「发生 + 收集」两部分，逐个细节讲清楚。</p>
+        <div class="goals">
+          <h3>本节课学习目标</h3>
+          <ul>
+            <li>会写两种制法的文字表达式，说出反应条件</li>
+            <li>能根据<b>反应物状态与反应条件</b>选择发生装置</li>
+            <li>能根据<b>密度与溶解性</b>选择收集装置，并会验满、检验</li>
+            <li>记住试管口放棉花、导管伸到瓶底等关键细节的「为什么」</li>
+            <li>掌握气密性检查的操作步骤与判断现象</li>
+          </ul>
+        </div>
+        <button class="btn-primary" id="startBtn">开始上课 →</button>
+      </div>
+      <div class="cover-art">
+        <figure>
+          <svg viewBox="0 0 300 150" role="img" aria-label="固体加热型发生装置缩略图">
+            <line x1="16" y1="128" x2="284" y2="128" stroke="#b7c9da" stroke-width="3" stroke-linecap="round"></line>
+            <g transform="rotate(-6 105 75)">
+              <rect x="30" y="62" width="150" height="26" rx="12" fill="#eaf4fd" stroke="#4a6785" stroke-width="2"></rect>
+              <rect x="34" y="58" width="16" height="34" rx="3" fill="#b0713f" stroke="#8a5228" stroke-width="1"></rect>
+              <circle cx="58" cy="72" r="5" fill="#fdfefe" stroke="#9fb2c4" stroke-width="1.5"></circle>
+              <rect x="84" y="79" width="86" height="6" rx="3" fill="#5b2d6e"></rect>
+            </g>
+            <ellipse cx="185" cy="92" rx="9" ry="15" fill="#ff922b" opacity="0.88"></ellipse>
+            <ellipse cx="185" cy="96" rx="4" ry="8" fill="#ffd43b"></ellipse>
+            <rect x="178" y="102" width="14" height="12" fill="#6b4f3a"></rect>
+            <path d="M172,114 L204,114 L198,128 L178,128 Z" fill="#fff" stroke="#4a6785" stroke-width="1.6"></path>
+            <path d="M44,96 H20" stroke="#e8590c" stroke-width="2.4" fill="none" marker-end="url(#arrhead-a)"></path>
+            <text x="14" y="116" font-size="12" font-weight="700" fill="#e8590c">通向收集装置</text>
+          </svg>
+          <figcaption>发生装置：把「反应」装起来</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 150" role="img" aria-label="收集装置缩略图">
+            <line x1="16" y1="128" x2="284" y2="128" stroke="#b7c9da" stroke-width="3" stroke-linecap="round"></line>
+            <rect x="96" y="30" width="74" height="98" rx="6" fill="#eaf4fd" stroke="#4a6785" stroke-width="2"></rect>
+            <rect x="101" y="76" width="64" height="48" fill="#74c0fc" opacity="0.3"></rect>
+            <path d="M282,52 H196 q-8,0 -8,8 v56" fill="none" stroke="#4a6785" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M282,52 H196 q-8,0 -8,8 v56" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path>
+            <path d="M120,60 l-16,0 m16,0 l-7,-6 m7,6 l-7,6" stroke="#6b8299" stroke-width="2" fill="none" marker-end="url(#arrhead-w)"></path>
+            <text x="118" y="47" font-size="12" fill="#3d5a75">空气被排出</text>
+            <text x="196" y="120" font-size="12" font-weight="700" fill="#1d5c96">O₂</text>
+          </svg>
+          <figcaption>收集装置：把「氧气」存下来</figcaption>
+        </figure>
+        <div class="cover-note">本页及后文所有装置图均为教学示意图，比例非实物 1:1。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P2 原理对比 ============ -->
+  <section class="page" id="p2" data-title="原理对比">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 02/08</span><h2>两种制法，原理对比</h2></div>
+      <p class="page-sub">药品不同、条件不同，但目标一致：得到一瓶氧气。先看反应原理，再谈装置。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="chip">方法一</span> 加热高锰酸钾</h3>
+          <p class="tagline">高锰酸钾（KMnO₄）：紫黑色固体粉末</p>
+          <div class="expr">
+            <span>高锰酸钾</span>
+            <span class="expr-arrow"><i>加热</i></span>
+            <span>锰酸钾</span><span class="up">+</span><span>二氧化锰</span><span class="up">+</span><span>氧气<span class="up">↑</span></span>
+          </div>
+          <ul class="parts">
+            <li><span class="pn">1</span><span><b>反应物状态：</b>固体</span></li>
+            <li><span class="pn">2</span><span><b>反应条件：</b>加热（需酒精灯）</span></li>
+            <li><span class="pn">3</span><span><b>发生装置类型：</b>固体加热型（固固加热型）</span></li>
+            <li><span class="pn">4</span><span><b>特别提醒：</b>试管口要放一团棉花</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="chip">方法二</span> 分解过氧化氢溶液</h3>
+          <p class="tagline">过氧化氢（H₂O₂）溶液 + 二氧化锰（MnO₂）黑色粉末</p>
+          <div class="expr">
+            <span>过氧化氢</span>
+            <span class="expr-arrow"><i>二氧化锰</i></span>
+            <span>水</span><span class="up">+</span><span>氧气<span class="up">↑</span></span>
+          </div>
+          <ul class="parts">
+            <li><span class="pn">1</span><span><b>反应物状态：</b>液体（溶液）+ 固体</span></li>
+            <li><span class="pn">2</span><span><b>反应条件：</b>常温，不需加热</span></li>
+            <li><span class="pn">3</span><span><b>发生装置类型：</b>固液常温型（不加热型）</span></li>
+            <li><span class="pn">4</span><span><b>特别提醒：</b>二氧化锰是<b>催化剂</b>，反应前后质量和化学性质不变</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3><span class="chip warn">概念卡</span> 催化剂：一变两不变</h3>
+        <p style="font-size:15px;color:var(--ink-2);line-height:1.9;margin-top:6px">
+          在化学反应中能<b style="color:var(--accent)">改变</b>其他物质的化学反应速率，而本身的<b>质量</b>和<b>化学性质</b>在反应前后都没有发生变化的物质叫催化剂（又叫触媒）。
+          「改变」包括加快和减慢；二氧化锰在本反应中起<b>催化作用</b>，它不是反应物，也不是生成物。
+        </p>
+      </div>
+      <div class="banner">
+        <span class="bn-ico">§</span>
+        <span>装置选择的依据：发生装置看 <b>反应物状态 + 反应条件</b>；收集装置看 <b>气体密度 + 溶解性</b>。这两句话是后面所有装置题的判断标尺。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P3 发生装置 ============ -->
+  <section class="page" id="p3" data-title="发生装置">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 03/08</span><h2>拆开看①：发生装置</h2></div>
+      <p class="page-sub">发生装置负责「把反应装起来」。两种制法对应两套完全不同的装置，注意编号部件。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="chip">固固加热型</span> 高锰酸钾制氧气</h3>
+          <svg class="apparatus" viewBox="0 0 640 400" role="img" aria-label="加热高锰酸钾的发生装置示意图：铁架台固定试管，试管口略向下倾斜，管口放棉花，酒精灯外焰加热">
+            <!-- 桌面 / 铁架台 -->
+            <line x1="24" y1="370" x2="616" y2="370" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+            <rect x="30" y="360" width="180" height="14" rx="4" class="metal"></rect>
+            <rect x="52" y="84" width="12" height="278" class="metal"></rect>
+            <!-- 铁夹 -->
+            <rect x="64" y="173" width="182" height="10" rx="4" class="metal"></rect>
+            <rect x="244" y="146" width="12" height="52" rx="3" class="metal"></rect>
+            <rect x="256" y="146" width="30" height="7" rx="3" class="metal"></rect>
+            <rect x="256" y="193" width="30" height="7" rx="3" class="metal"></rect>
+            <!-- 试管组（旋转 7°：试管口略向下倾斜） -->
+            <g transform="rotate(-7 340 180)">
+              <rect x="210" y="162" width="238" height="36" rx="17" class="glass"></rect>
+              <rect x="196" y="158" width="26" height="40" rx="3" class="rubber"></rect>
+              <rect x="222" y="160" width="46" height="40" rx="9" class="zone"></rect>
+              <circle cx="234" cy="180" r="11" class="cotton"></circle>
+              <circle cx="245" cy="171" r="12" class="cotton"></circle>
+              <circle cx="254" cy="182" r="11" class="cotton"></circle>
+              <circle cx="243" cy="190" r="10" class="cotton"></circle>
+              <rect x="284" y="185" width="140" height="10" rx="5" class="powder"></rect>
+              <path d="M196,178 H150 Q140,178 140,188 V316" class="tube-line"></path>
+              <path d="M196,178 H150 Q140,178 140,188 V316" class="tube-inner"></path>
+            </g>
+            <path d="M158,342 l-7,10 m7,-10 l-11,3" stroke="#6b8299" stroke-width="2" fill="none"></path>
+            <!-- 酒精灯 -->
+            <ellipse cx="353" cy="244" rx="15" ry="30" class="flame-outer"></ellipse>
+            <ellipse cx="353" cy="252" rx="7" ry="16" class="flame-inner"></ellipse>
+            <rect x="348" y="272" width="10" height="16" fill="#6b4f3a"></rect>
+            <rect x="340" y="266" width="26" height="12" rx="2" class="glass-soft"></rect>
+            <path d="M320,290 L386,290 L378,368 L328,368 Z" class="glass-soft"></path>
+            <path d="M326,330 L380,330 L378,366 L328,366 Z" class="liquid"></path>
+            <!-- 标注 -->
+            <g>
+              <circle cx="160" cy="86" r="9" fill="#e8590c"></circle><text x="160" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              <text x="174" y="90" class="annot-t" fill="#e8590c" font-weight="800">试管口放一团棉花 ★</text>
+              <path class="lead" d="M180,98 L243,158" ></path>
+              <circle cx="560" cy="128" r="9" fill="#12395f"></circle><text x="560" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+              <text x="574" y="132" class="annot-t">试管</text>
+              <path class="lead" d="M556,140 L452,178"></path>
+              <circle cx="452" cy="240" r="9" fill="#12395f"></circle><text x="452" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              <text x="466" y="244" class="annot-t">高锰酸钾（固体药品）</text>
+              <path class="lead" d="M448,242 L424,204"></path>
+              <circle cx="140" cy="244" r="9" fill="#12395f"></circle><text x="140" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+              <text x="154" y="248" class="annot-t" font-size="12">试管口略向下倾斜</text>
+              <path class="lead" d="M186,240 L198,190"></path>
+              <circle cx="452" cy="352" r="9" fill="#12395f"></circle><text x="452" y="356" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+              <text x="466" y="356" class="annot-t">酒精灯（外焰对准药品）</text>
+              <path class="lead" d="M448,344 L392,316"></path>
+              <circle cx="60" cy="320" r="9" fill="#12395f"></circle><text x="60" y="324" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+              <text x="74" y="324" class="annot-t">导管 → 通向收集装置</text>
+              <circle cx="42" cy="66" r="9" fill="#12395f"></circle><text x="42" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">7</text>
+              <text x="56" y="70" class="annot-t">铁架台、铁夹</text>
+              <path class="lead" d="M60,78 L58,110"></path>
+            </g>
+          </svg>
+          <ul class="parts">
+            <li><span class="pn">1</span><span><b>试管</b>：必须干燥；<b>试管口略向下倾斜</b>——防止冷凝水回流到热的管底，使试管炸裂</span></li>
+            <li><span class="pn hot">2</span><span><b>试管口放一团棉花</b>：防止加热时高锰酸钾粉末随气流进入导管（后面细讲）</span></li>
+            <li><span class="pn">3</span><span><b>药品</b>：平铺在试管底部，受热面积大</span></li>
+            <li><span class="pn">4</span><span><b>导管</b>：伸出橡皮塞约 0.5 cm 即可，通向收集装置</span></li>
+            <li><span class="pn">5</span><span><b>酒精灯</b>：用<b>外焰</b>对准药品部位加热，先预热再集中加热</span></li>
+            <li><span class="pn">7</span><span><b>铁架台（带铁夹）</b>：夹在距试管口约 1/3 处</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="chip">固液常温型</span> 过氧化氢制氧气</h3>
+          <svg class="apparatus" viewBox="0 0 640 400" role="img" aria-label="过氧化氢与二氧化锰的发生装置示意图：锥形瓶、长颈漏斗下端伸入液面以下、双孔塞、导管">
+            <line x1="24" y1="370" x2="616" y2="370" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+            <!-- 锥形瓶 -->
+            <path d="M287,168 L237,344 Q233,358 250,358 L380,358 Q397,358 393,344 L343,168 Z" class="glass"></path>
+            <rect x="287" y="128" width="56" height="42" class="glass"></rect>
+            <path d="M247,300 L383,300 L391,344 Q392,356 380,356 L250,356 Q238,356 239,344 Z" class="liquid"></path>
+            <line x1="247" y1="300" x2="383" y2="300" stroke="#4aa3e8" stroke-width="1.6" opacity="0.7"></line>
+            <path d="M262,350 Q320,342 378,350 L374,356 L266,356 Z" fill="#333a45"></path>
+            <!-- 双孔塞 -->
+            <rect x="283" y="104" width="64" height="28" rx="4" class="rubber"></rect>
+            <!-- 长颈漏斗 -->
+            <path d="M272,26 L328,26 L310,56 L290,56 Z" class="glass-soft"></path>
+            <rect x="296" y="56" width="10" height="262" rx="2" class="glass"></rect>
+            <rect x="288" y="296" width="26" height="32" rx="6" class="zone"></rect>
+            <!-- 导管 -->
+            <path d="M330,152 V70 Q330,62 338,62 H596" class="tube-line"></path>
+            <path d="M330,152 V70 Q330,62 338,62 H596" class="tube-inner"></path>
+            <path d="M588,54 l10,8 l-10,8" fill="none" stroke="#6b8299" stroke-width="2"></path>
+            <!-- 标注 -->
+            <g>
+              <circle cx="150" cy="36" r="9" fill="#12395f"></circle><text x="150" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+              <text x="164" y="40" class="annot-t">长颈漏斗（随时添加液体）</text>
+              <path class="lead" d="M232,42 L258,40"></path>
+              <circle cx="150" cy="100" r="9" fill="#12395f"></circle><text x="150" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              <text x="164" y="104" class="annot-t">双孔橡皮塞</text>
+              <path class="lead" d="M242,108 L284,116"></path>
+              <circle cx="150" cy="210" r="9" fill="#12395f"></circle><text x="150" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              <text x="164" y="214" class="annot-t">锥形瓶</text>
+              <path class="lead" d="M232,216 L272,248"></path>
+              <circle cx="440" cy="268" r="9" fill="#12395f"></circle><text x="440" y="272" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+              <text x="454" y="272" class="annot-t">过氧化氢溶液</text>
+              <path class="lead" d="M436,276 L386,296"></path>
+              <circle cx="440" cy="330" r="9" fill="#12395f"></circle><text x="440" y="334" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+              <text x="454" y="334" class="annot-t">二氧化锰（黑色粉末，催化剂）</text>
+              <path class="lead" d="M436,332 L382,350"></path>
+              <circle cx="66" cy="322" r="9" fill="#e8590c"></circle><text x="66" y="326" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">★</text>
+              <text x="80" y="326" class="annot-t" fill="#e8590c" font-weight="800">液封：漏斗下端管口伸入液面以下</text>
+              <path class="lead" d="M150,318 L262,312"></path>
+              <text x="470" y="50" class="annot-t">导管 → 通向收集装置</text>
+            </g>
+          </svg>
+          <ul class="parts">
+            <li><span class="pn">1</span><span><b>长颈漏斗</b>：便于随时添加液体，不能控制滴速。分液漏斗可调节滴速</span></li>
+            <li><span class="pn hot">★</span><span><b>下端管口必须伸入液面以下（液封）</b>：否则生成的氧气会从漏斗口直接跑掉</span></li>
+            <li><span class="pn">3</span><span><b>锥形瓶</b>：反应容器，盛放液体药品</span></li>
+            <li><span class="pn">5</span><span><b>二氧化锰</b>：黑色粉末，作催化剂，加快分解速率，本身质量和化学性质不变</span></li>
+            <li><span class="pn">2</span><span><b>双孔橡皮塞</b>：一个孔插漏斗，一个孔插导管，塞紧不漏气</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="banner">
+        <span class="bn-ico">诀</span>
+        <span>选型口诀：<b>「固体加热」用 A 型，「固液常温」用 B 型</b>。考试先看状态、再看条件，两秒锁定发生装置。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P4 收集装置 ============ -->
+  <section class="page" id="p4" data-title="收集装置">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 04/08</span><h2>拆开看②：收集装置</h2></div>
+      <p class="page-sub">发生装置决定「氧气从哪来」，收集装置决定「氧气怎么存」。依据只有两条：溶解性、密度。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="chip">方法A</span> 排水集气法</h3>
+          <svg class="apparatus" viewBox="0 0 640 400" role="img" aria-label="排水法收集氧气示意图：水槽、倒立装满水的集气瓶、导管口气泡">
+            <!-- 水槽 -->
+            <rect x="60" y="190" width="520" height="170" rx="12" fill="#f4faff" stroke="#4a6785" stroke-width="2.5"></rect>
+            <rect x="66" y="212" width="508" height="142" rx="8" class="liquid"></rect>
+            <line x1="66" y1="212" x2="574" y2="212" stroke="#4aa3e8" stroke-width="1.8" opacity="0.75"></line>
+            <!-- 倒立集气瓶 -->
+            <rect x="275" y="60" width="96" height="164" rx="6" class="glass"></rect>
+            <rect x="281" y="66" width="84" height="152" fill="#b8dcf7" opacity="0.55"></rect>
+            <!-- 导管 -->
+            <path d="M600,258 H340 Q331,258 331,249 V238" class="tube-line"></path>
+            <path d="M600,258 H340 Q331,258 331,249 V238" class="tube-inner"></path>
+            <!-- 气泡 -->
+            <circle cx="331" cy="236" r="4.5" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle cx="338" cy="230" r="3.5" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle cx="325" cy="229" r="3" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle cx="333" cy="222" r="4" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle cx="327" cy="213" r="3" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <!-- 标注 -->
+            <g>
+              <text x="100" y="384" class="annot-t">水槽</text>
+              <circle cx="452" cy="86" r="9" fill="#12395f"></circle><text x="452" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+              <text x="466" y="90" class="annot-t">集气瓶：装满水、倒立</text>
+              <path class="lead" d="M448,96 L372,120"></path>
+              <circle cx="524" cy="236" r="9" fill="#12395f"></circle><text x="524" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              <text x="538" y="240" class="annot-t">导管</text>
+              <circle cx="150" cy="300" r="9" fill="#e8590c"></circle><text x="150" y="304" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              <text x="164" y="304" class="annot-t" fill="#e8590c" font-weight="800">导管口气泡：升入瓶内</text>
+              <path class="lead" d="M222,298 L322,244"></path>
+            </g>
+          </svg>
+          <ul class="parts">
+            <li><span class="pn">据</span><span><b>依据：</b>氧气<b>不易溶于水</b>，且不与水反应</span></li>
+            <li><span class="pn">1</span><span><b>集气瓶</b>：先装满水（无气泡），倒立在水槽中</span></li>
+            <li><span class="pn hot">3</span><span><b>时机：</b>等气泡<b>连续、均匀</b>冒出时再收集——刚开始冒出的是装置里的空气</span></li>
+            <li><span class="pn">4</span><span><b>验满：</b>集气瓶口有大气泡向外冒出，说明已收集满</span></li>
+            <li><span class="pn">5</span><span><b>收满后：</b>在水面下盖好玻璃片，取出<b>正放</b>在桌面上（氧气密度比空气大）</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="chip">方法B</span> 向上排空气法</h3>
+          <svg class="apparatus" viewBox="0 0 640 400" role="img" aria-label="向上排空气法收集氧气示意图：集气瓶口向上，导管伸到瓶底，毛玻璃片留缺口，空气被排出">
+            <line x1="60" y1="370" x2="580" y2="370" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+            <!-- 集气瓶 -->
+            <rect x="255" y="120" width="140" height="250" rx="6" class="glass"></rect>
+            <rect x="261" y="196" width="128" height="168" fill="#90caf9" opacity="0.28"></rect>
+            <text x="300" y="290" font-size="15" font-weight="800" fill="#1d5c96">氧气</text>
+            <!-- 毛玻璃片 -->
+            <path d="M238,124 L368,104 L372,118 L242,138 Z" fill="#8fa3b5" opacity="0.9"></path>
+            <!-- 导管 -->
+            <path d="M600,56 H392 Q384,56 384,64 V352" class="tube-line"></path>
+            <path d="M600,56 H392 Q384,56 384,64 V352" class="tube-inner"></path>
+            <rect x="377" y="126" width="14" height="230" rx="7" class="zone"></rect>
+            <!-- 排出的空气 -->
+            <path d="M372,112 L372,74" stroke="#6b8299" stroke-width="2" fill="none" marker-end="url(#arrhead-w)"></path>
+            <path d="M390,116 L390,78" stroke="#6b8299" stroke-width="2" fill="none" marker-end="url(#arrhead-w)"></path>
+            <text x="404" y="96" class="annot-s">空气被排出</text>
+            <!-- 标注 -->
+            <g>
+              <circle cx="90" cy="146" r="9" fill="#12395f"></circle><text x="90" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+              <text x="104" y="150" class="annot-t">集气瓶（瓶口向上）</text>
+              <path class="lead" d="M158,152 L252,168"></path>
+              <circle cx="90" cy="92" r="9" fill="#12395f"></circle><text x="90" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+              <text x="104" y="96" class="annot-t">毛玻璃片（留出缺口）</text>
+              <path class="lead" d="M180,100 L246,118"></path>
+              <circle cx="90" cy="262" r="9" fill="#12395f"></circle><text x="90" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+              <text x="104" y="266" class="annot-t">氧气沉在瓶底，把空气「顶」上去</text>
+              <path class="lead" d="M160,266 L258,278"></path>
+              <circle cx="480" cy="316" r="9" fill="#e8590c"></circle><text x="480" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">★</text>
+              <text x="494" y="320" class="annot-t" fill="#e8590c" font-weight="800">导管口伸到集气瓶底部</text>
+              <path class="lead" d="M476,312 L392,336"></path>
+              <text x="520" y="40" class="annot-t">导管</text>
+            </g>
+          </svg>
+          <ul class="parts">
+            <li><span class="pn">据</span><span><b>依据：</b>氧气密度<b>比空气略大</b>，且不与空气成分反应</span></li>
+            <li><span class="pn hot">★</span><span><b>导管口要伸到集气瓶底部：</b>让氧气从瓶底逐渐充满全瓶，把空气从瓶口排尽，收集的氧气更纯</span></li>
+            <li><span class="pn">2</span><span><b>瓶口盖毛玻璃片</b>，留小缺口排气、插管</span></li>
+            <li><span class="pn">4</span><span><b>验满：</b>把带火星的木条<b>平放在瓶口</b>，复燃即满（不是伸进瓶内！）</span></li>
+            <li><span class="pn">5</span><span><b>局限：</b>排空气法收集的氧气纯度略低于排水法</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3><span class="chip warn">易混点</span> 「检验」≠「验满」</h3>
+        <p style="font-size:15px;color:var(--ink-2);line-height:1.9;margin-top:6px">
+          <b>检验瓶中气体是不是氧气：</b>把带火星的木条<b>伸入集气瓶内</b>，木条复燃，证明是氧气。<br>
+          <b>验满（是否收集满）：</b>把带火星的木条<b>平放在集气瓶口</b>，复燃说明已满。位置一个在「瓶内」、一个在「瓶口」，答题时必须写清。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P5 细节精讲 ============ -->
+  <section class="page" id="p5" data-title="细节精讲">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 05/08</span><h2>细节精讲：这些操作「为什么」？</h2></div>
+      <p class="page-sub">考试最爱考的不是装置长什么样，而是「为什么这样做」。六连问，逐个击破。</p>
+      <div class="qa-grid">
+        <div class="qa">
+          <div class="q"><span class="qmark">1</span><h3>加热高锰酸钾时，试管口为什么放一团棉花？</h3></div>
+          <div class="zoom">
+            <svg viewBox="0 0 360 190" role="img" aria-label="试管口棉花局部放大示意图">
+              <rect x="20" y="78" width="320" height="46" rx="22" class="glass"></rect>
+              <rect x="30" y="72" width="34" height="56" rx="4" class="rubber"></rect>
+              <circle cx="90" cy="100" r="15" class="cotton"></circle>
+              <circle cx="107" cy="88" r="17" class="cotton"></circle>
+              <circle cx="124" cy="99" r="16" class="cotton"></circle>
+              <circle cx="106" cy="111" r="14" class="cotton"></circle>
+              <rect x="152" y="112" width="168" height="10" rx="5" class="powder"></rect>
+              <path d="M170,96 H136" stroke="#e8590c" stroke-width="2.2" fill="none" marker-end="url(#arrhead-a)"></path>
+              <text x="60" y="42" class="annot-t">橡皮塞</text>
+              <path class="lead" d="M50,48 L47,74"></path>
+              <text x="140" y="34" class="annot-t" fill="#e8590c" font-weight="800">棉花</text>
+              <path class="lead" d="M140,40 L112,80"></path>
+              <text x="250" y="58" class="annot-t">高锰酸钾粉末</text>
+              <path class="lead" d="M255,64 L240,110"></path>
+              <text x="30" y="168" class="annot-s">气流方向：加热时粉末会随气流冲向管口、进入导管</text>
+            </svg>
+          </div>
+          <div class="a">防止加热时<span class="key">高锰酸钾粉末</span>随气流进入导管——粉末会堵塞导管，还会让水槽里的水变红。一小团棉花就是「过滤网」。</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qmark">2</span><h3>用向上排空气法收集时，导管口为什么要伸到集气瓶底部？</h3></div>
+          <div class="zoom">
+            <svg viewBox="0 0 360 190" role="img" aria-label="导管伸到集气瓶底部局部示意图">
+              <line x1="24" y1="178" x2="336" y2="178" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+              <rect x="120" y="26" width="120" height="150" rx="6" class="glass"></rect>
+              <rect x="126" y="96" width="108" height="76" fill="#90caf9" opacity="0.28"></rect>
+              <text x="156" y="140" font-size="13" font-weight="800" fill="#1d5c96">氧气</text>
+              <path d="M40,40 H146 Q154,40 154,48 V156" class="tube-line"></path>
+              <path d="M40,40 H146 Q154,40 154,48 V156" class="tube-inner"></path>
+              <rect x="146" y="60" width="16" height="104" rx="8" class="zone"></rect>
+              <path d="M240,60 l-12,-10 m12,10 l-14,-2" stroke="#6b8299" stroke-width="2" fill="none" marker-end="url(#arrhead-w)"></path>
+              <path d="M244,84 l-12,-10 m12,10 l-14,-2" stroke="#6b8299" stroke-width="2" fill="none" marker-end="url(#arrhead-w)"></path>
+              <text x="252" y="56" class="annot-s">空气被排出</text>
+              <text x="252" y="88" class="annot-s">氧气自下而上</text>
+              <text x="252" y="168" class="annot-t" fill="#e8590c">✔ 伸到瓶底</text>
+              <text x="28" y="24" class="annot-t">导管</text>
+            </svg>
+          </div>
+          <div class="a">氧气密度比空气大，从瓶底进、把空气向上排出去，瓶内空气才能<span class="key">排得更干净</span>。若只伸到瓶口，氧气和空气「各占一半」，收集的氧气不纯。</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qmark">3</span><h3>固体加热时，试管口为什么要略向下倾斜？</h3></div>
+          <div class="a">药品里含有的湿存水受热变成水蒸气，在管口处冷凝成水珠。若试管口向上，水会<span class="key">倒流回热的管底</span>，冷热骤变会使试管炸裂。口略向下，冷凝水只往管口流。</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qmark">4</span><h3>排水法收集时，为什么要等气泡「连续均匀」冒出再收集？</h3></div>
+          <div class="a">刚开始冒出的气泡主要是<span class="key">试管和导管里原有的空气</span>，一冒泡就收集，得到的氧气混有空气、不纯。等气泡连续且均匀地冒出，说明排出的才是稳定的氧气流。</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qmark">5</span><h3>实验结束，为什么先撤导管、后熄灭酒精灯？</h3></div>
+          <div class="a">先熄灯的话，试管内温度降低、气压变小，水槽中的水会被<span class="key">倒吸</span>进热的试管，使试管骤冷炸裂。口诀：<b>先撤导管，再熄灯</b>——顺序不能反。</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qmark">6</span><h3>固液常温型装置中，长颈漏斗下端为什么要伸入液面以下？</h3></div>
+          <div class="a">这叫<span class="key">液封</span>：管口被液体封住，生成的氧气出不去，只能乖乖走导管进入收集装置。若管口露在液面上，氧气会直接从长颈漏斗口逸出，一瓶也收不到。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P6 步骤与气密性 ============ -->
+  <section class="page" id="p6" data-title="步骤与气密性">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 06/08</span><h2>实验步骤 与 气密性检查</h2></div>
+      <p class="page-sub">七步口诀记顺序；气密性检查是组装后的第一步，也是考试高频实验题。</p>
+
+      <div class="card">
+        <h3>高锰酸钾制氧气 · 七步口诀</h3>
+        <div class="mnemonic">
+          <span class="mn-step"><span class="zi">查</span>检查气密性</span>
+          <span class="mn-step"><span class="zi">装</span>装药品（先棉后药）</span>
+          <span class="mn-step"><span class="zi">定</span>固定试管（口略向下）</span>
+          <span class="mn-step"><span class="zi">点</span>点燃酒精灯加热</span>
+          <span class="mn-step"><span class="zi">收</span>收集氧气</span>
+          <span class="mn-step danger"><span class="zi">离</span>撤离导管</span>
+          <span class="mn-step danger"><span class="zi">熄</span>熄灭酒精灯</span>
+        </div>
+        <p class="mn-tip">谐音记忆：「茶庄定点收利息」。最后两步顺序不能颠倒：先离后熄，防止水倒吸炸裂试管。</p>
+      </div>
+
+      <div class="demo-tabs" role="tablist" aria-label="气密性检查方法">
+        <button class="demo-tab active" id="tab-hand" role="tab" aria-selected="true">手握法（微热法）· 教材方法</button>
+        <button class="demo-tab" id="tab-liquid" role="tab" aria-selected="false">液差法（注水法）· 拓展：带长颈漏斗的装置</button>
+      </div>
+
+      <!-- 手握法 -->
+      <div class="demo-wrap" id="demo-hand">
+        <div class="demo-svg-box">
+          <svg viewBox="0 0 640 400" role="img" aria-label="手握法检查气密性演示图">
+            <!-- 桌面 -->
+            <line x1="30" y1="330" x2="610" y2="330" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+            <!-- 烧杯 -->
+            <rect x="300" y="182" width="150" height="148" rx="8" class="glass"></rect>
+            <rect x="306" y="206" width="138" height="118" rx="5" class="liquid"></rect>
+            <line x1="306" y1="206" x2="444" y2="206" stroke="#4aa3e8" stroke-width="1.8" opacity="0.75"></line>
+            <!-- 试管 -->
+            <rect x="200" y="150" width="64" height="180" rx="30" class="glass"></rect>
+            <rect x="206" y="122" width="52" height="32" rx="5" class="rubber"></rect>
+            <!-- 导管 -->
+            <path d="M232,122 V84 Q232,76 240,76 H352 Q360,76 360,84 V240" class="tube-line"></path>
+            <path d="M232,122 V84 Q232,76 240,76 H352 Q360,76 360,84 V240" class="tube-inner"></path>
+            <!-- 气泡（第3步显示） -->
+            <circle class="bubble b1" cx="360" cy="236" r="4" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle class="bubble b2" cx="366" cy="232" r="3" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle class="bubble b3" cx="354" cy="231" r="3.4" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <circle class="bubble b4" cx="361" cy="226" r="2.6" fill="#dff1ff" stroke="#4a6785" stroke-width="1.2"></circle>
+            <!-- 水柱（第5步显示） -->
+            <rect class="watercol" x="356" y="112" width="8" height="128" rx="4" fill="#74c0fc" opacity="0.65"></rect>
+            <rect class="demo-el" id="hand-col-h" x="240" y="72" width="116" height="8" rx="4" fill="#74c0fc" opacity="0.65"></rect>
+            <!-- 双手（第2-3步显示） -->
+            <g class="hand-el" id="hand-left">
+              <rect x="152" y="192" width="60" height="66" rx="26" fill="#ffd8a8" stroke="#e0a25e" stroke-width="2"></rect>
+              <line x1="162" y1="208" x2="176" y2="208" stroke="#e0a25e" stroke-width="2"></line>
+              <line x1="160" y1="224" x2="176" y2="224" stroke="#e0a25e" stroke-width="2"></line>
+              <line x1="162" y1="240" x2="176" y2="240" stroke="#e0a25e" stroke-width="2"></line>
+            </g>
+            <g class="hand-el" id="hand-right">
+              <rect x="252" y="192" width="60" height="66" rx="26" fill="#ffd8a8" stroke="#e0a25e" stroke-width="2"></rect>
+              <line x1="390" y1="0" x2="390" y2="0" stroke="none"></line>
+              <line x1="264" y1="208" x2="278" y2="208" stroke="#e0a25e" stroke-width="2"></line>
+              <line x1="262" y1="224" x2="278" y2="224" stroke="#e0a25e" stroke-width="2"></line>
+              <line x1="264" y1="240" x2="278" y2="240" stroke="#e0a25e" stroke-width="2"></line>
+            </g>
+            <!-- 标注 -->
+            <g>
+              <text x="130" y="176" class="annot-t" text-anchor="end">试管</text>
+              <path class="lead" d="M134,180 L198,188"></path>
+              <text x="470" y="300" class="annot-t">盛水的烧杯</text>
+              <path class="lead" d="M466,296 L452,288"></path>
+              <text x="404" y="70" class="annot-t">导管口浸入水中</text>
+              <path class="lead" d="M400,76 L368,84"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-steps">
+          <h4>手握法（微热法）<span class="chip">教材方法</span></h4>
+          <ol id="hand-steps"></ol>
+          <div class="demo-ctrl">
+            <button class="btn" id="hand-prev">← 上一步</button>
+            <button class="btn primary" id="hand-next">下一步 →</button>
+            <button class="btn accent" id="hand-play">▶ 自动播放</button>
+            <button class="btn" id="hand-reset">重置</button>
+          </div>
+          <div class="demo-status" id="hand-status">点击「下一步」，跟随演示逐个观察现象。</div>
+        </div>
+      </div>
+
+      <!-- 液差法 -->
+      <div class="demo-wrap" id="demo-liquid" hidden>
+        <div class="demo-svg-box">
+          <svg viewBox="0 0 640 400" role="img" aria-label="液差法检查气密性演示图：弹簧夹夹紧导管，长颈漏斗注水形成液面差">
+            <line x1="40" y1="368" x2="600" y2="368" stroke="#b7c9da" stroke-width="2.5" stroke-linecap="round"></line>
+            <!-- 锥形瓶 -->
+            <path d="M287,186 L240,342 Q236,356 252,356 L378,356 Q394,356 390,342 L343,186 Z" class="glass"></path>
+            <rect x="287" y="150" width="56" height="38" class="glass"></rect>
+            <path d="M250,296 L380,296 L388,342 Q389,354 378,354 L252,354 Q241,354 242,342 Z" class="liquid"></path>
+            <line x1="250" y1="296" x2="380" y2="296" stroke="#4aa3e8" stroke-width="1.6" opacity="0.7"></line>
+            <!-- 双孔塞 -->
+            <rect x="283" y="124" width="64" height="28" rx="4" class="rubber"></rect>
+            <!-- 长颈漏斗 -->
+            <path d="M246,20 L302,20 L284,50 L264,50 Z" class="glass-soft"></path>
+            <rect x="270" y="50" width="10" height="262" rx="2" class="glass"></rect>
+            <!-- 漏斗内水（第2步起） -->
+            <path class="demo-el" id="liq-funnel-cup" d="M252,36 L296,36 L282,50 L266,50 Z" fill="#74c0fc" opacity="0.55"></path>
+            <rect class="demo-el" id="liq-funnel-stem" x="272" y="50" width="6" height="260" fill="#74c0fc" opacity="0.55"></rect>
+            <!-- 侧导管 + 弹簧夹 -->
+            <path d="M340,138 H560" class="tube-line"></path>
+            <path d="M340,138 H560" class="tube-inner"></path>
+            <rect x="412" y="124" width="28" height="28" rx="5" class="metal"></rect>
+            <line x1="418" y1="130" x2="434" y2="146" stroke="#ffffff" stroke-width="2" opacity="0.6"></line>
+            <!-- 液面差（第3步起） -->
+            <g class="diff-arrow" id="liq-diff">
+              <line x1="225" y1="42" x2="225" y2="290" stroke="#e8590c" stroke-width="2.4" stroke-dasharray="6 5" marker-start="url(#arrhead-a)" marker-end="url(#arrhead-a)"></line>
+              <text x="213" y="40" class="annot-s" text-anchor="end" font-weight="800">漏斗内液面</text>
+              <text x="213" y="296" class="annot-s" text-anchor="end" font-weight="800">瓶内液面</text>
+              <text x="90" y="170" class="annot-t" fill="#e8590c">液面差保持不变</text>
+              <text x="90" y="192" class="annot-t" fill="#e8590c">⇒ 气密性良好</text>
+            </g>
+            <!-- 标注 -->
+            <g>
+              <text x="140" y="30" class="annot-t" text-anchor="end">长颈漏斗</text>
+              <path class="lead" d="M146,34 L244,38"></path>
+              <text x="460" y="200" class="annot-t">锥形瓶</text>
+              <path class="lead" d="M456,204 L360,226"></path>
+              <text x="420" y="110" class="annot-t" fill="#e8590c" font-weight="800">弹簧夹（关闭）</text>
+              <path class="lead" d="M428,116 L424,126"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-steps">
+          <h4>液差法（注水法）<span class="chip warn">拓展 · 长颈漏斗装置</span></h4>
+          <ol id="liquid-steps"></ol>
+          <div class="demo-ctrl">
+            <button class="btn" id="liq-prev">← 上一步</button>
+            <button class="btn primary" id="liq-next">下一步 →</button>
+            <button class="btn accent" id="liq-play">▶ 自动播放</button>
+            <button class="btn" id="liq-reset">重置</button>
+          </div>
+          <div class="demo-status" id="liq-status">固液常温型装置出口被塞住时，改用「液差法」：注水看液面差。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P7 装置选择题 ============ -->
+  <section class="page" id="p7" data-title="装置选择题">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 07/08</span><h2>装置选择题 · 随堂检测</h2></div>
+      <p class="page-sub">6 道题全部围绕「装置与细节」，点击选项立即判分并给出解析。</p>
+      <div class="quiz-head">
+        <span class="score-chip">已答 <span class="val" id="quiz-done">0</span> / 6　答对 <span class="val" id="quiz-right">0</span></span>
+        <span class="chip" id="quiz-hint">每题只能作答一次</span>
+      </div>
+      <div class="quiz-list" id="quizList"></div>
+      <div class="quiz-result" id="quizResult" aria-live="polite">
+        <span id="quizResultText"></span>
+        <button class="btn" id="quizRetry">重新作答</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ P8 总结 ============ -->
+  <section class="page" id="p8" data-title="对比总结">
+    <div class="page-inner">
+      <div class="page-head"><span class="no">课题3 · 08/08</span><h2>一页总结：两种制法对比</h2></div>
+      <p class="page-sub">考前只看这一页也行——但细节页的五个「为什么」要能自己说出来。</p>
+      <table class="cmp-table">
+        <thead>
+          <tr><th class="rowname">对比项</th><th>加热高锰酸钾</th><th>分解过氧化氢溶液</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowname">药品状态</td>
+            <td>高锰酸钾：紫黑色固体粉末</td>
+            <td>过氧化氢溶液（液体）＋ 二氧化锰（黑色固体粉末）</td>
+          </tr>
+          <tr>
+            <td class="rowname">反应条件</td>
+            <td>加热</td>
+            <td>常温（二氧化锰作催化剂）</td>
+          </tr>
+          <tr>
+            <td class="rowname">文字表达式</td>
+            <td>
+              <div class="expr"><span>高锰酸钾</span><span class="expr-arrow"><i>加热</i></span><span>锰酸钾</span><span class="up">+</span><span>二氧化锰</span><span class="up">+</span><span>氧气<span class="up">↑</span></span></div>
+            </td>
+            <td>
+              <div class="expr"><span>过氧化氢</span><span class="expr-arrow"><i>二氧化锰</i></span><span>水</span><span class="up">+</span><span>氧气<span class="up">↑</span></span></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="rowname">发生装置</td>
+            <td>固体加热型（试管口略向下倾斜＋放棉花）</td>
+            <td>固液常温型（长颈漏斗下端伸入液面以下）</td>
+          </tr>
+          <tr>
+            <td class="rowname">收集方法</td>
+            <td colspan="2">相同：排水法（氧气不易溶于水，较纯）或向上排空气法（密度比空气略大；导管伸到瓶底）</td>
+          </tr>
+          <tr>
+            <td class="rowname">关键细节</td>
+            <td>①管口放棉花 ②口略向下倾斜 ③气泡连续均匀再收集 ④先撤导管后熄灯</td>
+            <td>①长颈漏斗液封 ②便于随时添加液体 ③不需加热，节能安全</td>
+          </tr>
+          <tr>
+            <td class="rowname">特点</td>
+            <td>需要加热，操作步骤多</td>
+            <td>常温进行、节约能源、便于控制，更常用</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warn-strip">
+        <div class="warn-item"><b>★ 一团棉花</b>挡住高锰酸钾粉末，不进导管、不堵管、不染红水槽</div>
+        <div class="warn-item"><b>★ 伸到瓶底</b>向上排空气法，导管到瓶底才能排尽空气收集纯氧</div>
+        <div class="warn-item"><b>★ 液封</b>长颈漏斗下端伸入液面以下，气体只走导管</div>
+        <div class="warn-item"><b>★ 先离后熄</b>先撤导管再熄灯，防止水倒吸炸裂试管</div>
+      </div>
+      <div class="think-box">
+        <b>课后思考：</b>若用排水法收集到的氧气不纯，可能是什么原因？（提示：从「开始收集的时机」和「瓶内是否装满水」两个角度想）——想清楚后，回到第 5 页对照细节 4 检查你的答案。
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="翻页导航">
+  <button class="nav-btn" id="prevBtn">← 上一页</button>
+  <span class="nav-info">键盘 ← → 也可翻页　|　<b id="navTitle">封面</b></span>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn next" id="nextBtn">下一页 →</button>
+</nav>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

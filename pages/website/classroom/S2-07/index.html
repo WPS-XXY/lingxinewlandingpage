@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水的三态变化闯关</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC53D' stroke='%23B8860B' stroke-width='1' d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --blue-deep:#145C93;
+    --blue:#1B7FC4;
+    --blue-soft:#BFE3F7;
+    --bg:#EAF6FD;
+    --surface:#FFFFFF;
+    --ink:#173A56;
+    --muted:#5B7A93;
+    --sun:#FFC53D;
+    --sun-deep:#E09B12;
+    --correct:#2FA84F;
+    --correct-bg:#E8F7EE;
+    --wrong:#E5484D;
+    --wrong-bg:#FDECEC;
+    --radius:16px;
+    --shadow:0 6px 0 #D3EAF8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    min-height:100vh;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .35s ease}
+  @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ===== 顶部星星进度 ===== */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--surface);border:2px solid var(--blue-soft);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:10px 14px;margin-bottom:18px;flex-wrap:wrap;
+  }
+  .topbar .brand{font-weight:800;font-size:15px;color:var(--blue-deep);white-space:nowrap}
+  .stars-row{display:flex;gap:4px;flex-wrap:wrap}
+  .star{width:22px;height:22px;flex:none}
+  .star svg{width:100%;height:100%;display:block}
+  .star .fill{fill:#DDE9F2;stroke:#B9CFDE;stroke-width:1.2}
+  .star.lit .fill{fill:var(--sun);stroke:var(--sun-deep);stroke-width:1.2}
+  .star.lit{animation:starPop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes starPop{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
+  .star-count{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+  /* ===== 通用卡片与按钮 ===== */
+  .card{
+    background:var(--surface);border:2px solid var(--blue-soft);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:800;font-size:17px;color:#fff;
+    background:var(--blue);border:none;border-radius:14px;
+    padding:13px 30px;cursor:pointer;min-height:48px;
+    box-shadow:0 4px 0 var(--blue-deep);
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn:hover{background:#2287CE}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-deep)}
+  .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+  .btn.gold{background:var(--sun);color:#6B4A00;box-shadow:0 4px 0 var(--sun-deep)}
+  .btn.gold:hover{background:#FFD05C}
+  .btn.ghost{background:#fff;color:var(--blue-deep);box-shadow:0 4px 0 var(--blue-soft);border:2px solid var(--blue-soft)}
+  .btn.ghost:active{box-shadow:0 1px 0 var(--blue-soft)}
+  .btn.block{width:100%}
+
+  /* ===== 开始页 ===== */
+  .hero{text-align:center;padding-top:8px}
+  .hero h1{font-size:clamp(26px,5.4vw,36px);font-weight:900;color:var(--blue-deep);letter-spacing:2px;margin:10px 0 6px}
+  .hero .sub{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .scene-card{margin:0 auto 16px;max-width:560px;padding:10px}
+  .rules{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto 20px;text-align:left}
+  .rule{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .rule .ico{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+  .rule b{color:var(--blue-deep)}
+
+  /* ===== 答题页 ===== */
+  .q-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .q-num{font-weight:900;color:var(--blue-deep);font-size:15px}
+  .q-tag{font-size:12px;font-weight:700;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:3px 12px}
+  .q-text{font-size:clamp(18px,3.6vw,21px);font-weight:800;line-height:1.55;margin-bottom:18px}
+  .options{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    font:inherit;font-size:16px;font-weight:600;color:var(--ink);
+    background:#F7FCFF;border:2px solid var(--blue-soft);border-radius:14px;
+    padding:13px 16px;cursor:pointer;min-height:48px;
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--blue);transform:translateX(3px)}
+  .opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .letter{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:2px solid var(--blue-soft);color:var(--blue-deep);
+    font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;
+  }
+  .opt.correct{background:var(--correct-bg);border-color:var(--correct);color:#1B6B35}
+  .opt.correct .letter{background:var(--correct);border-color:var(--correct);color:#fff}
+  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:#9C2226;animation:shake .35s ease}
+  .opt.wrong .letter{background:var(--wrong);border-color:var(--wrong);color:#fff}
+  .opt.dim{opacity:.55}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+
+  .feedback{margin-top:16px;border-radius:14px;padding:16px;border:2px solid;display:none}
+  .feedback.show{display:block;animation:screenIn .3s ease}
+  .feedback.good{background:var(--correct-bg);border-color:var(--correct)}
+  .feedback.bad{background:var(--wrong-bg);border-color:var(--wrong)}
+  .fb-head{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin-bottom:6px}
+  .fb-ico{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .good .fb-ico{background:var(--correct)}
+  .bad .fb-ico{background:var(--wrong)}
+  .fb-label{font-size:12px;font-weight:800;color:var(--blue-deep);letter-spacing:2px;margin-bottom:2px}
+  .fb-text{font-size:15px;color:var(--ink)}
+  .fb-actions{margin-top:14px;display:flex;justify-content:flex-end}
+
+  /* ===== 结算页 ===== */
+  .result-head{text-align:center;margin-bottom:16px}
+  .result-head h2{font-size:24px;font-weight:900;color:var(--blue-deep)}
+  .result-stars{display:flex;justify-content:center;gap:8px;margin:18px 0 8px;flex-wrap:wrap}
+  .result-stars .star{width:40px;height:40px}
+  .score-line{text-align:center;font-size:17px;font-weight:800;margin-bottom:6px}
+  .score-line b{color:var(--sun-deep);font-size:22px}
+  .result-msg{text-align:center;color:var(--muted);font-size:15px;margin-bottom:18px}
+  .wrong-list{margin:0 0 18px}
+  .wrong-list h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:13px;font-weight:700;color:#9C2226;background:var(--wrong-bg);border:1.5px solid #F3B6B8;border-radius:999px;padding:4px 14px}
+  .result-actions{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:0 auto}
+  .unlock-badge{
+    display:none;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;
+    width:fit-content;font-weight:900;color:#6B4A00;background:#FFF3D6;
+    border:2px solid var(--sun);border-radius:999px;padding:6px 18px;font-size:14px;
+  }
+  .unlock-badge.show{display:flex;animation:starPop .6s cubic-bezier(.2,1.6,.4,1)}
+
+  /* ===== 动画页 ===== */
+  .anim-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .anim-head h2{font-size:22px;font-weight:900;color:var(--blue-deep)}
+  .anim-stage{padding:10px}
+  .anim-stage svg{width:100%;height:auto;display:block;border-radius:12px}
+  .paused svg *{animation-play-state:paused!important}
+  .steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .step{
+    display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:12px;
+    border:2px solid transparent;background:#F7FCFF;transition:all .25s ease;
+  }
+  .step.active{background:#FFF7E3;border-color:var(--sun)}
+  .step .no{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+    color:var(--blue-deep);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .step.active .no{background:var(--sun);color:#6B4A00}
+  .step b{font-size:15px;color:var(--blue-deep)}
+  .step .change{font-size:12px;font-weight:800;color:var(--sun-deep);margin-left:6px}
+  .step p{font-size:14px;color:var(--muted);margin-top:2px}
+  .anim-actions{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(80px);
+    background:var(--ink);color:#fff;font-weight:700;font-size:14px;
+    padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:all .4s cubic-bezier(.2,1,.3,1);z-index:50;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== 开始页场景动画 ===== */
+  .float-slow{animation:bob 4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .rays{transform-origin:90px 64px;animation:spin 24s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-rain line{animation:heroRain 1.6s linear infinite}
+  .hero-rain line:nth-child(2){animation-delay:.5s}
+  .hero-rain line:nth-child(3){animation-delay:1s}
+  @keyframes heroRain{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(26px);opacity:0}}
+  .vapor-dot{animation:rise 3.2s ease-in infinite}
+  .vapor-dot:nth-of-type(2){animation-delay:1.1s}
+  .vapor-dot:nth-of-type(3){animation-delay:2.2s}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-120px);opacity:0}}
+
+  /* ===== 循环动画（12s 一轮）===== */
+  .a-vapor{animation:vaporCycle 12s ease-in infinite}
+  .a-vapor.d2{animation-delay:-.9s}
+  .a-vapor.d3{animation-delay:-1.8s}
+  @keyframes vaporCycle{
+    0%{transform:translateY(0);opacity:0}
+    2%{opacity:.9}
+    16%{transform:translateY(-150px);opacity:.9}
+    20%,100%{transform:translateY(-150px);opacity:0}
+  }
+  .a-cloud{animation:cloudCycle 12s ease-in-out infinite}
+  @keyframes cloudCycle{
+    0%,18%{transform:scale(.55);opacity:.35}
+    26%{transform:scale(1);opacity:1}
+    40%{transform:scale(1.06);opacity:1}
+    48%,100%{transform:scale(1);opacity:1}
+  }
+  .a-rain{animation:rainCycle 12s linear infinite}
+  .a-rain.r2{animation-delay:-.25s}
+  .a-rain.r3{animation-delay:-.5s}
+  .a-rain.r4{animation-delay:-.75s}
+  @keyframes rainCycle{
+    0%,40%{transform:translateY(0);opacity:0}
+    42%{opacity:.95}
+    56%{transform:translateY(120px);opacity:.95}
+    60%,100%{transform:translateY(120px);opacity:0}
+  }
+  .a-snow{animation:snowCycle 12s linear infinite}
+  .a-snow.s2{animation-delay:-.4s}
+  .a-snow.s3{animation-delay:-.8s}
+  @keyframes snowCycle{
+    0%,60%{transform:translate(0,0);opacity:0}
+    62%{opacity:1}
+    76%{transform:translate(10px,90px);opacity:1}
+    80%,100%{transform:translate(10px,90px);opacity:0}
+  }
+  .a-cap{animation:capCycle 12s ease-in-out infinite}
+  @keyframes capCycle{
+    0%,58%,82%,100%{fill:#EAF7FF;stroke:#9CCFEA}
+    66%,76%{fill:#FFFFFF;stroke:#5FB4E8}
+  }
+  .a-stream{stroke-dasharray:10 14;animation:streamCycle 12s linear infinite}
+  @keyframes streamCycle{
+    0%,78%{stroke-dashoffset:0;opacity:0}
+    82%{opacity:1}
+    96%{stroke-dashoffset:-96;opacity:1}
+    100%{stroke-dashoffset:-96;opacity:0}
+  }
+  .a-sunray{transform-origin:96px 78px;animation:spin 12s linear infinite}
+
+  @media (prefers-reduced-motion:reduce){
+    .float-slow,.rays,.hero-rain line,.vapor-dot,.a-vapor,.a-cloud,.a-rain,.a-snow,.a-cap,.a-stream,.a-sunray{animation:none!important}
+    .screen.active{animation:none}
+  }
+  @media (max-width:480px){
+    .card{padding:16px}
+    .topbar{padding:9px 10px}
+    .star{width:18px;height:18px}
+    .result-stars .star{width:30px;height:30px}
+    .btn{font-size:16px;padding:12px 22px}
+  }
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 开始页 ===== -->
+  <section id="screen-start" class="screen active">
+    <div class="hero">
+      <div class="card scene-card">
+        <svg viewBox="0 0 640 300" role="img" aria-label="水循环场景插画：太阳、云、雨、大海和冰山">
+          <rect width="640" height="300" rx="12" fill="#DFF2FE"/>
+          <g class="rays" stroke="#FFC53D" stroke-width="5" stroke-linecap="round">
+            <line x1="90" y1="14" x2="90" y2="30"/><line x1="90" y1="98" x2="90" y2="114"/>
+            <line x1="40" y1="64" x2="56" y2="64"/><line x1="124" y1="64" x2="140" y2="64"/>
+            <line x1="54" y1="28" x2="65" y2="39"/><line x1="115" y1="89" x2="126" y2="100"/>
+            <line x1="126" y1="28" x2="115" y2="39"/><line x1="65" y1="89" x2="54" y2="100"/>
+          </g>
+          <circle cx="90" cy="64" r="26" fill="#FFC53D" stroke="#E09B12" stroke-width="3"/>
+          <g class="float-slow">
+            <g fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3">
+              <circle cx="330" cy="86" r="26"/><circle cx="366" cy="76" r="32"/><circle cx="404" cy="88" r="24"/>
+              <rect x="316" y="86" width="102" height="26" rx="13"/>
+            </g>
+          </g>
+          <g class="hero-rain" stroke="#4FA8E8" stroke-width="4" stroke-linecap="round">
+            <line x1="340" y1="128" x2="340" y2="140"/>
+            <line x1="368" y1="132" x2="368" y2="144"/>
+            <line x1="396" y1="128" x2="396" y2="140"/>
+          </g>
+          <path d="M0 232 Q60 214 120 232 T240 232 T360 232 T480 232 T600 232 T760 232 V300 H0 Z" fill="#7FC8F5"/>
+          <path d="M0 252 Q60 236 120 252 T240 252 T360 252 T480 252 T600 252 T760 252 V300 H0 Z" fill="#4FA8E8"/>
+          <g>
+            <polygon points="520,236 556,168 592,236" fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3"/>
+            <polygon points="540,236 556,196 574,236" fill="#CFEAFB"/>
+          </g>
+          <g fill="#8FD0F7">
+            <circle class="vapor-dot" cx="200" cy="220" r="6"/>
+            <circle class="vapor-dot" cx="240" cy="226" r="5"/>
+            <circle class="vapor-dot" cx="170" cy="224" r="4"/>
+          </g>
+          <text x="320" y="286" text-anchor="middle" font-size="13" fill="#2B6CA3" font-weight="700">固态 · 液态 · 气态，水一直在旅行</text>
+        </svg>
+      </div>
+      <h1>水的三态变化 · 闯关</h1>
+      <p class="sub">小学科学知识点挑战 · 共 10 关</p>
+      <div class="card rules">
+        <div class="rule"><span class="ico">1</span><span>每关一道选择题，<b>点选项立即判定</b>，并展示生活化解析。</span></div>
+        <div class="rule"><span class="ico">2</span><span>答对一题<b>点亮一颗星</b>，顶部星星栏实时记录进度。</span></div>
+        <div class="rule"><span class="ico">3</span><span>答错不要紧，结算页可以<b>补星挑战</b>错题。</span></div>
+        <div class="rule"><span class="ico">4</span><span>集齐 <b>10 颗星</b>，解锁「水的旅行」科学小动画！</span></div>
+      </div>
+      <button class="btn gold" id="btn-start" style="font-size:19px;padding:15px 44px">开始闯关 →</button>
+    </div>
+  </section>
+
+  <!-- ===== 答题页 ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="topbar">
+      <span class="brand">水的三态变化闯关</span>
+      <div class="stars-row" id="stars-quiz" aria-label="星星进度"></div>
+      <span class="star-count" id="star-count-quiz">0/10 星</span>
+    </div>
+    <div class="card">
+      <div class="q-meta">
+        <span class="q-num" id="q-num">第 1 题 / 10</span>
+        <span class="q-tag" id="q-tag">知识点</span>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <div class="fb-head"><span class="fb-ico" id="fb-ico">✓</span><span id="fb-title"></span></div>
+        <div class="fb-label">解 析</div>
+        <p class="fb-text" id="fb-text"></p>
+        <div class="fb-actions"><button class="btn" id="btn-next">下一题 →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结算页 ===== -->
+  <section id="screen-result" class="screen">
+    <div class="topbar">
+      <span class="brand">水的三态变化闯关</span>
+      <div class="stars-row" id="stars-result-top" aria-label="星星进度"></div>
+      <span class="star-count" id="star-count-result">0/10 星</span>
+    </div>
+    <div class="card">
+      <div class="result-head"><h2>闯关结算</h2></div>
+      <div class="result-stars" id="stars-result-big" aria-label="获得的星星"></div>
+      <p class="score-line">收集 <b id="score-num">0</b> / 10 颗星</p>
+      <p class="result-msg" id="result-msg"></p>
+      <div class="unlock-badge" id="unlock-badge">★ 科学小动画已解锁</div>
+      <div class="wrong-list" id="wrong-list">
+        <h3>还没点亮的星星来自这些题：</h3>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn gold block" id="btn-anim" style="display:none">▶ 观看科学小动画：水的旅行</button>
+        <button class="btn block" id="btn-retry">补星挑战 · 重做错题</button>
+        <button class="btn ghost block" id="btn-restart">重新闯关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 动画页 ===== -->
+  <section id="screen-anim" class="screen">
+    <div class="anim-head">
+      <h2>科学小动画 · 水的旅行</h2>
+      <button class="btn ghost" id="btn-anim-back" style="min-height:40px;padding:8px 18px;font-size:14px">← 返回结算</button>
+    </div>
+    <div class="card anim-stage" id="anim-stage">
+      <svg id="cycle-svg" viewBox="0 0 640 360" role="img" aria-label="水的三态变化循环动画：蒸发、凝结、降水、冻结、熔化">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CBE9FD"/><stop offset="1" stop-color="#EAF6FD"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="360" rx="12" fill="url(#sky)"/>
+        <!-- 太阳 -->
+        <g class="a-sunray" stroke="#FFC53D" stroke-width="5" stroke-linecap="round">
+          <line x1="96" y1="28" x2="96" y2="44"/><line x1="96" y1="112" x2="96" y2="128"/>
+          <line x1="46" y1="78" x2="62" y2="78"/><line x1="130" y1="78" x2="146" y2="78"/>
+          <line x1="60" y1="42" x2="71" y2="53"/><line x1="121" y1="103" x2="132" y2="114"/>
+          <line x1="132" y1="42" x2="121" y2="53"/><line x1="71" y1="103" x2="60" y2="114"/>
+        </g>
+        <circle cx="96" cy="78" r="26" fill="#FFC53D" stroke="#E09B12" stroke-width="3"/>
+        <!-- 大海 -->
+        <path d="M0 292 Q60 276 120 292 T240 292 T360 292 T480 292 T600 292 T760 292 V360 H0 Z" fill="#7FC8F5"/>
+        <path d="M0 312 Q60 298 120 312 T240 312 T360 312 T480 312 T600 312 T760 312 V360 H0 Z" fill="#4FA8E8"/>
+        <!-- 山 -->
+        <polygon points="400,300 520,120 640,300" fill="#8FB98F" stroke="#6E9E6E" stroke-width="3"/>
+        <polygon class="a-cap" points="482,172 520,120 558,172 540,164 520,176 500,164" stroke-width="3"/>
+        <!-- 熔化溪流 -->
+        <path class="a-stream" d="M520 190 Q500 240 470 268 T420 296" fill="none" stroke="#9ADCFB" stroke-width="7" stroke-linecap="round"/>
+        <!-- 云 -->
+        <g class="a-cloud" style="transform-origin:300px 96px">
+          <g fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3">
+            <circle cx="262" cy="100" r="24"/><circle cx="298" cy="88" r="32"/><circle cx="336" cy="100" r="24"/>
+            <rect x="250" y="100" width="98" height="24" rx="12"/>
+          </g>
+        </g>
+        <!-- 蒸发气泡 -->
+        <g fill="#8FD0F7">
+          <circle class="a-vapor" cx="180" cy="272" r="7"/>
+          <circle class="a-vapor d2" cx="230" cy="278" r="6"/>
+          <circle class="a-vapor d3" cx="140" cy="276" r="5"/>
+        </g>
+        <!-- 雨 -->
+        <g stroke="#4FA8E8" stroke-width="4" stroke-linecap="round">
+          <line class="a-rain" x1="272" y1="136" x2="272" y2="148"/>
+          <line class="a-rain r2" x1="300" y1="140" x2="300" y2="152"/>
+          <line class="a-rain r3" x1="328" y1="136" x2="328" y2="148"/>
+          <line class="a-rain r4" x1="286" y1="152" x2="286" y2="164"/>
+        </g>
+        <!-- 雪 -->
+        <g fill="#FFFFFF" stroke="#9CCFEA" stroke-width="2">
+          <circle class="a-snow" cx="500" cy="120" r="5"/>
+          <circle class="a-snow s2" cx="530" cy="116" r="4"/>
+          <circle class="a-snow s3" cx="515" cy="126" r="3.5"/>
+        </g>
+        <!-- 阶段标签 -->
+        <text x="320" y="344" text-anchor="middle" font-size="14" fill="#2B6CA3" font-weight="700" id="cycle-caption">太阳照射，海面变暖…</text>
+      </svg>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step" data-step="0"><span class="no">1</span><div><b>蒸发<span class="change">液态 → 气态</span></b><p>太阳照射，海水和江河的水受热变成水蒸气，悄悄升上天空。</p></div></div>
+      <div class="step" data-step="1"><span class="no">2</span><div><b>凝结<span class="change">气态 → 液态</span></b><p>水蒸气升到高空遇冷，凝结成许多小水滴，聚在一起变成云。</p></div></div>
+      <div class="step" data-step="2"><span class="no">3</span><div><b>降水<span class="change">液态落下</span></b><p>云里的小水滴越聚越多、越来越重，落下来就形成了雨。</p></div></div>
+      <div class="step" data-step="3"><span class="no">4</span><div><b>冻结<span class="change">液态 → 固态</span></b><p>在高寒的山顶，温度降到 0℃ 以下，水和小水滴结成冰晶，变成雪和冰。</p></div></div>
+      <div class="step" data-step="4"><span class="no">5</span><div><b>熔化<span class="change">固态 → 液态</span></b><p>太阳出来，冰雪吸热熔化成水，顺着溪流回到江河和大海。循环重新开始！</p></div></div>
+    </div>
+    <div class="anim-actions">
+      <button class="btn" id="btn-anim-pause">⏸ 暂停</button>
+      <button class="btn ghost" id="btn-anim-replay">↺ 重播</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 题库（题目、答案、解析同源） ================= */
+const QUESTIONS = [
+  { tag:"三态认知", q:"自然界中的冰、水和水蒸气分别是什么状态？",
+    options:["固态、液态、气态","固态、液态、液态","液态、液态、气态","固态、气态、液态"], answer:0,
+    explain:"水的三种状态是固态、液态和气态：冰是固态，水是液态，水蒸气是气态。雾、露、固态、气态、液态、霜其实都是水在不同温度下的样子。" },
+  { tag:"蒸发", q:"湿衣服挂在阳光下慢慢变干，衣服上的水发生了什么变化？",
+    options:["凝结成了小水珠","蒸发成了水蒸气","结冰了","没有达到 100 ℃，水不会蒸发"], answer:1,
+    explain:"水受热后变成水蒸气飞散到空气中，这个过程叫蒸发。晾晒衣服、吹干头发，都是水在蒸发。" },
+  { tag:"凝固点", q:"在标准大气压下，水的温度降到多少℃会开始结冰？",
+    options:["0℃","50℃","100℃","-100℃"], answer:0,
+    explain:"标准大气压下，水在 0℃ 时开始结冰，所以 0℃ 叫做水的凝固点。结冰后的水就变成了固态的冰。" },
+  { tag:"白气辨析", q:"烧开水时，壶嘴冒出的“白气”是什么？",
+    options:["水蒸气","水蒸气遇冷凝结成的小水滴","烟","空气"], answer:1,
+    explain:"水蒸气是无色透明、看不见的。“白气”是水蒸气冲出壶嘴后遇到较冷的空气，凝结成的许多小水滴。" },
+  { tag:"凝结", q:"水蒸气遇冷变成小水珠，这个现象叫什么？",
+    options:["蒸发","凝结","熔化","沸腾"], answer:1,
+    explain:"气体变成液体的现象叫凝结。清晨草叶上的露珠、冬天窗玻璃上的水雾，都是空气中的水蒸气遇冷凝结成的。" },
+  { tag:"熔化", q:"冰棍从冰箱里拿出来，一会儿就变成水流出，这个过程叫什么？",
+    options:["凝固","熔化","蒸发","凝结"], answer:1,
+    explain:"固态的冰受热变成液态的水，这个过程叫熔化。熔化要吸收热量，所以吃冰棍会觉得凉快。" },
+  { tag:"沸点", q:"在标准大气压下，水沸腾时的温度大约是多少？",
+    options:["50℃","80℃","100℃","150℃"], answer:2,
+    explain:"标准大气压下，水加热到 100℃ 会沸腾，大量变成水蒸气。沸腾时水继续吸热，但温度保持在 100℃ 左右。" },
+  { tag:"生活现象", q:"冬天，教室窗玻璃的内侧常常出现小水珠，它们是从哪里来的？",
+    options:["从窗外渗进来的雨水","室内空气中的水蒸气遇冷凝结成的","玻璃自己冒出来的","擦桌子留下的水"], answer:1,
+    explain:"冬天室内水蒸气较多，碰到冰冷的玻璃就凝结成小水珠。因为水蒸气在室内这一侧，所以水珠出现在玻璃内侧。" },
+  { tag:"霜的形成", q:"秋冬的清晨，草叶上有时会结出一层白色的霜。霜是水蒸气遇冷变成了什么？",
+    options:["小水滴","小冰晶","水蒸气","白烟"], answer:1,
+    explain:"露和雾是水蒸气凝结成的小水滴；霜是水蒸气遇到 0℃ 以下的寒冷物体，直接变成的小冰晶，属于固态。" },
+  { tag:"反常膨胀", q:"一瓶矿泉水放在冰箱冷冻室里结成冰后，瓶子被撑得鼓鼓的。这说明水结冰后体积会怎样？",
+    options:["变大","变小","不变","先变小再变大"], answer:0,
+    explain:"水结冰时体积会变大（膨胀），所以冰能浮在水面上，装满水的瓶子也容易被冰撑破。" }
+];
+
+/* ================= 状态 ================= */
+const state = { idx:0, results:new Array(10).fill(null), mode:"normal", queue:[], unlocked:false };
+const $ = id => document.getElementById(id);
+const screens = ["start","quiz","result","anim"];
+
+function showScreen(name){
+  screens.forEach(s => $("screen-"+s).classList.toggle("active", s===name));
+  if(name==="anim") startAnim(); else stopAnim();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ================= 星星 ================= */
+function starSVG(){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+}
+function renderStars(){
+  const lit = state.results.filter(Boolean).length;
+  const build = (el, big) => {
+    el.innerHTML = "";
+    for(let i=0;i<10;i++){
+      const d = document.createElement("span");
+      d.className = "star" + (state.results[i] ? " lit" : "");
+      d.innerHTML = starSVG();
+      el.appendChild(d);
+    }
+  };
+  build($("stars-quiz")); build($("stars-result-top")); build($("stars-result-big"));
+  $("star-count-quiz").textContent = lit + "/10 星";
+  $("star-count-result").textContent = lit + "/10 星";
+  return lit;
+}
+
+/* ================= 答题流程 ================= */
+function currentQuestion(){
+  return state.mode==="normal" ? QUESTIONS[state.idx] : QUESTIONS[state.queue[state.idx]];
+}
+function progressLabel(){
+  if(state.mode==="normal") return "第 " + (state.idx+1) + " 题 / 10";
+  return "补星挑战 第 " + (state.idx+1) + " 题 / " + state.queue.length;
+}
+function renderQuestion(){
+  const q = currentQuestion();
+  $("q-num").textContent = progressLabel();
+  $("q-tag").textContent = q.tag;
+  $("q-text").textContent = q.q;
+  const box = $("options"); box.innerHTML = "";
+  q.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + '</span><span>' + text + '</span>';
+    b.addEventListener("click", () => selectOption(i, b));
+    box.appendChild(b);
+  });
+  const fb = $("feedback"); fb.classList.remove("show","good","bad");
+  $("btn-next").textContent = isLast() ? "查看结算 ★" : "下一题 →";
+}
+function isLast(){
+  return state.mode==="normal" ? state.idx===9 : state.idx===state.queue.length-1;
+}
+function selectOption(i, btn){
+  const q = currentQuestion();
+  const qIndex = state.mode==="normal" ? state.idx : state.queue[state.idx];
+  document.querySelectorAll("#options .opt").forEach((el, j) => {
+    el.disabled = true;
+    if(j===q.answer) el.classList.add("correct");
+    else if(j===i) el.classList.add("wrong");
+    else el.classList.add("dim");
+  });
+  const good = i===q.answer;
+  if(good) state.results[qIndex] = true;
+  const lit = renderStars();
+  const fb = $("feedback");
+  fb.classList.add("show", good ? "good" : "bad");
+  $("fb-ico").textContent = good ? "✓" : "✗";
+  $("fb-title").textContent = good ? "答对啦，点亮一颗星！" : "再想想～正确答案是 " + "ABCD"[q.answer];
+  $("fb-text").textContent = q.explain;
+  if(good && lit===10 && !state.unlocked){
+    state.unlocked = true;
+    showToast("🎉 集齐 10 颗星，科学小动画已解锁！");
+  }
+  $("btn-next").focus();
+}
+function nextStep(){
+  if(!isLast()){ state.idx++; renderQuestion(); }
+  else showResult();
+}
+
+/* ================= 结算 ================= */
+function showResult(){
+  const lit = renderStars();
+  $("score-num").textContent = lit;
+  const wrongIdx = [];
+  state.results.forEach((r,i)=>{ if(!r) wrongIdx.push(i); });
+  $("wrong-list").style.display = wrongIdx.length ? "block" : "none";
+  $("chips").innerHTML = wrongIdx.map(i=>'<span class="chip">第 '+(i+1)+' 题 · '+QUESTIONS[i].tag+'</span>').join("");
+  $("unlock-badge").classList.toggle("show", state.unlocked);
+  $("btn-anim").style.display = state.unlocked ? "inline-flex" : "none";
+  $("btn-retry").style.display = wrongIdx.length ? "inline-flex" : "none";
+  let msg;
+  if(lit===10) msg = "太棒了！全部答对，水的三态变化你已经完全掌握啦！";
+  else if(lit>=7) msg = "很接近了！做完补星挑战，把星星集齐就能看动画。";
+  else msg = "别灰心，看看解析再挑战一次，星星等你点亮！";
+  $("result-msg").textContent = msg;
+  showScreen("result");
+}
+function startRetry(){
+  state.queue = [];
+  state.results.forEach((r,i)=>{ if(!r) state.queue.push(i); });
+  if(!state.queue.length){ showResult(); return; }
+  state.mode = "retry"; state.idx = 0;
+  showScreen("quiz"); renderQuestion();
+}
+function restart(){
+  state.idx = 0; state.results.fill(null); state.mode = "normal"; state.queue = [];
+  showScreen("quiz"); renderQuestion();
+}
+
+/* ================= 水循环动画 ================= */
+const STEP_MS = 2400, CYCLE_MS = 12000;
+const CAPTIONS = [
+  "① 蒸发：太阳照射，水变成水蒸气升上天空",
+  "② 凝结：水蒸气遇冷变成小水滴，聚成云",
+  "③ 降水：小水滴越聚越多，落下来形成雨",
+  "④ 冻结：山顶 0℃ 以下，水结成冰和雪",
+  "⑤ 熔化：冰雪熔化成水，流回大海"
+];
+let anim = { elapsed:0, last:0, playing:true, raf:null, stageHTML:null };
+
+function startAnim(){
+  if(!anim.stageHTML) anim.stageHTML = $("anim-stage").innerHTML;
+  if(anim.raf) return;
+  anim.last = performance.now();
+  anim.raf = requestAnimationFrame(animTick);
+}
+function stopAnim(){
+  if(anim.raf){ cancelAnimationFrame(anim.raf); anim.raf = null; }
+}
+function animTick(ts){
+  if(anim.playing) anim.elapsed += ts - anim.last;
+  anim.last = ts;
+  const phase = Math.floor((anim.elapsed % CYCLE_MS) / STEP_MS);
+  document.querySelectorAll("#steps .step").forEach(el =>
+    el.classList.toggle("active", Number(el.dataset.step)===phase));
+  $("cycle-caption").textContent = CAPTIONS[phase];
+  anim.raf = requestAnimationFrame(animTick);
+}
+function togglePause(){
+  anim.playing = !anim.playing;
+  $("anim-stage").classList.toggle("paused", !anim.playing);
+  $("btn-anim-pause").textContent = anim.playing ? "⏸ 暂停" : "▶ 继续播放";
+}
+function replayAnim(){
+  anim.elapsed = 0; anim.playing = true;
+  $("anim-stage").classList.remove("paused");
+  $("anim-stage").innerHTML = anim.stageHTML;
+  $("btn-anim-pause").textContent = "⏸ 暂停";
+}
+
+/* ================= Toast ================= */
+let toastTimer = null;
+function showToast(text){
+  const t = $("toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+/* ================= 事件绑定 ================= */
+$("btn-start").addEventListener("click", restart);
+$("btn-next").addEventListener("click", nextStep);
+$("btn-retry").addEventListener("click", startRetry);
+$("btn-restart").addEventListener("click", restart);
+$("btn-anim").addEventListener("click", ()=>showScreen("anim"));
+$("btn-anim-back").addEventListener("click", ()=>showScreen("result"));
+$("btn-anim-pause").addEventListener("click", togglePause);
+$("btn-anim-replay").addEventListener("click", replayAnim);
+
+renderStars();
+</script>
+<script src="design.js"></script></body>
+</html>

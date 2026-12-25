@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1 集合的概念 · 1.2 集合间的基本关系 | 高一数学第一课</title>
+<style>
+:root{
+  --bg:#f7f4ee;          /* 纸面米白 */
+  --ink:#22303e;         /* 正文墨色 */
+  --navy:#16324f;        /* 墨蓝主色 */
+  --navy-soft:#3d5a7a;
+  --accent:#c2571f;      /* 朱橙强调 */
+  --board:#1e4635;       /* 黑板墨绿 */
+  --board-edge:#2d5c47;
+  --line:#d9d2c4;
+  --card:#ffffff;
+  --ok:#2e7d32;
+  --ok-bg:#e8f3e9;
+  --err:#b3261e;
+  --err-bg:#fbeae8;
+  --serif:"Times New Roman","STIX Two Math",Cambria,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);
+  height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+}
+/* ---------- 顶部：课程名 + 45分钟环节进度 ---------- */
+header{
+  flex:0 0 auto;padding:10px 28px 0;
+}
+.course-line{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:8px;
+}
+.course-line .book{font-size:.82rem;color:var(--navy-soft);letter-spacing:.04em}
+.course-line .lesson{font-size:.95rem;font-weight:700;color:var(--navy)}
+.timeline{display:flex;gap:8px;align-items:center;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.pill{
+  flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;
+  padding:5px 12px;font-size:.8rem;color:var(--navy-soft);
+  display:flex;align-items:center;gap:6px;cursor:pointer;background:transparent;
+  transition:all .25s ease;white-space:nowrap;overflow:hidden;
+}
+.pill .min{font-size:.72rem;opacity:.75;flex:0 0 auto}
+.pill .nm{overflow:hidden;text-overflow:ellipsis}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 auto;transition:background .25s}
+.pill.done .dot{background:var(--navy-soft)}
+.pill.cur{border-color:var(--accent);color:var(--accent);font-weight:700;background:#fdf3ec}
+.pill.cur .dot{background:var(--accent)}
+/* ---------- 主区 ---------- */
+main{flex:1 1 auto;min-height:0;position:relative}
+.page{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  padding:26px 56px 20px;max-width:1240px;margin:0 auto;width:100%;
+}
+.page.active{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}}
+.ptag{
+  align-self:flex-start;background:var(--navy);color:#fff;
+  font-size:.78rem;letter-spacing:.08em;border-radius:6px;padding:3px 12px;margin-bottom:12px;
+}
+.ptag.orange{background:var(--accent)}
+h1{font-size:2.15rem;color:var(--navy);line-height:1.25;margin-bottom:8px;letter-spacing:.01em}
+h1 .mx{color:var(--accent)}
+.sub{color:var(--navy-soft);font-size:1rem;margin-bottom:18px}
+.body-flex{display:flex;gap:32px;flex:1;min-height:0;align-items:flex-start}
+.col{flex:1;min-width:0}
+/* 黑板定义块 */
+.board{
+  background:var(--board);color:#f4f1e8;border-radius:10px;
+  padding:20px 26px;border:1px solid var(--board-edge);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.06);
+  font-size:1.08rem;line-height:1.85;
+}
+.board .bt{display:inline-block;font-size:.75rem;letter-spacing:.14em;color:#cfe3d6;
+  border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+.board b{color:#ffd9b0}
+/* 普通卡 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:16px 20px;font-size:1.02rem;line-height:1.8;
+}
+.card h3,.col h3{font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+.card h3 .en{font-size:.78rem;color:var(--navy-soft);font-weight:400;margin-left:6px}
+ul.tight{padding-left:1.3em}
+ul.tight li{margin:.35em 0}
+/* 数学式 */
+.mx{font-family:var(--serif);font-size:1.08em;letter-spacing:.02em}
+.mx i{font-style:italic}
+.notice{
+  border-left:4px solid var(--accent);background:#fdf3ec;
+  padding:12px 16px;border-radius:0 8px 8px 0;font-size:.98rem;line-height:1.75;
+}
+.notice b{color:var(--accent)}
+.tip{
+  margin-top:auto;padding-top:14px;font-size:.82rem;color:var(--navy-soft);
+  border-top:1px dashed var(--line);
+}
+.tip::before{content:"⚑ 教学提示　";color:var(--accent);font-weight:700}
+/* 表格 */
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;font-size:.98rem}
+th{background:var(--navy);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#fbf9f4}
+td .mx{font-size:1.15em;font-weight:700;color:var(--navy)}
+/* 例题/习题编号 */
+.ex-no{display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:.85rem;font-weight:700;margin-right:8px;flex:0 0 auto}
+.ex-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0;line-height:1.75}
+/* 快练翻卡 */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qk{
+  background:var(--card);border:1.5px solid var(--line);border-radius:10px;
+  padding:14px 18px;cursor:pointer;min-height:86px;transition:border-color .2s;
+  font-size:1rem;line-height:1.6;
+}
+.qk:hover{border-color:var(--accent)}
+.qk .q{font-weight:600;color:var(--navy)}
+.qk .why{display:none;margin-top:8px;font-size:.9rem;padding-top:8px;border-top:1px dashed var(--line)}
+.qk.reveal{cursor:default}
+.qk.reveal.ok{border-color:var(--ok);background:var(--ok-bg)}
+.qk.reveal.no{border-color:var(--err);background:var(--err-bg)}
+.qk.reveal .mark{font-weight:800;font-size:1.05rem}
+.qk.reveal.ok .mark{color:var(--ok)}
+.qk.reveal.no .mark{color:var(--err)}
+.qk.reveal .why{display:block}
+/* 封面 */
+.cover{justify-content:center;align-items:flex-start}
+.cover .meta{font-size:.95rem;color:var(--navy-soft);letter-spacing:.06em;margin-bottom:18px}
+.cover h1{font-size:3rem;line-height:1.3}
+.cover .route{display:flex;gap:0;margin-top:34px;width:100%;max-width:860px}
+.cover .route .seg{flex:1;text-align:center;padding:12px 6px;border:1px solid var(--line);background:var(--card);position:relative}
+.cover .route .seg:first-child{border-radius:10px 0 0 10px}
+.cover .route .seg:last-child{border-radius:0 10px 10px 0}
+.cover .route .seg + .seg{border-left:none}
+.cover .seg .t{font-size:1rem;font-weight:700;color:var(--navy)}
+.cover .seg .m{font-size:.85rem;color:var(--accent);margin-top:2px}
+/* 教学设计 */
+.goal-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;flex:1;min-height:0}
+.obj-list{counter-reset:obj}
+.obj-list li{margin:.55em 0;line-height:1.75;list-style:none;padding-left:2em;position:relative}
+.obj-list li::before{
+  counter-increment:obj;content:counter(obj);
+  position:absolute;left:0;top:.28em;width:22px;height:22px;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;
+}
+/* ---------- 测验 ---------- */
+.quiz-head{
+  display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;
+}
+.score-chip{
+  background:var(--navy);color:#fff;border-radius:999px;padding:6px 18px;font-size:.95rem;font-weight:700;
+}
+.score-chip .acc{color:#ffd9b0}
+.qlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:6px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.qcard.locked{border-width:1.5px}
+.qcard.right{border-color:var(--ok);background:var(--ok-bg)}
+.qcard.wrong{border-color:var(--err);background:var(--err-bg)}
+.qstem{font-size:1rem;font-weight:600;line-height:1.7;margin-bottom:10px}
+.qstem .qn{color:var(--accent);margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  border:1.5px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;
+  font-size:.95rem;line-height:1.6;background:#fff;transition:border-color .15s;text-align:left;
+}
+.opt:hover{border-color:var(--navy)}
+.opt.pick{border-color:var(--navy);background:#eef3f8;font-weight:600}
+.qcard.right .opt.pick{border-color:var(--ok);background:#dff0e0}
+.qcard.wrong .opt.pick{border-color:var(--err);background:#f6d9d6}
+.qcard.wrong .opt.ans{border-color:var(--ok);background:#dff0e0;font-weight:700}
+.opt:disabled{cursor:default}
+.blank-row{display:flex;gap:10px;align-items:center}
+.blank-row input{
+  flex:1;font-size:1rem;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;
+  font-family:var(--serif);background:#fff;color:var(--ink);
+}
+.blank-row input:focus{outline:none;border-color:var(--navy)}
+.blank-row input:disabled{background:#f4f1ea}
+.btn{
+  border:none;border-radius:8px;padding:10px 22px;font-size:.95rem;font-weight:700;
+  cursor:pointer;background:var(--accent);color:#fff;transition:filter .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{filter:grayscale(.6);opacity:.55;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+.exp{
+  display:none;margin-top:10px;font-size:.92rem;line-height:1.75;
+  padding:10px 14px;border-radius:8px;background:#fff;border:1px dashed var(--line);
+}
+.qcard.locked .exp{display:block}
+.exp .lab{font-weight:800;margin-right:6px}
+.qcard.right .exp .lab{color:var(--ok)}
+.qcard.wrong .exp .lab{color:var(--err)}
+/* 成绩页 */
+.result-wrap{max-width:720px;width:100%;margin:0 auto}
+.score-big{
+  display:flex;align-items:center;gap:28px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:22px 28px;margin:14px 0 18px;
+}
+.ring{
+  width:120px;height:120px;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), #e8e2d5 0);
+  position:relative;
+}
+.ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;font-size:2rem;font-weight:800;color:var(--navy);font-family:var(--serif)}
+.ring em{position:relative;font-style:normal;font-size:.8rem;color:var(--navy-soft)}
+.wrong-list{margin-top:10px}
+.wrong-item{display:flex;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line);font-size:.95rem;line-height:1.65}
+.wrong-item .no{flex:0 0 auto;font-weight:800;color:var(--err)}
+/* 知识树 */
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.branch h3{color:var(--navy);font-size:1.05rem;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:3px;margin-bottom:10px}
+.branch li{margin:.4em 0 .4em 1.2em;line-height:1.7;font-size:.98rem}
+/* ---------- 底部翻页 ---------- */
+footer{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:10px 28px 14px;
+}
+.nav-btn{
+  border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:999px;padding:9px 26px;font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:filter .15s, opacity .15s;
+}
+.nav-btn:hover{filter:brightness(1.15)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;filter:none}
+.pager{font-size:.85rem;color:var(--navy-soft);letter-spacing:.1em}
+.pager b{color:var(--navy);font-size:1rem}
+@media (max-width:760px){
+  html{font-size:15px}
+  header{padding:8px 16px 0}
+  .timeline{overflow-x:auto;padding-bottom:8px}
+  .pill{padding:4px 10px;font-size:.72rem}
+  .page{padding:18px 20px 16px}
+  h1{font-size:1.6rem}
+  .cover h1{font-size:2rem}
+  .body-flex{flex-direction:column;gap:16px;overflow-y:auto}
+  .goal-grid,.tree,.quick-grid{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .cover .route{flex-direction:column}
+  .cover .route .seg + .seg{border-left:1px solid var(--line);border-top:none}
+  .cover .seg:first-child{border-radius:10px 10px 0 0}
+  .cover .seg:last-child{border-radius:0 0 10px 10px}
+  footer{padding:8px 16px 12px}
+  .nav-btn{padding:8px 18px}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header>
+  <div class="course-line">
+    <span class="lesson">1.1 集合的概念 · 1.2 集合间的基本关系</span>
+    <span class="book">人教A版（2019）必修 第一册 · 第一章 集合与常用逻辑用语 · 45 分钟</span>
+  </div>
+  <nav class="timeline" id="timeline" aria-label="课时环节进度"></nav>
+</header>
+
+<main>
+
+<!-- 0 封面 -->
+<section class="page cover active" data-section="-1">
+  <div class="meta">高中数学 · 高一第一课　|　1.1 ＋ 1.2 合并课时</div>
+  <h1>集合的概念<br>与<span class="mx">集合间的基本关系</span></h1>
+  <p class="sub" style="margin-top:14px">从"确定的、不同的对象"出发，认识数学最基本的语言——集合。</p>
+  <div class="route" id="cover-route"></div>
+</section>
+
+<!-- 1 教学设计 -->
+<section class="page" data-section="-1">
+  <span class="ptag">教学设计 · 教案总览</span>
+  <h1>教学目标与流程</h1>
+  <div class="goal-grid" style="margin-top:10px">
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>教学目标</h3>
+        <ul class="obj-list">
+          <li>理解集合与元素的概念，掌握元素的<b>确定性、互异性、无序性</b>，会用 <span class="mx">∈</span>、<span class="mx">∉</span> 表示元素与集合的关系；</li>
+          <li>记住常用数集 <span class="mx"><b>N</b>、<b>N</b>*、<b>Z</b>、<b>Q</b>、<b>R</b></span>，会用自然语言、列举法、描述法和 Venn 图表示集合；</li>
+          <li>理解<b>子集、真子集、集合相等、空集</b>的含义，能判断集合间的包含关系，会求 <span class="mx"><i>n</i></span> 元集合的子集个数。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>重点与难点</h3>
+        <ul class="tight">
+          <li><b>重点：</b>集合的概念与表示方法；子集、真子集的概念。</li>
+          <li><b>难点：</b>元素三特性的运用；空集的理解；<span class="mx">∈</span> 与 <span class="mx">⊆</span> 的区分。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>教学过程</h3>
+      <table style="margin-top:4px">
+        <tr><th style="width:46%">环节</th><th>时间</th></tr>
+        <tr><td>情境导入</td><td>5′</td></tr>
+        <tr><td>新知 1.1 集合的概念</td><td>15′</td></tr>
+        <tr><td>新知 1.2 集合间的基本关系</td><td>15′</td></tr>
+        <tr><td>课堂检测（交互判分）</td><td>8′</td></tr>
+        <tr><td>小结与作业</td><td>2′</td></tr>
+      </table>
+      <p style="font-size:.88rem;color:var(--navy-soft);margin-top:10px;line-height:1.7">新知讲解中穿插 2 处随堂快练；检测页 8 题，判分与解析同源，可当堂反馈。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 导入 -->
+<section class="page" data-section="0">
+  <span class="ptag orange">环节一 · 情境导入</span>
+  <h1>观察：这些"对象的全体"有什么共同点？</h1>
+  <div class="body-flex">
+    <div class="col">
+      <div class="ex-row"><span class="ex-no">①</span><span>1～11 之间的所有<b>偶数</b>；</span></div>
+      <div class="ex-row"><span class="ex-no">②</span><span>我们班本学期的全体<b>任课教师</b>；</span></div>
+      <div class="ex-row"><span class="ex-no">③</span><span>方程 <span class="mx"><i>x</i>² − 3<i>x</i> + 2 = 0</span> 的所有<b>实数根</b>；</span></div>
+      <div class="ex-row"><span class="ex-no">④</span><span>地球上的<b>四大洋</b>；</span></div>
+      <div class="ex-row"><span class="ex-no">⑤</span><span>所有的<b>正方形</b>。</span></div>
+    </div>
+    <div class="col">
+      <div class="notice">
+        <b>想一想：</b>每一组对象都是<b>确定的</b>——任给一个对象，能不能属于这一组是清清楚楚的；而且组内的对象是<b>互不相同的</b>。<br>
+        像这样把一些确定的、不同的对象放在一起考察，数学上就需要一种新的语言来描述它。
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>生活链接</h3>
+        "本校篮球队的全体队员""本月借阅过《数学通报》的读者"……这些说法里都藏着"集合"的影子。
+      </div>
+    </div>
+  </div>
+  <div class="tip">请学生再举 1～2 个身边的"对象的全体"的例子，并追问：怎样判断某个对象"在不在其中"？（约 2 分钟）</div>
+</section>
+
+<!-- 3 1.1 概念 -->
+<section class="page" data-section="1">
+  <span class="ptag">环节二 · 新知 1.1 集合的概念</span>
+  <h1>集合与元素</h1>
+  <div class="board" style="margin-top:8px">
+    <span class="bt">定 义</span><br>
+    一般地，我们把研究范围内的、<b>确定的、不同的</b>对象的全体，叫做一个<b>集合</b>（set）；组成集合的每个对象，叫做这个集合的<b>元素</b>（element）。
+  </div>
+  <div class="body-flex" style="margin-top:18px">
+    <div class="col">
+      <div class="card">
+        <h3>记法约定</h3>
+        <ul class="tight">
+          <li>集合常用大写字母：<span class="mx"><i>A</i>, <i>B</i>, <i>C</i> …</span></li>
+          <li>元素常用小写字母：<span class="mx"><i>a</i>, <i>b</i>, <i>c</i> …</span></li>
+          <li>若 <span class="mx"><i>a</i></span> 是集合 <span class="mx"><i>A</i></span> 的元素，记 <span class="mx"><i>a</i> ∈ <i>A</i></span>，读作"<b>属于</b>"；</li>
+          <li>若不是，记 <span class="mx"><i>a</i> ∉ <i>A</i></span>，读作"<b>不属于</b>"。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>回到导入的例子</h3>
+        <ul class="tight">
+          <li>①中 <span class="mx">2 ∈ <i>A</i></span>（<span class="mx"><i>A</i></span> 为 1～11 之间的偶数集），而 <span class="mx">5 ∉ <i>A</i></span>；</li>
+          <li>③中方程的根为 1、2，解集的两个元素就是 <span class="mx">1</span> 和 <span class="mx">2</span>；</li>
+          <li>④五大洋？不——四大洋：太平洋、大西洋、印度洋、北冰洋，一个个数得清。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notice" style="margin-top:16px"><b>判断标准：</b>给定一个集合，任何对象<b>要么属于它、要么不属于它</b>，二者必居其一，不能模棱两可。</div>
+</section>
+
+<!-- 4 三特性 + 快练 -->
+<section class="page" data-section="1">
+  <span class="ptag">环节二 · 新知 1.1 集合的概念</span>
+  <h1>元素的三个特性</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:.9">
+      <div class="card" style="margin-bottom:12px"><h3>① 确定性</h3><p style="font-size:.98rem">给定集合 <span class="mx"><i>A</i></span>，任一对象 <span class="mx"><i>x</i></span>，<span class="mx"><i>x</i> ∈ <i>A</i></span> 与 <span class="mx"><i>x</i> ∉ <i>A</i></span> 必有一个成立。"很小的数"就<b>不能</b>确定元素。</p></div>
+      <div class="card" style="margin-bottom:12px"><h3>② 互异性</h3><p style="font-size:.98rem">同一集合中的元素<b>互不相同</b>。<span class="mx">{1, 1, 2}</span> 实际只含 <b>2</b> 个元素，不能写成重复元素。</p></div>
+      <div class="card"><h3>③ 无序性</h3><p style="font-size:.98rem"><span class="mx">{1, 2, 3} = {3, 2, 1}</span>，元素排列顺序不影响集合。</p></div>
+    </div>
+    <div class="col">
+      <h3 style="margin-bottom:10px">随堂快练：下面的对象能构成集合吗？<span style="font-weight:400;font-size:.85rem;color:var(--navy-soft)">（点击卡片揭晓）</span></h3>
+      <div class="quick-grid" id="quick1"></div>
+    </div>
+  </div>
+  <div class="tip">先让学生独立判断 30 秒再翻卡；强调"高、小、接近"这类<b>模糊词</b>都不满足确定性。</div>
+</section>
+
+<!-- 5 ∈/∉ + 常用数集 -->
+<section class="page" data-section="1">
+  <span class="ptag">环节二 · 新知 1.1 集合的概念</span>
+  <h1>常用数集及其记法</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:1.1">
+      <table>
+        <tr><th>常用数集</th><th style="width:32%">记法</th><th>举例</th></tr>
+        <tr><td>非负整数集（自然数集）</td><td><span class="mx"><b>N</b></span></td><td><span class="mx">0, 1, 2, 3, …</span></td></tr>
+        <tr><td>正整数集</td><td><span class="mx"><b>N</b>* 或 <b>N</b>₊</span></td><td><span class="mx">1, 2, 3, …</span></td></tr>
+        <tr><td>整数集</td><td><span class="mx"><b>Z</b></span></td><td><span class="mx">…, −2, −1, 0, 1, 2, …</span></td></tr>
+        <tr><td>有理数集</td><td><span class="mx"><b>Q</b></span></td><td><span class="mx">−1/2, 0, 3.7, 5, …</span></td></tr>
+        <tr><td>实数集</td><td><span class="mx"><b>R</b></span></td><td>有理数与无理数全体</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:12px">
+        <h3>练一练</h3>
+        <ul class="tight">
+          <li><span class="mx">0 ∈ <b>N</b></span>　但　<span class="mx">0 ∉ <b>N</b>*</span>；</li>
+          <li><span class="mx">−3 ∈ <b>Z</b></span>，<span class="mx">−3 ∉ <b>N</b></span>；</li>
+          <li><span class="mx">√2 ∉ <b>Q</b></span>，<span class="mx">√2 ∈ <b>R</b></span>。</li>
+        </ul>
+      </div>
+      <div class="notice">
+        <b>符号分工：</b>元素与集合之间用 <span class="mx">∈ / ∉</span>；<br>集合与集合之间的"包含"关系，下一节用 <span class="mx">⊆ / ⫋</span>。<br>初学最常见错误：<span class="mx">0 ⊆ {0}</span> ✗ ——元素不能和集合谈"包含"。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 表示方法 -->
+<section class="page" data-section="1">
+  <span class="ptag">环节二 · 新知 1.1 集合的概念</span>
+  <h1>集合的表示方法</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:1.15">
+      <div class="card" style="margin-bottom:12px"><h3>自然语言</h3><p style="font-size:.98rem">如："地球上的四大洋""1～11 之间的所有偶数"。</p></div>
+      <div class="card" style="margin-bottom:12px">
+        <h3>列举法 <span class="en">元素个数少或有规律时</span></h3>
+        <p style="font-size:.98rem">把元素一一列举，写在花括号内：<span class="mx">{1, 2, 3}</span>、<span class="mx">{太平洋, 大西洋, 印度洋, 北冰洋}</span>；正整数集也可有规律地写成 <span class="mx">{1, 2, 3, …, <i>n</i>, …}</span>。</p>
+      </div>
+      <div class="card">
+        <h3>描述法 <span class="en">元素个数多或无限时</span></h3>
+        <p style="font-size:.98rem"><span class="mx">{<i>x</i> ∈ <i>D</i> | <i>P</i>(<i>x</i>)}</span>：竖线<b>前</b>写代表元素及其取值范围，竖线<b>后</b>写共同特征。<br>
+        如 <span class="mx">{<i>x</i> | <i>x</i> &gt; 3}</span>、<span class="mx">{<i>x</i> ∈ <b>Z</b> | |<i>x</i>| &lt; 3}</span>。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:12px">
+        <h3>图示法（Venn 图）</h3>
+        <p style="font-size:.95rem;margin-bottom:8px">用一条封闭曲线直观地表示集合：</p>
+        <svg viewBox="0 0 300 120" style="width:100%;max-width:300px;display:block" role="img" aria-label="Venn图表示集合">
+          <ellipse cx="150" cy="60" rx="120" ry="52" fill="#e8f0f8" stroke="#16324f" stroke-width="2.5"/>
+          <text x="118" y="66" font-size="17" fill="#16324f" font-family="Times New Roman,serif" font-style="italic">A</text>
+          <circle cx="185" cy="60" r="5" fill="#c2571f"/>
+          <circle cx="205" cy="48" r="5" fill="#c2571f"/>
+          <circle cx="198" cy="76" r="5" fill="#c2571f"/>
+        </svg>
+      </div>
+      <div class="notice">
+        <b>代表元素要看清：</b><br>
+        <span class="mx"><i>A</i> = {<i>y</i> | <i>y</i> = <i>x</i>²}</span> 表示<b>函数值</b>的集合；<br>
+        <span class="mx"><i>B</i> = {(<i>x</i>, <i>y</i>) | <i>y</i> = <i>x</i>²}</span> 表示抛物线上的<b>点</b>的集合。<br>
+        两个集合完全不同！
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 1.2 子集 -->
+<section class="page" data-section="2">
+  <span class="ptag orange">环节三 · 新知 1.2 集合间的基本关系</span>
+  <h1>子集</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:1.1">
+      <div class="card" style="margin-bottom:14px">
+        <h3>观察</h3>
+        <p style="font-size:1rem;line-height:1.9">
+          <span class="mx"><i>A</i> = {1, 2, 3}</span>，<span class="mx"><i>B</i> = {1, 2, 3, 4, 5}</span>：<br>
+          集合 <span class="mx"><i>A</i></span> 的<b>每一个</b>元素都是 <span class="mx"><i>B</i></span> 的元素。类似地：<span class="mx"><b>N</b> ⊆ <b>Z</b> ⊆ <b>Q</b> ⊆ <b>R</b></span>。
+        </p>
+      </div>
+      <div class="board">
+        <span class="bt">定 义</span><br>
+        对于两个集合 <b><span class="mx"><i>A</i>, <i>B</i></span></b>，如果集合 <span class="mx"><i>A</i></span> 中<b>任意一个</b>元素都是集合 <span class="mx"><i>B</i></span> 中的元素，就称集合 <span class="mx"><i>A</i></span> 为集合 <span class="mx"><i>B</i></span> 的<b>子集</b>，记作 <b><span class="mx"><i>A</i> ⊆ <i>B</i></span></b>（或 <span class="mx"><i>B</i> ⊇ <i>A</i></span>），读作"<b>A 包含于 B</b>"（或"B 包含 A"）。
+      </div>
+      <p style="font-size:.92rem;color:var(--navy-soft);margin-top:10px">数学语言：<span class="mx">若对任意 <i>x</i> ∈ <i>A</i>，有 <i>x</i> ∈ <i>B</i>，则 <i>A</i> ⊆ <i>B</i></span>。</p>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Venn 图</h3>
+        <svg viewBox="0 0 320 210" style="width:100%;max-width:340px;display:block;margin:0 auto" role="img" aria-label="子集的Venn图：圆A在圆B内部">
+          <circle cx="165" cy="105" r="92" fill="#e8f0f8" stroke="#16324f" stroke-width="3"/>
+          <circle cx="132" cy="105" r="48" fill="#fde8d8" stroke="#c2571f" stroke-width="3"/>
+          <text x="126" y="112" font-size="20" fill="#c2571f" font-family="Times New Roman,serif" font-style="italic" font-weight="bold">A</text>
+          <text x="232" y="46" font-size="20" fill="#16324f" font-family="Times New Roman,serif" font-style="italic" font-weight="bold">B</text>
+          <circle cx="228" cy="140" r="5" fill="#16324f"/>
+          <text x="228" y="176" font-size="13" fill="#3d5a7a" text-anchor="middle" font-family="Times New Roman,serif">x∈B 且 x∉A</text>
+        </svg>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>两个基本事实</h3>
+        <ul class="tight">
+          <li>任何集合都是它自身的子集：<span class="mx"><i>A</i> ⊆ <i>A</i></span>；</li>
+          <li>传递性：若 <span class="mx"><i>A</i> ⊆ <i>B</i>, <i>B</i> ⊆ <i>C</i></span>，则 <span class="mx"><i>A</i> ⊆ <i>C</i></span>。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 真子集与相等 -->
+<section class="page" data-section="2">
+  <span class="ptag orange">环节三 · 新知 1.2 集合间的基本关系</span>
+  <h1>真子集与集合相等</h1>
+  <div class="body-flex">
+    <div class="col">
+      <div class="board" style="margin-bottom:14px">
+        <span class="bt">真子集</span><br>
+        如果 <b><span class="mx"><i>A</i> ⊆ <i>B</i></span></b>，但<b>存在</b>元素 <b><span class="mx"><i>x</i> ∈ <i>B</i></span> 且 <span class="mx"><i>x</i> ∉ <i>A</i></span></b>，就称 <span class="mx"><i>A</i></span> 是 <span class="mx"><i>B</i></span> 的<b>真子集</b>，记作 <b><span class="mx"><i>A</i> ⫋ <i>B</i></span></b>，读作"A 真包含于 B"。
+      </div>
+      <div class="card">
+        <h3>例</h3>
+        <ul class="tight">
+          <li><span class="mx">{1, 2} ⫋ {1, 2, 3}</span>（多出元素 3）；</li>
+          <li><span class="mx"><b>N</b> ⫋ <b>Z</b></span>（<span class="mx">−1 ∈ <b>Z</b></span> 但 <span class="mx">−1 ∉ <b>N</b></span>）；</li>
+          <li>注意：真子集一定满足 <span class="mx"><i>A</i> ⊆ <i>B</i></span>，但 <span class="mx"><i>A</i> ⊆ <i>B</i></span> 时不一定是真子集。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="board" style="margin-bottom:14px">
+        <span class="bt">集合相等</span><br>
+        如果 <b><span class="mx"><i>A</i> ⊆ <i>B</i></span> 且 <span class="mx"><i>B</i> ⊆ <i>A</i></span></b>，则 <b><span class="mx"><i>A</i> = <i>B</i></span></b>。
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h3>例</h3>
+        <p style="font-size:.98rem"><span class="mx"><i>A</i> = {<i>x</i> | <i>x</i>² = 1}</span> 的元素为 <span class="mx">−1, 1</span>，故 <span class="mx"><i>A</i> = {−1, 1} = <i>B</i></span>。含义不同、写法不同的两个集合，只要<b>元素完全相同</b>就相等。</p>
+      </div>
+      <div class="notice">
+        <b>符号辨析：</b><br>
+        <span class="mx">0 ∈ {0}</span> ✓　元素与集合——属于；<br>
+        <span class="mx">{0} ⊆ {0}</span> ✓　集合与集合——包含；<br>
+        <span class="mx">0 ⊆ {0}</span> ✗　元素谈"包含"是错的。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 空集 -->
+<section class="page" data-section="2">
+  <span class="ptag orange">环节三 · 新知 1.2 集合间的基本关系</span>
+  <h1>空集</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:1.1">
+      <div class="board" style="margin-bottom:14px">
+        <span class="bt">定 义</span><br>
+        <b>不含任何元素</b>的集合，叫做<b>空集</b>，记作 <b><span class="mx">∅</span></b>。
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h3>两个规定（重要）</h3>
+        <ul class="tight">
+          <li><span class="mx">∅ ⊆ <i>A</i></span>：空集是<b>任何集合</b>的子集；</li>
+          <li><span class="mx">∅ ⫋ <i>A</i></span>（<span class="mx"><i>A</i> ≠ ∅</span>）：空集是<b>任何非空集合</b>的真子集。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>例</h3>
+        <p style="font-size:.98rem"><span class="mx">{<i>x</i> | <i>x</i>² + 1 = 0, <i>x</i> ∈ <b>R</b>}</span> 中没有实数解，就是 <span class="mx">∅</span>；"不等式组 <span class="mx"><i>x</i> &gt; 5</span> 且 <span class="mx"><i>x</i> &lt; 2</span> 的解"也是 <span class="mx">∅</span>。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:12px">
+        <h3>易混三兄弟</h3>
+        <table>
+          <tr><th>记号</th><th>含义</th></tr>
+          <tr><td><span class="mx">∅</span></td><td>不含任何元素的集合</td></tr>
+          <tr><td><span class="mx">{0}</span></td><td>含一个元素 0，<b>非空</b></td></tr>
+          <tr><td><span class="mx">{∅}</span></td><td>含一个元素"∅"，<b>非空</b></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>关系连写</h3>
+        <p style="font-size:1rem;line-height:2"><span class="mx">∅ ⫋ {∅}　∅ ⫋ {0}　∅ ⊆ ∅　0 ∈ {0}　0 ∉ ∅</span></p>
+        <p style="font-size:.92rem;color:var(--navy-soft);margin-top:8px">把 ∅ 想成"空盒子"：{∅} 是"装了一个空盒子的盒子"——里面毕竟有东西，不再空了。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:14px">追问：为什么规定 ∅ 是任何集合的子集？——若不是，就该能在 ∅ 中找到一个不属于 A 的元素，而 ∅ 中根本没有元素，矛盾。（反证思想，点到为止）</div>
+</section>
+
+<!-- 10 子集个数 -->
+<section class="page" data-section="2">
+  <span class="ptag orange">环节三 · 新知 1.2 集合间的基本关系</span>
+  <h1><span class="mx"><i>n</i></span> 元集合的子集个数</h1>
+  <div class="body-flex">
+    <div class="col" style="flex:1.15">
+      <div class="card" style="margin-bottom:12px">
+        <h3>动手写出：{1, 2, 3} 的全部子集</h3>
+        <p style="font-size:1rem;line-height:2">
+          <span class="mx">∅</span>　<span class="mx">{1}</span>　<span class="mx">{2}</span>　<span class="mx">{3}</span><br>
+          <span class="mx">{1, 2}</span>　<span class="mx">{1, 3}</span>　<span class="mx">{2, 3}</span><br>
+          <span class="mx">{1, 2, 3}</span>　—— 共 <b style="color:var(--accent)">8 = 2³</b> 个
+        </p>
+      </div>
+      <div class="board">
+        <span class="bt">结 论</span><br>
+        含 <b><span class="mx"><i>n</i></span></b> 个元素的集合：<br>
+        ① 子集 <span class="mx">2<sup><i>n</i></sup></span> 个；　② 真子集 <span class="mx">2<sup><i>n</i></sup> − 1</span> 个；<br>
+        ③ 非空真子集 <span class="mx">2<sup><i>n</i></sup> − 2</span> 个。
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:12px">
+        <h3>为什么是 2ⁿ？</h3>
+        <p style="font-size:.98rem;line-height:1.85">构造子集时，每个元素都有"<b>取</b>"或"<b>不取</b>"两种选择。<span class="mx"><i>n</i></span> 个元素共有 <span class="mx">2 × 2 × … × 2 = 2<sup><i>n</i></sup></span> 种搭配，恰好对应全部子集。</p>
+      </div>
+      <div class="card">
+        <h3>随堂快练 <span style="font-weight:400;font-size:.85rem;color:var(--navy-soft)">（点击显示答案）</span></h3>
+        <p style="font-size:.98rem;margin-bottom:10px">集合 <span class="mx">{<i>a</i>, <i>b</i>}</span> 有多少个子集？多少个真子集？</p>
+        <button class="btn ghost" id="btn-quick2">显示答案</button>
+        <div id="quick2-ans" style="display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--ok-bg);border:1px solid var(--ok);font-size:.95rem;line-height:1.8">
+          4 = 2² 个子集：<span class="mx">∅, {<i>a</i>}, {<i>b</i>}, {<i>a</i>, <i>b</i>}</span>；真子集要去掉自身，共 <b>3</b> 个。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 课堂检测 -->
+<section class="page" data-section="3">
+  <span class="ptag">环节四 · 课堂检测</span>
+  <div class="quiz-head">
+    <h1 style="margin:0">课堂检测</h1>
+    <span class="score-chip" id="score-chip">答对 <span class="acc" id="score-num">0</span> / 8</span>
+    <span style="font-size:.85rem;color:var(--navy-soft)">点击选项立即判定，判定后锁定</span>
+  </div>
+  <div class="qlist" id="qlist"></div>
+</section>
+
+<!-- 12 成绩反馈 -->
+<section class="page" data-section="3">
+  <span class="ptag">环节四 · 课堂检测</span>
+  <h1>检测结果</h1>
+  <div class="result-wrap">
+    <div class="score-big">
+      <div class="ring" id="ring" style="--p:0"><span id="ring-num">0/8</span><em>答对题数</em></div>
+      <div>
+        <div id="result-msg" style="font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:8px">完成全部题目后查看结果</div>
+        <div id="result-sub" style="font-size:.95rem;color:var(--navy-soft);line-height:1.7">每一题都对应一个核心考点：确定性、数集记号、列举法、子集与真子集、空集、传递性。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">错题回顾</h3>
+        <button class="btn" id="btn-redo">重新做一遍</button>
+      </div>
+      <div class="wrong-list" id="wrong-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 小结与作业 -->
+<section class="page" data-section="4">
+  <span class="ptag orange">环节五 · 小结与作业</span>
+  <h1>课堂小结</h1>
+  <div class="tree" style="margin-top:8px">
+    <div class="branch">
+      <h3>1.1 集合的概念</h3>
+      <ul>
+        <li>元素三特性：<b>确定、互异、无序</b>；</li>
+        <li>关系：<span class="mx"><i>a</i> ∈ <i>A</i></span> 或 <span class="mx"><i>a</i> ∉ <i>A</i></span>；</li>
+        <li>数集：<span class="mx"><b>N</b>, <b>N</b>*, <b>Z</b>, <b>Q</b>, <b>R</b></span>；</li>
+        <li>表示：自然语言 / 列举法 / 描述法 / Venn 图。</li>
+      </ul>
+    </div>
+    <div class="branch">
+      <h3>1.2 集合间的基本关系</h3>
+      <ul>
+        <li>子集 <span class="mx"><i>A</i> ⊆ <i>B</i></span>　真子集 <span class="mx"><i>A</i> ⫋ <i>B</i></span>　相等 <span class="mx"><i>A</i> = <i>B</i> ⇔ <i>A</i> ⊆ <i>B</i> 且 <i>B</i> ⊆ <i>A</i></span>；</li>
+        <li>空集 <span class="mx">∅ ⊆ <i>A</i></span>，<span class="mx">∅ ⫋ <i>A</i></span>（<span class="mx"><i>A</i> ≠ ∅</span>）；</li>
+        <li><span class="mx"><i>n</i></span> 元集：子集 <span class="mx">2<sup><i>n</i></sup></span> 个，真子集 <span class="mx">2<sup><i>n</i></sup> − 1</span> 个。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>作业布置</h3>
+    <ul class="tight">
+      <li><b>基础：</b>完成教材 1.1、1.2 两节后的"练习"各题；</li>
+      <li><b>巩固：</b>写出集合 <span class="mx">{−1, 0, 1}</span> 的所有子集，数一数是否恰为 <span class="mx">2³</span> 个；</li>
+      <li><b>思考：</b><span class="mx">∅、{∅}、{0}</span> 三者之间有哪些关系？（下节课分享）</li>
+    </ul>
+  </div>
+  <div class="tip" style="margin-top:auto">下节预告：1.3 集合的基本运算——两个集合能"相加""相交"吗？</div>
+</section>
+
+</main>
+
+<footer>
+  <button class="nav-btn" id="btn-prev">← 上一页</button>
+  <div class="pager"><b id="pg-cur">1</b> / <span id="pg-total">14</span></div>
+  <button class="nav-btn" id="btn-next">下一页 →</button>
+</footer>
+
+<script>
+/* ================= 环节与页 ================= */
+const SECTIONS=[
+  {name:"情境导入",time:"5′",start:2},
+  {name:"新知 1.1 集合的概念",time:"15′",start:3},
+  {name:"新知 1.2 集合间的基本关系",time:"15′",start:7},
+  {name:"课堂检测",time:"8′",start:11},
+  {name:"小结作业",time:"2′",start:13}
+];
+const SECTION_OF=[-1,-1,0,1,1,1,1,2,2,2,2,3,3,4];
+const PAGES=document.querySelectorAll(".page").length;
+let cur=0;
+
+const tl=document.getElementById("timeline");
+tl.innerHTML=SECTIONS.map((s,i)=>
+  `<button class="pill" data-i="${i}" data-start="${s.start}"><span class="dot"></span><span class="nm">${s.name}</span><span class="min">${s.time}</span></button>`
+).join("");
+document.getElementById("cover-route").innerHTML=SECTIONS.map(s=>
+  `<div class="seg"><div class="t">${s.name}</div><div class="m">${s.time}</div></div>`).join("");
+document.getElementById("pg-total").textContent=PAGES;
+
+function go(n){if(n===1)n=cur===0?2:0;
+  if(n<0||n>=PAGES)return;
+  document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("active",i===n));
+  cur=n;
+  document.getElementById("pg-cur").textContent=n+1;
+  document.getElementById("btn-prev").disabled=n===0;
+  document.getElementById("btn-next").disabled=n===PAGES-1;
+  const sec=SECTION_OF[n];
+  document.querySelectorAll("#timeline .pill").forEach((el,i)=>{
+    el.classList.toggle("cur",i===sec);
+    el.classList.toggle("done",sec>=0&&i<sec);
+  });
+  if(n===12)renderResult();
+}
+document.getElementById("btn-prev").onclick=()=>go(cur-1);
+document.getElementById("btn-next").onclick=()=>go(cur+1);
+tl.addEventListener("click",e=>{const p=e.target.closest(".pill");if(p)go(+p.dataset.start);});
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+});
+
+/* ================= 随堂快练1（翻卡） ================= */
+const QUICK=[
+  {t:"接近 0 的所有数",ok:false,why:"“接近”没有确定标准，不满足确定性。"},
+  {t:"不超过 30 的所有素数",ok:true,why:"任一数是否在内完全确定，能构成集合。"},
+  {t:"本班个子高的同学",ok:false,why:"“个子高”标准模糊，不满足确定性。"},
+  {t:"周长为 4 cm 的所有矩形",ok:true,why:"是否满足条件完全确定，能构成集合（无限集）。"}
+];
+document.getElementById("quick1").innerHTML=QUICK.map((q,i)=>
+  `<div class="qk ${q.ok?'ok':'no'}" data-i="${i}" tabindex="0" role="button" aria-label="判断：${q.t}"><div class="q">${q.t}</div><div class="why"><span class="mark">${q.ok?'✓ 能构成集合':'✗ 不能构成集合'}</span>　${q.why}</div></div>`
+).join("");
+document.getElementById("quick1").addEventListener("click",e=>{
+  const c=e.target.closest(".qk");if(c&&!c.classList.contains("reveal"))c.classList.add("reveal");
+});
+document.getElementById("quick1").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".qk");if(c&&!c.classList.contains("reveal")){c.classList.add("reveal");e.preventDefault();}}
+});
+/* 快练2 */
+document.getElementById("btn-quick2").onclick=function(){
+  document.getElementById("quick2-ans").style.display="block";
+  this.disabled=true;this.textContent="已显示";
+};
+
+/* ================= 课堂检测（题、判分、解析同源） ================= */
+const QUESTIONS=[
+ {type:"single",stem:"下列各组对象中，能构成集合的是（　）",
+  opts:["A．我班个子高的同学","B．中国的直辖市","C．非常接近 1 的数","D．特别大的数"],ans:1,
+  exp:"“个子高”“接近 1”“特别大”都没有确定标准，不满足确定性；中国的直辖市是确定的四个：北京、上海、天津、重庆，能构成集合。"},
+ {type:"single",stem:"下列关系式中，正确的是（　）",
+  opts:["A．−1 ∈ N","B．0 ∈ N*","C．√2 ∈ Q","D．−2 ∈ Z"],ans:3,
+  exp:"N 是自然数集，−1 ∉ N；N* 是正整数集，不含 0；√2 是无理数，∉ Q；整数集 Z 含一切正、负整数和 0，故 −2 ∈ Z。"},
+ {type:"blank",stem:"用列举法表示方程 x² − 3x + 2 = 0 的解集：",
+  accepts:["{1,2}","{1，2}","{2,1}","{2，1}","1,2","1，2","{1, 2}","{2, 1}","{ 1, 2 }"],
+  exp:"方程的实数根为 x = 1 或 x = 2，解集写作 {1, 2}；由无序性写 {2, 1} 也可以，但由互异性不能写成 {1, 1, 2}。"},
+ {type:"single",stem:"设集合 A = {x | x² = 1}，B = {−1, 1}，则 A 与 B 的关系是（　）",
+  opts:["A．A ⫋ B","B．A = B","C．B ⫋ A","D．A、B 互不包含"],ans:1,
+  exp:"x² = 1 的解为 x = ±1，所以 A = {−1, 1}；两集合元素完全相同，故 A = B。"},
+ {type:"single",stem:"下列关系式中，正确的是（　）",
+  opts:["A．∅ = {0}","B．0 ∈ ∅","C．∅ ⫋ {0}","D．{0} ⫋ ∅"],ans:2,
+  exp:"∅ 不含任何元素，{0} 含一个元素 0，二者不相等，B、A 均错；空集是任何非空集合的真子集，故 ∅ ⫋ {0}，C 正确、D 错误。"},
+ {type:"single",stem:"已知 {1, 2} ⊆ M ⫋ {1, 2, 3, 4}，则满足条件的集合 M 的个数是（　）",
+  opts:["A．1","B．2","C．3","D．4"],ans:2,
+  exp:"M 必含 1、2，且是 {1,2,3,4} 的真子集：M = {1,2}、{1,2,3} 或 {1,2,4}，共 3 个。"},
+ {type:"single",stem:"下列说法中，正确的是（　）",
+  opts:["A．{1, 1, 2} 是由 3 个元素组成的集合","B．“我国著名的数学家”能构成集合","C．{x | x² − 3x + 2 = 0} = {1, 2}","D．π ∈ Q"],ans:2,
+  exp:"由互异性 {1,1,2} 只含 2 个元素；“著名”无确定标准，不满足确定性；方程两根为 1、2，C 正确；π 是无理数，π ∉ Q。"},
+ {type:"single",stem:"已知 A ⊆ B，B ⊆ C，则 A 与 C 的关系是（　）",
+  opts:["A．A = C","B．C ⫋ A","C．A ⊆ C","D．无法确定"],ans:2,
+  exp:"由包含关系的传递性：A 的元素都在 B 中，B 的元素都在 C 中，所以 A 的元素都在 C 中，即 A ⊆ C。"}
+];
+const answers=new Array(QUESTIONS.length).fill(null);/* null未答 true对 false错 */
+const qlist=document.getElementById("qlist");
+
+function normalize(s){return s.replace(/[\s{}｛｝]/g,"").replace(/，/g,",");}
+
+qlist.innerHTML=QUESTIONS.map((q,i)=>{
+  let body="";
+  if(q.type==="single"){
+    body=`<div class="opts">`+q.opts.map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${o}</button>`).join("")+`</div>`;
+  }else{
+    body=`<div class="blank-row"><input type="text" data-q="${i}" placeholder="如 {1, 2}" aria-label="第${i+1}题答案"><button class="btn" data-q="${i}" data-act="submit">提交</button></div>`;
+  }
+  return `<div class="qcard" data-i="${i}">
+    <div class="qstem"><span class="qn">${i+1}.</span>${q.stem}</div>
+    ${body}
+    <div class="exp"><span class="lab"></span><span class="tx">${q.exp}</span></div>
+  </div>`;
+}).join("");
+
+function lock(qi,ok){
+  answers[qi]=ok;
+  const card=qlist.querySelector(`.qcard[data-i="${qi}"]`);
+  card.classList.add("locked",ok?"right":"wrong");
+  const q=QUESTIONS[qi];
+  if(q.type==="single"&&!ok){
+    const ansOpt=card.querySelector(`.opt[data-j="${q.ans}"]`);
+    if(ansOpt)ansOpt.classList.add("ans");
+  }
+  card.querySelectorAll(".opt,.btn,input").forEach(el=>el.disabled=true);
+  card.querySelector(".exp .lab").textContent=ok?"✓ 答对了。":"✗ 答错了。正确答案："+correctText(qi);
+  updateScore();
+}
+function correctText(qi){
+  const q=QUESTIONS[qi];
+  return q.type==="single"?q.opts[q.ans].split("．")[0]:"{1, 2}";
+}
+function updateScore(){
+  const done=answers.filter(a=>a!==null).length;
+  const right=answers.filter(a=>a===true).length;
+  document.getElementById("score-num").textContent=right;
+  document.getElementById("score-chip").firstChild.textContent=`已答 ${done} 题 · 答对 `;
+}
+qlist.addEventListener("click",e=>{
+  const opt=e.target.closest(".opt");
+  if(opt&&!opt.disabled){
+    const qi=+opt.dataset.q,j=+opt.dataset.j;
+    opt.classList.add("pick");
+    qlist.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(o=>o.disabled=true);
+    lock(qi,j===QUESTIONS[qi].ans);
+    return;
+  }
+  const sb=e.target.closest('[data-act="submit"]');
+  if(sb&&!sb.disabled){
+    const qi=+sb.dataset.q;
+    const input=qlist.querySelector(`input[data-q="${qi}"]`);
+    const v=normalize(input.value);
+    if(!v){input.focus();return;}
+    const ok=QUESTIONS[qi].accepts.some(a=>normalize(a)===v);
+    input.disabled=true;sb.disabled=true;
+    lock(qi,ok);
+  }
+});
+qlist.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.tagName==="INPUT"){
+    const sb=e.target.parentElement.querySelector('[data-act="submit"]');
+    if(sb&&!sb.disabled)sb.click();
+  }
+});
+
+/* ================= 成绩页 ================= */
+function renderResult(){
+  const done=answers.filter(a=>a!==null).length;
+  const right=answers.filter(a=>a===true).length;
+  document.getElementById("ring").style.setProperty("--p",(right/8*100).toFixed(1));
+  document.getElementById("ring-num").textContent=right+"/8";
+  const msg=document.getElementById("result-msg"),sub=document.getElementById("result-sub");
+  if(done<8){msg.textContent="还有 "+(8-done)+" 题未完成";sub.textContent="回到上一页完成全部题目后再看结果。";}
+  else{
+    msg.textContent=right===8?"满分！集合语言入门非常扎实。":right>=6?"掌握得不错，注意看错题解析。":right>=3?"基本概念有了，建议重点复习空集与子集个数。":"别灰心，把两个新知环节再回看一遍，然后重新做一遍检测。";
+    sub.textContent="检测覆盖：确定性 · 数集记号 · 列举法 · 集合相等 · 空集 · 子集个数 · 传递性。";
+  }
+  const wrongs=[];
+  answers.forEach((a,i)=>{
+    if(a===false)wrongs.push(`<div class="wrong-item"><span class="no">第 ${i+1} 题</span><span><b>正解：${correctText(i)}</b>　${QUESTIONS[i].exp}</span></div>`);
+  });
+  document.getElementById("wrong-list").innerHTML=wrongs.length?wrongs.join(""):`<div class="wrong-item">全部答对，没有错题。</div>`;
+}
+document.getElementById("btn-redo").onclick=()=>{
+  answers.fill(null);
+  qlist.querySelectorAll(".qcard").forEach(c=>{c.classList.remove("locked","right","wrong");});
+  qlist.querySelectorAll(".opt").forEach(o=>{o.disabled=false;o.classList.remove("pick","ans");});
+  qlist.querySelectorAll("input").forEach(inp=>{inp.disabled=false;inp.value="";});
+  qlist.querySelectorAll('[data-act="submit"]').forEach(b=>b.disabled=false);
+  updateScore();go(11);
+};
+updateScore();
+go(0);
+</script>
+<script src="design.js"></script></body>
+</html>

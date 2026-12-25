@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隋朝的统一与灭亡 · 地图推演</title>
+<style>
+:root{
+  --ink:#171310;
+  --ink-2:#221b15;
+  --ink-3:#2e251d;
+  --paper:#ede4d3;
+  --paper-dim:rgba(237,228,211,.62);
+  --paper-faint:rgba(237,228,211,.34);
+  --sui:#c8452c;
+  --sui-bright:#e05a3a;
+  --zhou-dim:#6e5630;
+  --zhou-lit:#d9a441;
+  --qi-dim:#3f5a68;
+  --chen-dim:#4c6440;
+  --canal:#d9a441;
+  --line:rgba(237,228,211,.16);
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --kai:"Kaiti SC","STKaiti","Songti SC","SimSun",serif;
+  --t:.9s;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--serif);
+  min-height:100vh;
+  background-image:
+    radial-gradient(1200px 500px at 80% -10%, rgba(200,69,44,.06), transparent 60%),
+    radial-gradient(900px 420px at 0% 110%, rgba(217,164,65,.05), transparent 60%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 40px}
+
+/* ---------- 顶栏 ---------- */
+header{display:flex;align-items:flex-end;gap:18px;padding:30px 0 20px;border-bottom:1px solid var(--line)}
+.seal{
+  width:52px;height:52px;flex:none;border:2px solid var(--sui);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--kai);font-size:30px;color:var(--sui-bright);
+  box-shadow:inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(200,69,44,.5);
+}
+.head-text .kicker{font-size:12.5px;letter-spacing:.22em;color:var(--paper-dim);margin-bottom:6px}
+.head-text h1{font-family:var(--kai);font-size:34px;font-weight:700;letter-spacing:.06em;line-height:1.15}
+.head-text .sub{margin-top:6px;font-size:13.5px;color:var(--paper-dim);letter-spacing:.12em}
+.head-text .sub b{color:var(--zhou-lit);font-weight:600}
+
+/* ---------- 主区 ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:26px;padding-top:24px}
+.map-panel{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:10px;
+  padding:18px 18px 10px;position:relative;overflow:hidden;
+}
+.map-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.map-head .cap{font-size:13px;letter-spacing:.18em;color:var(--paper-dim)}
+.map-head .era{font-size:12.5px;color:var(--paper-faint);letter-spacing:.1em}
+.map-head .era b{color:var(--sui-bright);font-weight:600}
+svg.map{display:block;width:100%;height:auto}
+
+/* ---------- SVG 元素状态 ---------- */
+svg.map .land{fill:#241d17;stroke:rgba(237,228,211,.22);stroke-width:1.4}
+svg.map .prov{stroke:rgba(23,19,16,.55);stroke-width:1;transition:fill 1.6s ease, opacity .7s ease}
+#zhou{fill:var(--zhou-dim)}
+#qi{fill:var(--qi-dim)}
+#chen{fill:var(--chen-dim)}
+
+/* 幕1：北周变亮，吞并北齐 */
+[data-scene="1"] #zhou{fill:var(--zhou-lit);filter:drop-shadow(0 0 10px rgba(217,164,65,.35))}
+[data-scene="1"] #qi{fill:var(--zhou-lit)}
+/* 幕2：代周建隋，北方尽入隋版图 */
+[data-scene="2"] #zhou,[data-scene="2"] #qi{fill:var(--sui)}
+[data-scene="3"] #zhou,[data-scene="3"] #qi{fill:var(--sui)}
+[data-scene="3"] #zhou{filter:drop-shadow(0 0 12px rgba(200,69,44,.4))}
+/* 幕3：灭陈 */
+[data-scene="3"] #chen{fill:var(--sui)}
+/* 幕5：裂开，本体淡出 */
+[data-scene="5"] #zhou,[data-scene="5"] #qi,[data-scene="5"] #chen{opacity:0;transition:opacity .55s ease}
+
+/* 河流 */
+svg.map .river{fill:none;stroke:rgba(150,180,200,.5);stroke-width:2.2;stroke-linecap:round}
+svg.map .river-label{font-size:12px;fill:rgba(150,180,200,.75);font-family:var(--serif);letter-spacing:.1em}
+
+/* 渡江箭头 */
+#arrow path{fill:none;stroke:var(--sui-bright);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:150;stroke-dashoffset:150;filter:drop-shadow(0 0 6px rgba(224,90,58,.6))}
+#arrow .head{fill:var(--sui-bright);opacity:0}
+[data-scene="3"] #arrow path{animation:draw 1.1s .5s ease forwards}
+[data-scene="3"] #arrow .head{animation:pop .3s 1.5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+
+/* 统一闪光 */
+#flash{fill:#fff;opacity:0;pointer-events:none}
+[data-scene="3"] #flash{animation:flash 1.1s 2.1s ease both}
+@keyframes flash{0%{opacity:0}35%{opacity:.32}100%{opacity:0}}
+
+/* 大运河 */
+#canal path{fill:none;stroke:var(--canal);stroke-width:3.4;stroke-linecap:round;
+  stroke-dasharray:340;stroke-dashoffset:340;opacity:0;
+  filter:drop-shadow(0 0 5px rgba(217,164,65,.45))}
+[data-scene="4"] #canal path,[data-scene="5"] #canal path{opacity:1}
+[data-scene="4"] #canal .c1{animation:draw .9s .2s ease forwards}
+[data-scene="4"] #canal .c2{animation:draw .9s 1.0s ease forwards}
+[data-scene="4"] #canal .c3{animation:draw .5s 1.8s ease forwards}
+[data-scene="4"] #canal .c4{animation:draw .9s 2.3s ease forwards}
+[data-scene="5"] #canal path{stroke-dashoffset:0;opacity:.28;transition:opacity .6s}
+.canal-label{font-size:12.5px;fill:var(--canal);font-family:var(--kai);opacity:0;transition:opacity .8s}
+[data-scene="4"] .canal-label,[data-scene="5"] .canal-label{opacity:.95}
+[data-scene="5"] .canal-label{opacity:.3}
+
+/* 城市 */
+.city circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.city text{font-size:13px;fill:var(--paper);font-family:var(--serif)}
+.city.capital circle{fill:var(--zhou-lit)}
+.city.capital text{font-weight:700}
+.city.sui-cap circle{fill:var(--sui-bright)}
+.city.fadeable{transition:opacity .7s}
+#city-ye,#city-jiankang{transition:opacity .7s}
+[data-scene="5"] #city-ye{opacity:.45}
+.canal-city{opacity:0;transition:opacity .8s}
+[data-scene="4"] .canal-city,[data-scene="5"] .canal-city{opacity:1}
+[data-scene="5"] .canal-city{opacity:.4}
+[data-scene="3"] #city-jiankang circle{animation:pulse 1s 1.2s ease 2}
+@keyframes pulse{50%{r:7}}
+
+/* 政权印章标签 */
+.tag rect{rx:4;stroke:rgba(23,19,16,.6);stroke-width:1;transition:fill 1.2s ease, opacity .7s ease}
+.tag text{font-size:17px;fill:#f5efe2;font-family:var(--kai);font-weight:700;text-anchor:middle;letter-spacing:.15em}
+#tag-zhou rect{fill:var(--zhou-dim)}
+#tag-qi rect{fill:var(--qi-dim)}
+#tag-chen rect{fill:var(--chen-dim)}
+[data-scene="1"] #tag-zhou rect{fill:var(--zhou-lit)}
+[data-scene="2"] #tag-zhou rect,[data-scene="3"] #tag-zhou rect{fill:var(--sui)}
+[data-scene="1"] #tag-qi,[data-scene="2"] #tag-qi,[data-scene="3"] #tag-qi,[data-scene="4"] #tag-qi,[data-scene="5"] #tag-qi{opacity:0}
+[data-scene="3"] #tag-chen,[data-scene="4"] #tag-chen,[data-scene="5"] #tag-chen{opacity:0}
+[data-scene="5"] #tag-zhou{opacity:0}
+#tag-zhou text,#tag-qi text,#tag-chen text{transition:opacity .3s}
+[data-scene="2"] #tag-zhou text.t-zhou,[data-scene="3"] #tag-zhou text.t-zhou{opacity:0}
+[data-scene="1"] #tag-zhou text.t-sui,[data-scene="2"] #tag-zhou text.t-sui,[data-scene="3"] #tag-zhou text.t-sui{opacity:1}
+#tag-zhou text.t-sui{opacity:0}
+
+/* 裂块与裂纹 */
+.shard{opacity:0;transform-box:fill-box;transform-origin:center;
+  transition:opacity .8s ease, transform 1.4s ease;stroke:rgba(23,19,16,.5);stroke-width:1}
+.shard.s-a{fill:#5a3a2e}.shard.s-b{fill:#3c5260}.shard.s-c{fill:#6b5a35}.shard.s-d{fill:#44583c}
+[data-scene="5"] .shard{opacity:1}
+[data-scene="5"] .shard.s-a{transform:translate(-4px,3px) rotate(-1.2deg);transition-delay:.15s}
+[data-scene="5"] .shard.s-b{transform:translate(5px,-4px) rotate(1deg);transition-delay:.3s}
+[data-scene="5"] .shard.s-c{transform:translate(2px,6px) rotate(-.8deg);transition-delay:.45s}
+[data-scene="5"] .shard.s-d{transform:translate(-3px,-5px) rotate(1.4deg);transition-delay:.6s}
+#cracks path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .9s .5s}
+[data-scene="5"] #cracks path{opacity:.9}
+.frag-tag{opacity:0;transition:opacity .8s}
+.frag-tag rect{fill:rgba(23,19,16,.82);stroke:rgba(237,228,211,.3);stroke-width:1;rx:3}
+.frag-tag text{font-size:13.5px;fill:var(--paper);font-family:var(--serif);text-anchor:middle}
+[data-scene="5"] .frag-tag{opacity:1;transition-delay:.9s}
+
+/* ---------- 讲解卡 ---------- */
+.story{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:10px;
+  padding:24px 24px 20px;display:flex;flex-direction:column;min-height:420px;
+}
+.story .no{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;
+  font-size:12.5px;letter-spacing:.2em;color:var(--paper-dim);
+}
+.story .no .stamp{
+  width:30px;height:30px;border:1.5px solid var(--sui);border-radius:4px;color:var(--sui-bright);
+  display:flex;align-items:center;justify-content:center;font-family:var(--kai);font-size:15px;
+}
+.story h2{font-family:var(--kai);font-size:25px;letter-spacing:.05em;margin-bottom:4px}
+.story .year{font-size:13px;color:var(--zhou-lit);letter-spacing:.18em;margin-bottom:16px}
+.story p{font-size:15.5px;line-height:1.95;color:var(--paper);text-align:justify;flex:1}
+.story p em{font-style:normal;color:var(--sui-bright)}
+.story .keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.story .keys span{font-size:12.5px;color:var(--paper-dim);border:1px solid var(--line);border-radius:3px;padding:4px 10px;letter-spacing:.08em}
+.story-inner{animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 时间轴 ---------- */
+.timeline-sec{margin-top:26px;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:22px 30px 18px}
+.timeline-sec .cap{font-size:12.5px;letter-spacing:.2em;color:var(--paper-dim);margin-bottom:18px;display:flex;justify-content:space-between}
+.timeline-sec .cap .hint{color:var(--paper-faint);letter-spacing:.08em}
+.timeline{position:relative;height:86px}
+.tl-line{position:absolute;left:0;right:0;top:38px;height:2px;background:var(--line)}
+.tl-line .fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--sui);transition:width .8s ease}
+.tl-node{position:absolute;top:0;transform:translateX(-50%);background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:7px;font-family:var(--serif);color:var(--paper-dim);padding:0}
+.tl-node .dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--paper-faint);background:var(--ink-2);transition:all .4s;margin-top:25px}
+.tl-node .yr{font-size:16px;font-weight:700;letter-spacing:.05em}
+.tl-node .ev{font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.tl-node:hover .dot{border-color:var(--paper)}
+.tl-node.active{color:var(--paper)}
+.tl-node.active .dot{background:var(--sui);border-color:var(--sui-bright);box-shadow:0 0 10px rgba(200,69,44,.55)}
+.tl-node.active .yr{color:var(--sui-bright)}
+.tl-node.done .dot{border-color:var(--sui);background:rgba(200,69,44,.35)}
+.tl-node:focus-visible{outline:2px solid var(--zhou-lit);outline-offset:4px;border-radius:4px}
+.tl-pre{position:absolute;top:0;transform:translateX(-50%);text-align:center;color:var(--paper-faint)}
+.tl-pre .tick{width:2px;height:10px;background:var(--paper-faint);margin:29px auto 6px}
+.tl-pre .yr{font-size:12.5px;letter-spacing:.08em}
+.tl-pre .ev{font-size:11.5px;margin-top:2px}
+.tl-pre.lit{color:var(--zhou-lit)}
+.tl-pre.lit .tick{background:var(--zhou-lit)}
+
+/* ---------- 控制条 ---------- */
+.controls{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.14em;color:var(--paper);
+  background:var(--ink-3);border:1px solid var(--line);border-radius:6px;
+  padding:11px 26px;cursor:pointer;transition:all .25s;min-height:44px;
+}
+.btn:hover{border-color:var(--paper-dim);background:#3a2f24}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.primary{background:var(--sui);border-color:var(--sui-bright);color:#fff;font-weight:700}
+.btn.primary:hover{background:var(--sui-bright)}
+.btn:focus-visible{outline:2px solid var(--zhou-lit);outline-offset:3px}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--paper-faint);line-height:1.9;letter-spacing:.04em}
+footer b{color:var(--paper-dim);font-weight:600}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:920px){
+  .stage{grid-template-columns:1fr}
+  .story{min-height:0}
+  .head-text h1{font-size:26px}
+  .timeline-sec{padding:18px 14px 14px}
+  .tl-node .ev{font-size:10.5px}
+  .tl-node .yr{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="seal">隋</div>
+    <div class="head-text">
+      <div class="kicker">统编版《中国历史》七年级下册 · 第 1 课</div>
+      <h1>隋朝的统一与灭亡</h1>
+      <div class="sub">地图推演 · <b>581 — 618</b> · 三十八年，一个王朝的聚合与崩解</div>
+    </div>
+  </header>
+
+  <section class="stage">
+    <!-- 地图 -->
+    <div class="map-panel">
+      <div class="map-head">
+        <span class="cap">形 势 图</span>
+        <span class="era" id="era-label">南北朝末期 · 三方并立</span>
+      </div>
+      <svg class="map" id="map" viewBox="0 0 810 515" role="img" aria-label="以城市和河流表示相对位置的政权形势示意" data-scene="0"></svg>
+
+    </div>
+
+    <!-- 讲解卡 -->
+    <aside class="story" aria-live="polite">
+      <div class="story-inner" id="story-inner">
+        <div class="no"><span class="stamp" id="story-stamp">壹</span><span id="story-era">序幕</span></div>
+        <h2 id="story-title">南北对峙</h2>
+        <div class="year" id="story-year">南北朝末期</div>
+        <p id="story-text"></p>
+        <div class="keys" id="story-keys"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 时间轴 -->
+  <section class="timeline-sec">
+    <div class="cap"><span>时 间 轴</span><span class="hint">点击年份可跳转</span></div>
+    <div class="timeline" id="timeline">
+      <div class="tl-line"><div class="fill" id="tl-fill"></div></div>
+      <div class="tl-pre" id="tl-pre" style="left:6%">
+        <div class="tick"></div><div class="yr">577 前</div><div class="ev">三方并立</div>
+      </div>
+      <button class="tl-node" data-scene="1" style="left:17%"><span class="yr">577</span><span class="dot"></span><span class="ev">北周灭齐</span></button><button class="tl-node" data-scene="2" style="left:34%"><span class="yr">581</span><span class="dot"></span><span class="ev">杨坚建隋</span></button>
+      <button class="tl-node" data-scene="3" style="left:50%"><span class="yr">589</span><span class="dot"></span><span class="ev">灭陈统一</span></button>
+      <button class="tl-node" data-scene="4" style="left:72%"><span class="yr">605</span><span class="dot"></span><span class="ev">开凿大运河</span></button>
+      <button class="tl-node" data-scene="5" style="left:93%"><span class="yr">618</span><span class="dot"></span><span class="ev">江都兵变 · 隋亡</span></button>
+    </div>
+  </section>
+
+  <!-- 控制条 -->
+  <div class="controls">
+    <button class="btn" id="btn-reset">重 置</button>
+    <button class="btn" id="btn-prev" aria-label="上一幕">← 上一幕</button>
+    <button class="btn primary" id="btn-play">播 放</button>
+    <button class="btn" id="btn-next" aria-label="下一幕">下一幕 →</button>
+  </div>
+
+  <footer>政权与交通示意图　·　仅表示相对位置，不表示疆界及精确河道</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SCENES = [
+    { stamp:"壹", era:"序幕", title:"南北对峙", year:"南北朝末期 · 577 年前",
+      text:"南北朝末期，北周据关中与巴蜀，北齐占华北平原，陈朝守大江以南。北方两强相争，南方偏安江左。",
+      keys:["北周","北齐","陈朝","南北朝"] },
+    { stamp:"贰", era:"北周武帝", title:"北周灭齐", year:"577 年",
+      text:"577 年，北周武帝宇文邕出兵灭掉北齐，统一北方。北方重新归于一统，为日后全国统一奠定了基础。",
+      keys:["北周武帝","统一北方","577年"] },
+    { stamp:"叁", era:"开皇元年", title:"杨坚建隋", year:"581 年",
+      text:"581 年，北周外戚杨坚受禅称帝，建立隋朝，定都长安，是为隋文帝，改元开皇。原北周、北齐故地尽入隋版图。",
+      keys:["杨坚","隋文帝","定都长安","开皇"] },
+    { stamp:"肆", era:"开皇九年", title:"灭陈统一", year:"589 年",
+      text:"589 年，隋军渡江攻入建康，灭掉陈朝，统一全国。隋的统一，结束了自西晋以来长期分裂的局面，顺应了统一多民族国家的历史发展大趋势。",
+      keys:["灭陈","统一全国","建康"] },
+    { stamp:"伍", era:"大业元年", title:"开凿大运河", year:"605 年起",
+      text:"605 年起，隋炀帝下令开凿大运河：以洛阳为中心，北达涿郡，南至余杭，自北向南分为永济渠、通济渠、邗沟、江南河四段，连接海河、黄河、淮河、长江、钱塘江五大水系，加强了南北地区政治、经济和文化交流。",
+      keys:["隋炀帝","洛阳","涿郡","余杭","永济渠","通济渠","邗沟","江南河"] },
+    { stamp:"陆", era:"大业十四年", title:"隋朝灭亡", year:"618 年",
+      text:"隋炀帝好大喜功、不恤民力，营建东都、开运河、三征辽东，繁重的徭役与兵役激起全国起义。618 年，隋炀帝在江都被部下杀死，立国三十八年的隋朝走向灭亡。",
+      keys:["隋末农民起义","瓦岗军","江都兵变","618年"] }
+  ];
+  var ERA = ["南北朝末期 · 三方并立","北周统一北方 · 577","隋朝建立 · 581","天下一统 · 589","大业元年 · 605","王朝崩解 · 618"];
+  var NODE_SCENE = {1:0,2:1,3:2,4:3,5:4}; // scene -> node index (0..3)
+  var CN = ["壹","贰","叁","肆","伍","陆"];
+
+  var map = document.getElementById("map");
+  var storyInner = document.getElementById("story-inner");
+  var els = {
+    stamp: document.getElementById("story-stamp"),
+    era: document.getElementById("story-era"),
+    title: document.getElementById("story-title"),
+    year: document.getElementById("story-year"),
+    text: document.getElementById("story-text"),
+    keys: document.getElementById("story-keys"),
+    eraLabel: document.getElementById("era-label"),
+    tlFill: document.getElementById("tl-fill"),
+    tlPre: document.getElementById("tl-pre"),
+    nodes: Array.prototype.slice.call(document.querySelectorAll(".tl-node")),
+    btnPlay: document.getElementById("btn-play"),
+    btnPrev: document.getElementById("btn-prev"),
+    btnNext: document.getElementById("btn-next"),
+    btnReset: document.getElementById("btn-reset")
+  };
+  var cur = 0, playing = false, timer = null;
+  var DUR = 4600;
+
+  function render(i){
+    var s = SCENES[i];
+    map.setAttribute("data-scene", String(i));
+    els.stamp.textContent = s.stamp;
+    els.era.textContent = s.era;
+    els.title.textContent = s.title;
+    els.year.textContent = s.year;
+    els.text.innerHTML = s.text.replace(/（/g,"（");
+    els.keys.innerHTML = s.keys.map(function(k){return "<span>"+k+"</span>";}).join("");
+    els.eraLabel.textContent = ERA[i];
+    // 重触发讲解卡入场动画
+    storyInner.style.animation = "none";
+    void storyInner.offsetWidth;
+    storyInner.style.animation = "";
+    // 时间轴
+    els.nodes.forEach(function(n, idx){
+      n.classList.toggle("active", NODE_SCENE[i] === idx);
+      n.classList.toggle("done", NODE_SCENE[i] !== idx && idx < NODE_SCENE[i]);
+    });
+    els.tlPre.classList.toggle("lit", i === 0);
+    var pct = [0, 17, 34, 53, 73, 93][i];
+    els.tlFill.style.width = pct + "%";
+    els.btnPrev.disabled = (i === 0);
+    els.btnNext.disabled = (i === SCENES.length - 1);
+  }
+
+  function go(i){ cur = Math.max(0, Math.min(SCENES.length - 1, i)); render(cur); }
+
+  function stopPlay(){
+    playing = false;
+    if(timer){ clearTimeout(timer); timer = null; }
+    els.btnPlay.textContent = cur >= SCENES.length - 1 ? "重 播" : "播 放";
+  }
+  function tick(){
+    if(!playing) return;
+    if(cur >= SCENES.length - 1){ stopPlay(); return; }
+    go(cur + 1);
+    timer = setTimeout(tick, DUR);
+  }
+  function play(){
+    if(playing){ stopPlay(); return; }
+    if(cur >= SCENES.length - 1) go(0);
+    playing = true;
+    els.btnPlay.textContent = "暂 停";
+    timer = setTimeout(tick, 900);
+  }
+
+  els.btnPlay.addEventListener("click", play);
+  els.btnNext.addEventListener("click", function(){ stopPlay(); go(cur + 1); });
+  els.btnPrev.addEventListener("click", function(){ stopPlay(); go(cur - 1); });
+  els.btnReset.addEventListener("click", function(){ stopPlay(); go(0); });
+  els.nodes.forEach(function(n){
+    n.addEventListener("click", function(){ stopPlay(); go(parseInt(n.getAttribute("data-scene"), 10)); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ stopPlay(); go(cur + 1); }
+    else if(e.key === "ArrowLeft"){ stopPlay(); go(cur - 1); }
+    else if(e.key === " "){ e.preventDefault(); play(); }
+  });
+
+  render(0);
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

@@ -1,0 +1,5 @@
+document.querySelectorAll('.char-box').forEach(async box=>{let c=box.firstElementChild.textContent;let {strokes}=await(await fetch(c+'.json')).json();box.insertAdjacentHTML('beforeend','<svg viewBox="0 0 1024 1024"><g transform="translate(0 900) scale(1 -1)">'+strokes.map((d,i)=>'<path d="'+d+'" fill="#d6c8bb" style="--delay:'+i*3/strokes.length+'s"/>').join('')+'</g></svg>')})
+
+;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
+$('#yard').insertAdjacentHTML('afterbegin','<path d="M-160 570L28 485 112 511 213 464 323 521 408 497 550 552 730 469 774 486 838 460 986 512 1152 443 1460 536V700H-160Z" fill="#192f59"/><path d="M-180 524Q110 618 302 541T580 561Q790 475 997 554T1460 496V700H-180Z" fill="#122545"/><g id="nightLights">'+Array.from({length:44},(_,i)=>'<rect x="'+(i*29)+'" y="'+(578+Math.sin(i)*7)+'" width="'+(i%3+2)+'" height="2" fill="#fac374"/>').join('')+'</g>');all('#dipper .star').forEach((s,i)=>s.style.setProperty('--lag',i*.58+'s'))
+})()

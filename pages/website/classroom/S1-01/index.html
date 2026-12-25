@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搭建立体大楼 · 三视图探究实验室 | 北师大版数学四年级上册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='16' width='12' height='12' rx='3' fill='%23EE7428'/%3E%3Crect x='17' y='16' width='12' height='12' rx='3' fill='%23F5993B'/%3E%3Crect x='10' y='3' width='12' height='12' rx='3' fill='%23FFC964'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"><i></i><i></i><i></i></span>
+    <h1>搭建立体大楼<em>三视图探究实验室</em></h1>
+  </div>
+  <div class="badge"><b>北师大版</b> 数学 · 四年级上册 · 第六单元《图形的奥秘》</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-mode="free">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+    自由搭建
+  </button>
+  <button class="tab" data-mode="demo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3V9z"/></svg>
+    例题演示
+  </button>
+  <button class="tab" data-mode="buildChal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><path d="M13 7.5h7M16 4v7" opacity=".45"/></svg>
+    挑战 · 照图纸搭
+  </button>
+  <button class="tab" data-mode="drawChal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1L20 7l-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>
+    挑战 · 画图纸
+  </button>
+</nav>
+
+<main>
+  <!-- ============ 左：3D 舞台 ============ -->
+  <section class="stage-card" id="stageCard">
+    <div class="stage-head">
+      <div class="t">立体搭建舞台</div>
+      <div class="demo-bar">
+        <button id="btnPrev" title="上一步">⏮</button>
+        <button id="btnPlay" class="primary" title="播放/暂停">⏸</button>
+        <button id="btnNext" title="下一步">⏭</button>
+        <button id="btnReplay" title="重播">↺</button>
+        <span class="demo-progress" id="demoProgress"></span>
+      </div>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="stage"></canvas>
+      <div class="stage-hint" id="hint">点地面的格子，放下第一个正方体！</div>
+    </div>
+    <div class="toolbar">
+      <button class="tool active" id="toolBuild">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="9" height="9" rx="2"/><rect x="10" y="4" width="9" height="9" rx="2" opacity=".5"/></svg>
+        🧱 搭建
+      </button>
+      <button class="tool" id="toolErase">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l7-7 7 7-7 7-7-7z"/><path d="M9 21h10" opacity=".5"/></svg>
+        拆除
+      </button>
+      <span class="tool-sep"></span>
+      <button class="tool" id="btnUndo">↩ 撤销</button>
+      <button class="tool" id="btnClear">✕ 清空</button>
+      <span class="count"><span class="mini-cube"></span>已用 <b id="countNum">0</b> 个正方体</span>
+    </div>
+  </section>
+
+  <!-- ============ 右：观察站 ============ -->
+  <aside class="obs-col">
+    <div class="panel">
+      <div class="panel-title"><span class="dot"></span>观察站 · 三视图
+        <span class="sub">从三个方向看到的平面形状</span>
+      </div>
+      <div class="views-row">
+        <div class="view-card k-front" id="vc-front">
+          <div class="why">列×层</div>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>从前面看</h4>
+          <canvas id="view-front"></canvas>
+          <div class="dim">—</div>
+        </div>
+        <div class="view-card k-top" id="vc-top">
+          <div class="why">列×排</div>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v5M12 13l-5 6M12 13l5 6"/></svg>从上面看</h4>
+          <canvas id="view-top"></canvas>
+          <div class="dim">—</div>
+        </div>
+        <div class="view-card k-left" id="vc-left">
+          <div class="why">排×层</div>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="2.6"/><path d="M2 12h6M16 12h6M12 2v6M12 16v6"/></svg>从左面看</h4>
+          <canvas id="view-left"></canvas>
+          <div class="dim">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--orange)"></span>分层数字图纸</div>
+      <div class="plans-grid" id="plans"></div>
+      <div class="plan-legend">图纸上的 <b>1</b> 表示这个位置放 <b>1 个正方体</b>，<b>0</b> 表示不放。图纸和「从上面看」方向一样：上边是后面，下边是前面。</div>
+    </div>
+
+    <div class="panel chal-panel" id="chalPanel">
+      <div class="panel-title"><span class="dot" style="background:var(--green)"></span><span id="chalTitle">挑战</span></div>
+      <p style="font-size:14px;line-height:1.7;color:var(--ink-soft);margin-bottom:11px;" id="chalDesc"></p>
+      <div class="row">
+        <button class="btn primary" id="btnCheck">✅ 对一对</button>
+        <button class="btn ghost" id="btnNew">🔄 换一题</button>
+      </div>
+      <div class="chal-result" id="chalResult"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="knowledge">
+    <div class="k-t">📌 本课知识点 · 搭建立体大楼</div>
+    <div><b>读图纸：</b>分层数字图纸中，<b style="color:var(--orange-deep)">1</b> 表示这个位置放 1 个正方体，<b>0</b> 表示不放；先读第一层，再读第二层。</div>
+    <div><b>搭大楼：</b>可以先搭第一层，再搭第二层；也可以两层对照着一起搭。<b>上层的正方体必须有下层支撑，不能悬空。</b></div>
+    <div><b>画图纸：</b>一层一层观察，有正方体的位置标 1，没有的位置标 0。</div>
+    <div><b>三视图口诀：</b>前面看「列和层」，上面看「列和排」，左面看「排和层」；被挡住的正方体要用心想一想。</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

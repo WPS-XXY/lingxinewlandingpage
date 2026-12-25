@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Unit 4 What can you do? · School Talent Show 校园才艺秀</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#22304A;--ink-soft:#5A6B8C;
+  --sky1:#8FD3FF;--sky2:#E3F6FF;
+  --red:#D93A3A;--red-d:#A82626;
+  --gold:#FFC93C;--gold-d:#E5A916;
+  --ok:#2FB344;--ok-bg:#E4F7E9;
+  --bad:#E5484D;--bad-bg:#FDEBEC;
+  --r-lg:22px;
+  --shadow:0 6px 0 rgba(34,48,74,.12);
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1),var(--sky2) 72%);
+  height:100vh;height:100dvh;
+  display:grid;grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:disabled{opacity:.45;cursor:not-allowed}
+body.paused *{animation-play-state:paused!important}
+
+/* ===== 顶栏 ===== */
+#topbar{display:flex;align-items:center;gap:16px;padding:9px 22px;background:rgba(255,255,255,.78);border-bottom:3px solid rgba(34,48,74,.08);z-index:10}
+.brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+.badge{font-size:12.5px;font-weight:800;color:#fff;background:var(--red);padding:2px 11px;border-radius:999px;width:fit-content;white-space:nowrap}
+.brand h1{font-size:clamp(16px,2.3vh,23px);white-space:nowrap}
+.brand h1 em{font-style:normal;color:var(--red);font-size:.76em;font-weight:800;margin-left:8px}
+#steps{display:flex;gap:9px;flex:1;justify-content:center;flex-wrap:wrap}
+.step-btn{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid rgba(34,48,74,.18);border-radius:999px;padding:7px 16px;font-weight:800;font-size:clamp(13px,1.9vh,18px);color:var(--ink-soft)}
+.step-btn i{font-style:normal;background:var(--ink-soft);color:#fff;width:1.55em;height:1.55em;border-radius:50%;display:grid;place-items:center;font-size:.85em}
+.step-btn.active{background:var(--red);border-color:var(--red-d);color:#fff;box-shadow:var(--shadow)}
+.step-btn.active i{background:#fff;color:var(--red)}
+#controls{display:flex;gap:9px}
+#controls button{font-weight:800;font-size:clamp(13px,1.9vh,17px);padding:8px 16px;border-radius:14px;background:#fff;border:2.5px solid rgba(34,48,74,.18);box-shadow:var(--shadow);white-space:nowrap}
+#controls #btnStart{background:var(--ok);border-color:#27963A;color:#fff}
+#controls #btnPause{background:var(--gold);border-color:var(--gold-d)}
+#btnStart.live{animation:liveGlow 1.6s ease-in-out infinite}
+@keyframes liveGlow{0%,100%{box-shadow:0 0 0 0 rgba(47,179,68,.55)}50%{box-shadow:0 0 0 9px rgba(47,179,68,0)}}
+
+/* ===== 舞台 ===== */
+main{display:flex;flex-direction:column;min-height:0}
+#stageWrap{position:relative;flex:1;min-height:0;overflow:hidden}
+.valance{position:absolute;top:0;left:0;width:100%;height:clamp(38px,6.5vh,70px);z-index:6}
+.curtain{position:absolute;top:0;bottom:0;width:clamp(38px,5.5vw,104px);z-index:5;background:repeating-linear-gradient(90deg,#C22F2F 0 26px,#A82626 26px 52px);box-shadow:inset 0 0 34px rgba(0,0,0,.28)}
+.cL{left:0;border-right:6px solid #8F1F1F}
+.cR{right:0;border-left:6px solid #8F1F1F}
+.bunting{position:absolute;top:clamp(38px,6.5vh,70px);left:5.5%;width:89%;height:clamp(26px,4.6vh,52px);z-index:3}
+.spot{position:absolute;left:50%;top:14%;width:min(62vw,920px);height:74%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,240,180,.5),rgba(255,240,180,0) 74%);z-index:1;pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:clamp(60px,11.5vh,128px);background:linear-gradient(180deg,#EDBE79,#C98A3F);border-top:6px solid #B57A33;z-index:1}
+.floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 90px,rgba(0,0,0,.05) 90px 93px)}
+#actors{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(56px,11vw,260px);padding-bottom:clamp(28px,5.5vh,60px);z-index:8}
+.actor-slot{--ah:min(38vh,430px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+#stageWrap.tall .actor-slot{--ah:min(48vh,500px)}
+.actor{position:relative;height:var(--ah);aspect-ratio:240/320}
+.actor svg{width:100%;height:100%;display:block;overflow:visible}
+.name-tag{margin-top:-4px;background:rgba(255,255,255,.88);border:2px solid rgba(34,48,74,.15);padding:2px 16px;border-radius:999px;font-weight:800;font-size:clamp(13px,1.9vh,17px)}
+.actor-slot.turn{cursor:pointer}
+.actor-slot.turn .actor{animation:turnPulse 1s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,201,60,.9))}
+@keyframes turnPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* 气泡 */
+.bubble{position:absolute;bottom:calc(var(--ah) + 32px);left:50%;transform:translateX(-50%);z-index:7;width:max-content;background:#fff;border:4px solid var(--gold);border-radius:20px;padding:8px 20px;font-size:clamp(22px,3.8vh,44px);font-weight:800;box-shadow:var(--shadow);max-width:min(46vw,640px);text-align:center;display:flex;align-items:center;gap:12px;line-height:1.2}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-15px;margin-left:-11px;border:11px solid transparent;border-top-color:var(--gold)}
+.bubble.b-blue{border-color:#3E7BFA}
+.bubble.b-blue::after{border-top-color:#3E7BFA}
+.bubble.b-pink{border-color:#FF6B6B}
+.bubble.b-pink::after{border-top-color:#FF6B6B}
+.step3 .bubble{font-size:clamp(18px,2.7vh,30px);max-width:min(34vw,580px);padding:6px 16px}
+
+/* 音符 */
+.note{position:absolute;font-size:clamp(24px,4.4vh,40px);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.18);opacity:0;pointer-events:none;z-index:3}
+.n1{left:4%;top:4%}
+.n2{left:46%;top:-3%}
+.n3{left:84%;top:10%}
+.act-sing .note,.act-pipa .note{animation:floatUp 2.2s ease-out infinite}
+.n2{animation-delay:.7s}
+.n3{animation-delay:1.4s}
+@keyframes floatUp{0%{opacity:0;transform:translateY(18px) scale(.6) rotate(-10deg)}18%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.2) rotate(12deg)}}
+
+/* ===== 角色动作动画 ===== */
+.actor svg g{transform-box:fill-box}
+.armL,.armR{transform-origin:50% 6%}
+.legL,.legR{transform-origin:50% 4%}
+.head{transform-origin:50% 88%}
+.body{transform-origin:50% 96%}
+.mouth{transform-origin:50% 50%}
+.prop,.belt,.headband{display:none}
+.act-sing .prop-mic{display:block}
+.act-draw .prop-easel{display:block}
+.act-draw .prop-brush{display:block}
+.act-pipa .prop-pipa{display:block}
+.act-kungfu .belt{display:block}
+.act-kungfu .headband{display:block}
+
+.act-idle .body{animation:breathe 2.8s ease-in-out infinite}
+.act-idle .armL{animation:swayL 2.8s ease-in-out infinite}
+.act-idle .armR{animation:swayR 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+@keyframes swayL{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-5deg)}}
+@keyframes swayR{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+
+.act-sing .armR{animation:singR 1.5s ease-in-out infinite}
+@keyframes singR{0%,100%{transform:rotate(119deg)}50%{transform:rotate(131deg)}}
+.act-sing .armL{animation:singL 1.5s ease-in-out infinite}
+@keyframes singL{0%,100%{transform:rotate(24deg)}50%{transform:rotate(34deg)}}
+.act-sing .mouth{animation:mouthSing .5s ease-in-out infinite}
+@keyframes mouthSing{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.8)}}
+.act-sing .body{animation:singSway 1.5s ease-in-out infinite}
+@keyframes singSway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.act-sing .head{animation:headSway 1.5s ease-in-out infinite}
+@keyframes headSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+.act-dance .armL{animation:danceL .8s ease-in-out infinite alternate}
+@keyframes danceL{from{transform:rotate(28deg)}to{transform:rotate(158deg)}}
+.act-dance .armR{animation:danceR .8s ease-in-out infinite alternate}
+@keyframes danceR{from{transform:rotate(-28deg)}to{transform:rotate(-158deg)}}
+.act-dance .body{animation:danceBody .4s ease-in-out infinite alternate}
+@keyframes danceBody{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-9px) rotate(5deg)}}
+.act-dance .legL{animation:danceLegL .8s ease-in-out infinite alternate}
+@keyframes danceLegL{from{transform:rotate(12deg)}to{transform:rotate(-18deg)}}
+.act-dance .legR{animation:danceLegR .8s ease-in-out infinite alternate}
+@keyframes danceLegR{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.act-dance .head{animation:headBob .4s ease-in-out infinite alternate}
+@keyframes headBob{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+.act-kungfu .armR{animation:kfR 1.15s ease-in-out infinite}
+@keyframes kfR{0%,58%,100%{transform:rotate(-24deg)}22%{transform:rotate(-102deg)}}
+.act-kungfu .armL{animation:kfL 1.15s ease-in-out infinite}
+@keyframes kfL{0%,58%,100%{transform:rotate(24deg)}78%{transform:rotate(102deg)}}
+.act-kungfu .body{animation:kfStance .575s ease-in-out infinite alternate}
+@keyframes kfStance{from{transform:translateX(-7px) rotate(-2deg)}to{transform:translateX(7px) rotate(2deg)}}
+.act-kungfu .legL{transform:rotate(-17deg)}
+.act-kungfu .legR{transform:rotate(17deg)}
+.act-kungfu .head{animation:kfHead 1.15s ease-in-out infinite}
+@keyframes kfHead{0%,58%,100%{transform:rotate(0deg)}22%{transform:rotate(-6deg)}78%{transform:rotate(6deg)}}
+
+.act-draw .armR{animation:drawArm 1.25s ease-in-out infinite}
+@keyframes drawArm{0%,100%{transform:rotate(-44deg)}50%{transform:rotate(-24deg)}}
+.act-draw .armL{transform:rotate(38deg)}
+.act-draw .body{transform:rotate(-2deg)}
+.act-draw .head{animation:headTilt 2.5s ease-in-out infinite}
+@keyframes headTilt{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.act-draw .doodle *{stroke-dasharray:100;stroke-dashoffset:100;animation:doodleDraw 3.8s ease-in-out infinite}
+@keyframes doodleDraw{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+
+.act-pipa .armL{animation:pipaL .9s ease-in-out infinite}
+@keyframes pipaL{0%,100%{transform:rotate(-48deg)}50%{transform:rotate(-55deg)}}
+.act-pipa .armR{animation:pluck .36s ease-in-out infinite}
+@keyframes pluck{0%,100%{transform:rotate(18deg)}50%{transform:rotate(32deg)}}
+.act-pipa .body{animation:singSway 1.8s ease-in-out infinite}
+.act-pipa .head{animation:headSway 1.8s ease-in-out infinite}
+
+/* ===== 互动区 ===== */
+#panel{padding:10px 26px 4px;display:flex;justify-content:center;min-height:118px}
+.pane{width:min(1200px,96vw);display:flex;flex-direction:column;align-items:center;gap:7px}
+.hint-big{font-size:clamp(19px,2.9vh,29px);font-weight:800;display:flex;align-items:center;gap:10px}
+.hint-small{font-size:clamp(14px,2.1vh,20px);color:var(--ink-soft);font-weight:600;text-align:center}
+.chunky{background:var(--gold);border-bottom:5px solid var(--gold-d);color:var(--ink);font-weight:800;font-size:clamp(16px,2.4vh,23px);padding:9px 26px;border-radius:16px;box-shadow:var(--shadow)}
+.chunky:active{transform:translateY(3px);border-bottom-width:2px}
+.chunky.ghost{background:#fff;border:3px solid var(--ink-soft);border-bottom-width:5px}
+.q-chip{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--gold);border-radius:999px;padding:7px 22px;font-size:clamp(20px,3vh,30px);font-weight:800;box-shadow:var(--shadow)}
+
+/* 对话 */
+#dialHistory{display:flex;flex-direction:column;gap:5px;width:100%;max-height:19vh;overflow:auto;padding:0 8px}
+.dial-line{font-size:clamp(14px,2vh,19px);font-weight:600;padding:5px 14px;border-radius:13px;background:#fff;width:fit-content;max-width:72%;box-shadow:0 3px 0 rgba(34,48,74,.08)}
+.dial-line.l{align-self:flex-start;border-left:6px solid #3E7BFA}
+.dial-line.r{align-self:flex-end;border-right:6px solid #FF6B6B}
+.dial-line b{margin-right:8px;color:var(--ink-soft)}
+#dialCurrent{width:100%;display:flex;justify-content:center}
+.dial-done{max-width:100%}
+.dial-prompt{display:flex;align-items:center;gap:14px;background:#fff;border:3px dashed var(--gold-d);border-radius:18px;padding:9px 24px;font-size:clamp(17px,2.6vh,26px);font-weight:800;box-shadow:var(--shadow)}
+.dial-prompt.r{border-color:#FF6B6B}
+.dial-prompt.l{border-color:#3E7BFA}
+.dial-prompt .avatar{font-size:1.7em}
+.dial-prompt .say{color:var(--ink-soft);font-size:.78em}
+.dial-done{display:flex;align-items:center;gap:14px;font-size:clamp(19px,2.9vh,29px);font-weight:800;flex-wrap:wrap;justify-content:center}
+
+/* 配对挑战 */
+#quizHead{font-size:clamp(20px,3.2vh,32px);font-weight:800;display:flex;align-items:center;gap:10px}
+#quizOptions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.opt{background:#fff;border:3px solid var(--ink-soft);border-bottom:6px solid var(--ink-soft);border-radius:20px;padding:10px 28px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:clamp(200px,15vw,300px);box-shadow:var(--shadow);font-weight:800}
+.opt .p{font-size:clamp(19px,3vh,32px)}
+.opt .z{font-size:clamp(13px,2vh,19px);color:var(--ink-soft);font-weight:700}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);border-bottom-color:var(--ok);transform:scale(1.06)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);border-bottom-color:var(--bad);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#quizFeedback{min-height:1.45em;font-size:clamp(16px,2.5vh,24px);font-weight:800;text-align:center}
+#quizFeedback.ok{color:var(--ok)}
+#quizFeedback.bad{color:var(--bad)}
+.result{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stars{font-size:clamp(32px,5.6vh,58px);letter-spacing:6px}
+.score{font-size:clamp(21px,3.3vh,33px);font-weight:800}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
+/* ===== 才艺卡片 ===== */
+#cardsRow{display:flex;gap:clamp(10px,1.3vw,22px);justify-content:center;padding:6px 24px 16px;flex-wrap:wrap}
+.card{flex:0 1 clamp(168px,16.5vw,236px);height:clamp(136px,19.5vh,188px);perspective:900px;position:relative;cursor:pointer;outline:none}
+.card:focus-visible .card-inner{box-shadow:0 0 0 5px var(--gold)}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.3,1.2);transform-style:preserve-3d}
+.card.face-down .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px}
+.front{background:var(--c);color:#fff;border-bottom:6px solid var(--cd);box-shadow:var(--shadow)}
+.back{background:repeating-linear-gradient(45deg,#FFF3C9 0 16px,#FFE9A8 16px 32px);transform:rotateY(180deg);border:4px dashed var(--gold-d)}
+.q{font-size:clamp(42px,7.6vh,68px);font-weight:900;color:var(--gold-d);line-height:1}
+.tip{font-size:clamp(12px,1.8vh,16px);font-weight:700;color:var(--ink-soft)}
+.cicon svg{width:clamp(38px,5.8vh,56px);height:clamp(38px,5.8vh,56px)}
+.phrase{font-size:clamp(16px,2.4vh,25px);font-weight:800;text-align:center;line-height:1.15}
+.zh{font-size:clamp(12px,1.8vh,16px);opacity:.92;font-weight:700}
+.card.active{z-index:2}
+.card.active .front{outline:5px solid #fff;outline-offset:-3px;box-shadow:0 0 0 6px var(--gold),var(--shadow)}
+
+/* 朗读按钮 */
+.speak-btn{flex:0 0 auto;width:clamp(30px,4.4vh,40px);height:clamp(30px,4.4vh,40px);border-radius:50%;background:rgba(255,255,255,.92);border:2.5px solid var(--gold-d);display:inline-flex;align-items:center;justify-content:center;font-size:clamp(15px,2.2vh,20px);box-shadow:0 3px 0 rgba(34,48,74,.15)}
+.speak-btn:active{transform:translateY(2px)}
+
+/* 彩带 & 提示 */
+#confettiLayer{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.cf{position:absolute;top:-24px;width:11px;height:15px;border-radius:3px;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(112vh) rotate(560deg)}}
+#ttsNote{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(34,48,74,.92);color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;z-index:60;font-size:15px}
+
+@media (max-height:820px){
+  .actor-slot{--ah:min(34vh,360px)}
+  #stageWrap.tall .actor-slot{--ah:min(40vh,420px)}
+  #dialHistory{max-height:13vh}
+  .bubble{font-size:clamp(17px,2.6vh,28px);padding:5px 14px}
+  .card{height:clamp(104px,14vh,150px)}
+  #panel{min-height:96px}
+}
+@media (max-width:1180px){
+  .brand h1 em{display:none}
+  .step-btn{padding:6px 10px;gap:5px}
+  .step-btn i{display:none}
+}
+@media (max-width:860px){
+  body{overflow:auto;height:auto;min-height:100dvh}
+  #topbar{flex-wrap:wrap}
+  #stageWrap{min-height:52vh}
+  .bubble{max-width:82vw}
+  .actor{height:min(38vh,340px)}
+  .card{flex:1 1 30%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cf{display:none}
+  .actor-slot.turn .actor{animation:none}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="badge">人教PEP · 三年级起点 · 五年级上册 · Part A</span>
+    <h1>Unit 4 What can you do?<em>School Talent Show 校园才艺秀</em></h1>
+  </div>
+  <nav id="steps" aria-label="教学步骤">
+    <button class="step-btn active" data-step="1"><i>1</i>看动作猜词</button>
+    <button class="step-btn" data-step="2"><i>2</i>我会说 I can…</button>
+    <button class="step-btn" data-step="3"><i>3</i>对话时间</button>
+    <button class="step-btn" data-step="4"><i>4</i>配对挑战</button>
+  </nav>
+  <div id="controls">
+    <button id="btnStart">▶ 开始</button>
+    <button id="btnPause" disabled>⏸ 暂停</button>
+    <button id="btnReset">↺ 重置</button>
+  </div>
+</header>
+
+<main>
+  <section id="stageWrap" aria-label="舞台">
+    <svg class="valance" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V26 Q1150 64 1100 26 Q1050 64 1000 26 Q950 64 900 26 Q850 64 800 26 Q750 64 700 26 Q650 64 600 26 Q550 64 500 26 Q450 64 400 26 Q350 64 300 26 Q250 64 200 26 Q150 64 100 26 Q50 64 0 26 Z" fill="#D93A3A"/><path d="M0 0 H1200 V10 Q1100 30 1000 10 Q900 30 800 10 Q700 30 600 10 Q500 30 400 10 Q300 30 200 10 Q100 30 0 10 Z" fill="#B72E2E" opacity=".5"/></svg>
+    <div class="curtain cL"></div><div class="curtain cR"></div>
+    <svg class="bunting" id="bunting" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="spot"></div>
+    <div id="actors">
+      <div class="actor-slot" id="slotA">
+        <div class="bubble b-pink" id="bubbleA" hidden><span class="btxt"></span><button class="speak-btn" data-say="" aria-label="朗读句子">🔊</button></div>
+        <div class="actor act-idle" id="actorA"></div>
+        <div class="name-tag">Amy</div>
+      </div>
+      <div class="actor-slot" id="slotB" hidden>
+        <div class="bubble b-blue" id="bubbleB" hidden><span class="btxt"></span><button class="speak-btn" data-say="" aria-label="朗读句子">🔊</button></div>
+        <div class="actor act-idle" id="actorB"></div>
+        <div class="name-tag">Oliver</div>
+      </div>
+    </div>
+    <div class="floor"></div>
+  </section>
+
+  <section id="panel">
+    <div class="pane" id="pane1">
+      <div class="hint-big">👀 看动作，猜一猜 TA 在做什么</div>
+      <div class="hint-small">先大声说出词组，再点下面的卡片看答案！</div>
+      <button id="btnNextAct" class="chunky">下一个动作 ▶</button>
+    </div>
+    <div class="pane" id="pane2" hidden>
+      <div class="q-chip">What can you do?<button class="speak-btn" data-say="What can you do?" aria-label="朗读问句">🔊</button></div>
+      <div class="hint-small">点一张才艺卡片 → 看动作、听句子、跟着说 <b>I can …</b></div>
+    </div>
+    <div class="pane" id="pane3" hidden>
+      <div id="dialHistory"></div>
+      <div id="dialCurrent"></div>
+      <div class="hint-small">💡 先自己大声说一说，再点击说话的同学！</div>
+    </div>
+    <div class="pane" id="pane4" hidden>
+      <div id="quizBox" style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%">
+        <div id="quizHead"></div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback"></div>
+        <button id="btnNextQ" class="chunky" hidden>下一题 ▶</button>
+      </div>
+      <div id="quizResult" hidden></div>
+    </div>
+  </section>
+
+  <section id="cardsRow" aria-label="才艺词组卡片"></section>
+</main>
+
+<div id="confettiLayer"></div>
+<div id="ttsNote" hidden>当前浏览器不支持英语朗读，朗读按钮已隐藏（不影响其他功能）</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ================= 数据 ================= */
+var TALENTS=[
+  {id:'sing',  phrase:'sing English songs', zh:'唱英文歌', color:'#FF6B6B', dark:'#E14B4B'},
+  {id:'dance', phrase:'dance',              zh:'跳舞',     color:'#1FB6A3', dark:'#159282'},
+  {id:'kungfu',phrase:'do kung fu',         zh:'练武术',   color:'#FF9F45', dark:'#E8842A'},
+  {id:'draw',  phrase:'draw cartoons',      zh:'画卡通',   color:'#58B368', dark:'#3F9A50'},
+  {id:'pipa',  phrase:'play the pipa',      zh:'弹琵琶',   color:'#F06CA7', dark:'#D94E8C'}
+];
+var byId={},byPhrase={};
+TALENTS.forEach(function(t){byId[t.id]=t;byPhrase[t.phrase]=t;});
+var ACTS=['idle','sing','dance','kungfu','draw','pipa'];
+
+var DIALOGUE=[
+  {who:'B',say:'What can you do?',act:null},
+  {who:'A',say:'I can sing English songs!',act:'sing'},
+  {who:'B',say:'Wonderful! Can you do kung fu?',act:null},
+  {who:'A',say:"No, I can't. But I can play the pipa!",act:'pipa'},
+  {who:'B',say:'Wow! Can you draw cartoons?',act:null},
+  {who:'A',say:"Yes, I can! Let's draw together!",act:'draw'},
+  {who:'B',say:'Cool! Can you dance?',act:null},
+  {who:'A',say:'Yes, I can! Watch me!',act:'dance'}
+];
+var NAMES={A:'Amy',B:'Oliver'};
+
+var QUIZ=[
+  {act:'kungfu',options:['do kung fu','draw cartoons','play the pipa']},
+  {act:'sing',  options:['dance','sing English songs','do kung fu']},
+  {act:'pipa',  options:['play the pipa','draw cartoons','dance']}
+];
+
+var state={step:1,playing:false,paused:false,mystery:null,revealed:{},dialIdx:0,qIdx:0,qScore:0,qLocked:false};
+
+/* ================= 朗读 TTS ================= */
+var ttsOK=('speechSynthesis' in window);
+var enVoice=null;
+function loadVoice(){
+  if(!ttsOK)return;
+  var vs=speechSynthesis.getVoices()||[];
+  enVoice=vs.filter(function(v){return /^en[-_]US/i.test(v.lang)})[0]
+        ||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null;
+}
+if(ttsOK){loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}
+function speak(text){
+  if(!ttsOK||!text)return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=.82;u.pitch=1.05;
+    if(enVoice)u.voice=enVoice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if(!ttsOK){
+  $$('.speak-btn').forEach(function(b){b.style.display='none';});
+  var note=$('#ttsNote');note.hidden=false;
+  setTimeout(function(){note.hidden=true;},6000);
+}
+/* 全局朗读按钮 */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.speak-btn');
+  if(b&&b.dataset.say)speak(b.dataset.say);
+});
+
+/* ================= 角色 ================= */
+function charSVG(o){
+  var girl=o.style==='girl';
+  var hairTop=girl
+    ?'<path d="M84 86 a36 36 0 0 1 72 0 q-2 -32 -36 -32 q-34 0 -36 32 z" fill="'+o.hair+'"/>'
+    :'<path d="M84 88 a36 36 0 0 1 72 0 q0 -14 -9 -21 q-8 -13 -27 -13 q-19 0 -27 13 q-9 7 -9 21 z" fill="'+o.hair+'"/>';
+  var pig=girl?'<circle cx="79" cy="62" r="13" fill="'+o.hair+'"/><circle cx="161" cy="62" r="13" fill="'+o.hair+'"/><circle cx="85" cy="73" r="4.5" fill="#F6C244"/><circle cx="155" cy="73" r="4.5" fill="#F6C244"/>':'';
+  var skirt=girl?'<path class="skirt" d="M88 204 L152 204 L164 250 L76 250 Z" fill="'+o.skirt+'"/>':'';
+  return '<svg viewBox="0 0 240 320" aria-hidden="true">'
+  +'<ellipse cx="120" cy="303" rx="56" ry="9" fill="rgba(30,22,60,.15)"/>'
+  /* 画架（draw） */
+  +'<g class="prop prop-easel">'
+    +'<line x1="203" y1="166" x2="189" y2="296" stroke="#8A5A2B" stroke-width="7" stroke-linecap="round"/>'
+    +'<line x1="203" y1="166" x2="217" y2="296" stroke="#8A5A2B" stroke-width="7" stroke-linecap="round"/>'
+    +'<line x1="203" y1="174" x2="203" y2="292" stroke="#A9713B" stroke-width="6" stroke-linecap="round"/>'
+    +'<rect x="167" y="156" width="72" height="74" rx="5" fill="#FFFDF3" stroke="#8A5A2B" stroke-width="4"/>'
+    +'<g class="doodle" fill="none" stroke="#F06CA7" stroke-width="4" stroke-linecap="round">'
+      +'<circle cx="203" cy="191" r="19" pathLength="100"/>'
+      +'<circle cx="196" cy="186" r="2.6" pathLength="100"/>'
+      +'<circle cx="210" cy="186" r="2.6" pathLength="100"/>'
+      +'<path d="M194 197 q9 9 18 0" pathLength="100"/>'
+      +'<path d="M188 176 l4 5 M198 171 l0 7 M208 174 l-3 5" pathLength="100"/>'
+    +'</g>'
+  +'</g>'
+  /* 腿 */
+  +'<g class="legL"><rect x="97" y="208" width="17" height="74" rx="8" fill="'+o.bottom+'"/><ellipse cx="105" cy="288" rx="16" ry="8" fill="#4A3423"/></g>'
+  +'<g class="legR"><rect x="126" y="208" width="17" height="74" rx="8" fill="'+o.bottom+'"/><ellipse cx="134" cy="288" rx="16" ry="8" fill="#4A3423"/></g>'
+  /* 身体 */
+  +'<g class="body">'
+    +'<rect x="86" y="124" width="68" height="96" rx="24" fill="'+o.top+'"/>'
+    +skirt
+    +'<rect class="belt" x="88" y="200" width="64" height="13" rx="6" fill="#D64545"/>'
+    +'<rect class="belt" x="112" y="195" width="16" height="22" rx="6" fill="#F6C244"/>'
+  +'</g>'
+  /* 琵琶（pipa） */
+  +'<g class="prop prop-pipa">'
+    +'<rect x="110" y="98" width="20" height="17" rx="4" fill="#A9713B"/>'
+    +'<rect x="114" y="112" width="12" height="60" rx="4" fill="#8A5A2B"/>'
+    +'<ellipse cx="120" cy="208" rx="33" ry="41" fill="#D89B4A" stroke="#8A5A2B" stroke-width="4"/>'
+    +'<circle cx="120" cy="199" r="6" fill="#8A5A2B"/>'
+    +'<line x1="115" y1="172" x2="115" y2="243" stroke="#F7ECD4" stroke-width="1.6"/>'
+    +'<line x1="120" y1="172" x2="120" y2="243" stroke="#F7ECD4" stroke-width="1.6"/>'
+    +'<line x1="125" y1="172" x2="125" y2="243" stroke="#F7ECD4" stroke-width="1.6"/>'
+    +'<rect x="107" y="243" width="26" height="6" rx="3" fill="#8A5A2B"/>'
+  +'</g>'
+  /* 手臂 */
+  +'<g class="armL"><rect x="64" y="132" width="16" height="64" rx="8" fill="'+o.top+'"/><circle cx="72" cy="200" r="9" fill="'+o.skin+'"/></g>'
+  +'<g class="armR"><rect x="160" y="132" width="16" height="64" rx="8" fill="'+o.top+'"/><circle cx="168" cy="200" r="9" fill="'+o.skin+'"/>'
+    +'<g class="prop prop-mic"><circle cx="168" cy="197" r="11" fill="#6E6E6E"/><circle cx="164" cy="193" r="3.5" fill="#9C9C9C"/><rect x="163.5" y="206" width="9" height="14" rx="4" fill="#4E4E4E"/></g>'
+    +'<g class="prop prop-brush"><rect x="165" y="206" width="6" height="28" rx="3" fill="#8A5A2B"/><path d="M164 234 l8 0 l-4 12 z" fill="#F06CA7"/></g>'
+  +'</g>'
+  /* 头 */
+  +'<g class="head">'
+    +pig
+    +'<circle cx="120" cy="84" r="36" fill="'+o.skin+'"/>'
+    +hairTop
+    +'<rect class="headband" x="86" y="60" width="68" height="11" rx="5.5" fill="#E23D3D"/>'
+    +'<path class="headband" d="M88 66 l-17 7 l5 9 z" fill="#E23D3D"/>'
+    +'<circle cx="106" cy="88" r="4.6" fill="#33302E"/><circle cx="134" cy="88" r="4.6" fill="#33302E"/>'
+    +'<circle cx="107.6" cy="86.4" r="1.5" fill="#fff"/><circle cx="135.6" cy="86.4" r="1.5" fill="#fff"/>'
+    +'<circle cx="97" cy="99" r="6" fill="#FF9D9D" opacity=".5"/><circle cx="143" cy="99" r="6" fill="#FF9D9D" opacity=".5"/>'
+    +'<ellipse class="mouth" cx="120" cy="104" rx="9" ry="5.5" fill="#C0392B"/>'
+  +'</g>'
+  +'</svg>';
+}
+var actorA=$('#actorA'),actorB=$('#actorB');
+actorA.innerHTML=charSVG({skin:'#FFD9B3',hair:'#5B3A21',style:'girl',top:'#FF6B6B',bottom:'#3E5C76',skirt:'#FFC93C'})
+  +'<span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>';
+actorB.innerHTML=charSVG({skin:'#F2C094',hair:'#2E2A28',style:'boy',top:'#3E7BFA',bottom:'#33415C'})
+  +'<span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>';
+
+/* 彩旗 */
+(function(){
+  var cols=['#FFC93C','#4ECDC4','#FF6B6B','#58B368','#F06CA7'],s='';
+  for(var i=0;i<15;i++){var x=i*80;s+='<path d="M'+x+' 2 L'+(x+80)+' 2 L'+(x+40)+' 46 Z" fill="'+cols[i%5]+'"/>';}
+  $('#bunting').innerHTML=s;
+})();
+
+/* ================= 动作切换 ================= */
+var currentActEl=actorA;
+function clearActs(){
+  [actorA,actorB].forEach(function(a){
+    ACTS.forEach(function(x){a.classList.remove('act-'+x);});
+  });
+}
+function setAct(el,act){
+  clearActs();
+  currentActEl=el||actorA;
+  currentActEl.classList.add('act-'+act);
+  var other=(currentActEl===actorA)?actorB:actorA;
+  if(act!=='idle')other.classList.add('act-idle');
+}
+function bothAct(act){
+  clearActs();
+  [actorA,actorB].forEach(function(a){a.classList.add('act-'+act);});
+}
+
+/* ================= 气泡 ================= */
+var bubbleA=$('#bubbleA'),bubbleB=$('#bubbleB');
+function showBubble(slot,text,say){
+  var b=slot==='A'?bubbleA:bubbleB;
+  b.hidden=false;
+  b.querySelector('.btxt').textContent=text;
+  b.querySelector('.speak-btn').dataset.say=say||text;
+  if(say)speak(say);
+}
+function hideBubbles(){bubbleA.hidden=true;bubbleB.hidden=true;}
+
+/* ================= 彩带 ================= */
+function confetti(n){
+  var layer=$('#confettiLayer'),cols=['#FF6B6B','#FFC93C','#4ECDC4','#58B368','#F06CA7','#3E7BFA'];
+  for(var i=0;i<(n||30);i++){
+    var d=document.createElement('i');d.className='cf';
+    d.style.left=(Math.random()*100)+'vw';
+    d.style.background=cols[i%cols.length];
+    d.style.animationDelay=(Math.random()*.35)+'s';
+    d.style.animationDuration=(1.2+Math.random()*.9)+'s';
+    layer.appendChild(d);
+    (function(el){setTimeout(function(){el.remove();},2600);})(d);
+  }
+}
+
+/* ================= 卡片 ================= */
+function icon(id){
+  var S='fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+  var m={
+    sing:'<rect x="18" y="5" width="12" height="20" rx="6"/><path d="M12 20 a12 12 0 0 0 24 0"/><line x1="24" y1="32" x2="24" y2="38"/><line x1="16" y1="42" x2="32" y2="42"/><circle cx="38" cy="30" r="3.4"/><path d="M41.4 30 V18 l5 3"/>',
+    dance:'<circle cx="24" cy="8" r="5"/><path d="M24 13 V27"/><path d="M24 17 L11 9 M24 17 L37 9"/><path d="M24 27 L14 42 M24 27 L34 42"/>',
+    kungfu:'<circle cx="17" cy="9" r="5"/><path d="M18 14 L23 27"/><path d="M21 19 L41 13"/><path d="M20 22 L9 29"/><path d="M23 27 L11 41 M23 27 L33 42"/>',
+    draw:'<path d="M8 12 q5 -7 10 0 t10 0"/><path d="M12 36 L30 18 l7 7 L19 43 l-9 2 z"/><path d="M12 36 l7 7"/>',
+    pipa:'<rect x="20" y="2" width="8" height="6" rx="2"/><line x1="24" y1="8" x2="24" y2="18"/><ellipse cx="24" cy="31" rx="12" ry="14"/><line x1="21" y1="19" x2="21" y2="43"/><line x1="27" y1="19" x2="27" y2="43"/>'
+  };
+  return '<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'>'+m[id]+'</g></svg>';
+}
+var cardsRow=$('#cardsRow');
+TALENTS.forEach(function(t){
+  var el=document.createElement('div');
+  el.className='card face-down';el.tabIndex=0;el.setAttribute('role','button');
+  el.dataset.id=t.id;
+  el.style.setProperty('--c',t.color);el.style.setProperty('--cd',t.dark);
+  el.innerHTML='<div class="card-inner">'
+    +'<div class="face back"><span class="q">?</span><span class="tip">点我看答案</span></div>'
+    +'<div class="face front"><span class="cicon">'+icon(t.id)+'</span><span class="phrase">'+t.phrase+'</span><span class="zh">'+t.zh+'</span><button class="speak-btn" data-say="'+t.phrase+'" aria-label="朗读词组">🔊</button></div>'
+    +'</div>';
+  el.addEventListener('click',function(e){if(e.target.closest('.speak-btn'))return;onCard(t.id);});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();onCard(t.id);}});
+  cardsRow.appendChild(el);
+});
+
+function onCard(id){
+  var t=byId[id];
+  if(state.step===1){
+    var el=cardsRow.querySelector('.card[data-id="'+id+'"]');
+    var first=!state.revealed[id];
+    state.revealed[id]=true;
+    el.classList.remove('face-down');
+    setAct(actorA,id);state.mystery=id;
+    showBubble('A',t.phrase,t.phrase);
+    if(first)confetti(20);
+    if(TALENTS.every(function(x){return state.revealed[x.id];})){
+      $('.pane#pane1 .hint-small').innerHTML='<b style="color:var(--ok)">全部猜对了！点上方「② 我会说」继续 🎉</b>';
+      confetti(46);
+    }
+  }else if(state.step===2){
+    $$('.card').forEach(function(c){c.classList.toggle('active',c.dataset.id===id);});
+    setAct(actorA,id);
+    showBubble('A','I can '+t.phrase+'.','I can '+t.phrase+'.');
+  }
+}
+
+/* ================= 步骤切换 ================= */
+var panes=[$('#pane1'),$('#pane2'),$('#pane3'),$('#pane4')];
+var stageWrap=$('#stageWrap'),slotA=$('#slotA'),slotB=$('#slotB');
+function showStep(n){
+  state.step=n;
+  $$('.step-btn').forEach(function(b){b.classList.toggle('active',+b.dataset.step===n);});
+  panes.forEach(function(p,i){p.hidden=(i+1)!==n;});
+  slotB.hidden=n!==3;
+  cardsRow.hidden=n>=3;
+  stageWrap.classList.toggle('tall',n>=3);
+  stageWrap.classList.toggle('step3',n===3);
+  stopCycle();
+  if(n===1)enterStep1();
+  else if(n===2)enterStep2();
+  else if(n===3)enterStep3();
+  else enterQuiz();
+  if(state.playing&&!state.paused&&n===1)startCycle();
+}
+function enterStep1(){
+  $$('.card').forEach(function(c){c.classList.toggle('face-down',!state.revealed[c.dataset.id]);c.classList.remove('active');});
+  setAct(actorA,'idle');
+  showBubble('A','What can she do?');
+}
+function enterStep2(){
+  $$('.card').forEach(function(c){c.classList.remove('face-down');c.classList.remove('active');});
+  setAct(actorA,'idle');
+  showBubble('A','What can you do?');
+}
+$$('.step-btn').forEach(function(b){b.addEventListener('click',function(){showStep(+b.dataset.step);});});
+
+/* ---- 步骤1：看动作猜词 ---- */
+var cycleTimer=null,cycleIdx=-1;
+function startCycle(){
+  stopCycle();
+  if(state.step!==1)return;
+  cycleTimer=setInterval(nextAct,5000);
+}
+function stopCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;}}
+function nextAct(){
+  cycleIdx=(cycleIdx+1)%TALENTS.length;
+  var t=TALENTS[cycleIdx];
+  setAct(actorA,t.id);state.mystery=t.id;
+  showBubble('A','What can she do?');
+}
+$('#btnNextAct').addEventListener('click',nextAct);
+
+/* ---- 步骤3：对话 ---- */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function enterStep3(){
+  hideBubbles();
+  setAct(actorA,'idle');
+  renderDial();
+}
+function renderDial(){
+  var hist=$('#dialHistory');hist.innerHTML='';
+  DIALOGUE.slice(0,state.dialIdx).forEach(function(l){
+    var d=document.createElement('div');
+    d.className='dial-line '+(l.who==='A'?'r':'l');
+    d.innerHTML='<b>'+NAMES[l.who]+'</b>'+esc(l.say);
+    hist.appendChild(d);
+  });
+  hist.scrollTop=hist.scrollHeight;
+  slotA.classList.toggle('turn',!!DIALOGUE[state.dialIdx]&&DIALOGUE[state.dialIdx].who==='A');
+  slotB.classList.toggle('turn',!!DIALOGUE[state.dialIdx]&&DIALOGUE[state.dialIdx].who==='B');
+  var cur=$('#dialCurrent');
+  if(state.dialIdx>=DIALOGUE.length){
+    slotA.classList.remove('turn');slotB.classList.remove('turn');
+    bothAct('dance');
+    cur.innerHTML='<div class="dial-done">🎉 对话完成！Great job!'
+      +'<button class="chunky" id="btnReplay">🔁 再演一遍</button>'
+      +'<button class="chunky ghost" id="btnToQuiz">去配对挑战 ▶</button></div>';
+    $('#btnReplay').addEventListener('click',function(){state.dialIdx=0;hideBubbles();renderDial();});
+    $('#btnToQuiz').addEventListener('click',function(){showStep(4);});
+    confetti(40);
+    return;
+  }
+  var l=DIALOGUE[state.dialIdx];
+  cur.innerHTML='<button class="dial-prompt '+(l.who==='A'?'r':'l')+'" id="dialBtn">'
+    +'<span class="avatar">'+(l.who==='A'?'👧':'👦')+'</span>'
+    +'<span class="who">'+NAMES[l.who]+' 要说话了</span>'
+    +'<span class="say">点 TA 说 ▶</span></button>';
+  $('#dialBtn').addEventListener('click',advanceDial);
+}
+function advanceDial(){
+  var l=DIALOGUE[state.dialIdx];if(!l)return;
+  state.dialIdx++;
+  setAct(l.who==='A'?actorA:actorB,l.act||'idle');
+  showBubble(l.who,l.say,l.say);
+  renderDial();
+}
+slotA.addEventListener('click',function(){
+  if(state.step===3&&DIALOGUE[state.dialIdx]&&DIALOGUE[state.dialIdx].who==='A')advanceDial();
+});
+slotB.addEventListener('click',function(){
+  if(state.step===3&&DIALOGUE[state.dialIdx]&&DIALOGUE[state.dialIdx].who==='B')advanceDial();
+});
+
+/* ---- 步骤4：配对挑战 ---- */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function enterQuiz(){startQuiz();}
+function startQuiz(){
+  state.qIdx=0;state.qScore=0;
+  $('#quizBox').hidden=false;
+  $('#quizResult').hidden=true;
+  hideBubbles();
+  showQ();
+}
+function showQ(){
+  var q=QUIZ[state.qIdx];
+  state.qLocked=false;
+  setAct(actorA,q.act);
+  $('#quizHead').innerHTML='第 '+(state.qIdx+1)+' / '+QUIZ.length+' 题 · 看动作，选词组 <button class="speak-btn" data-say="What can she do?" aria-label="朗读问句">🔊</button>';
+  var box=$('#quizOptions');box.innerHTML='';
+  shuffle(q.options.slice()).forEach(function(p){
+    var b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML='<span class="p">'+p+'</span><span class="z">'+byPhrase[p].zh+'</span>';
+    b.addEventListener('click',function(){pickOpt(b,p);});
+    box.appendChild(b);
+  });
+  var f=$('#quizFeedback');f.className='';f.textContent='';
+  $('#btnNextQ').hidden=true;
+}
+function pickOpt(btn,p){
+  if(state.qLocked)return;
+  state.qLocked=true;
+  var t=byId[QUIZ[state.qIdx].act];
+  var ok=(p===t.phrase);
+  var f=$('#quizFeedback');
+  if(ok){
+    state.qScore++;
+    btn.classList.add('right');
+    confetti(30);
+    showBubble('A','I can '+t.phrase+'!','I can '+t.phrase+'.');
+    f.className='ok';
+    f.innerHTML='✅ Great! I can '+t.phrase+'.';
+    speak('Yes! I can '+t.phrase+'.');
+  }else{
+    btn.classList.add('wrong');
+    $$('#quizOptions .opt').forEach(function(b){
+      if(b.querySelector('.p').textContent===t.phrase)b.classList.add('right');
+    });
+    showBubble('A','I can '+t.phrase+'.',null);
+    f.className='bad';
+    f.innerHTML='❌ 正确搭配：<b>'+t.phrase+'</b>（'+t.zh+'）';
+    speak(t.phrase);
+  }
+  var last=(state.qIdx===QUIZ.length-1);
+  var nb=$('#btnNextQ');
+  nb.hidden=false;
+  nb.textContent=last?'看成绩 🏁':'下一题 ▶';
+}
+$('#btnNextQ').addEventListener('click',function(){
+  if(state.qIdx>=QUIZ.length-1){showResult();}
+  else{state.qIdx++;showQ();}
+});
+function showResult(){
+  var s=state.qScore;
+  $('#quizBox').hidden=true;
+  var qr=$('#quizResult');
+  qr.hidden=false;
+  qr.innerHTML='<div class="result">'
+    +'<div class="stars">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</div>'
+    +'<div class="score">'+s+' / 3 · '+(s===3?'太棒了！全对！':(s>=2?'很棒！':'再试一次吧！'))+'</div>'
+    +'<div class="row"><button class="chunky" id="btnAgain">🔁 再挑战一次</button>'
+    +'<button class="chunky ghost" id="btnBack1">↺ 回到第 1 步</button></div></div>';
+  $('#btnAgain').addEventListener('click',startQuiz);
+  $('#btnBack1').addEventListener('click',function(){resetAll();});
+  if(s===3){confetti(70);bothAct('dance');}
+  else{setAct(actorA,'idle');}
+}
+
+/* ================= 开始 / 暂停 / 重置 ================= */
+var btnStart=$('#btnStart'),btnPause=$('#btnPause'),btnReset=$('#btnReset');
+function updateCtl(){
+  btnStart.disabled=(state.playing&&!state.paused);
+  btnStart.textContent=state.paused?'▶ 继续':'▶ 开始';
+  btnStart.classList.toggle('live',state.playing&&!state.paused);
+  btnPause.disabled=!state.playing||state.paused;
+}
+btnStart.addEventListener('click',function(){
+  if(state.paused){
+    state.paused=false;
+    document.body.classList.remove('paused');
+    if(ttsOK){try{speechSynthesis.resume();}catch(e){}}
+    if(state.step===1)startCycle();
+    updateCtl();return;
+  }
+  if(state.playing)return;
+  state.playing=true;state.paused=false;
+  updateCtl();
+  if(state.step===1){startCycle();speak('Welcome to the school talent show!');}
+});
+btnPause.addEventListener('click',function(){
+  if(!state.playing||state.paused)return;
+  state.paused=true;
+  document.body.classList.add('paused');
+  stopCycle();
+  if(ttsOK){try{speechSynthesis.pause();}catch(e){}}
+  updateCtl();
+});
+function resetAll(){
+  state.playing=false;state.paused=false;
+  document.body.classList.remove('paused');
+  stopCycle();
+  if(ttsOK){try{speechSynthesis.cancel();}catch(e){}}
+  state.revealed={};state.mystery=null;state.dialIdx=0;
+  state.qIdx=0;state.qScore=0;state.qLocked=false;
+  $$('.card').forEach(function(c){c.classList.add('face-down');c.classList.remove('active');});
+  $('.pane#pane1 .hint-small').innerHTML='先大声说出词组，再点下面的卡片看答案！';
+  $('#quizResult').hidden=true;
+  $('#quizBox').hidden=false;
+  updateCtl();
+  showStep(1);
+}
+btnReset.addEventListener('click',resetAll);
+
+/* ================= 初始化 ================= */
+updateCtl();
+var hs=/^#step([1-4])$/.exec(location.hash||'');
+showStep(hs?+hs[1]:1);
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

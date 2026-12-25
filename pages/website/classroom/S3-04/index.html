@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光的反射 · 人教版八年级上册 4.2 · 交互课件</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-tag">人教版（2024）· 八年级上册 · 第四章 光现象</span>
+    <span class="brand-title">第2节 光的反射</span>
+  </div>
+  <nav class="dots" id="dots" aria-label="课件页码导航"></nav>
+</header>
+
+<main id="deck">
+
+  <!-- ========== 第1页 情境引入 ========== -->
+  <section class="page active" data-title="情境引入">
+    <p class="kicker">① 情境引入 · 从生活走向物理</p>
+    <h2>一束激光，射向墙壁，会发生什么？</h2>
+    <div class="layout-split">
+      <div class="fig-panel fig-tall">
+        <div class="fig-tabs" role="tablist">
+          <button class="seg-btn active" id="p1TabWall" role="tab">打在白墙上</button>
+          <button class="seg-btn" id="p1TabMirror" role="tab">打在平面镜上</button>
+        </div>
+        <div id="p1Scene"></div>
+        <div class="fig-ctrl">
+          <button class="btn btn-primary" id="p1Fire">发射激光 ▶</button>
+        </div>
+        <p class="fig-cap" id="p1Caption">点击「发射激光」，观察光落到墙上后发生了什么。</p>
+      </div>
+      <div class="side-col">
+        <div class="ask-card">
+          <span class="ask-badge">想一想</span>
+          <p>激光在空气中沿<b>直线</b>传播。当它遇到物体表面时，传播方向会发生什么变化？</p>
+        </div>
+        <div class="define-card">
+          <span class="define-tag">光的反射</span>
+          <p>光射到物体表面时，有一部分光会被物体表面<b>反射</b>回原来的介质中继续传播，这种现象叫做<b class="hl">光的反射</b>。</p>
+        </div>
+        <ul class="life-list">
+          <li><span>水面</span>波光粼粼——光在水面发生反射</li>
+          <li><span>镜子</span>里看见自己——光经镜面反射进入眼睛</li>
+          <li><span>月亮</span>发亮——它反射的其实是太阳光</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 第2页 认识光路 ========== -->
+  <section class="page" data-title="认识光路">
+    <p class="kicker">② 认识光路 · 五个名词</p>
+    <h2>先给"反射光路"里的每个角色起好名字</h2>
+    <div class="layout-split">
+      <div class="fig-panel fig-tall">
+        <div id="p2Fig"></div>
+        <p class="fig-cap">点击下方名词卡片，图中对应部位会高亮。</p>
+      </div>
+      <div class="side-col">
+        <button class="term-card" data-term="incident"><i>1</i><div><b>入射光线</b><span>射向镜面的光线，记作 AO</span></div></button>
+        <button class="term-card" data-term="spot"><i>2</i><div><b>入射点</b><span>入射光线射到镜面上的点，记作 O</span></div></button>
+        <button class="term-card" data-term="normal"><i>3</i><div><b>法线</b><span>过入射点、<b>垂直于镜面</b>的直线，记作 ON，画<b>虚线</b></span></div></button>
+        <button class="term-card" data-term="iangle"><i>4</i><div><b>入射角</b><span>入射光线<b>与法线</b>的夹角，记作 ∠i</span></div></button>
+        <button class="term-card" data-term="rangle"><i>5</i><div><b>反射光线</b><span>从镜面反射出去的光线，记作 OB</span></div></button>
+        <button class="term-card" data-term="rangle2"><i>6</i><div><b>反射角</b><span>反射光线<b>与法线</b>的夹角，记作 ∠r</span></div></button>
+      </div>
+    </div>
+    <div class="warn-row">
+      <div class="warn-card"><b>易错 1</b>角是与<b>法线</b>的夹角，不是与镜面的夹角！光线与镜面成 30°，入射角是 90°−30° = <b>60°</b>。</div>
+      <div class="warn-card"><b>易错 2</b>法线是为了研究问题<b>引入的辅助线</b>，不是真实光线，必须画成<b>虚线</b>。</div>
+      <div class="warn-card"><b>易错 3</b>先有入射，后有反射，只能说"<b>反射角等于入射角</b>"，不能反过来说。</div>
+    </div>
+  </section>
+
+  <!-- ========== 第3页 反射定律 ========== -->
+  <section class="page" data-title="反射定律">
+    <p class="kicker">③ 反射定律 · 拖一拖</p>
+    <h2>拖动入射光线，看看反射角怎么变</h2>
+    <div class="layout-split layout-sim">
+      <div class="fig-panel fig-sim">
+        <div id="p3Fig"></div>
+        <div class="fig-ctrl fig-ctrl-row">
+          <span class="hint">👆 拖动红色端点改变入射角</span>
+          <button class="btn" id="p3Rev">演示光路可逆 ⟲</button>
+          <button class="btn" id="p3Reset">还原</button>
+        </div>
+      </div>
+      <div class="side-col side-readout">
+        <div class="readout">
+          <div class="ro-item ro-i"><span>入射角 ∠i</span><output id="p3i">45°</output></div>
+          <div class="ro-item ro-r"><span>反射角 ∠r</span><output id="p3r">45°</output></div>
+          <div class="ro-eq" id="p3Eq">∠r = ∠i ✔</div>
+        </div>
+        <ul class="law-list">
+          <li><i>1</i><b>三线共面</b><span>反射光线、入射光线和法线在<b>同一平面</b>内</span></li>
+          <li><i>2</i><b>两线分居</b><span>反射光线、入射光线<b>分居法线两侧</b></span></li>
+          <li><i>3</i><b>两角相等</b><span><b>反射角等于入射角</b>（∠r = ∠i）</span></li>
+        </ul>
+        <div class="define-card small">
+          <span class="define-tag">光路可逆</span>
+          <p>在反射现象中，如果让光<b>逆着原反射光线</b>射入，它会<b>逆着原入射光线</b>反射出去——光路是可逆的。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 第4页 探究实验 ========== -->
+  <section class="page" data-title="探究实验">
+    <p class="kicker">④ 探究实验 · 反射光遵循什么规律</p>
+    <h2>三步实验，把规律"做"出来</h2>
+    <div class="gear-row">
+      <span class="gear-tag">实验器材</span>
+      <span class="gear-chip">平面镜</span><span class="gear-chip">可折转纸板（E、F 两面，中间留转轴 ON）</span><span class="gear-chip">激光笔</span><span class="gear-chip">量角器</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head"><i>第 1 步</i><h3>折转纸板 —— 反射光线在哪？</h3></div>
+      <div class="step-body">
+        <div class="fig-panel"><div id="p4s1"></div></div>
+        <div class="step-text">
+          <p>让激光贴着纸板 E 射向镜面上的 O 点，纸板 F 上呈现出反射光线；把纸板 F <b>向后折转</b>，F 上还看得到反射光线吗？</p>
+          <div class="fig-ctrl"><button class="btn btn-primary" id="p4Fold">向后折转纸板 F</button></div>
+          <p class="fig-cap" id="p4c1">现象：F 上呈现反射光线。</p>
+          <div class="concl">结论：反射光线、入射光线和法线在<b>同一平面</b>内。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head"><i>第 2 步</i><h3>多次测量 —— 两角有什么关系？</h3></div>
+      <div class="step-body">
+        <div class="fig-panel"><div id="p4s2"></div></div>
+        <div class="step-text">
+          <p>改变入射角，分别量出对应的反射角，把数据记入表格（<b>多次实验</b>是为了寻找普遍规律，避免偶然性）。</p>
+          <div class="fig-ctrl"><button class="btn btn-primary" id="p4Angle">改变入射角 ↻</button></div>
+          <table class="data-table" id="p4Table">
+            <caption>实验数据记录表<span>（参考记录）</span></caption>
+            <thead><tr><th>实验次数</th><th>1</th><th>2</th><th>3</th></tr></thead>
+            <tbody>
+              <tr id="p4row1"><th>入射角 i / °</th><td>30</td><td>45</td><td>60</td></tr>
+              <tr id="p4row2"><th>反射角 r / °</th><td>30</td><td>45</td><td>60</td></tr>
+            </tbody>
+          </table>
+          <div class="concl">结论：<b>反射角等于入射角</b>（∠r = ∠i）；入射角增大，反射角也随之增大。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head"><i>第 3 步</i><h3>逆着射入 —— 光路可以倒过来吗？</h3></div>
+      <div class="step-body">
+        <div class="fig-panel"><div id="p4s3"></div></div>
+        <div class="step-text">
+          <p>让光<b>逆着原来反射光线</b>的方向射向镜面，观察新的反射光沿哪个方向射出。</p>
+          <div class="fig-ctrl"><button class="btn btn-primary" id="p4Rev">让光逆着原反射光射入 ▶</button></div>
+          <p class="fig-cap" id="p4c3">虚线为原来的光路。</p>
+          <div class="concl">结论：光沿<b>原入射光线</b>的方向反射回去——在反射现象中，<b>光路是可逆的</b>。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 第5页 镜面反射与漫反射 ========== -->
+  <section class="page" data-title="两种反射">
+    <p class="kicker">⑤ 两种反射 · 镜面与漫反射</p>
+    <h2>照到镜子刺眼，照到课本不刺眼？</h2>
+    <div class="pair-grid">
+      <div class="fig-panel pair-item">
+        <h4 class="pair-title t-spec">镜面反射</h4>
+        <div id="p5Spec"></div>
+        <p class="fig-cap">反射面平滑（平面镜、平静水面）：平行光射入，反射光<b>仍平行</b>，射向<b>同一方向</b>。</p>
+      </div>
+      <div class="fig-panel pair-item">
+        <h4 class="pair-title t-diff">漫反射</h4>
+        <div id="p5Diff"></div>
+        <p class="fig-cap">反射面凹凸不平（纸张、墙面、银幕）：平行光射入，反射光射向<b>四面八方</b>。每条光线<b>仍遵循反射定律</b>。</p>
+      </div>
+    </div>
+    <table class="cmp-table">
+      <thead><tr><th>对比项</th><th class="t-spec-h">镜面反射</th><th class="t-diff-h">漫反射</th></tr></thead>
+      <tbody>
+        <tr><th>反射面</th><td>平滑光亮</td><td>粗糙不平</td></tr>
+        <tr><th>平行入射光</th><td>反射光仍平行，射向同一方向</td><td>反射光射向四面八方</td></tr>
+        <tr><th>人的感受</th><td>只能在特定方向看到；迎着反射光看<b>很刺眼</b></td><td>能从<b>各个方向</b>看清物体</td></tr>
+        <tr><th>遵循反射定律？</th><td class="ok">✔ 遵循</td><td class="ok">✔ 遵循（每条光线都遵守）</td></tr>
+        <tr><th>生活实例</th><td>黑板"反光"看不清字<br>夜间水面上的"亮带"</td><td>能从各个方向看到课本、桌椅<br>电影银幕用粗糙的白布</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 第6页 作图练习 ========== -->
+  <section class="page" data-title="作图练习">
+    <p class="kicker">⑥ 作图练习 · 先动笔，再对照</p>
+    <h2>四道作图题：请在纸上画，再点击"显示答案"</h2>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-head"><i>1</i><p>一束光射向平面镜，入射光线与<b>镜面</b>的夹角为 30°。画出反射光线，并标出反射角。</p></div>
+        <div class="q-fig" id="q1fig"></div>
+        <div class="q-ans" id="q1ans"></div>
+        <div class="fig-ctrl"><button class="btn btn-ans" data-q="q1">显示答案</button></div>
+        <p class="q-tip" id="q1tip">提示：先画法线，入射角 = 90° − 30° = ?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><i>2</i><p>一束光射向平面镜，沿图中的反射光线射出，反射光线与<b>镜面</b>的夹角为 45°。画出入射光线，并标出入射角。</p></div>
+        <div class="q-fig" id="q2fig"></div>
+        <div class="q-ans" id="q2ans"></div>
+        <div class="fig-ctrl"><button class="btn btn-ans" data-q="q2">显示答案</button></div>
+        <p class="q-tip" id="q2tip">提示：先画法线，反射角是多少？入射角呢？</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><i>3</i><p>一束光沿<b>水平方向</b>射向平面镜上的 O 点，反射光沿<b>竖直方向</b>向上射出。请确定平面镜的位置。</p></div>
+        <div class="q-fig" id="q3fig"></div>
+        <div class="q-ans" id="q3ans"></div>
+        <div class="fig-ctrl"><button class="btn btn-ans" data-q="q3">显示答案</button></div>
+        <p class="q-tip" id="q3tip">提示：法线是 ∠AOB 的角平分线，镜面垂直于法线。</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><i>4</i><p>一束光<b>垂直</b>射向平面镜。画出反射光线，并标出入射角和反射角的大小。</p></div>
+        <div class="q-fig" id="q4fig"></div>
+        <div class="q-ans" id="q4ans"></div>
+        <div class="fig-ctrl"><button class="btn btn-ans" data-q="q4">显示答案</button></div>
+        <p class="q-tip" id="q4tip">提示：反射光线沿哪个方向？入射角是多少度？</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pagenav">
+  <button class="nav-btn" id="prevBtn">← 上一页</button>
+  <div class="page-indicator"><b id="curNo">1</b><span>/ 6</span><em id="curTitle">情境引入</em></div>
+  <button class="nav-btn nav-next" id="nextBtn">下一页 →</button>
+</footer>
+
+<div class="foot-note">课件依据 人民教育出版社《物理》八年级上册（2024年版）第四章 第2节 编写 · 讲法与术语参考 21世纪教育网配套资源 · 交互演示为教学仿真</div>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

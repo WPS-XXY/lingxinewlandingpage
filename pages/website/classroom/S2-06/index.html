@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>口算速算挑战 · 20以内加减法</title>
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">±</span>
+        <div class="brand-text">
+          <h1>口算速算挑战</h1>
+          <p>20 以内加减法 · 一年级口算训练</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 开始视图 -->
+      <section id="view-start" class="view view-start" aria-label="开始界面">
+        <div class="rule-strip" role="list">
+          <div class="rule-chip" role="listitem"><span class="rule-num plus">+10</span><span>答对一题</span></div>
+          <div class="rule-chip" role="listitem"><span class="rule-num minus">−5</span><span>答错一题</span></div>
+          <div class="rule-chip" role="listitem"><span class="rule-num time">60</span><span>秒限时</span></div>
+        </div>
+        <p class="start-note">题目全部是 20 以内的加法和减法，心里算出得数，填进方框按「提交」。<br>时间一到，马上看你的总成绩！</p>
+        <button id="btn-start" class="btn-primary" type="button">开始挑战</button>
+      </section>
+
+      <!-- 答题视图 -->
+      <section id="view-play" class="view view-play hidden" aria-label="答题界面">
+        <div class="hud">
+          <div class="hud-item hud-time">
+            <span class="hud-label">剩余时间</span>
+            <span class="hud-value" id="time-left">60<small>秒</small></span>
+          </div>
+          <div class="time-track" aria-hidden="true"><div class="time-fill" id="time-fill"></div></div>
+          <div class="hud-item hud-score">
+            <span class="hud-label">当前得分</span>
+            <span class="hud-value score" id="score-now">0</span>
+            <span class="score-pop" id="score-pop" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="question" id="question" aria-live="assertive">8 + 7 = ?</div>
+          <div class="answer-row">
+            <input id="answer-input" class="answer-input" type="text" inputmode="numeric" autocomplete="off"
+                   placeholder="?" aria-label="填写得数" maxlength="2">
+            <button id="btn-submit" class="btn-primary btn-submit" type="button">提交</button>
+          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- 结算视图 -->
+      <section id="view-result" class="view view-result hidden" aria-label="成绩结算">
+        <p class="result-kicker">时间到 · 挑战结束</p>
+        <div class="result-score-wrap">
+          <span class="result-score-label">总成绩</span>
+          <span class="result-score" id="final-score">0</span>
+          <span class="result-unit">分</span>
+        </div>
+        <p class="result-title" id="result-title">继续加油！</p>
+        <dl class="result-stats">
+          <div class="stat"><dt>答对</dt><dd id="stat-correct">0 题</dd></div>
+          <div class="stat"><dt>答错</dt><dd id="stat-wrong">0 题</dd></div>
+          <div class="stat"><dt>正确率</dt><dd id="stat-accuracy">—</dd></div>
+        </dl>
+        <button id="btn-restart" class="btn-primary" type="button">再来一局</button>
+      </section>
+    </main>
+
+    <footer class="footnote">
+      <p>出题规则对齐 20 以内口算训练：和不超过 20 的加法、得数不小于 0 的减法（含进位加与退位减）</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

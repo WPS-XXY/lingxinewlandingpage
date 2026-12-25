@@ -1,0 +1,14 @@
+body{background:#edf5e9;--green:#006458;--ink:#0a3934}.stage:has(.cover.active){background:#072e2c;color:#edfff7}.slide.cover{align-items:flex-start;text-align:left;padding-left:5%;isolation:isolate;position:relative}.cover .eyebrow,.cover h1 em{color:#b6ed77}.cover h1{color:#fff;font:700 86px/1.18 Songti SC,serif;width:600px}.cover h1 em+em{color:white}.cover .sub{max-width:570px;color:#d4efe4}.cover .hint,.cover .mini span{color:#bedacf}.cover .mini .lens-mini{width:76px;height:76px}.cover .enter{background:#b6ed77;color:#07362c}.cover .enter:hover{color:white}.micro{position:absolute;right:0;top:50%;width:49%;transform:translateY(-50%);z-index:-1}.micro g{transform-origin:center;animation:drift 36s linear infinite}.micro circle{animation:pulse 5s ease infinite alternate}@keyframes drift{to{transform:rotate(360deg)}}@keyframes pulse{to{opacity:.62}}.slide:not(.cover){padding-block:12px}.q-card{font-size:24px;padding:38px}.q-card .opt{font-size:22px;padding:22px}.fill-svg-box svg{max-height:160px}.card{box-shadow:none}.lens img{animation:focusIn 1s ease-out}@keyframes focusIn{from{transform:scale(1.15);filter:blur(6px)}}
+.cover h1{font-size:72px;white-space:nowrap}.cover .sub{max-width:610px}.cover .sub br{display:none}
+.scope .lens.tint:has([src$=".svg"]),.scope .lens.tint img[src$=".svg"]{border-radius:12px;object-fit:contain;background:#fffbef}
+
+.lens{overflow:hidden;cursor:zoom-in;touch-action:none}.lens img{transition:scale .32s ease;pointer-events:none}.lens:active{cursor:move}.lens.focused img{scale:2.25}.lens:after{content:"＋";position:absolute;right:16%;bottom:10%;background:#103c32;color:white;border-radius:50%;font:700 24px/42px system-ui;width:42px;text-align:center}.lens.focused:after{content:"−"}
+.slide:has(.lv-body){padding-block:9px}
+[data-name="组织"] .points{display:contents}
+[data-name="组织"] .lv-body{grid-template-columns:40% 1fr;grid-template-rows:auto auto;gap:14px 24px;align-content:center}
+[data-name="组织"] .tbl-wrap{grid-area:1/2}
+[data-name="组织"] .amberline{grid-area:2/1}
+[data-name="组织"] .pt:not(.amberline){grid-area:2/2}
+[data-name="组织"] .pt{padding:12px 17px;align-self:start}
+[data-name="组织"] .lens{width:330px}
+[data-name="组织"] .pt p{font-size:18px;line-height:1.55}

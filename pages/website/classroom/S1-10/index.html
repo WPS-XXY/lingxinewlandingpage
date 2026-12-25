@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海陆风成因讲解 · 地理×物理交互动画</title>
+<style>
+:root{
+  --bg:#0d1f30; --panel:#142c42; --panel2:#0f2537;
+  --ink:#eaf4fb; --ink-dim:#9db8cc;
+  --accent:#ffb547; --sea:#4fc3f7;
+  --line:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+b{color:#ffd28a;font-weight:700}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 28px;border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand-mark{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.brand-sub{font-size:13px;color:var(--ink-dim)}
+.dots{display:flex;gap:9px;margin-left:auto}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink-dim);background:transparent;cursor:pointer;padding:0}
+.dot.on{background:var(--accent);border-color:var(--accent)}
+.counter{font-size:14px;color:var(--ink-dim);min-width:52px;text-align:right}
+
+/* ---------- 主区 ---------- */
+main{flex:1;overflow-y:auto;padding:20px 28px}
+.page{display:none}
+.page.active{display:block;animation:pagein .45s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.subj-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--sea);border:1px solid rgba(79,195,247,.45);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.text-col h1{font-size:clamp(22px,2.4vw,32px);line-height:1.3;margin-bottom:14px}
+.text-col p{font-size:16.5px;line-height:1.78;margin-bottom:12px}
+.question{color:#ffd28a}
+.hint{font-size:13.5px;color:var(--ink-dim)}
+
+.page-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:start}
+.anim-grid{display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr);gap:24px;align-items:start}
+.summary-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+
+/* ---------- 场景面板 ---------- */
+.scene-panel{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.scene-panel svg{width:100%;max-height:56vh;display:block;margin:0 auto}
+
+/* ---------- 场景内部 ---------- */
+.scene .sky{transition:opacity .9s}
+.scene .skyN{opacity:0}
+.scene.night .skyD{opacity:0}
+.scene.night .skyN{opacity:1}
+.scene .sun,.scene .moon,.scene .stars{transition:opacity .9s}
+.scene .moon,.scene .stars{opacity:0}
+.scene.night .sun{opacity:0}
+.scene.night .moon,.scene.night .stars{opacity:1}
+.scene .sea{fill:#2e86b8;transition:fill .9s}
+.scene.night .sea{fill:#155079}
+.scene .sea.hot{fill:#1f6f9c}
+.scene .sea.cold{fill:#2a7cab}
+.scene .land{fill:#d8b273;transition:fill .9s}
+.scene.night .land{fill:#41536a}
+.scene .land.hot{fill:#e0955a}
+.scene .land.cold{fill:#33445a}
+.scene .waves path{stroke:rgba(255,255,255,.55);fill:none;stroke-width:2.5;stroke-linecap:round;transition:stroke .9s}
+.scene.night .waves path{stroke:rgba(150,200,235,.28)}
+.scene .tuft{stroke:#5d8f4a;stroke-width:2.5;fill:none;stroke-linecap:round;transition:stroke .9s}
+.scene.night .tuft{stroke:#3f6247}
+.scene .zone-label{font-size:22px;font-weight:700;fill:rgba(23,56,79,.5);letter-spacing:6px;transition:fill .9s}
+.scene.night .zone-label{fill:rgba(220,235,250,.38)}
+.scene .note{font-size:15px;fill:#3a617a;opacity:.8;transition:fill .9s}
+.scene.night .note{fill:#8fb0c9}
+.scene .chip rect{transition:fill .9s}
+.scene .chip-temp rect{fill:rgba(255,255,255,.93)}
+.scene.night .chip-temp rect{fill:rgba(9,24,40,.82)}
+.scene .chip-temp text{font-size:17px;font-weight:700;fill:#17384f;transition:fill .9s}
+.scene.night .chip-temp text{fill:#eaf4fb}
+.scene .chip-p rect{fill:#3d7ea6}
+.scene .chip-p.lo rect{fill:#d95744}
+.scene .chip-p text{font-size:16px;font-weight:700;fill:#fff}
+.scene .chip-p{opacity:0;transition:opacity .5s}
+.scene .chip-p.show{opacity:1}
+.scene .windbadge rect{fill:#ffb547}
+.scene .windbadge text{font-size:16.5px;font-weight:800;fill:#4a2c05}
+.scene .windbadge{opacity:0;transition:opacity .5s}
+.scene .windbadge.show{opacity:1}
+.scene .uplabel{font-size:14.5px;fill:#3a617a;opacity:0;transition:opacity .5s,fill .9s}
+.scene.night .uplabel{fill:#a8c6de}
+.scene .uplabel.show{opacity:.95}
+.scene .arr{fill:none;stroke:#1d6fa3;stroke-width:5;stroke-linecap:round;stroke-dasharray:13 10;opacity:0;transition:opacity .5s,stroke .9s}
+.scene.night .arr{stroke:#cfe8ff}
+.scene .arr.show{opacity:1}
+.scene.teaser .chip-temp,.scene.teaser .arr-rise,.scene.teaser .arr-sink,
+.scene.teaser .arr-upper,.scene.teaser .chip-p,.scene.teaser .uplabel{display:none}
+@media (prefers-reduced-motion: no-preference){
+  .scene .arr.show{animation:flow 1.05s linear infinite}
+  .scene .rays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+  .scene .stars circle{animation:twinkle 3s ease-in-out infinite}
+}
+@keyframes flow{to{stroke-dashoffset:-46}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ---------- 页1 事实卡与切换 ---------- */
+.fact-row{display:flex;gap:14px;margin:16px 0}
+.fact{flex:1;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line)}
+.fact.day{background:rgba(255,181,71,.12)}
+.fact.night{background:rgba(79,195,247,.1)}
+.fact-tag{font-size:12.5px;color:var(--ink-dim)}
+.fact b{font-size:20px}
+.fact .dir{font-size:14px;color:var(--ink-dim)}
+.seg{display:flex;gap:10px;margin-top:12px;justify-content:center}
+.seg-btn{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer;min-height:44px}
+.seg-btn.active{background:var(--accent);color:#3a2406;border-color:var(--accent);font-weight:700}
+
+/* ---------- 页2 物理 ---------- */
+.formula{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;font-size:clamp(18px,1.9vw,23px);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.formula .derive{color:var(--ink-dim);font-size:.78em;margin-left:10px}
+.slider-row{display:flex;align-items:center;gap:14px;margin:10px 0 6px}
+input[type=range]{flex:1;accent-color:var(--accent);height:32px;cursor:pointer}
+.q-read{font-size:16px;min-width:112px}
+.q-read b{color:var(--accent)}
+.note-line{font-size:13px;color:var(--ink-dim);line-height:1.6}
+.thermo-panel{display:flex;gap:22px;justify-content:center;align-items:flex-end;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:24px 18px;height:100%}
+.scalebar{display:flex;flex-direction:column;justify-content:space-between;height:240px;font-size:12px;color:var(--ink-dim);padding-bottom:2px}
+.thermo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tube{width:58px;height:240px;border-radius:14px;background:#0b1c2c;border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.tube::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 47px,rgba(255,255,255,.16) 47px 48px);pointer-events:none}
+.fill{width:100%;transition:height .35s ease}
+.fill.water{background:#3f9bd8}
+.fill.sand{background:#e0995a}
+.t-read{font-size:20px;font-weight:800}
+.t-name{font-size:15px;text-align:center;line-height:1.5}
+.t-name span{font-size:12px;color:var(--ink-dim)}
+.t-calc{font-size:12.5px;color:var(--ink-dim);font-family:Menlo,Consolas,monospace}
+
+/* ---------- 页3/4 动画控制 ---------- */
+.step-chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.schip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);font-size:14px;cursor:pointer;min-height:38px}
+.schip.on{background:var(--sea);color:#06283d;border-color:var(--sea);font-weight:700}
+.caption{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.75;min-height:128px;margin-bottom:14px}
+.cap-step{display:inline-block;font-size:12.5px;color:var(--accent);border:1px solid rgba(255,181,71,.4);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.ctrl-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{min-height:44px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);font-size:15px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--accent);color:#3a2406;border-color:var(--accent);font-weight:800}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.keybox{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.keybox>b:first-child{color:var(--accent)}
+.keybox ul{margin:8px 0 0 18px;line-height:1.85;font-size:15px}
+
+/* ---------- 页5 总结 ---------- */
+.banner{background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.35);border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:17.5px;line-height:1.7;margin:12px 0 20px}
+.flow{display:flex;align-items:stretch;gap:8px}
+.fbox{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;font-size:15px;font-weight:700;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.fbox span{font-size:12.5px;color:var(--ink-dim);font-weight:400}
+.farrow{align-self:center;color:var(--accent);font-size:22px;font-weight:800;flex:none}
+.flow-note{margin-top:12px;font-size:14.5px;color:var(--ink-dim);text-align:center}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel2);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{background:rgba(255,255,255,.05);font-size:14px;color:var(--ink-dim);font-weight:600}
+.cmp tr:last-child td{border-bottom:none}
+.sig{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sig>b:first-child{color:var(--accent)}
+.sig ul{margin:8px 0 0 18px;line-height:1.85;font-size:15px}
+
+/* ---------- 底栏 ---------- */
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;border-top:1px solid var(--line);flex:none}
+.nav-title{font-size:14px;color:var(--ink-dim)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  body{overflow:auto}
+  main{overflow:visible;padding:16px 16px}
+  .page-grid,.anim-grid,.summary-grid{grid-template-columns:1fr;gap:18px}
+  .brand-sub{display:none}
+  .flow{flex-direction:column}
+  .farrow{transform:rotate(90deg)}
+  .tube{height:200px}
+  .scalebar{height:200px}
+  .tube::after{background:repeating-linear-gradient(to top,transparent 0 39px,rgba(255,255,255,.16) 39px 40px)}
+  .topbar{padding:10px 16px;flex-wrap:wrap}
+  .navbar{padding:10px 16px}
+  .scene-panel svg{max-height:none}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">海陆风成因讲解</span>
+    <span class="brand-sub">地理 × 物理 · 交互讲解</span>
+  </div>
+  <nav class="dots" id="dots" aria-label="页面导航"></nav>
+  <select style="font:18px system-ui;padding:6px 10px;border-radius:5px" id="depth" aria-label="授课路径"><option value="full">完整课程</option><option value="basic">初中地理简讲</option></select><div class="counter" id="counter">1 / 5</div>
+</header>
+
+<main id="main">
+
+  <!-- 页1 现象引入 -->
+  <section class="page active" data-title="现象引入">
+    <div class="page-grid">
+      <div class="scene-col">
+        <div class="scene-panel" id="scene1"></div>
+        <div class="seg" role="group" aria-label="昼夜切换">
+          <button class="seg-btn active" data-mode="day">白天 · 海风</button>
+          <button class="seg-btn" data-mode="night">夜晚 · 陆风</button>
+        </div>
+      </div>
+      <div class="text-col">
+        <span class="subj-tag">现象引入</span>
+        <h1>海边的风，昼夜会“掉头”</h1>
+        <p>生活在海边的人常有这样的经验：<b>白天，风从海面吹向陆地</b>；到了<b>夜晚，风又调转方向，从陆地吹向海洋</b>。这种以一天为周期、风向规律性交替的风，就叫作<b>海陆风</b>。</p>
+        <div class="fact-row">
+          <div class="fact day"><span class="fact-tag">白天</span><b>海风</b><span class="dir">近地面风向：海 → 陆</span></div>
+          <div class="fact night"><span class="fact-tag">夜晚</span><b>陆风</b><span class="dir">近地面风向：陆 → 海</span></div>
+        </div>
+        <p class="question">同一片海岸，风向为什么每天准时反转？下面分别从<b>物理</b>和<b>地理</b>两个视角拆开来看。</p>
+        <p class="hint">提示：点击左图下方的按钮切换昼夜，先观察风向如何变化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页2 物理视角 -->
+  <section class="page" data-title="物理视角 · 比热容">
+    <div class="page-grid">
+      <div class="text-col">
+        <span class="subj-tag">物理视角</span>
+        <h1>根源：海陆比热容差异</h1>
+        <p>单位质量的物体每升高 1℃ 需要吸收的热量叫<b>比热容（c）</b>。水的比热容约 <b>4.2×10³ J/(kg·℃)</b>，而砂石、干土只有约 <b>0.9×10³ J/(kg·℃)</b>——同样晒太阳，陆地"存不住热"。</p>
+        <div class="formula">Q = c·m·ΔT<span class="derive">→ ΔT = Q / (c·m)</span></div>
+        <p>拖动滑块改变吸收的热量 Q（设质量 m = 1 kg），比较海水与砂石的升温幅度：</p>
+        <div class="slider-row">
+          <input type="range" id="qSlider" min="0" max="42" step="1" value="21" aria-label="吸收热量 Q">
+          <div class="q-read">Q = <b id="qVal">21</b> kJ</div>
+        </div>
+        <p class="conclude">同样的热量，砂石升温约是海水的 <b>4.7 倍</b>；夜晚放出热量时，陆地降温也更快——于是<b>白天陆热海凉，夜晚陆冷海暖</b>。这个昼夜反转的温差，就是海陆风的"发动机"。</p>
+        <p class="note-line">* 简化示意：实际升温还受蒸发耗热、水体混合、天气等因素影响，但比热容差异是海陆温差的主要成因。</p>
+      </div>
+      <div class="viz-col">
+        <div class="thermo-panel">
+          <div class="scalebar"><span>50℃</span><span>25℃</span><span>0℃</span></div>
+          <div class="thermo">
+            <div class="tube"><div class="fill water" id="fillW"></div></div>
+            <div class="t-read" id="dT_W">+5.0℃</div>
+            <div class="t-name">海水<br><span>c = 4.2 kJ/(kg·℃)</span></div>
+            <div class="t-calc" id="calcW">21 ÷ 4.2 = 5.0℃</div>
+          </div>
+          <div class="thermo">
+            <div class="tube"><div class="fill sand" id="fillS"></div></div>
+            <div class="t-read" id="dT_S">+23.3℃</div>
+            <div class="t-name">砂石<br><span>c ≈ 0.9 kJ/(kg·℃)</span></div>
+            <div class="t-calc" id="calcS">21 ÷ 0.9 = 23.3℃</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页3 白天海风 -->
+  <section class="page" data-title="白天 · 海风">
+    <div class="anim-grid">
+      <div class="scene-col">
+        <div class="scene-panel" id="scene3"></div>
+        <div class="step-chips" id="chips3"></div>
+      </div>
+      <div class="text-col">
+        <span class="subj-tag">地理视角 · 过程演示</span>
+        <h1>白天 · 海风这样形成</h1>
+        <div class="caption" id="cap3"></div>
+        <div class="ctrl-row">
+          <button class="btn ghost sm" id="reset3">⟲ 重置</button>
+          <button class="btn ghost sm" id="prev3">◀ 上一步</button>
+          <button class="btn primary sm" id="play3">▶ 播放</button>
+          <button class="btn ghost sm" id="next3">下一步 ▶</button>
+        </div>
+        <div class="keybox">
+          <b>关键点</b>
+          <ul>
+            <li>陆地比热容小 → 升温快，近地面形成<b>低压</b></li>
+            <li>海洋升温慢 → 相对低温，近地面为<b>高压</b></li>
+            <li>近地面空气：高压（海）→ 低压（陆）＝ <b>海风</b></li>
+            <li>高空风向相反，与近地面构成<b>闭合环流</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页4 夜晚陆风 -->
+  <section class="page" data-title="夜晚 · 陆风">
+    <div class="anim-grid">
+      <div class="scene-col">
+        <div class="scene-panel" id="scene4"></div>
+        <div class="step-chips" id="chips4"></div>
+      </div>
+      <div class="text-col">
+        <span class="subj-tag">地理视角 · 过程演示</span>
+        <h1>夜晚 · 陆风这样形成</h1>
+        <div class="caption" id="cap4"></div>
+        <div class="ctrl-row">
+          <button class="btn ghost sm" id="reset4">⟲ 重置</button>
+          <button class="btn ghost sm" id="prev4">◀ 上一步</button>
+          <button class="btn primary sm" id="play4">▶ 播放</button>
+          <button class="btn ghost sm" id="next4">下一步 ▶</button>
+        </div>
+        <div class="keybox">
+          <b>关键点</b>
+          <ul>
+            <li>陆地比热容小 → 降温快，近地面形成<b>高压</b></li>
+            <li>海洋降温慢 → 相对温暖，近地面为<b>低压</b></li>
+            <li>近地面空气：高压（陆）→ 低压（海）＝ <b>陆风</b></li>
+            <li>与白天相反，环流方向整体<b>反转</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页5 总结 -->
+  <section class="page" data-title="总结与地理意义">
+    <div class="summary-grid">
+      <div class="sum-left">
+        <span class="subj-tag">综合总结</span>
+        <h1>热力环流闭环</h1>
+        <div class="banner">海陆风 = <b>热力环流</b>在海陆交界处的昼夜表现，根源是<b>海陆热力性质差异</b>（比热容不同）。</div>
+        <div class="flow">
+          <div class="fbox">地面冷热不均</div><div class="farrow">→</div>
+          <div class="fbox">空气垂直运动<span>热上升 · 冷下沉</span></div><div class="farrow">→</div>
+          <div class="fbox">同一水平面<span>产生气压差</span></div><div class="farrow">→</div>
+          <div class="fbox">大气水平运动<span>风</span></div>
+        </div>
+        <div class="flow-note">白天：陆热海凉 → 海风 ｜ 夜晚：陆冷海暖 → 陆风</div>
+      </div>
+      <div class="sum-right">
+        <table class="cmp">
+          <tr><th>项目</th><th>白天（海风）</th><th>夜晚（陆风）</th></tr>
+          <tr><td>陆地温度</td><td>高（升温快）</td><td>低（降温快）</td></tr>
+          <tr><td>海面温度</td><td>相对低</td><td>相对高</td></tr>
+          <tr><td>近地面气压</td><td>陆地低压 · 海洋高压</td><td>陆地高压 · 海洋低压</td></tr>
+          <tr><td>近地面风向</td><td>海 → 陆</td><td>陆 → 海</td></tr>
+        </table>
+        <div class="sig">
+          <b>地理意义</b>
+          <ul>
+            <li><b>调节气温</b>：白天海风送来凉爽湿润的空气，抑制沿海午后酷热</li>
+            <li><b>影响天气</b>：海风锋午后易触发沿海低云与阵雨；夜间陆风利于近岸雾的形成</li>
+            <li><b>实际应用</b>：沿海城市通风廊道规划、风电场选址、污染物扩散评估都要考虑海陆风环流</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="navbar">
+  <button id="prevBtn" class="btn ghost">← 上一页</button>
+  <div class="nav-title" id="navTitle">现象引入</div>
+  <button id="nextBtn" class="btn primary">下一页 →</button>
+</footer>
+
+<script>
+const $ = (s, r=document)=>r.querySelector(s);
+const $$ = (s, r=document)=>[...r.querySelectorAll(s)];
+
+/* ================= 场景模板 ================= */
+function sceneSVG(p){
+  const rays = Array.from({length:8},(_,i)=>{
+    const a=i*Math.PI/4, c=Math.cos(a), s=Math.sin(a);
+    return `<line x1="${(890+44*c).toFixed(1)}" y1="${(84+44*s).toFixed(1)}" x2="${(890+58*c).toFixed(1)}" y2="${(84+58*s).toFixed(1)}"/>`;
+  }).join('');
+  const stars = Array.from({length:14},(_,i)=>{
+    const x=40+(i*137)%660, y=30+(i*89)%180, r=(1.4+(i%3)*0.5).toFixed(1);
+    return `<circle cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i*0.37).toFixed(2)}s"/>`;
+  }).join('');
+  return `<svg class="scene" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="海陆风剖面示意图">
+  <defs>
+    <linearGradient id="${p}skyD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#79b8e3"/><stop offset="100%" stop-color="#eaf7fe"/>
+    </linearGradient>
+    <linearGradient id="${p}skyN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1626"/><stop offset="100%" stop-color="#1e3d60"/>
+    </linearGradient>
+    <mask id="${p}mm"><rect width="1000" height="520" fill="#fff"/><circle cx="898" cy="72" r="27" fill="#000"/></mask>
+    <marker id="${p}mD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1d6fa3"/>
+    </marker>
+    <marker id="${p}mN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#cfe8ff"/>
+    </marker>
+  </defs>
+  <rect class="sky skyD" x="0" y="0" width="1000" height="345" fill="url(#${p}skyD)"/>
+  <rect class="sky skyN" x="0" y="0" width="1000" height="345" fill="url(#${p}skyN)"/>
+  <g class="stars" fill="#fff">${stars}</g>
+  <g class="sun">
+    <g class="rays" stroke="#ffd97a" stroke-width="5" stroke-linecap="round">${rays}</g>
+    <circle cx="890" cy="84" r="34" fill="#ffcf4d"/>
+    <circle cx="890" cy="84" r="25" fill="#ffe08a"/>
+  </g>
+  <g class="moon">
+    <circle cx="880" cy="85" r="32" fill="#eef2f8" mask="url(#${p}mm)"/>
+    <circle cx="836" cy="58" r="2" fill="#fff" opacity=".9"/>
+    <circle cx="934" cy="126" r="1.6" fill="#fff" opacity=".7"/>
+  </g>
+  <path class="sea" d="M0,346 Q60,334 120,346 T240,346 T360,346 T440,346 L440,520 L0,520 Z"/>
+  <g class="waves">
+    <path d="M30,420 q22,-9 44,0 t44,0"/>
+    <path d="M120,448 q22,-9 44,0 t44,0"/>
+  </g>
+  <path class="land" d="M440,520 L440,346 Q480,336 530,342 L1000,342 L1000,520 Z"/>
+  <g class="tuftset">
+    <path class="tuft" d="M620,341 l-4,-12 M626,341 l0,-14 M632,341 l4,-12"/>
+    <path class="tuft" d="M700,341 l-4,-11 M706,341 l0,-13 M712,341 l4,-11"/>
+    <path class="tuft" d="M860,341 l-4,-12 M866,341 l0,-14 M872,341 l4,-12"/>
+    <path class="tuft" d="M930,341 l-4,-11 M936,341 l0,-13 M942,341 l4,-11"/>
+  </g>
+  <text class="zone-label" x="200" y="492" text-anchor="middle">海 洋</text>
+  <text class="zone-label" x="760" y="492" text-anchor="middle">陆 地</text>
+  <text class="note" x="500" y="26" text-anchor="middle">海陆风剖面示意图 · 温度为示例数值</text>
+  <g class="chip chip-temp chip-seaT"><rect x="140" y="361" width="120" height="34" rx="10"/><text x="200" y="384" text-anchor="middle">海面 24℃</text></g>
+  <g class="chip chip-temp chip-landT"><rect x="700" y="361" width="120" height="34" rx="10"/><text x="760" y="384" text-anchor="middle">陆地 26℃</text></g>
+  <g class="chip chip-p p-ss"><rect x="62" y="253" width="96" height="30" rx="9"/><text x="110" y="274" text-anchor="middle">高压</text></g>
+  <g class="chip chip-p p-ls"><rect x="792" y="253" width="96" height="30" rx="9"/><text x="840" y="274" text-anchor="middle">低压</text></g>
+  <g class="chip chip-p p-su"><rect x="62" y="135" width="96" height="30" rx="9"/><text x="110" y="156" text-anchor="middle">低压</text></g>
+  <g class="chip chip-p p-lu"><rect x="792" y="135" width="96" height="30" rx="9"/><text x="840" y="156" text-anchor="middle">高压</text></g>
+  <path class="arr arr-rise" d="M760,295 L760,135" marker-end="url(#${p}mD)"/>
+  <path class="arr arr-sink" d="M200,135 L200,295" marker-end="url(#${p}mD)"/>
+  <path class="arr arr-upper" d="M730,95 L250,95" marker-end="url(#${p}mD)"/>
+  <path class="arr arr-surface" d="M230,315 L710,315" marker-end="url(#${p}mD)"/>
+  <text class="uplabel" x="480" y="80" text-anchor="middle">高空空气回流</text>
+  <g class="windbadge"><rect x="365" y="273" width="230" height="32" rx="16"/><text x="480" y="295" text-anchor="middle">近地面：海风（海 → 陆）</text></g>
+</svg>`;
+}
+
+/* ================= 昼夜模式数据 ================= */
+const DAY={
+  temps:{start:{land:26,sea:24},end:{land:32,sea:25}},
+  riseX:760,sinkX:200,upper:[730,250],surface:[230,710],
+  windFull:'近地面：海风（海 → 陆）',
+  pSurfSea:'高压',pSurfLand:'低压',pUpSea:'低压',pUpLand:'高压',
+  chipNames:['受热不均','垂直运动','气压差异','风的形成'],
+  caps:[
+    '清晨初始状态：海陆温度接近，空气基本静止，没有明显的风。',
+    '<b>受热不均</b>：太阳同时加热海面与陆地。陆地比热容小、升温快（示例 26→32℃）；海水比热容大、升温慢（24→25℃）。',
+    '<b>垂直运动</b>：陆地上暖空气受热膨胀<b>上升</b>；海面上相对偏冷的空气<b>下沉</b>补充。',
+    '<b>气压差异</b>：空气上升使近地面陆地空气密度减小、形成<b>低压</b>；海洋近地面空气堆积为<b>高压</b>。高空则相反：陆地上空高压、海洋上空低压。',
+    '<b>风的形成</b>：同一水平面上，空气由高压流向低压——近地面风从海洋吹向陆地，形成<b>海风</b>；高空空气回流到海洋上空下沉，<b>热力环流闭合</b>。'
+  ]
+};
+const NIGHT={
+  temps:{start:{land:22,sea:21},end:{land:15,sea:20}},
+  riseX:200,sinkX:760,upper:[250,730],surface:[710,230],
+  windFull:'近地面：陆风（陆 → 海）',
+  pSurfSea:'低压',pSurfLand:'高压',pUpSea:'高压',pUpLand:'低压',
+  chipNames:['冷却不均','垂直运动','气压差异','风的形成'],
+  caps:[
+    '傍晚初始状态：白天积累的温差开始消退，海陆温度接近。',
+    '<b>冷却不均</b>：日落后陆地放热快、迅速降温（示例 22→15℃）；海水降温慢，相对温暖（21→20℃）。',
+    '<b>垂直运动</b>：海面上较暖的空气<b>上升</b>；陆地上冷却的空气<b>下沉</b>。',
+    '<b>气压差异</b>：近地面海洋形成<b>低压</b>，陆地形成<b>高压</b>；高空相反：海洋上空高压、陆地上空低压。',
+    '<b>风的形成</b>：近地面空气从陆地（高压）流向海洋（低压），形成<b>陆风</b>；高空空气回流，<b>热力环流闭合</b>。'
+  ]
+};
+
+/* ================= 场景实例 ================= */
+function makeScene(mount, prefix, kind){
+  mount.innerHTML = sceneSVG(prefix);
+  const root = mount.querySelector('.scene');
+  if(kind==='teaser') root.classList.add('teaser');
+  const q = s=>mount.querySelector(s);
+  const el = {
+    rise:q('.arr-rise'), sink:q('.arr-sink'), upper:q('.arr-upper'), surf:q('.arr-surface'),
+    pSS:q('.p-ss'), pLS:q('.p-ls'), pSU:q('.p-su'), pLU:q('.p-lu'),
+    wind:q('.windbadge'), windT:q('.windbadge text'), uplabel:q('.uplabel'),
+    seaT:q('.chip-seaT text'), landT:q('.chip-landT text'),
+    sea:q('.sea'), land:q('.land')
+  };
+  let night=false, step=0;
+  let disp={land:26,sea:24}, tweenRAF=null;
+
+  function setP(node, txt){
+    node.classList.toggle('lo', txt==='低压');
+    node.querySelector('text').textContent = txt;
+  }
+  function layout(){
+    const M = night?NIGHT:DAY;
+    el.rise.setAttribute('d',`M ${M.riseX} 295 L ${M.riseX} 135`);
+    el.sink.setAttribute('d',`M ${M.sinkX} 135 L ${M.sinkX} 295`);
+    el.upper.setAttribute('d',`M ${M.upper[0]} 95 L ${M.upper[1]} 95`);
+    el.surf.setAttribute('d',`M ${M.surface[0]} 315 L ${M.surface[1]} 315`);
+    setP(el.pSS, M.pSurfSea); setP(el.pLS, M.pSurfLand);
+    setP(el.pSU, M.pUpSea);   setP(el.pLU, M.pUpLand);
+    el.windT.textContent = M.windFull;
+    const m = night?`url(#${prefix}mN)`:`url(#${prefix}mD)`;
+    [el.rise,el.sink,el.upper,el.surf].forEach(a=>a.setAttribute('marker-end',m));
+  }
+  function paintTemps(){
+    el.landT.textContent = `陆地 ${Math.round(disp.land)}℃`;
+    el.seaT.textContent  = `海面 ${Math.round(disp.sea)}℃`;
+  }
+  function tweenTemps(target){
+    cancelAnimationFrame(tweenRAF);
+    const from={...disp}, t0=performance.now(), dur=900;
+    const f = t=>{
+      const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      disp.land=from.land+(target.land-from.land)*e;
+      disp.sea =from.sea +(target.sea -from.sea )*e;
+      paintTemps();
+      if(k<1) tweenRAF=requestAnimationFrame(f);
+    };
+    tweenRAF=requestAnimationFrame(f);
+  }
+  function applyStep(n, instant){
+    step=n;
+    const M = night?NIGHT:DAY;
+    const on = i=>n>=i;
+    el.rise.classList.toggle('show', on(2));
+    el.sink.classList.toggle('show', on(2));
+    el.upper.classList.toggle('show', on(4));
+    el.surf.classList.toggle('show', on(4));
+    [el.pSS,el.pLS,el.pSU,el.pLU].forEach(c=>c.classList.toggle('show', on(3)));
+    el.wind.classList.toggle('show', on(4));
+    el.uplabel.classList.toggle('show', on(4));
+    const target = on(1)? M.temps.end : M.temps.start;
+    if(instant){ disp={land:target.land,sea:target.sea}; paintTemps(); }
+    else tweenTemps(target);
+    el.land.classList.toggle('hot',  !night && on(1));
+    el.land.classList.toggle('cold',  night && on(1));
+    el.sea.classList.toggle('hot',    night && on(1));
+    el.sea.classList.toggle('cold',  !night && on(1));
+  }
+  function setNight(n){
+    night=n;
+    root.classList.toggle('night',n);
+    layout();
+    if(kind==='teaser'){
+      el.surf.classList.add('show');
+      el.wind.classList.add('show');
+    }else{
+      applyStep(step,true);
+    }
+  }
+  layout();
+  return { setNight, setStep:(n,instant)=>applyStep(n,!!instant), get step(){return step;} };
+}
+
+/* ================= 分页导航 ================= */
+const pages = $$('.page');
+const dotsBox = $('#dots');
+pages.forEach((pg,i)=>{
+  const b=document.createElement('button');
+  b.className='dot';
+  b.setAttribute('aria-label',`第${i+1}页 ${pg.dataset.title}`);
+  b.addEventListener('click',()=>goto(i));
+  dotsBox.appendChild(b);
+});
+let cur = 0;
+const players = [];
+function stopAllPlayers(){ players.forEach(pl=>pl.stop()); }
+const depth=document.getElementById('depth')
+depth.onchange=()=>{dotsBox.children[1].hidden=depth.value==='basic';goto(cur===1?0:cur)}
+function goto(n){
+  const simple=depth.value==='basic'
+  if(simple&&n===1)n=cur>1?0:2;
+  if(n<0||n>=pages.length) return;
+  stopAllPlayers();
+  pages[cur].classList.remove('active');
+  cur = n;
+  pages[cur].classList.add('active');
+  $$('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  $('#counter').textContent = `${cur+1-(simple&&cur>1?1:0)} / ${pages.length-Number(simple)}`;
+  $('#navTitle').textContent = pages[cur].dataset.title;
+  $('#prevBtn').disabled = cur===0;
+  $('#nextBtn').disabled = cur===pages.length-1;
+  $('#main').scrollTop = 0;
+}
+$('#prevBtn').addEventListener('click',()=>goto(cur-1));
+$('#nextBtn').addEventListener('click',()=>goto(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input')) return;
+  if(e.key==='ArrowRight') goto(cur+1);
+  if(e.key==='ArrowLeft')  goto(cur-1);
+});
+
+/* ================= 页1 昼夜切换 ================= */
+const scene1 = makeScene($('#scene1'),'s1','teaser');
+scene1.setNight(false);
+$$('.seg-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $$('.seg-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    scene1.setNight(btn.dataset.mode==='night');
+  });
+});
+
+/* ================= 页2 比热容滑块 ================= */
+const slider=$('#qSlider');
+function updQ(){
+  const Q=+slider.value;
+  $('#qVal').textContent=Q;
+  const dW=Q/4.2, dS=Q/0.9;
+  $('#dT_W').textContent=`+${dW.toFixed(1)}℃`;
+  $('#dT_S').textContent=`+${dS.toFixed(1)}℃`;
+  $('#fillW').style.height=(dW/50*100)+'%';
+  $('#fillS').style.height=(Math.min(dS,50)/50*100)+'%';
+  $('#calcW').textContent=`${Q} ÷ 4.2 = ${dW.toFixed(1)}℃`;
+  $('#calcS').textContent=`${Q} ÷ 0.9 = ${dS.toFixed(1)}℃`;
+}
+slider.addEventListener('input',updQ);
+updQ();
+
+/* ================= 页3/4 分步播放器 ================= */
+function makePlayer(sceneApi, chipsBox, capBox, ids, modeKey){
+  const M = modeKey==='day'?DAY:NIGHT;
+  let step=0, timer=null, playing=false;
+  const chipEls = M.chipNames.map((name,i)=>{
+    const b=document.createElement('button');
+    b.className='schip';
+    b.textContent=`${i+1} ${name}`;
+    b.addEventListener('click',()=>{ stop(); set(i+1); });
+    chipsBox.appendChild(b);
+    return b;
+  });
+  function render(){
+    capBox.innerHTML = `<span class="cap-step">步骤 ${step} / 4</span><br>` + M.caps[step];
+    chipEls.forEach((c,i)=>c.classList.toggle('on', step===i+1));
+    sceneApi.setStep(step);
+  }
+  function set(n){ step=Math.max(0,Math.min(4,n)); render(); }
+  function setLabel(){
+    $(ids.play).textContent = playing ? '⏸ 暂停' : (step>=4 ? '▶ 重播' : '▶ 播放');
+  }
+  function stop(){ playing=false; clearInterval(timer); timer=null; setLabel(); }
+  function play(){
+    if(playing){ stop(); return; }
+    if(step>=4) set(0);
+    playing=true; setLabel();
+    set(step+1);
+    timer=setInterval(()=>{
+      if(step>=4){ stop(); return; }
+      set(step+1);
+    },2600);
+  }
+  $(ids.reset).addEventListener('click',()=>{ stop(); set(0); });
+  $(ids.prev).addEventListener('click',()=>{ stop(); set(step-1); });
+  $(ids.next).addEventListener('click',()=>{ stop(); set(step+1); });
+  $(ids.play).addEventListener('click',play);
+  set(0); setLabel();
+  return { stop };
+}
+
+const scene3 = makeScene($('#scene3'),'s3','full');
+scene3.setNight(false);
+players.push(makePlayer(scene3, $('#chips3'), $('#cap3'),
+  {reset:'#reset3',prev:'#prev3',play:'#play3',next:'#next3'}, 'day'));
+
+const scene4 = makeScene($('#scene4'),'s4','full');
+scene4.setNight(true);
+players.push(makePlayer(scene4, $('#chips4'), $('#cap4'),
+  {reset:'#reset4',prev:'#prev4',play:'#play4',next:'#next4'}, 'night'));
+
+/* ================= 初始化（支持 #p1~#p5 深链） ================= */
+const hashPage = parseInt((location.hash||'').replace('#p',''),10);
+goto(Number.isInteger(hashPage)&&hashPage>=1&&hashPage<=pages.length ? hashPage-1 : 0);
+</script>
+<script src="design.js"></script></body>
+</html>

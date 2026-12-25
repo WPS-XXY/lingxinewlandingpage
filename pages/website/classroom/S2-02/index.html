@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>乘法口诀快乐练习</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="grass"></div>
+    <span class="flower f1">🌼</span>
+    <span class="flower f2">🌷</span>
+    <span class="flower f3">🍄</span>
+  </div>
+
+  <main id="app">
+    <!-- ① 开始页 -->
+    <section id="screen-start" class="screen active">
+      <div class="card start-card">
+        <div class="mascot">🐣</div>
+        <h1 class="title">乘法口诀</h1>
+        <p class="subtitle">1 ~ 6 的乘法口诀 · 每轮 10 题</p>
+        <div class="range-pills" aria-label="练习范围 1 到 6">
+          <span class="pill p1">1</span><span class="pill p2">2</span><span class="pill p3">3</span>
+          <span class="pill p4">4</span><span class="pill p5">5</span><span class="pill p6">6</span>
+        </div>
+        <button id="btn-start" class="big-btn">开始采摘</button>
+        <p class="hint">连续答对 10 题有惊喜奖励哦 ✨</p>
+      </div>
+    </section>
+
+    <!-- ② 答题页 -->
+    <section id="screen-play" class="screen">
+      <div class="play-head">
+        <div class="dots" id="dots" aria-label="答题进度"></div>
+        <div class="head-badges">
+          <span class="badge badge-streak" id="streak-badge">🔥 连对 0</span>
+          <span class="badge badge-timer" id="timer">⏱ 0 秒</span>
+        </div>
+      </div>
+
+      <div class="card question-card">
+        <p class="q-label" id="q-label">第 1 题</p>
+        <div class="q-expression" id="q-expression">3 × 4 = <span class="q-mark">?</span></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="answer-zone">
+        <input id="answer-input" class="answer-input" type="text" inputmode="numeric"
+               autocomplete="off" maxlength="3" placeholder="?" aria-label="输入答案">
+        <button id="btn-submit" class="big-btn submit-btn">提交 ✔</button>
+      </div>
+    </section>
+
+    <!-- ③ 结算页 -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card">
+        <div class="mascot" id="result-mascot">🎉</div>
+        <div class="stars" id="result-stars"></div>
+        <div class="score-main">
+          <span class="score-num" id="score-rate">100%</span>
+          <span class="score-label">正确率</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-right">10 / 10</span>
+            <span class="stat-name">答对题数</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-time">1 分 20 秒</span>
+            <span class="stat-name">总用时</span>
+          </div>
+        </div>
+        <p class="cheer" id="cheer-text">口诀小达人，太厉害啦！</p>
+        <button id="btn-again" class="big-btn">再来一局 🔁</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ④ 连对10题庆祝覆盖层 -->
+  <div id="celebrate" class="celebrate hidden" role="presentation">
+    <div class="confetti-box" id="confetti-box"></div>
+    <div class="celebrate-inner">
+      <div class="celebrate-emoji">🌟🎉🌟</div>
+      <h2 class="celebrate-title">太棒啦！</h2>
+      <p class="celebrate-text">连续答对 10 题<br>你是口诀小达人！</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

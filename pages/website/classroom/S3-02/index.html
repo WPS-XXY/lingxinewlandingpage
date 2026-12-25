@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牛顿第一定律 · 初中物理课件（八年级下册）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M14 46 32 16 50 46Z' fill='%23f6f2e9'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23d97b06'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f2e9;
+  --surface:#fffdf7;
+  --ink:#2b2620;
+  --muted:#6f675a;
+  --line:#e2dac9;
+  --primary:#1f3a5f;
+  --primary-soft:#e9eef5;
+  --accent:#d97b06;
+  --accent-soft:#fdeed6;
+  --good:#2e7d4f;
+  --good-soft:#e4f1e9;
+  --bad:#b3402f;
+  --bad-soft:#f9e4df;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(43,38,32,.08);
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --font-serif:"Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:clamp(16px,1.05vw,19px);
+  line-height:1.65;
+  overflow:hidden;
+}
+.deck{position:relative;height:100dvh}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:26px clamp(16px,4vw,64px) 104px;scrollbar-width:thin}
+.slide.active{display:block}
+.slide-inner{max-width:1640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.slide:focus{outline:none}
+
+/* 页眉编号母题 */
+.slide-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--primary);padding-bottom:12px;margin-bottom:26px;flex:none}
+.slide-num{font-family:var(--font-serif);font-weight:800;font-size:clamp(2rem,3.6vw,3rem);line-height:1;color:var(--accent)}
+.slide-num small{font-size:.42em;color:var(--muted);font-weight:600;margin-left:2px}
+.slide-title{font-size:clamp(1.45rem,2.5vw,2.15rem);font-weight:700;color:var(--primary)}
+.slide-kicker{margin-left:auto;font-size:.85rem;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+
+/* 通用组件 */
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:clamp(14px,1.6vw,24px);box-shadow:var(--shadow)}
+.panel h3{color:var(--primary);font-size:clamp(1.05rem,1.5vw,1.3rem);margin-bottom:10px}
+.panel.accent{border-left:6px solid var(--accent)}
+.panel.primary{border-left:6px solid var(--primary)}
+.lawbox{
+  background:var(--accent-soft);border-left:8px solid var(--accent);
+  border-radius:var(--radius);padding:clamp(18px,2.2vw,34px) clamp(20px,2.6vw,40px);
+}
+.lawbox p{
+  font-family:var(--font-serif);font-weight:700;color:var(--ink);
+  font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.6;letter-spacing:.02em;
+}
+.lawbox p em{font-style:normal;color:var(--accent);border-bottom:4px solid var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 26px;border-radius:999px;border:2px solid var(--primary);
+  background:var(--primary);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,58,95,.25)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--primary-soft)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.btn.accent:hover{box-shadow:0 6px 16px rgba(217,123,6,.3)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+svg text{font-family:var(--font-sans)}
+
+/* 入场动画 */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slide.active .rise{animation:rise .5s ease both}
+.slide.active .rise:nth-child(2){animation-delay:.08s}
+.slide.active .rise:nth-child(3){animation-delay:.16s}
+.slide.active .rise:nth-child(4){animation-delay:.24s}
+.slide.active .rise:nth-child(5){animation-delay:.3s}
+.slide.active .rise:nth-child(6){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){
+  .slide.active .rise{animation:none}
+  .btn,.dot{transition:none}
+}
+
+/* ============ P1 封面 ============ */
+.cover{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cover-tag{display:inline-block;background:var(--primary);color:#fff;border-radius:999px;padding:6px 18px;font-size:.92rem;letter-spacing:.06em;margin-bottom:18px}
+.cover h1{font-family:var(--font-serif);font-weight:800;color:var(--primary);font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.2;letter-spacing:.04em}
+.cover .en{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);margin:8px 0 22px;letter-spacing:.12em}
+.goals{list-style:none;display:grid;gap:10px;margin-bottom:26px}
+.goals li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px}
+.goals .g-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
+.goals b{color:var(--primary)}
+.cover-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.kbd-hint{font-size:.85rem;color:var(--muted)}
+.kbd-hint kbd{border:1px solid var(--line);border-bottom-width:2.5px;border-radius:6px;background:var(--surface);padding:2px 8px;font-family:inherit;font-size:.82rem}
+.cover-art{width:100%;height:auto}
+
+/* ============ P2 历史之争 ============ */
+.big-q{font-family:var(--font-serif);font-weight:800;font-size:clamp(1.6rem,3vw,2.5rem);color:var(--primary);text-align:center;margin-bottom:26px}
+.big-q em{font-style:normal;color:var(--accent);border-bottom:5px solid var(--accent);padding-bottom:2px}
+.versus{flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2vw,28px);align-items:stretch}
+.v-col{border-radius:var(--radius);padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:12px}
+.v-col.ari{background:var(--bad-soft);border:1.5px solid #e8c7bf}
+.v-col.gal{background:var(--good-soft);border:1.5px solid #bfdcc9}
+.v-head{display:flex;align-items:center;gap:10px}
+.v-head .name{font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:700}
+.v-head .years{font-size:.85rem;color:var(--muted)}
+.v-mark{margin-left:auto;font-size:1.5rem;font-weight:800}
+.ari .v-mark{color:var(--bad)}
+.gal .v-mark{color:var(--good)}
+.v-quote{font-family:var(--font-serif);font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.8;background:rgba(255,255,255,.65);border-radius:10px;padding:14px 18px}
+.v-conc{font-size:.95rem}
+.v-conc b{padding:2px 10px;border-radius:6px}
+.ari .v-conc b{background:var(--bad);color:#fff}
+.gal .v-conc b{background:var(--good);color:#fff}
+.v-mid{display:grid;place-items:center}
+.v-mid .vs{width:64px;height:64px;border-radius:50%;background:var(--surface);border:2px solid var(--primary);display:grid;place-items:center;font-weight:800;color:var(--primary);font-family:var(--font-serif);font-size:1.4rem;box-shadow:var(--shadow)}
+.p2-foot{margin-top:22px;display:flex;justify-content:center}
+
+/* ============ P3 理想斜面 ============ */
+.p3-grid{flex:1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.steps{display:grid;gap:10px}
+.step-card{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;min-height:52px;transition:border-color .15s,background .15s}
+.step-card:hover{background:var(--primary-soft)}
+.step-card.on{border-color:var(--accent);background:var(--accent-soft)}
+.step-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.step-card .s-num{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--primary);color:var(--primary);font-weight:700;display:grid;place-items:center;font-size:.9rem;margin-top:1px}
+.step-card.on .s-num{background:var(--accent);border-color:var(--accent);color:#fff}
+.step-card b{color:var(--primary)}
+.step-card p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.p3-scene{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.p3-scene svg{width:100%;height:auto;display:block}
+
+/* ============ P4 阻力实验 ============ */
+.p4-grid{flex:1;display:grid;grid-template-columns:minmax(0,8.4fr) minmax(0,3.6fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.p4-scene{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;position:relative}
+.p4-scene svg{width:100%;height:auto;display:block}
+.p4-ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.surf-btn{flex:1;min-width:96px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:.95rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;color:var(--ink)}
+.surf-btn small{display:block;font-size:.76rem;font-weight:400;color:var(--muted)}
+.surf-btn:hover{border-color:var(--primary)}
+.surf-btn.on{border-color:var(--accent);background:var(--accent-soft)}
+.surf-btn:disabled{opacity:.5;cursor:not-allowed}
+.surf-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.surf-btn.infer{border-style:dashed;color:var(--primary)}
+.res-rows{display:grid;gap:10px}
+.res-row{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.res-row .r-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.92rem}
+.res-row .r-name{font-weight:700;color:var(--primary)}
+.res-row .r-res{color:var(--muted);font-size:.88rem}
+.res-bar{height:12px;border-radius:999px;background:#eee7d8;margin-top:8px;overflow:hidden}
+.res-bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .6s ease}
+.res-row.tested .res-bar i{width:var(--w)}
+.res-row .r-res b{color:var(--accent)}
+.p4-note{margin-top:14px;font-size:.92rem}
+
+/* ============ P5 定律 ============ */
+.timeline{display:flex;gap:clamp(10px,1.6vw,22px);margin-bottom:24px;flex-wrap:wrap}
+.t-node{flex:1;min-width:200px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;position:relative}
+.t-node::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800;font-size:1.2rem;z-index:2}
+.t-node:last-child::after{display:none}
+.t-node b{display:block;color:var(--primary);font-size:1.02rem}
+.t-node span{font-size:.86rem;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+.p5-grid{flex:1;display:grid;grid-template-columns:minmax(0,6.4fr) minmax(0,4.6fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.decode{list-style:none;display:grid;gap:12px}
+.decode li{display:flex;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px}
+.decode .d-num{flex:none;width:30px;height:30px;border-radius:8px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.92rem;margin-top:2px}
+.decode b{color:var(--primary)}
+.p5-mean{margin-top:16px;background:var(--primary);color:#fff;border-radius:var(--radius);padding:16px 22px;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.7}
+.p5-mean b{color:#ffd9a0}
+
+/* ============ P6 惯性 ============ */
+.defbox{background:var(--primary);border-radius:var(--radius);padding:clamp(16px,2vw,28px) clamp(18px,2.4vw,34px);margin-bottom:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.defbox .d-label{flex:none;background:#ffd9a0;color:var(--primary);font-weight:800;border-radius:999px;padding:6px 16px;font-size:.95rem}
+.defbox p{font-family:var(--font-serif);font-weight:700;font-size:clamp(1.3rem,2.4vw,2rem);color:#fff;line-height:1.6}
+.defbox p em{font-style:normal;color:#ffd9a0;border-bottom:3px solid #ffd9a0}
+.p6-grid{flex:1;display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,6.4fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.factlist{list-style:none;display:grid;gap:12px}
+.factlist li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;font-size:.95rem}
+.factlist .f-ico{flex:none;margin-top:2px}
+.factlist b{color:var(--primary)}
+.warn{background:var(--bad-soft);border:1.5px solid #e8c7bf;border-radius:12px;padding:12px 15px;font-size:.95rem;margin-top:12px}
+.warn b{color:var(--bad)}
+.demo-grid{display:grid;grid-template-rows:auto auto;gap:14px}
+.demo-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
+.demo-card h4{color:var(--primary);font-size:1rem;margin-bottom:4px}
+.demo-card .cap{font-size:.9rem;color:var(--muted);line-height:1.6}
+.demo-card svg{width:100%;height:auto;display:block}
+
+/* ============ P7 生活应用 ============ */
+.p7-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px);align-items:start}
+.use-col{border-radius:var(--radius);border:1.5px solid #bfdcc9;background:var(--good-soft);padding:clamp(14px,1.8vw,24px)}
+.def-col{border-radius:var(--radius);border:1.5px solid #e8c7bf;background:var(--bad-soft);padding:clamp(14px,1.8vw,24px)}
+.use-col h3,.def-col h3{display:flex;align-items:center;gap:10px;font-size:clamp(1.15rem,1.8vw,1.45rem);margin-bottom:14px}
+.use-col h3{color:var(--good)}
+.def-col h3{color:var(--bad)}
+.ex-list{list-style:none;display:grid;gap:10px}
+.ex-list li{display:flex;gap:12px;background:rgba(255,255,255,.72);border-radius:10px;padding:11px 14px;font-size:.95rem;line-height:1.6}
+.ex-list .ex-ico{flex:none;font-size:1.3rem;margin-top:1px}
+.ex-list b{color:var(--primary)}
+.howto{margin-top:20px;background:var(--surface);border:2px dashed var(--accent);border-radius:var(--radius);padding:14px 20px}
+.howto h4{color:var(--accent);margin-bottom:8px;font-size:1.02rem}
+.howto ol{padding-left:20px;display:grid;gap:5px;font-size:.94rem}
+.howto ol li::marker{color:var(--accent);font-weight:700}
+
+/* ============ P8 小结练习 ============ */
+.p8-grid{flex:1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.chain{display:grid;gap:0}
+.chain-item{background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--primary);border-radius:12px;padding:11px 15px;font-size:.94rem}
+.chain-item b{color:var(--primary)}
+.chain-link{align-self:center;color:var(--accent);font-weight:800;padding:3px 0;font-size:1.1rem}
+.score-bar{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;margin-bottom:16px;width:fit-content}
+.score-bar .sc{font-weight:800;color:var(--accent);font-size:1.05rem}
+.q-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.q-card .q-title{font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.7}
+.q-card .q-title .q-no{display:inline-block;background:var(--primary);color:#fff;border-radius:8px;padding:1px 10px;font-size:.85rem;margin-right:10px;vertical-align:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.95rem;cursor:pointer;transition:all .15s;font-family:inherit;color:var(--ink);line-height:1.55}
+.opt:hover{border-color:var(--primary)}
+.opt .o-key{flex:none;font-weight:800;color:var(--primary)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .o-key{color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .o-key{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.q-explain{display:none;margin-top:10px;border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.65}
+.q-explain.show{display:block}
+.q-explain.ok{background:var(--good-soft);color:#20573a;border:1px solid #bfdcc9}
+.q-explain.err{background:var(--bad-soft);color:#7c2a1e;border:1px solid #e8c7bf}
+.q-explain b{font-weight:800}
+
+/* ============ 底部翻页条 ============ */
+.pager{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,253,247,.94);border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 14px;box-shadow:0 8px 26px rgba(43,38,32,.16);backdrop-filter:blur(6px);
+  max-width:calc(100vw - 24px);
+}
+.pager .p-btn{min-width:88px;height:44px;border-radius:999px;border:2px solid var(--primary);background:var(--primary);color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit;transition:opacity .15s;white-space:nowrap;padding:0 14px}
+.pager .p-btn.ghost{background:transparent;color:var(--primary)}
+.pager .p-btn:hover:not([disabled]){box-shadow:0 4px 12px rgba(31,58,95,.25)}
+.pager .p-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pager .p-btn[disabled]{opacity:.35;cursor:not-allowed}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--primary);background:transparent;cursor:pointer;padding:0;transition:all .15s}
+.dot:hover{transform:scale(1.2)}
+.dot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dot.done{background:var(--primary-soft);border-color:var(--primary)}
+.dot.on{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.p-count{font-size:.9rem;color:var(--muted);font-weight:600;min-width:46px;text-align:center}
+
+/* ============ 响应式 ============ */
+@media (max-width:960px){
+  body{overflow:auto;font-size:16px}
+  .deck{height:auto;min-height:100dvh}
+  .slide{position:static;display:none;overflow:visible;padding:18px 16px 96px}
+  .slide.active{display:block}
+  .cover{grid-template-columns:1fr}
+  .versus{grid-template-columns:1fr}
+  .v-mid{padding:2px 0}
+  .v-mid .vs{width:48px;height:48px;font-size:1.1rem}
+  .p3-grid,.p4-grid,.p5-grid,.p6-grid,.p8-grid{grid-template-columns:1fr}
+  .p7-grid{grid-template-columns:1fr}
+  .slide-kicker{display:none}
+  .t-node::after{display:none}
+  .pager .p-btn{min-width:0;padding:0 12px;font-size:.85rem}
+  .p-count{display:none}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<noscript><p style="padding:24px">本课件需要启用 JavaScript 才能翻页和演示实验动画。</p></noscript>
+<main class="deck">
+
+<!-- ================= P1 封面 ================= -->
+<section class="slide active" id="p1" tabindex="-1" aria-label="第1页 封面">
+  <div class="slide-inner cover">
+    <div>
+      <div class="cover-tag rise">人教版 · 八年级下册 · 第八章 运动和力 · 第 1 节</div>
+      <h1 class="rise">牛顿第一定律</h1>
+      <p class="en rise">NEWTON'S FIRST LAW —— 运动和力的关系</p>
+      <ul class="goals rise">
+        <li><span class="g-num">1</span><span><b>知道</b>牛顿第一定律的内容，理解"力不是维持运动的原因，而是改变运动状态的原因"。</span></li>
+        <li><span class="g-num">2</span><span><b>经历</b>"阻力对物体运动的影响"实验，体会"实验 + 科学推理"的研究方法。</span></li>
+        <li><span class="g-num">3</span><span><b>理解</b>惯性是物体的固有属性，能用惯性知识解释生活中的常见现象。</span></li>
+      </ul>
+      <div class="cover-foot rise">
+        <button class="btn accent" id="startBtn" style="min-width:180px">开始上课 →</button>
+        <span class="kbd-hint">支持键盘翻页：<kbd>←</kbd> <kbd>→</kbd></span>
+      </div>
+    </div>
+    <svg class="cover-art rise" viewBox="0 0 760 480" role="img" aria-label="斜面小车示意图：小车从斜面滑下后在水平面上运动">
+      <defs>
+        <marker id="arwB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1f3a5f"/></marker>
+        <marker id="arwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#d97b06"/></marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="480" fill="none"/>
+      <polygon points="70,120 400,392 70,392" fill="#e9eef5" stroke="#1f3a5f" stroke-width="3"/>
+      <line x1="30" y1="392" x2="730" y2="392" stroke="#1f3a5f" stroke-width="4"/>
+      <line x1="430" y1="392" x2="730" y2="392" stroke="#d97b06" stroke-width="4" stroke-dasharray="14 10" opacity=".9"/>
+      <line x1="70" y1="120" x2="70" y2="392" stroke="#b9c5d6" stroke-width="2" stroke-dasharray="8 8"/>
+      <line x1="52" y1="120" x2="88" y2="120" stroke="#1f3a5f" stroke-width="3"/>
+      <text x="34" y="108" font-size="22" fill="#1f3a5f" font-weight="600">h</text>
+      <g transform="translate(205,228) rotate(34.7)">
+        <rect x="-46" y="-46" width="92" height="30" rx="9" fill="#1f3a5f"/>
+        <rect x="-30" y="-60" width="52" height="16" rx="7" fill="#33507a"/>
+        <circle cx="-26" cy="-11" r="11" fill="#2b2620" stroke="#f6f2e9" stroke-width="3"/>
+        <circle cx="26" cy="-11" r="11" fill="#2b2620" stroke="#f6f2e9" stroke-width="3"/>
+        <circle cx="-26" cy="-11" r="3" fill="#f6f2e9"/><circle cx="26" cy="-11" r="3" fill="#f6f2e9"/>
+        <line x1="52" y1="-30" x2="96" y2="-30" stroke="#d97b06" stroke-width="5" marker-end="url(#arwA)"/>
+      </g>
+      <text x="470" y="352" font-size="21" fill="#d97b06" font-weight="600">如果不再受力……?</text>
+      <text x="70" y="440" font-size="20" fill="#6f675a">运动需要力来维持吗？—— 带着这个问题开始今天的学习</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= P2 历史之争 ================= -->
+<section class="slide" id="p2" tabindex="-1" aria-label="第2页 历史之争">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">02<small>/08</small></span>
+      <h2 class="slide-title">历史之争：力与运动</h2>
+      <span class="slide-kicker">运动和力 · 问题溯源</span>
+    </header>
+    <p class="big-q rise">物体的运动，<em>需要力来维持</em>吗？</p>
+    <div class="versus rise">
+      <div class="v-col ari">
+        <div class="v-head"><span class="name">亚里士多德</span><span class="years">古希腊 · 公元前 384—前 322</span><span class="v-mark">✗</span></div>
+        <p class="v-quote">"必须有力作用在物体上，物体才能运动；不受力的作用，物体就要停下来。"</p>
+        <p class="v-conc">结论：运动 <b>需要</b> 力来维持。</p>
+        <p style="font-size:.9rem;color:var(--muted)">依据：推箱子，不推就停。看似符合日常经验，统治了两千多年。</p>
+      </div>
+      <div class="v-mid"><span class="vs">对？</span></div>
+      <div class="v-col gal">
+        <div class="v-head"><span class="name">伽利略</span><span class="years">意大利 · 1564—1642</span><span class="v-mark">✓</span></div>
+        <p class="v-quote">"如果物体在运动中不受力的作用，它的速度将保持不变，永远运动下去。"</p>
+        <p class="v-conc">结论：运动 <b>不需要</b> 力来维持。</p>
+        <p style="font-size:.9rem;color:var(--muted)">依据：理想斜面实验 + 逻辑推理（下一页详解）。</p>
+      </div>
+    </div>
+    <div class="p2-foot rise">
+      <div class="panel accent" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
+        <b style="color:var(--primary)">生活中的对照：</b>
+        <span>用力推箱子才动 —— 箱子其实一直受到<b>摩擦阻力</b>；</span>
+        <span>冰壶离手后能滑行很远 —— 冰面阻力很小。</span>
+        <span style="color:var(--accent);font-weight:700">阻止运动的，可能正是"看不见的阻力" →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P3 伽利略理想斜面 ================= -->
+<section class="slide" id="p3" tabindex="-1" aria-label="第3页 伽利略理想斜面实验">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">03<small>/08</small></span>
+      <h2 class="slide-title">伽利略的理想斜面实验</h2>
+      <span class="slide-kicker">实验 + 科学推理</span>
+    </header>
+    <div class="p3-grid">
+      <div class="p3-scene rise">
+        <svg viewBox="0 0 1080 400" role="img" aria-label="伽利略理想斜面实验示意图，右侧斜面倾角逐步减小直至放平">
+          <defs>
+            <marker id="arwB3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1f3a5f"/></marker>
+          </defs>
+          <line x1="70" y1="112" x2="1030" y2="112" stroke="#d97b06" stroke-width="2.5" stroke-dasharray="10 8" opacity=".9"/>
+          <text x="76" y="100" font-size="21" fill="#d97b06" font-weight="600">释放时的高度</text>
+          <line x1="60" y1="330" x2="1040" y2="330" stroke="#1f3a5f" stroke-width="4"/>
+          <polygon points="120,100 520,330 120,330" fill="#e9eef5" stroke="#1f3a5f" stroke-width="3"/>
+          <g id="g-s1"><polygon points="520,330 920,100 920,330" fill="#f3ede0" stroke="#1f3a5f" stroke-width="3" stroke-dasharray="none"/></g>
+          <g id="g-s2" style="display:none"><polygon points="520,330 980,180 980,330" fill="#f3ede0" stroke="#1f3a5f" stroke-width="3"/><line x1="980" y1="180" x2="1140" y2="128" stroke="#1f3a5f" stroke-width="2.5" stroke-dasharray="9 8"/><text x="906" y="158" font-size="20" fill="#d97b06" font-weight="600">还要滑得更远 ↗</text></g>
+          <g id="g-s3" style="display:none"><polygon points="520,330 1060,330 1060,352 520,352" fill="#f3ede0" stroke="#1f3a5f" stroke-width="3"/></g>
+          <g id="ball3"><circle r="15" cx="0" cy="0" fill="#d97b06"/><circle r="15" cx="0" cy="0" fill="none" stroke="#a85c04" stroke-width="2.5"/><circle cx="-5" cy="-5" r="4" fill="#ffd9a0"/></g>
+          <text id="note3" x="540" y="384" font-size="22" fill="#6f675a">点击右侧步骤，观察小球的运动</text>
+        </svg>
+      </div>
+      <div>
+        <div class="steps rise" role="group" aria-label="实验步骤">
+          <button class="step-card on" data-step="1"><span class="s-num">1</span><span><b>冲上右侧，几乎等高</b><p>小球从左侧某一高度由静止释放，冲上右侧斜面后，几乎达到原来的高度（因有摩擦，略微低一点）。</p></span></button>
+          <button class="step-card" data-step="2"><span class="s-num">2</span><span><b>倾角减小，滑得更远</b><p>减小右侧斜面的倾角，小球仍想达到原来的高度，就必须滑行更长的路程。</p></span></button>
+          <button class="step-card" data-step="3"><span class="s-num">3</span><span><b>右侧放平，永不停止</b><p>把右侧斜面放平，小球再也达不到原来的高度——它将一直运动下去。</p></span></button>
+        </div>
+        <div class="panel accent rise" style="margin-top:14px">
+          <h3>推理结论</h3>
+          <p>表面越光滑，小球滑得越远。<b style="color:var(--accent)">若完全没有摩擦，小球将以恒定的速度永远运动下去</b>——<b style="color:var(--primary)">物体的运动不需要力来维持。</b></p>
+        </div>
+        <p style="margin-top:12px;font-size:.88rem;color:var(--muted)" class="rise">※ 摩擦无法完全消除，这是在可靠事实基础上进行的"理想实验"（科学推理），不是真实做出来的实验。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P4 阻力对运动的影响 ================= -->
+<section class="slide" id="p4" tabindex="-1" aria-label="第4页 实验阻力对物体运动的影响">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">04<small>/08</small></span>
+      <h2 class="slide-title">实验：阻力对物体运动的影响</h2>
+      <span class="slide-kicker">控制变量 · 同一斜面 · 同一高度 · 静止释放</span>
+    </header>
+    <div class="p4-grid">
+      <div>
+        <div class="p4-scene rise">
+          <span class="chip" style="position:absolute;top:20px;right:20px;z-index:2">动画示意 · 距离非 1:1</span>
+          <svg viewBox="0 0 1000 360" role="img" aria-label="小车从斜面同一高度滑下，在毛巾、棉布、木板三种水平面上滑行距离不同">
+            <defs>
+              <pattern id="patTowel" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M2 12 Q7 4 12 12" stroke="#a8926b" stroke-width="2.5" fill="none"/></pattern>
+              <pattern id="patCloth" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 H16 M8 0 V16" stroke="#8fa9b8" stroke-width="1.6"/></pattern>
+              <pattern id="patWood" width="120" height="26" patternUnits="userSpaceOnUse"><path d="M8 6 H60 M40 19 H96 M84 8 H112" stroke="#c4a268" stroke-width="2" fill="none"/></pattern>
+              <marker id="arwV4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2e7d4f"/></marker>
+              <marker id="arwF4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#b3402f"/></marker>
+            </defs>
+            <polygon points="40,90 320,280 40,280" fill="#e9eef5" stroke="#1f3a5f" stroke-width="3"/>
+            <line x1="24" y1="90" x2="330" y2="90" stroke="#b9c5d6" stroke-width="2" stroke-dasharray="8 8"/>
+            <text x="150" y="74" font-size="20" fill="#1f3a5f" font-weight="600">同一高度 h</text>
+            <text x="120" y="235" font-size="19" fill="#1f3a5f">斜面</text>
+            <rect id="surfRect" x="320" y="280" width="660" height="24" fill="url(#patTowel)" stroke="#a8926b" stroke-width="2"/>
+            <text id="surfLabel" x="336" y="330" font-size="20" fill="#6f675a" font-weight="600">毛巾表面（阻力大）</text>
+            <line x1="320" y1="278" x2="980" y2="278" stroke="#1f3a5f" stroke-width="0"/>
+            <g id="markers"></g>
+            <g id="cart4">
+              <g id="cartTilt">
+                <rect x="-44" y="-44" width="88" height="28" rx="8" fill="#1f3a5f"/>
+                <rect x="-28" y="-57" width="48" height="15" rx="7" fill="#33507a"/>
+                <circle cx="-25" cy="-11" r="10.5" fill="#2b2620" stroke="#f6f2e9" stroke-width="3"/>
+                <circle cx="25" cy="-11" r="10.5" fill="#2b2620" stroke="#f6f2e9" stroke-width="3"/>
+              </g>
+              <line id="velArrow" x1="0" y1="-70" x2="46" y2="-70" stroke="#2e7d4f" stroke-width="5" marker-end="url(#arwV4)" visibility="hidden"/>
+              <line id="fricArrow" x1="-6" y1="-30" x2="-52" y2="-30" stroke="#b3402f" stroke-width="5" marker-end="url(#arwF4)" visibility="hidden"/>
+              <text id="fricLabel" x="-30" y="-40" font-size="19" fill="#b3402f" font-weight="600" text-anchor="middle" visibility="hidden">阻力</text>
+            </g>
+            <text x="40" y="330" font-size="19" fill="#6f675a">由静止释放</text>
+          </svg>
+          <div class="p4-ctrl" role="group" aria-label="选择水平面材料并演示">
+            <button class="surf-btn on" data-surf="towel">毛巾<small>阻力最大</small></button>
+            <button class="surf-btn" data-surf="cloth">棉布<small>阻力较大</small></button>
+            <button class="surf-btn" data-surf="wood">木板<small>阻力较小</small></button>
+            <button class="surf-btn infer" data-surf="smooth">绝对光滑（推理）<small>不受阻力</small></button>
+            <button class="surf-btn" id="replay4" style="flex:0 0 96px">重播 ↻</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel rise" style="margin-bottom:14px">
+          <h3>实验记录（滑行距离 · 示意）</h3>
+          <div class="res-rows">
+            <div class="res-row" id="row-towel"><div class="r-top"><span class="r-name">毛巾</span><span class="r-res">未测</span></div><div class="res-bar"><i style="--w:24%;background:#a8926b"></i></div></div>
+            <div class="res-row" id="row-cloth"><div class="r-top"><span class="r-name">棉布</span><span class="r-res">未测</span></div><div class="res-bar"><i style="--w:50%;background:#8fa9b8"></i></div></div>
+            <div class="res-row" id="row-wood"><div class="r-top"><span class="r-name">木板</span><span class="r-res">未测</span></div><div class="res-bar"><i style="--w:82%;background:#c4a268"></i></div></div>
+            <div class="res-row" id="row-smooth"><div class="r-top"><span class="r-name">绝对光滑（推理）</span><span class="r-res"><b>永远运动下去 →</b></span></div><div class="res-bar"><i style="--w:100%;background:linear-gradient(90deg,#d97b06 70%,transparent)"></i></div></div>
+          </div>
+        </div>
+        <div class="panel accent rise">
+          <h3>实验结论</h3>
+          <p>平面越光滑，小车受到的阻力越<b style="color:var(--accent)">小</b>，滑行距离越<b style="color:var(--accent)">远</b>，速度减小得越<b style="color:var(--accent)">慢</b>。</p>
+          <p style="margin-top:8px"><b style="color:var(--primary)">科学推理：</b>若水平面绝对光滑、小车不受阻力，它将以恒定的速度<b style="color:var(--accent)">永远匀速运动下去</b>。</p>
+        </div>
+        <p class="p4-note rise" style="color:var(--muted)">要点：小车必须从<b style="color:var(--primary)">同一斜面的同一高度</b>由静止滑下——保证到达水平面时的<b style="color:var(--primary)">初速度相同</b>（控制变量法）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P5 牛顿第一定律 ================= -->
+<section class="slide" id="p5" tabindex="-1" aria-label="第5页 牛顿第一定律">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">05<small>/08</small></span>
+      <h2 class="slide-title">牛顿第一定律</h2>
+      <span class="slide-kicker">站在巨人的肩膀上</span>
+    </header>
+    <div class="timeline rise">
+      <div class="t-node"><b>伽利略</b><span>理想斜面实验：运动不需要力来维持。</span></div>
+      <div class="t-node"><b>笛卡尔</b><span>补充：不受力时，物体沿直线匀速运动，不改变方向。</span></div>
+      <div class="t-node"><b>牛顿（1687）</b><span>总结概括，写入《自然哲学的数学原理》。</span></div>
+    </div>
+    <div class="lawbox rise" style="margin-bottom:24px">
+      <p>一切物体在<em>没有受到力的作用</em>时，总保持<em>静止状态</em>或<em>匀速直线运动状态</em>。</p>
+    </div>
+    <div class="p5-grid">
+      <ul class="decode rise">
+        <li><span class="d-num">1</span><span><b>"一切物体"</b>——对所有物体普遍适用：固体、液体、气体，无论静止还是运动。</span></li>
+        <li><span class="d-num">2</span><span><b>"没有受到力的作用"</b>——是理想情况，实际中不受力的物体并不存在。</span></li>
+        <li><span class="d-num">3</span><span><b>"总保持"</b>——原来静止的保持静止，原来运动的保持匀速直线运动。</span></li>
+        <li><span class="d-num">4</span><span><b>研究方法</b>——在实验基础上经过科学推理得出，<b style="color:var(--bad)">不能</b>用实验直接验证。</span></li>
+      </ul>
+      <div>
+        <div class="p5-mean rise">
+          定律揭示了运动和力的关系：<br>
+          力<b>不是</b>维持物体运动的原因，<br>
+          力<b>是改变</b>物体运动状态的原因。
+        </div>
+        <div class="panel rise" style="margin-top:14px">
+          <h3>想一想</h3>
+          <p style="font-size:.95rem">离开脚的足球还在草地上滚动，它受力吗？——受（重力、支持力、摩擦力）。它为什么最终停下？——<b style="color:var(--accent)">摩擦阻力改变了它的运动状态</b>。若阻力消失，它将一直匀速滚动下去。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P6 惯性 ================= -->
+<section class="slide" id="p6" tabindex="-1" aria-label="第6页 惯性">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">06<small>/08</small></span>
+      <h2 class="slide-title">惯性：物体的"惰性"</h2>
+      <span class="slide-kicker">牛顿第一定律又叫惯性定律</span>
+    </header>
+    <div class="defbox rise">
+      <span class="d-label">定 义</span>
+      <p>物体保持<em>原来运动状态不变</em>的性质，叫做<em>惯性</em>。</p>
+    </div>
+    <div class="p6-grid">
+      <div>
+        <ul class="factlist rise">
+          <li><svg class="f-ico" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#e4f1e9" stroke="#2e7d4f" stroke-width="2"/><path d="M6 11.5 10 15 16 7.5" stroke="#2e7d4f" stroke-width="2.4" fill="none"/></svg><span><b>一切物体都有惯性</b>：无论固体、液体、气体；无论静止还是运动、受力与否。</span></li>
+          <li><svg class="f-ico" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#e4f1e9" stroke="#2e7d4f" stroke-width="2"/><path d="M6 11.5 10 15 16 7.5" stroke="#2e7d4f" stroke-width="2.4" fill="none"/></svg><span><b>惯性只有大小、无方向</b>，大小只与<b>质量</b>有关：质量越大，惯性越大。</span></li>
+          <li><svg class="f-ico" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#fdeed6" stroke="#d97b06" stroke-width="2"/><path d="M7 7 15 15 M15 7 7 15" stroke="#d97b06" stroke-width="2.4"/></svg><span><b>惯性是属性，不是力</b>：只能说"具有惯性""由于惯性"，<b style="color:var(--bad)">不能</b>说"受到惯性（力）的作用"。</span></li>
+        </ul>
+        <div class="warn rise"><b>易错提醒：</b>"速度越大，惯性越大"——错！惯性与速度无关。高速行驶的火车与缓慢骑行的自行车，惯性大小只由各自质量决定。</div>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-card rise">
+          <h4>演示 ① 保持静止的惯性</h4>
+          <svg viewBox="0 0 640 190" role="img" aria-label="敲击棋子：底部棋子飞出，上面的棋子落回原处">
+            <defs><marker id="arw6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#d97b06"/></marker><marker id="arw6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1f3a5f"/></marker></defs>
+            <rect x="150" y="158" width="200" height="14" rx="4" fill="#1f3a5f"/>
+            <g id="chess">
+              <rect x="170" y="126" width="44" height="30" rx="6" fill="#f3ede0" stroke="#1f3a5f" stroke-width="2.5"/>
+              <rect x="170" y="94" width="44" height="30" rx="6" fill="#f3ede0" stroke="#1f3a5f" stroke-width="2.5"/>
+              <rect x="170" y="62" width="44" height="30" rx="6" fill="#f3ede0" stroke="#1f3a5f" stroke-width="2.5"/>
+            </g>
+            <rect id="chessBottom" x="170" y="158" width="44" height="30" rx="6" fill="#d97b06" stroke="#a85c04" stroke-width="2.5"/>
+            <line x1="228" y1="173" x2="290" y2="173" stroke="#d97b06" stroke-width="5" marker-end="url(#arw6)"/>
+            <text x="298" y="180" font-size="19" fill="#d97b06" font-weight="600">快速敲出底部棋子</text>
+            <line x1="192" y1="52" x2="192" y2="24" stroke="#1f3a5f" stroke-width="3.5" stroke-dasharray="6 5" marker-end="url(#arw6b)"/>
+            <text x="238" y="36" font-size="19" fill="#1f3a5f" font-weight="600">上方棋子保持静止，落回原处</text>
+            <text x="440" y="90" font-size="19" fill="#6f675a">上面的棋子由于惯性，</text>
+            <text x="440" y="116" font-size="19" fill="#6f675a">保持原来的静止状态</text>
+          </svg>
+          <p class="cap">快速敲击底部棋子，底部棋子受力飞出；上方棋子由于<b style="color:var(--primary)">惯性保持静止</b>，随后在重力作用下落回原处。</p>
+        </div>
+        <div class="demo-card rise">
+          <h4>演示 ② 保持运动的惯性</h4>
+          <svg viewBox="0 0 640 190" role="img" aria-label="汽车突然刹车，乘客上身向前倾">
+            <rect x="80" y="60" width="300" height="86" rx="14" fill="#e9eef5" stroke="#1f3a5f" stroke-width="3"/>
+            <circle cx="130" cy="150" r="14" fill="#2b2620"/><circle cx="330" cy="150" r="14" fill="#2b2620"/>
+            <g transform="translate(255,96)">
+              <circle cx="0" cy="0" r="13" fill="#f3ede0" stroke="#1f3a5f" stroke-width="2.5"/>
+              <path d="M-2 12 L-26 40" stroke="#1f3a5f" stroke-width="7" stroke-linecap="round"/>
+              <line x1="-26" y1="46" x2="14" y2="46" stroke="#1f3a5f" stroke-width="7" stroke-linecap="round"/>
+              <line x1="16" y1="8" x2="52" y2="8" stroke="#d97b06" stroke-width="4.5" marker-end="url(#arw6)"/>
+            </g>
+            <text x="80" y="42" font-size="20" fill="#1f3a5f" font-weight="600">突然刹车</text>
+            <line x1="120" y1="176" x2="82" y2="176" stroke="#b3402f" stroke-width="4.5" marker-end="url(#arwF4)"/>
+            <text x="126" y="182" font-size="18" fill="#b3402f">车减速</text>
+            <text x="400" y="80" font-size="19" fill="#6f675a">下身随车减速，</text>
+            <text x="400" y="106" font-size="19" fill="#6f675a">上身由于惯性保持向前 →</text>
+            <text x="400" y="132" font-size="19" fill="#6f675a">所以身体向前倾</text>
+          </svg>
+          <p class="cap">刹车时，乘客的脚随车减速，上身由于<b style="color:var(--primary)">惯性保持原来向前的运动状态</b>，所以向前倾。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P7 生活中的惯性 ================= -->
+<section class="slide" id="p7" tabindex="-1" aria-label="第7页 生活中的惯性">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">07<small>/08</small></span>
+      <h2 class="slide-title">生活中的惯性</h2>
+      <span class="slide-kicker">善用之，亦须防之</span>
+    </header>
+    <div class="p7-grid">
+      <div class="use-col rise">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#2e7d4f"/><path d="M7 13.5 11.5 18 19 8.5" stroke="#fff" stroke-width="3" fill="none"/></svg>惯性的利用</h3>
+        <ul class="ex-list">
+          <li><span class="ex-ico">👕</span><span><b>拍打衣服除尘</b>——衣服受力运动，灰尘由于惯性保持原来的静止状态，与衣服分离。</span></li>
+          <li><span class="ex-ico">🔨</span><span><b>紧固锤头</b>——锤柄撞在凳上突然停止，锤头由于惯性继续向下运动，就套紧了。</span></li>
+          <li><span class="ex-ico">🏃</span><span><b>跳远前助跑</b>——起跳后身体由于惯性保持较大的速度，能跳得更远。</span></li>
+          <li><span class="ex-ico">💦</span><span><b>甩掉伞上雨水</b>——伞突然停止，雨水由于惯性继续运动而被甩出。</span></li>
+        </ul>
+      </div>
+      <div class="def-col rise">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#b3402f"/><path d="M13 7v8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="13" cy="18.6" r="1.8" fill="#fff"/></svg>惯性带来的危害与防范</h3>
+        <ul class="ex-list">
+          <li><span class="ex-ico">🚗</span><span><b>系好安全带</b>——急刹车时，车身停止，人由于惯性继续向前冲，安全带能防止撞伤。</span></li>
+          <li><span class="ex-ico">🛣️</span><span><b>保持车距</b>——刹车后，车由于惯性还要向前滑行一段距离才能停下。</span></li>
+          <li><span class="ex-ico">🌧️</span><span><b>雨雪天减速慢行</b>——路面湿滑、阻力变小，刹车后滑行的距离更长。</span></li>
+          <li><span class="ex-ico">🚸</span><span><b>限速行驶</b>——速度越大、质量越大的车，刹车后越难停下，危害越大。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="howto rise">
+      <h4>解释惯性现象的标准三步法</h4>
+      <ol>
+        <li><b style="color:var(--primary)">定对象、认状态</b>：研究对象原来处于什么状态（静止 / 向某方向运动）；</li>
+        <li><b style="color:var(--primary)">找受力</b>：哪一部分受到外力，运动状态发生了改变；</li>
+        <li><b style="color:var(--primary)">说惯性</b>：另一部分由于惯性，仍保持原来的运动状态。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P8 小结与随堂练习 ================= -->
+<section class="slide" id="p8" tabindex="-1" aria-label="第8页 课堂小结与随堂练习">
+  <div class="slide-inner">
+    <header class="slide-head rise">
+      <span class="slide-num">08<small>/08</small></span>
+      <h2 class="slide-title">课堂小结 · 随堂练习</h2>
+      <span class="slide-kicker">学而时习之</span>
+    </header>
+    <div class="p8-grid">
+      <div>
+        <h3 class="rise" style="color:var(--primary);margin-bottom:12px;font-size:1.15rem">知识链回顾</h3>
+        <div class="chain rise">
+          <div class="chain-item"><b>历史之争</b>：亚里士多德"运动需要力维持" ✗ → 伽利略理想斜面 ✓</div>
+          <span class="chain-link">↓</span>
+          <div class="chain-item"><b>阻力实验</b>：表面越光滑 → 阻力越小 → 滑得越远 →（推理）不受力则永远匀速运动</div>
+          <span class="chain-link">↓</span>
+          <div class="chain-item"><b>牛顿第一定律</b>：不受力时，总保持静止或匀速直线运动（实验 + 科学推理）</div>
+          <span class="chain-link">↓</span>
+          <div class="chain-item"><b>惯性</b>：物体的固有属性，大小只与质量有关 → 利用与防范</div>
+        </div>
+      </div>
+      <div>
+        <div class="score-bar rise" aria-live="polite">
+          <span style="font-size:.92rem;color:var(--muted)">随堂练习</span>
+          <span class="sc" id="scoreText">正确 0 / 3</span>
+          <span style="font-size:.85rem;color:var(--muted)" id="answeredText">已答 0 / 3</span>
+        </div>
+        <div id="quiz"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 翻页条 -->
+<nav class="pager" aria-label="翻页导航">
+  <button class="p-btn ghost" id="prevBtn">← 上一页</button>
+  <div class="dots" id="dots" role="group" aria-label="页面选择"></div>
+  <span class="p-count" id="pCount">1 / 8</span>
+  <button class="p-btn" id="nextBtn">下一页 →</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var TOTAL=8, cur=0;
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var dotsBox=document.getElementById('dots'), prevB=document.getElementById('prevBtn'), nextB=document.getElementById('nextBtn'), pCount=document.getElementById('pCount');
+
+/* ---------- 翻页 ---------- */
+for(var i=0;i<TOTAL;i++){
+  var d=document.createElement('button');
+  d.className='dot'; d.type='button';
+  d.setAttribute('aria-label','第'+(i+1)+'页');
+  (function(n){d.addEventListener('click',function(){go(n);});})(i);
+  dotsBox.appendChild(d);
+}
+var dots=[].slice.call(dotsBox.children);
+function go(n){
+  if(n<0||n>=TOTAL)return;
+  slides[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop=0;
+  if(!location.search) slides[cur].focus({preventScroll:true});
+  dots.forEach(function(el,k){el.classList.toggle('on',k===cur);el.classList.toggle('done',k<cur);});
+  prevB.disabled=(cur===0);
+  nextB.disabled=(cur===TOTAL-1);
+  pCount.textContent=(cur+1)+' / '+TOTAL;
+  if(!location.search&&history.replaceState)history.replaceState(null,'','#p'+(cur+1));
+}
+prevB.addEventListener('click',function(){go(cur-1);});
+nextB.addEventListener('click',function(){go(cur+1);});
+document.getElementById('startBtn').addEventListener('click',function(){go(1);});
+document.addEventListener('keydown',function(e){
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+});
+/* 恢复地址中的页码，并监听地址栏页码变化（浏览器前进/后退、外部链接） */
+var m=location.hash.match(/^#p([1-8])$/);
+go(m?parseInt(m[1],10)-1:0);
+window.addEventListener('hashchange',function(){
+  var mm=location.hash.match(/^#p([1-8])$/);
+  var n=mm?parseInt(mm[1],10)-1:0;
+  if(n!==cur)go(n);
+});
+
+/* ---------- 通用动画工具 ---------- */
+var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ease(t,mode){return mode==='in'?t*t:(mode==='out'?1-(1-t)*(1-t):t);}
+function tween(from,to,dur,mode,onStep,token){
+  return new Promise(function(res){
+    if(token.cancelled){res();return;}
+    var t0=performance.now();
+    function frame(now){
+      if(token.cancelled){res();return;}
+      var k=Math.min(1,(now-t0)/(reduceMotion?dur*0.5:dur));
+      onStep(from+(to-from)*ease(k,mode));
+      if(k<1)requestAnimationFrame(frame);else res();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ---------- P3 理想斜面 ---------- */
+var A3={x:120,y:100},V3={x:520,y:330};
+var S1={x:892,y:115};           /* step1 停点（略低于原高度） */
+var ball3=document.getElementById('ball3');
+var note3=document.getElementById('note3');
+var step3Token={cancelled:false},running3=false;
+function setBall3(p){ball3.setAttribute('transform','translate('+p.x+','+p.y+')');}
+var notes3={
+  1:'小球冲上右侧，几乎达到释放时的高度（虚线处）',
+  2:'倾角变小：要达到同样高度，须滑行更远（超出画面）',
+  3:'放平后达不到原高度——小球将永远运动下去'
+};
+function setStep3(n){
+  if(running3)return;
+  ['g-s1','g-s2','g-s3'].forEach(function(id,k){document.getElementById(id).style.display=(k===n-1?'':'none');});
+  [].slice.call(document.querySelectorAll('.step-card')).forEach(function(c,k){c.classList.toggle('on',k===n-1);});
+  note3.textContent=notes3[n];
+  runBall3(n);
+}
+function runBall3(n){
+  if(running3)return;
+  running3=true;
+  var tk=step3Token;tk.cancelled=false;
+  ball3.style.opacity=1;
+  var down=function(){return tween(0,1,1850,'in',function(k){setBall3({x:A3.x+(V3.x-A3.x)*k,y:A3.y+(V3.y-A3.y)*k});},tk);};
+  var p;
+  if(n===1){
+    p=down().then(function(){return tween(0,1,1850,'out',function(k){setBall3({x:V3.x+(S1.x-V3.x)*k,y:V3.y+(S1.y-V3.y)*k});},tk);})
+      .then(function(){return new Promise(function(r){var t0=performance.now();(function w(now){if(tk.cancelled||now-t0>500){r();return;}requestAnimationFrame(w);})(t0);});});
+  }else if(n===2){
+    var E2={x:1046,y:158.5}; /* 沿斜面方向到画面右缘，仍在减速上冲 */
+    p=down().then(function(){return tween(0,1,2100,'out',function(k){setBall3({x:V3.x+(E2.x-V3.x)*k,y:V3.y+(E2.y-V3.y)*k});},tk);})
+      .then(function(){var t0=performance.now();ball3.style.opacity=0;return new Promise(function(r){(function w(now){if(tk.cancelled||now-t0>300){r();return;}requestAnimationFrame(w);})(t0);});});
+  }else{
+    var E3={x:1080,y:330};
+    p=down().then(function(){return tween(0,1,1150,'linear',function(k){setBall3({x:V3.x+(E3.x-V3.x)*k,y:330});},tk);})
+      .then(function(){ball3.style.opacity=0;return new Promise(function(r){var t0=performance.now();(function w(now){if(tk.cancelled||now-t0>300){r();return;}requestAnimationFrame(w);})(t0);});});
+  }
+  p.then(function(){if(!tk.cancelled){setBall3({x:A3.x,y:A3.y});ball3.style.opacity=1;}running3=false;});
+}
+[].slice.call(document.querySelectorAll('.step-card')).forEach(function(c){
+  c.addEventListener('click',function(){setStep3(parseInt(c.dataset.step,10));});
+});
+
+/* ---------- P4 阻力实验 ---------- */
+var SURF={
+  towel:{label:'毛巾表面（阻力大）',fill:'url(#patTowel)',stroke:'#a8926b',dist:170,res:'很快停下',row:'row-towel'},
+  cloth:{label:'棉布表面（阻力较大）',fill:'url(#patCloth)',stroke:'#8fa9b8',dist:330,res:'滑行较远',row:'row-cloth'},
+  wood:{label:'木板表面（阻力较小）',fill:'url(#patWood)',stroke:'#c4a268',dist:560,res:'滑行很远',row:'row-wood'},
+  smooth:{label:'绝对光滑（理想平面）',fill:'#ffffff',stroke:'#d97b06',dist:Infinity,res:'永远运动下去',row:'row-smooth'}
+};
+var TOP4={x:40,y:90},BOT4={x:320,y:280};
+var cart4=document.getElementById('cart4');
+var surfRect=document.getElementById('surfRect');
+var surfLabel=document.getElementById('surfLabel');
+var velArrow=document.getElementById('velArrow');
+var fricArrow=document.getElementById('fricArrow');
+var fricLabel=document.getElementById('fricLabel');
+var markers=document.getElementById('markers');
+var surfBtns=[].slice.call(document.querySelectorAll('.surf-btn[data-surf]'));
+var curSurf='towel',token4={cancelled:false},running4=false;
+var VFLAT=420;
+var RAMP_LEN=Math.hypot(BOT4.x-TOP4.x,BOT4.y-TOP4.y); /* 338.5 */
+var RAMP_T=2*RAMP_LEN/VFLAT*1000;
+var SLOPE_DEG=Math.atan2(BOT4.y-TOP4.y,BOT4.x-TOP4.x)*180/Math.PI;
+function setCart4(x,y,deg){cart4.setAttribute('transform','translate('+x+','+y+')');document.getElementById('cartTilt').setAttribute('transform','rotate('+deg+')');}
+function setSurf(key){
+  var s=SURF[key];
+  surfRect.setAttribute('fill',s.fill);
+  surfRect.setAttribute('stroke',s.stroke);
+  surfLabel.textContent=s.label;
+  surfLabel.setAttribute('fill',key==='smooth'?'#d97b06':'#6f675a');
+  surfBtns.forEach(function(b){b.classList.toggle('on',b.dataset.surf===key);});
+  curSurf=key;
+}
+surfBtns.forEach(function(b){b.addEventListener('click',function(){if(running4)return;setSurf(b.dataset.surf);run4();});});
+document.getElementById('replay4').addEventListener('click',function(){if(!running4)run4();});
+function run4(){
+  if(running4)return;
+  running4=true;var tk=token4;tk.cancelled=false;
+  surfBtns.forEach(function(b){b.disabled=true;});
+  [].slice.call(markers.children).forEach(function(mk){mk.remove();});
+  velArrow.setAttribute('visibility','hidden');
+  fricArrow.setAttribute('visibility','hidden');fricLabel.setAttribute('visibility','hidden');
+  var s=SURF[curSurf];
+  var flatLen=s.dist===Infinity?1000-BOT4.x:s.dist;
+  var flatT=(s.dist===Infinity?flatLen/VFLAT:2*flatLen/VFLAT)*1000;
+  var pos={x:TOP4.x,y:TOP4.y};
+  var up1=tween(0,1,RAMP_T,'in',function(k){
+    pos={x:TOP4.x+(BOT4.x-TOP4.x)*k,y:TOP4.y+(BOT4.y-TOP4.y)*k};
+    setCart4(pos.x,pos.y,SLOPE_DEG);
+  },tk);
+  var up2;
+  if(s.dist===Infinity){
+    up2=up1.then(function(){
+      setCart4(BOT4.x,280,0);
+      velArrow.setAttribute('visibility','visible');velArrow.setAttribute('x1','42');velArrow.setAttribute('x2','86');
+      fricArrow.setAttribute('visibility','hidden');fricLabel.setAttribute('visibility','hidden');
+      return tween(BOT4.x,1020,flatT,'linear',function(x){setCart4(x,280,0);},tk)
+      .then(function(){velArrow.setAttribute('visibility','hidden');});
+    });
+  }else{
+    up2=up1.then(function(){
+      setCart4(BOT4.x,280,0);
+      velArrow.setAttribute('visibility','visible');velArrow.setAttribute('x1','42');velArrow.setAttribute('x2','86');
+      fricArrow.setAttribute('visibility','visible');fricLabel.setAttribute('visibility','visible');
+      fricArrow.setAttribute('x2',-12-Math.max(16,52*(curSurf==='towel'?1:curSurf==='cloth'?0.7:0.45)));
+      return tween(0,1,flatT,'out',function(k){
+        var x=BOT4.x+flatLen*k;
+        setCart4(x,280,0);
+        velArrow.setAttribute('x2',42+Math.max(6,60*(1-k)));
+      },tk)
+      .then(function(){
+        velArrow.setAttribute('visibility','hidden');
+        fricArrow.setAttribute('visibility','hidden');fricLabel.setAttribute('visibility','hidden');
+        var stopX=BOT4.x+flatLen;
+        var ns='http://www.w3.org/2000/svg';
+        var ln=document.createElementNS(ns,'line');
+        ln.setAttribute('x1',stopX);ln.setAttribute('y1',262);ln.setAttribute('x2',stopX);ln.setAttribute('y2',278);
+        ln.setAttribute('stroke','#d97b06');ln.setAttribute('stroke-width','3');
+        var tx=document.createElementNS(ns,'text');
+        tx.setAttribute('x',stopX);tx.setAttribute('y',254);tx.setAttribute('font-size','17');
+        tx.setAttribute('fill','#d97b06');tx.setAttribute('font-weight','700');tx.setAttribute('text-anchor','middle');
+        tx.textContent='停';
+        markers.appendChild(ln);markers.appendChild(tx);
+      });
+    });
+  }
+  up2.then(function(){
+    if(!tk.cancelled){
+      setCart4(TOP4.x,TOP4.y,SLOPE_DEG);
+      var row=document.getElementById(s.row);
+      row.classList.add('tested');
+      row.querySelector('.r-res').innerHTML='<b>'+s.res+'</b>';
+    }
+    surfBtns.forEach(function(b){b.disabled=false;});
+    running4=false;
+  });
+}
+setSurf('towel');
+setCart4(TOP4.x,TOP4.y,SLOPE_DEG);
+
+/* ---------- P8 随堂练习 ---------- */
+var QUIZ=[
+  {
+    q:'关于牛顿第一定律，下列说法正确的是',
+    opts:['它是由大量实验直接验证的定律','它是科学家凭空想象出来的','它是在实验基础上经过科学推理概括得出的','它只适用于做匀速直线运动的物体'],
+    ans:2,
+    ex:'摩擦无法完全消除，"不受力"是理想情况，因此定律不能用实验直接验证，而是采用"实验 + 科学推理"的方法得出；它适用于一切物体。'
+  },
+  {
+    q:'关于惯性，下列说法正确的是',
+    opts:['只有运动的物体才有惯性','惯性是力，物体会"受到惯性的作用"','质量越大，惯性越大','物体速度越大，惯性越大'],
+    ans:2,
+    ex:'惯性是一切物体的固有属性，与是否运动、速度大小都无关；质量是惯性大小的唯一量度；惯性不是力，不能说"受到惯性的作用"。'
+  },
+  {
+    q:'汽车急刹车时，乘客向前倾倒。对此现象解释正确的是',
+    opts:['乘客受到一个向前的"惯性力"','汽车对乘客的上身有向前的推力','乘客的上身没有受力，所以不运动','乘客的脚随车减速，上身由于惯性保持原来向前的运动状态'],
+    ans:3,
+    ex:'按"三步法"解释：人和车原来一起向前运动；急刹车时脚随车减速停止；上身由于惯性仍保持原来向前的运动状态，所以前倾。惯性不是力，A 错误。'
+  }
+];
+var answered=0,rightCount=0;
+var scoreText=document.getElementById('scoreText'),answeredText=document.getElementById('answeredText');
+function updateScore(){
+  scoreText.textContent='正确 '+rightCount+' / 3';
+  answeredText.textContent='已答 '+answered+' / 3';
+}
+QUIZ.forEach(function(qz,qi){
+  var card=document.createElement('div');
+  card.className='q-card rise';
+  var title=document.createElement('p');
+  title.className='q-title';
+  title.innerHTML='<span class="q-no">第 '+(qi+1)+' 题</span>'+qz.q+'（单选）';
+  card.appendChild(title);
+  var box=document.createElement('div');box.className='opts';
+  var ex=document.createElement('div');ex.className='q-explain';
+  qz.opts.forEach(function(txt,oi){
+    var b=document.createElement('button');
+    b.className='opt';b.type='button';
+    b.innerHTML='<span class="o-key">'+String.fromCharCode(65+oi)+'</span><span>'+txt+'</span>';
+    b.addEventListener('click',function(){
+      if(box.dataset.done)return;
+      box.dataset.done='1';
+      [].slice.call(box.children).forEach(function(btn,k){
+        btn.disabled=true;
+        if(k===qz.ans)btn.classList.add('right');
+      });
+      if(oi===qz.ans){
+        rightCount++;
+        ex.className='q-explain show ok';
+        ex.innerHTML='<b>✓ 回答正确！</b>解析：'+qz.ex;
+      }else{
+        b.classList.add('wrong');
+        ex.className='q-explain show err';
+        ex.innerHTML='<b>✗ 回答错误。</b>正确答案是 '+String.fromCharCode(65+qz.ans)+'。解析：'+qz.ex;
+      }
+      answered++;updateScore();
+    });
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+  card.appendChild(ex);
+  document.getElementById('quiz').appendChild(card);
+});
+updateScore();
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="小学四年级科学互动课件：水的三态变化，通过加热与冷却演示熔化、凝固、汽化和液化。">
+<title>水的三态变化 · 小学科学互动课件</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+<style>
+:root{
+  --ink:#1E3A5F; --sub:#5E7387; --line:#DFE9F1; --card:#FFFFFF; --bg:#F3F8FC;
+  --ice:#58B7E8; --water:#2E86C8; --vapor:#8FA6B8;
+  --hot:#F4633A; --cold:#3E8FC7;
+  --tubeH:200px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+.app{max-width:1180px;margin:0 auto;padding:18px 20px 24px;display:flex;flex-direction:column;gap:14px;min-height:100vh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand .drop{font-size:34px;line-height:1;}
+.brand h1{font-size:26px;letter-spacing:1px;}
+.brand p{font-size:13px;color:var(--sub);margin-top:2px;}
+.state-badge{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-size:18px;font-weight:700;box-shadow:0 2px 8px rgba(30,58,95,.06);}
+.state-badge .dot{width:13px;height:13px;border-radius:50%;background:var(--ice);transition:background .3s;flex:none;}
+.state-badge.changing{animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{50%{transform:scale(1.05);}}
+
+.main{display:flex;gap:16px;align-items:stretch;}
+.stage{position:relative;flex:1;min-width:0;border:1.5px solid var(--line);border-radius:20px;background:#F7FBFE;overflow:hidden;box-shadow:0 6px 24px rgba(30,58,95,.07);aspect-ratio:800/520;}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.stage-tag{position:absolute;right:12px;bottom:10px;font-size:12px;color:#8CA0B3;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px;border:1px solid var(--line);}
+.banner{position:absolute;top:16px;left:50%;transform:translate(-50%,-12px) scale(.85);opacity:0;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 32px 14px;text-align:center;box-shadow:0 10px 30px rgba(30,58,95,.18);border:2.5px solid var(--hot);pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);}
+.banner.show{opacity:1;transform:translate(-50%,0) scale(1);}
+.banner.cold{border-color:var(--cold);}
+.banner-title{font-size:40px;font-weight:800;letter-spacing:8px;line-height:1.15;}
+.banner:not(.cold) .banner-title{color:var(--hot);}
+.banner.cold .banner-title{color:var(--cold);}
+.banner-sub{font-size:17px;color:var(--sub);margin-top:3px;font-weight:600;}
+
+.side{width:216px;flex:none;display:flex;flex-direction:column;gap:14px;}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 6px 24px rgba(30,58,95,.07);}
+.thermo-card{padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.thermo-label{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:2px;}
+.thermo{position:relative;width:78px;height:calc(var(--tubeH) + 40px);}
+.tube{position:absolute;left:22px;top:0;width:24px;height:var(--tubeH);border:2.5px solid #C6D4E0;border-radius:12px;background:#fff;overflow:hidden;}
+.mercury{position:absolute;left:2px;right:2px;bottom:2px;height:30%;background:var(--ice);border-radius:8px 8px 5px 5px;}
+.scale{position:absolute;left:0;top:0;width:100%;height:var(--tubeH);pointer-events:none;}
+.mark{position:absolute;left:49px;transform:translateY(50%);display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.mark i{width:9px;height:3px;border-radius:2px;background:#C2D2DE;}
+.mark span{font-size:12px;color:#7A8CA0;font-weight:600;}
+.mark.hotmark span{color:#E8543F;}
+.mark.coldmark span{color:var(--water);}
+.bulb{position:absolute;left:17px;top:calc(var(--tubeH) - 8px);width:34px;height:34px;border-radius:50%;background:var(--ice);border:2.5px solid #C6D4E0;box-shadow:inset -3px -4px 0 rgba(0,0,0,.08);transition:background .3s;}
+.temp-read{font-size:30px;font-weight:800;color:var(--ice);line-height:1;}
+.temp-read small{font-size:16px;font-weight:700;color:var(--sub);}
+.info-card{padding:15px 16px;flex:1;}
+.info-title{font-size:19px;font-weight:800;margin-bottom:6px;}
+.info-text{font-size:15px;line-height:1.75;color:#44607A;}
+
+.controls{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.ctl{font-size:22px;font-weight:800;padding:14px 36px;border-radius:999px;border:none;cursor:pointer;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;letter-spacing:3px;transition:transform .08s ease,box-shadow .08s ease,filter .15s;}
+.ctl.heat{background:var(--hot);box-shadow:0 5px 0 #C24926,0 9px 18px rgba(244,99,58,.28);}
+.ctl.cool{background:var(--cold);box-shadow:0 5px 0 #2C6E9E,0 9px 18px rgba(62,143,199,.28);}
+.ctl.reset{background:#fff;color:#4A5B6E;border:2px solid #C9D6E2;box-shadow:0 5px 0 #DDE6EE;padding:13px 32px;}
+.ctl:hover{filter:brightness(1.07);}
+.ctl.heat:active{transform:translateY(4px);box-shadow:0 1px 0 #C24926;}
+.ctl.cool:active{transform:translateY(4px);box-shadow:0 1px 0 #2C6E9E;}
+.ctl.reset:active{transform:translateY(4px);box-shadow:0 1px 0 #DDE6EE;}
+.ctl:focus-visible{outline:3px solid var(--water);outline-offset:3px;}
+.hint{text-align:center;font-size:15px;color:#6B7C8F;}
+
+.diagram-card{padding:12px 18px 6px;}
+.diagram-cap{font-size:13px;color:#8CA0B3;font-weight:700;letter-spacing:1px;margin-bottom:2px;}
+svg#diagram{width:100%;height:auto;display:block;font-family:inherit;}
+.node-rect{stroke:#C9D6E2;stroke-width:2.5;transition:stroke .3s,stroke-width .3s;}
+.node.lit .node-rect{stroke:var(--water);stroke-width:4.5;}
+.node-name{font-size:21px;font-weight:800;fill:var(--ink);}
+.arrow{fill:none;stroke:#B9C7D4;stroke-width:4;stroke-linecap:round;transition:stroke .3s;}
+.arrow.active{stroke-width:6;stroke-dasharray:11 9;animation:flow .7s linear infinite;}
+.arrow.hot{stroke:var(--hot);}
+.arrow.cold{stroke:var(--cold);}
+@keyframes flow{to{stroke-dashoffset:-20;}}
+.alabel{font-size:16px;fill:#7A8CA0;font-weight:600;transition:fill .3s;}
+.alabel.active.hot{fill:var(--hot);font-weight:800;}
+.alabel.active.cold{fill:var(--cold);font-weight:800;}
+.foot{text-align:center;font-size:12.5px;color:#93A5B5;}
+
+@media (max-width:880px){
+  :root{--tubeH:150px;}
+  .app{padding:14px 12px 20px;gap:12px;}
+  .brand h1{font-size:21px;}
+  .brand .drop{font-size:27px;}
+  .state-badge{font-size:15px;padding:7px 14px;}
+  .main{flex-direction:column;}
+  .side{width:100%;flex-direction:row;align-items:stretch;}
+  .thermo-card{flex:0 0 168px;}
+  .info-card{flex:1;}
+  .temp-read{font-size:24px;}
+  .banner{padding:9px 22px 11px;}
+  .banner-title{font-size:29px;letter-spacing:5px;}
+  .banner-sub{font-size:14px;}
+  .ctl{font-size:19px;padding:12px 26px;letter-spacing:2px;}
+  .stage{aspect-ratio:800/560;}
+}
+@media (prefers-reduced-motion: reduce){
+  .banner{transition:opacity .2s;}
+  .arrow.active{animation:none;}
+  .state-badge.changing{animation:none;}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="drop">💧</span>
+      <div>
+        <h1>水的三态变化</h1>
+        <p>小学科学 · 四年级 · 互动课件</p>
+      </div>
+    </div>
+    <div class="state-badge" id="stateBadge">
+      <span class="dot" id="badgeDot"></span>
+      <span id="stateBadgeText">固态 · 冰</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stage" id="stage" aria-label="水的三态变化动画舞台">
+      <canvas id="scene"></canvas>
+      <div class="banner" id="banner" role="status" aria-live="polite">
+        <div class="banner-title" id="bannerTitle">熔化</div>
+        <div class="banner-sub" id="bannerSub">冰 → 水 · 吸热</div>
+      </div>
+      <div class="stage-tag">放大观察 · 圆点表示水分子</div>
+    </section>
+
+    <aside class="side">
+      <div class="card thermo-card">
+        <div class="thermo-label">温 度</div>
+        <div class="thermo">
+          <div class="tube"><div class="mercury" id="mercury"></div></div>
+          <div class="scale">
+            
+            <div class="mark hotmark" style="bottom:100%"><i></i><span>100</span></div>
+            <div class="mark coldmark" style="bottom:16.67%"><i></i><span>0</span></div>
+            <div class="mark" style="bottom:0%"><i></i><span>-20</span></div>
+          </div>
+          <div class="bulb" id="bulb"></div>
+        </div>
+        <div class="temp-read"><span id="tempValue">-15</span><small> °C</small></div>
+      </div>
+      <div class="card info-card">
+        <div class="info-title" id="infoTitle">固态 · 冰</div>
+        <p class="info-text" id="infoText">分子排列整齐，只在原位轻轻振动。温度低于 0°C。</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="controls"><label class="thermoset">目标温度 <output id="asked">−15 ℃</output><input type="range" aria-label="目标温度" id="targetTemp" min="-20" max="100" value="-15"></label>
+    <button id="btnHeat" class="ctl heat" aria-label="按住加热，提高温度">🔥 加热</button>
+    <button id="btnCool" class="ctl cool" aria-label="按住冷却，降低温度">❄️ 冷却</button>
+    <button id="btnReset" class="ctl reset" aria-label="重置课件">🔄 重置</button>
+  </section>
+  <p class="hint">拖动滑块设定目标，或按住按钮。标准大气压下，冰熔化和水沸腾时，继续吸热，温度保持不变。</p>
+
+  <section class="card diagram-card">
+    <div class="diagram-cap">三态变化关系图</div>
+    <svg id="diagram" viewBox="0 0 760 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <marker id="mGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B9C7D4"/></marker>
+        <marker id="mHot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F4633A"/></marker>
+        <marker id="mCold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3E8FC7"/></marker>
+      </defs>
+      <path id="ar-melt" class="arrow" d="M182,52 Q247,16 312,52" marker-end="url(#mGray)"/>
+      <path id="ar-boil" class="arrow" d="M452,52 Q512,16 572,52" marker-end="url(#mGray)"/>
+      <path id="ar-freeze" class="arrow" d="M312,100 Q247,138 182,100" marker-end="url(#mGray)"/>
+      <path id="ar-condense" class="arrow" d="M572,100 Q512,138 452,100" marker-end="url(#mGray)"/>
+      <text id="lb-melt" class="alabel" x="247" y="24" text-anchor="middle">熔化 · 吸热</text>
+      <text id="lb-boil" class="alabel" x="512" y="24" text-anchor="middle">汽化 · 吸热</text>
+      <text id="lb-freeze" class="alabel" x="247" y="144" text-anchor="middle">凝固 · 放热</text>
+      <text id="lb-condense" class="alabel" x="512" y="144" text-anchor="middle">液化 · 放热</text>
+      <g id="node-ice" class="node" transform="translate(110,76)">
+        <rect class="node-rect" x="-64" y="-32" width="128" height="64" rx="16" fill="#EAF6FD"/>
+        <text class="node-name" x="0" y="8" text-anchor="middle">🧊 冰</text>
+      </g>
+      <g id="node-water" class="node" transform="translate(380,76)">
+        <rect class="node-rect" x="-64" y="-32" width="128" height="64" rx="16" fill="#D9EDFB"/>
+        <text class="node-name" x="0" y="8" text-anchor="middle">💧 水</text>
+      </g>
+      <g id="node-vapor" class="node" transform="translate(650,76)">
+        <rect class="node-rect" x="-78" y="-32" width="156" height="64" rx="16" fill="#F1F5F8"/>
+        <text class="node-name" x="0" y="8" text-anchor="middle">💨 水蒸气</text>
+      </g>
+    </svg>
+  </section>
+
+  <footer class="foot">科学示意 · 标准大气压下：冰水变化 0°C · 水沸腾 100°C</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var canvas=$('scene'), stage=$('stage'), banner=$('banner'),
+    bannerTitle=$('bannerTitle'), bannerSub=$('bannerSub'),
+    badge=$('stateBadge'), badgeText=$('stateBadgeText'), badgeDot=$('badgeDot'),
+    infoTitle=$('infoTitle'), infoText=$('infoText'),
+    mercury=$('mercury'), bulb=$('bulb'), tempValue=$('tempValue');
+var ctx = canvas.getContext('2d');
+
+/* ---------- 几何与常量（虚拟画布 800 x 520） ---------- */
+var VW=800, VH=520;
+var BEAKER={left:270,right:530,top:112,bottom:445};
+var INNER={left:282,right:518,bottom:437};
+var FULL_ICE_H=172, FULL_WATER_H=126;
+var VAPOR={left:60,right:740,top:42,bottom:INNER.bottom-4};
+var TEMP_MIN=-20, TEMP_MAX=100, RATE=14, TRANS_DUR=2.6;
+var N=12;
+
+/* ---------- 状态 ---------- */
+var temp=-15, phase='ice', trans=null, heating=false, cooling=false;
+var iceH=FULL_ICE_H, waterH=0;
+var bubbles=[], bubTimer=0;
+var snow=[], snowTimer=0;
+
+var TRANS_INFO={
+  melt:{name:'熔化',sub:'冰 → 水 · 吸热',hot:true,text:'冰吸收热量变成水，变化过程中温度保持在 0°C。'},
+  boil:{name:'沸腾 · 汽化',sub:'水 → 水蒸气 · 吸热',hot:true,text:'水沸腾时继续吸热，温度保持在 100 ℃。水蒸气看不见，白气是小水滴。'},
+  condense:{name:'液化',sub:'水蒸气 → 水 · 放热',hot:false,text:'水蒸气放出热量变成水，这里观察标准大气压下的变化。'},
+  freeze:{name:'凝固',sub:'水 → 冰 · 放热',hot:false,text:'水放出热量变成冰，变化过程中温度保持在 0°C。'}
+};
+var PHASE_INFO={
+  ice:{badge:'固态 · 冰',title:'固态 · 冰',text:'分子排列整齐，只在原位轻轻振动。温度低于 0°C。',color:'#58B7E8'},
+  water:{badge:'液态 · 水',title:'液态 · 水',text:'分子靠得较近，可以在一定范围内自由移动。常温下水面也会蒸发，变成看不见的水蒸气。',color:'#2E86C8'},
+  vapor:{badge:'气态 · 水蒸气',title:'气态 · 水蒸气',text:'分子间距很大，快速地向四面八方运动。水蒸气遇冷可液化成小水滴。',color:'#8FA6B8'}
+};
+var TRANS_TARGET={melt:'water',freeze:'ice',boil:'vapor',condense:'water'};
+var TRANS_SOURCE={melt:'ice',freeze:'water',boil:'water',condense:'vapor'};
+var STAG={melt:[0.15,0.70],freeze:[0.25,0.65],boil:[0.08,0.72],condense:[0.08,0.72]};
+
+/* ---------- 水分子 ---------- */
+var molecules=[];
+for(var i=0;i<N;i++){
+  molecules.push({slot:i,x:0,y:0,vx:0,vy:0,rot:(Math.random()-0.5)*0.8,
+    wi:1,ww:0,wv:0,twi:1,tww:0,twv:0,lastTarget:'ice',
+    jt:0,jx:0,jy:0, wt:0,wx:0,wy:0, vt:0,vx2:0,vy2:0});
+}
+function slotPos(i,iceH){
+  var col=i%4, row=(i/4)|0;
+  var iw=INNER.right-INNER.left;
+  var step=Math.max(20,(iceH-26)/3);
+  return { x: INNER.left + iw*(col+1)/5,
+           y: INNER.bottom - 13 - (row+0.5)*step };
+}
+function setTarget(m,mode){
+  m.twi = mode==='ice'?1:0;
+  m.tww = mode==='water'?1:0;
+  m.twv = mode==='vapor'?1:0;
+}
+
+/* ---------- 缓动 ---------- */
+function smooth(t){ return t*t*(3-2*t); }
+function easeOutCubic(t){ return 1-Math.pow(1-t,3); }
+
+/* ---------- 界面刷新 ---------- */
+var ARROW_HOT={melt:true,boil:true};
+var ARROWS=['melt','freeze','boil','condense'];
+function setDiagramActive(type){
+  for(var k=0;k<ARROWS.length;k++){
+    var a=ARROWS[k], path=$('ar-'+a), label=$('lb-'+a);
+    if(a===type){
+      var hot=ARROW_HOT[a];
+      path.setAttribute('class','arrow active '+(hot?'hot':'cold'));
+      path.setAttribute('marker-end',hot?'url(#mHot)':'url(#mCold)');
+      label.setAttribute('class','alabel active '+(hot?'hot':'cold'));
+    }else{
+      path.setAttribute('class','arrow');
+      path.setAttribute('marker-end','url(#mGray)');
+      label.setAttribute('class','alabel');
+    }
+  }
+}
+function setNodesLit(ids){
+  var ps=['ice','water','vapor'];
+  for(var k=0;k<ps.length;k++){
+    $('node-'+ps[k]).setAttribute('class','node'+(ids.indexOf(ps[k])>=0?' lit':''));
+  }
+}
+function refreshPhaseUI(){
+  if(trans){
+    var info=TRANS_INFO[trans.type];
+    badgeText.textContent='正在'+info.name+'…';
+    badge.classList.add('changing');
+    badgeDot.style.background=info.hot?'#F4633A':'#3E8FC7';
+    infoTitle.textContent=info.name;
+    infoTitle.style.color=info.hot?'#F4633A':'#3E8FC7';
+    infoText.textContent=info.text;
+    setDiagramActive(trans.type);
+    setNodesLit([TRANS_SOURCE[trans.type],TRANS_TARGET[trans.type]]);
+  }else{
+    var info2=PHASE_INFO[phase];
+    badgeText.textContent=info2.badge;
+    badge.classList.remove('changing');
+    badgeDot.style.background=info2.color;
+    infoTitle.textContent=info2.title;
+    infoTitle.style.color=info2.color;
+    infoText.textContent=info2.text;
+    setDiagramActive(null);
+    setNodesLit([phase]);
+  }
+}
+function updateThermo(){
+  var pct=(temp-TEMP_MIN)/(TEMP_MAX-TEMP_MIN)*100;
+  mercury.style.height=pct+'%';
+  var c = temp<0 ? '#58B7E8' : (temp>=100 ? '#E8543F' : '#F59E42');
+  mercury.style.background=c; bulb.style.background=c;
+  tempValue.textContent=Math.round(temp);
+  tempValue.style.color=c;
+}
+function updateStageTint(){
+  var f=(temp-TEMP_MIN)/(TEMP_MAX-TEMP_MIN);
+  var r=Math.round(238+(255-238)*f), g=Math.round(246+(241-246)*f), b=Math.round(252+(233-252)*f);
+  stage.style.backgroundColor='rgb('+r+','+g+','+b+')';
+}
+
+/* ---------- 变化过程 ---------- */
+function startTrans(type){
+  trans={type:type,t:0,dur:TRANS_DUR};
+  var info=TRANS_INFO[type];
+  bannerTitle.textContent=info.name;
+  bannerSub.textContent=info.sub;
+  banner.classList.toggle('cold',!info.hot);
+  banner.classList.add('show');
+  refreshPhaseUI();
+}
+function endTrans(){
+  phase=TRANS_TARGET[trans.type];
+  trans=null;
+  banner.classList.remove('show');
+  refreshPhaseUI();
+}
+function applyTrans(type,p){
+  var cfg=STAG[type], src=TRANS_SOURCE[type], tgt=TRANS_TARGET[type];
+  for(var i=0;i<N;i++){
+    var m=molecules[i];
+    var s=cfg[0]+(i+0.5)/N*cfg[1];
+    var want = p>=s ? tgt : src;
+    if(want!==m.lastTarget){
+      if(type==='condense' && want==='water'){ m.vy=Math.max(m.vy,150); }
+      if(type==='boil' && want==='vapor'){ m.vy=Math.min(m.vy,-70); }
+      m.lastTarget=want;
+    }
+    setTarget(m,want);
+  }
+  if(type==='melt'){ iceH=FULL_ICE_H*(1-p); waterH=FULL_WATER_H*easeOutCubic(p); }
+  else if(type==='freeze'){ iceH=FULL_ICE_H*easeOutCubic(p); waterH=FULL_WATER_H*(1-p); }
+  else if(type==='boil'){ iceH=0; waterH=FULL_WATER_H*(1-smooth(p)); }
+  else { iceH=0; waterH=FULL_WATER_H*easeOutCubic(p); }
+}
+
+/* ---------- 分子物理 ---------- */
+function updateMolecules(dt){
+  var wk=Math.min(1,dt*3.5);
+  var waterTop=INNER.bottom-waterH;
+  for(var i=0;i<N;i++){
+    var m=molecules[i];
+    m.wi+=(m.twi-m.wi)*wk; m.ww+=(m.tww-m.ww)*wk; m.wv+=(m.twv-m.wv)*wk;
+    var ax=0, ay=0;
+    if(m.wi>0.01){
+      var sp=slotPos(m.slot,iceH);
+      ax+=m.wi*((sp.x-m.x)*30 - m.vx*8);
+      ay+=m.wi*((sp.y-m.y)*30 - m.vy*8);
+      m.jt-=dt;
+      if(m.jt<=0){ m.jt=0.1+Math.random()*0.12; m.jx=(Math.random()*2-1)*55; m.jy=(Math.random()*2-1)*55; }
+      ax+=m.wi*m.jx; ay+=m.wi*m.jy;
+    }
+    if(m.ww>0.01){
+      m.wt-=dt;
+      if(m.wt<=0){ m.wt=0.35+Math.random()*0.45; var a=Math.random()*Math.PI*2; m.wx=Math.cos(a)*60; m.wy=Math.sin(a)*60; }
+      ax+=m.ww*(m.wx - m.vx*1.2);
+      ay+=m.ww*(m.wy - m.vy*1.2);
+      var L=INNER.left+16, R=INNER.right-16, T=Math.min(waterTop+12,INNER.bottom-20), B=INNER.bottom-12;
+      if(m.x<L) ax+=m.ww*(L-m.x)*45;
+      if(m.x>R) ax+=m.ww*(R-m.x)*45;
+      if(m.y<T) ay+=m.ww*(T-m.y)*45;
+      if(m.y>B) ay+=m.ww*(B-m.y)*45;
+    }
+    if(m.wv>0.01){
+      m.vt-=dt;
+      if(m.vt<=0){ m.vt=0.12+Math.random()*0.2; var a2=Math.random()*Math.PI*2; m.vx2=Math.cos(a2)*160; m.vy2=Math.sin(a2)*160-45; }
+      ax+=m.wv*m.vx2; ay+=m.wv*m.vy2;
+      var L2=VAPOR.left+16, R2=VAPOR.right-16, T2=VAPOR.top+10, B2=VAPOR.bottom-8;
+      if(m.x<L2) ax+=m.wv*(L2-m.x)*26;
+      if(m.x>R2) ax+=m.wv*(R2-m.x)*26;
+      if(m.y<T2) ay+=m.wv*(T2-m.y)*26;
+      if(m.y>B2) ay+=m.wv*(B2-m.y)*26;
+    }
+    m.vx+=ax*dt; m.vy+=ay*dt;
+    var cap=m.wi*60+m.ww*70+m.wv*135;
+    var spd=Math.sqrt(m.vx*m.vx+m.vy*m.vy);
+    if(spd>cap){ m.vx*=cap/spd; m.vy*=cap/spd; }
+    m.x+=m.vx*dt; m.y+=m.vy*dt;
+  }
+}
+
+/* ---------- 气泡与雪花 ---------- */
+function updateBubbles(dt){
+  var boiling = trans && trans.type==='boil';
+  if(boiling && waterH>14){
+    bubTimer-=dt;
+    if(bubTimer<=0){
+      bubTimer=0.09;
+      bubbles.push({x:INNER.left+14+Math.random()*(INNER.right-INNER.left-28),
+        y:INNER.bottom-10, r:2.5+Math.random()*3.5, v:65+Math.random()*55});
+    }
+  }
+  var surf=INNER.bottom-waterH;
+  for(var i=bubbles.length-1;i>=0;i--){
+    var b=bubbles[i]; b.y-=b.v*dt;
+    if(b.y<surf+4) bubbles.splice(i,1);
+  }
+  if(!boiling && bubbles.length) bubbles.length=0;
+}
+function updateSnow(dt){
+  if(cooling){
+    snowTimer-=dt;
+    if(snowTimer<=0 && snow.length<16){
+      snowTimer=0.12;
+      snow.push({x:225+Math.random()*350, y:-12, v:45+Math.random()*40, ph:Math.random()*6.28, r:4+Math.random()*3});
+    }
+  }
+  for(var i=snow.length-1;i>=0;i--){
+    var f=snow[i]; f.y+=f.v*dt; f.ph+=dt*2;
+    if(f.y>500) snow.splice(i,1);
+  }
+}
+
+/* ---------- 主更新 ---------- */
+let goal=null
+const slider=document.getElementById('targetTemp'),out=document.getElementById('asked')
+slider.oninput=()=>{goal=+slider.value;out.textContent=goal+' ℃'}
+function update(dt){
+  if(goal!==null&&!trans){
+    heating=temp<goal;cooling=temp>goal
+    if(!heating&&!cooling)goal=null
+    else dt=Math.min(dt,Math.abs(goal-temp)/RATE)
+  }
+  if(goal===null){slider.value=Math.round(temp);out.textContent=Math.round(temp)+' ℃'}
+  if(trans){
+    trans.t+=dt;
+    var p=smooth(Math.min(1,trans.t/trans.dur));
+    applyTrans(trans.type,p);
+    if(trans.t>=trans.dur+0.12) endTrans();
+  }else{
+    if(phase!=='vapor'&&heating&&!cooling) temp=Math.min(TEMP_MAX,temp+RATE*dt);
+    else if(phase!=='vapor'&&cooling&&!heating) temp=Math.max(TEMP_MIN,temp-RATE*dt);
+    if(phase==='ice' && heating && temp>=0){ temp=0; startTrans('melt'); }
+    else if(phase==='water'){
+      if(heating && temp>=100){ temp=100; startTrans('boil'); }
+      else if(cooling && temp<=0){ temp=0; startTrans('freeze'); }
+    }else if(phase==='vapor' && cooling){ temp=100; startTrans('condense'); }
+    iceH = phase==='ice'?FULL_ICE_H:0;
+    waterH = phase==='water'?FULL_WATER_H:0;
+  }
+  updateMolecules(dt);
+  updateBubbles(dt);
+  updateSnow(dt);
+  updateThermo();
+  updateStageTint();
+}
+
+/* ---------- 绘制 ---------- */
+var scale=1;
+function fit(){
+  var rect=canvas.getBoundingClientRect();
+  var dpr=window.devicePixelRatio||1;
+  var w=Math.max(1,Math.round(canvas.clientWidth*dpr)), h=Math.max(1,Math.round(canvas.clientHeight*dpr));
+  if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; }
+  scale=canvas.width/VW;
+}
+function rr(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function glassPath(){
+  ctx.beginPath();
+  ctx.moveTo(BEAKER.left,BEAKER.top);
+  ctx.lineTo(BEAKER.left,BEAKER.bottom-18);
+  ctx.quadraticCurveTo(BEAKER.left,BEAKER.bottom,BEAKER.left+18,BEAKER.bottom);
+  ctx.lineTo(BEAKER.right-18,BEAKER.bottom);
+  ctx.quadraticCurveTo(BEAKER.right,BEAKER.bottom,BEAKER.right,BEAKER.bottom-18);
+  ctx.lineTo(BEAKER.right,BEAKER.top);
+}
+function drawWater(t){
+  if(waterH<=1.5) return;
+  var top=INNER.bottom-waterH;
+  var turb=(trans&&trans.type==='boil')?smooth(Math.min(1,trans.t/trans.dur)):0;
+  var amp=2.2+turb*5;
+  var w=INNER.right-INNER.left;
+  ctx.beginPath();
+  ctx.moveTo(INNER.left,INNER.bottom);
+  ctx.lineTo(INNER.left,top);
+  for(var x=0;x<=w;x+=10){
+    var y=top+Math.sin(x*0.045+t*2.4)*amp+Math.sin(x*0.09-t*1.7)*amp*0.4;
+    ctx.lineTo(INNER.left+x,y);
+  }
+  ctx.lineTo(INNER.right,INNER.bottom);
+  ctx.closePath();
+  ctx.fillStyle='rgba(62,144,204,0.80)';
+  ctx.fill();
+  ctx.beginPath();
+  for(var x2=0;x2<=w;x2+=10){
+    var y2=top+Math.sin(x2*0.045+t*2.4)*amp+Math.sin(x2*0.09-t*1.7)*amp*0.4;
+    if(x2===0) ctx.moveTo(INNER.left,y2); else ctx.lineTo(INNER.left+x2,y2);
+  }
+  ctx.strokeStyle='rgba(255,255,255,0.55)'; ctx.lineWidth=2.5; ctx.stroke();
+}
+function drawIce(){
+  if(iceH<=2) return;
+  var x=INNER.left+4, w=INNER.right-INNER.left-8, y=INNER.bottom-iceH;
+  rr(x,y,w,iceH,14);
+  ctx.fillStyle='rgba(219,242,252,0.92)'; ctx.fill();
+  ctx.strokeStyle='rgba(140,190,222,0.9)'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.save(); rr(x,y,w,iceH,14); ctx.clip();
+  ctx.strokeStyle='rgba(255,255,255,0.75)'; ctx.lineWidth=2;
+  var seg=[[0.25,0.15,0.45,0.75],[0.55,0.10,0.80,0.60],[0.40,0.50,0.62,0.95],[0.15,0.55,0.30,0.95]];
+  for(var k=0;k<seg.length;k++){
+    ctx.beginPath();
+    ctx.moveTo(x+w*seg[k][0],y+iceH*seg[k][1]);
+    ctx.lineTo(x+w*seg[k][2],y+iceH*seg[k][3]);
+    ctx.stroke();
+  }
+  rr(x+6,y+5,w-12,10,5);
+  ctx.fillStyle='rgba(255,255,255,0.65)'; ctx.fill();
+  ctx.restore();
+}
+function drawBubbles(){
+  ctx.lineWidth=1.5;
+  for(var i=0;i<bubbles.length;i++){
+    var b=bubbles[i];
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,6.29);
+    ctx.fillStyle='rgba(255,255,255,0.30)'; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.75)'; ctx.stroke();
+  }
+}
+function drawMolecule(m){
+  ctx.save();
+  ctx.translate(m.x,m.y); ctx.rotate(m.rot);
+  if(m.wv>0.6) ctx.globalAlpha=0.88;
+  ctx.lineWidth=2; ctx.strokeStyle='#7FB8DC'; ctx.fillStyle='#EAF6FD';
+  var as=[-0.96,0.96];
+  for(var k=0;k<2;k++){
+    ctx.beginPath();
+    ctx.arc(Math.sin(as[k])*13,-Math.cos(as[k])*13,5.5,0,6.29);
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(0,0,10,0,6.29);
+  ctx.fillStyle='#2E86C8'; ctx.fill();
+  ctx.strokeStyle='#1B5E8A'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(-3,-3.5,3,0,6.29);
+  ctx.fillStyle='rgba(255,255,255,0.55)'; ctx.fill();
+  ctx.restore();
+}
+function flameShape(x,base,h,w,color){
+  ctx.beginPath();
+  ctx.moveTo(x,base-h);
+  ctx.bezierCurveTo(x+w,base-h*0.45,x+w*0.85,base,x,base);
+  ctx.bezierCurveTo(x-w*0.85,base,x-w,base-h*0.45,x,base-h);
+  ctx.fillStyle=color; ctx.fill();
+}
+function drawFlame(t){
+  var g=ctx.createRadialGradient(400,492,10,400,492,100);
+  g.addColorStop(0,'rgba(255,150,60,0.30)'); g.addColorStop(1,'rgba(255,150,60,0)');
+  ctx.fillStyle=g; ctx.fillRect(295,405,210,112);
+  rr(340,506,120,7,3); ctx.fillStyle='#93A1AE'; ctx.fill();
+  var fl=[[368,30],[400,44],[432,30]];
+  for(var i=0;i<fl.length;i++){
+    var wob=Math.sin(t*11+i*1.7)*4;
+    flameShape(fl[i][0],504,fl[i][1]+wob,15,'rgba(244,99,58,0.92)');
+    flameShape(fl[i][0],504,(fl[i][1]+wob)*0.62,9,'rgba(255,196,77,0.95)');
+  }
+}
+function drawSnowflakes(){
+  ctx.strokeStyle='rgba(120,190,235,0.9)'; ctx.lineWidth=2; ctx.lineCap='round';
+  for(var i=0;i<snow.length;i++){
+    var f=snow[i];
+    ctx.save();
+    ctx.translate(f.x+Math.sin(f.ph)*8,f.y);
+    ctx.rotate(f.ph*0.4);
+    ctx.beginPath();
+    for(var k=0;k<3;k++){
+      var a=k*Math.PI/3;
+      ctx.moveTo(Math.cos(a)*f.r,Math.sin(a)*f.r);
+      ctx.lineTo(-Math.cos(a)*f.r,-Math.sin(a)*f.r);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function draw(t){
+  fit();
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.clearRect(0,0,VW,VH);
+  if(cooling){
+    var cg=ctx.createRadialGradient(400,300,40,400,300,260);
+    cg.addColorStop(0,'rgba(120,190,235,0.10)'); cg.addColorStop(1,'rgba(120,190,235,0)');
+    ctx.fillStyle=cg; ctx.fillRect(120,60,560,420);
+  }
+  ctx.beginPath(); ctx.ellipse(400,468,152,12,0,0,6.29);
+  ctx.fillStyle='rgba(30,58,95,0.10)'; ctx.fill();
+  glassPath(); ctx.closePath();
+  ctx.fillStyle='rgba(205,230,246,0.16)'; ctx.fill();
+  if(trans && trans.type==='melt'){ drawIce(); drawWater(t); }
+  else { drawWater(t); drawIce(); }
+  drawBubbles();
+  for(var i=0;i<N;i++) drawMolecule(molecules[i]);
+  glassPath();
+  ctx.strokeStyle='rgba(108,140,168,0.9)'; ctx.lineWidth=6; ctx.lineCap='round'; ctx.stroke();
+  ctx.lineWidth=5;
+  ctx.beginPath(); ctx.moveTo(258,BEAKER.top); ctx.lineTo(272,BEAKER.top); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(528,BEAKER.top); ctx.lineTo(542,BEAKER.top); ctx.stroke();
+  ctx.strokeStyle='rgba(150,178,200,0.8)'; ctx.lineWidth=2;
+  for(var k=1;k<=5;k++){
+    var y=BEAKER.bottom-8-36*k;
+    ctx.beginPath(); ctx.moveTo(500,y); ctx.lineTo(514,y); ctx.stroke();
+  }
+  if(heating&&phase!=="vapor") drawFlame(t);
+  if(snow.length) drawSnowflakes();
+}
+
+/* ---------- 交互 ---------- */
+function bindHold(btn,setter){
+  function down(e){goal=null;heating=cooling=false;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    e.preventDefault();
+    setter(true);
+    try{ btn.setPointerCapture(e.pointerId); }catch(_e){}
+  }
+  function up(){ setter(false); }
+  btn.addEventListener('pointerdown',down);
+  btn.addEventListener('pointerup',up);
+  btn.addEventListener('pointercancel',up);
+  btn.addEventListener('lostpointercapture',up);
+  btn.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!e.repeat) setter(true); }
+  });
+  btn.addEventListener('keyup',function(e){
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); setter(false); }
+  });
+  btn.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+}
+bindHold($('btnHeat'),function(v){ heating=v; });
+bindHold($('btnCool'),function(v){ cooling=v; });
+$('btnReset').addEventListener('click',reset);
+window.addEventListener('blur',function(){ heating=false; cooling=false; });
+
+function reset(){goal=null;
+  temp=-15; phase='ice'; trans=null; heating=false; cooling=false;
+  bubbles.length=0; snow.length=0;
+  for(var i=0;i<N;i++){
+    var m=molecules[i], s=slotPos(i,FULL_ICE_H);
+    m.x=s.x; m.y=s.y; m.vx=0; m.vy=0;
+    m.wi=1; m.ww=0; m.wv=0; m.lastTarget='ice';
+    setTarget(m,'ice');
+  }
+  banner.classList.remove('show');
+  refreshPhaseUI(); updateThermo(); updateStageTint();
+}
+
+/* ---------- 启动（rAF 驱动 + 停滞兜底） ---------- */
+reset();
+var lastStep=performance.now(), lastRaf=performance.now();
+function step(now){
+  var realDt=(now-lastStep)/1000;
+  lastStep=now;
+  if(!(realDt>0)) return;
+  var total=Math.min(realDt,2.5);
+  var n=Math.max(1,Math.ceil(total/0.033));
+  var dt=total/n;
+  for(var i=0;i<n;i++) update(dt);
+  draw(now/1000);
+}
+function rafLoop(now){
+  lastRaf=now;
+  step(now);
+  requestAnimationFrame(rafLoop);
+}
+requestAnimationFrame(rafLoop);
+setInterval(function(){
+  var now=performance.now();
+  if(now-lastRaf<400) return;
+  step(now);
+},120);
+
+/* ---------- E2E 测试钩子（仅 ?e2e=1 时启用，不影响正常使用） ---------- */
+if(location.search.indexOf('e2e=1')>=0){
+  window.__e2e={
+    heat:function(v){heating=v;},
+    cool:function(v){cooling=v;},
+    stepN:function(n){for(var i=0;i<n;i++)update(1/60); draw(performance.now()/1000);},
+    setDur:function(d){TRANS_DUR=d;},
+    reset:reset,
+    state:function(){return {temp:Math.round(temp*10)/10,phase:phase,trans:trans?trans.type:null,banner:banner.className,badge:badgeText.textContent};}
+  };
+}
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

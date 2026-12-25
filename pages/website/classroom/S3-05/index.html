@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆柱的认识 · 人教版（新教材）六年级下册</title>
+<style>
+:root{
+  --paper:#FAF6EE; --card:#FFFFFF; --ink:#22344A; --text:#41474F;
+  --red:#C7402D; --red-deep:#A33325; --amber:#E8A33D; --amber-deep:#B97B1E;
+  --line:#E7DFCE; --blue:#2F5D8A; --ok:#2E7D4F; --ok-bg:#EAF4EC; --bad:#C0392B; --bad-bg:#FBEDEA;
+  --shadow:0 10px 30px rgba(60,45,20,.08);
+  --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);color:var(--text);background:var(--paper);
+  background-image:radial-gradient(rgba(199,64,45,.035) 1px,transparent 1px);
+  background-size:26px 26px;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+/* ---------- 页眉 ---------- */
+header.top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.75);backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:20;
+}
+.top .unit{font-size:13px;color:#8A7F6A;letter-spacing:.5px}
+.top .lesson{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:16px}
+.top .badge{background:var(--red);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:1px}
+/* ---------- 幻灯片 ---------- */
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(14px,3vh,30px) clamp(16px,4vw,40px) 96px}
+.slide{display:none}
+.slide.active{display:block;animation:fadeUp .38s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slide-head{display:flex;align-items:baseline;gap:14px;margin:6px 0 18px}
+.chip{background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:6px 13px;border-radius:10px;letter-spacing:1px;flex:none}
+.slide-head h2{font-family:var(--serif);color:var(--ink);font-size:clamp(24px,3.4vw,34px);letter-spacing:2px}
+.slide-head .sub{color:#9A8F7A;font-size:14px}
+/* ---------- 3D 舞台 ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:stretch}
+.stage3d{
+  position:relative;background:linear-gradient(180deg,#FFFDF7 0%,#F6EFE1 100%);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  height:clamp(340px,56vh,540px);
+}
+.stage3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d .hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:#A79B84;background:rgba(255,255,255,.8);
+  padding:4px 10px;border-radius:999px;pointer-events:none}
+.lbl{
+  position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+  background:#fff;border:1.5px solid var(--red);color:var(--red);
+  font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;
+  cursor:pointer;user-select:none;box-shadow:0 3px 10px rgba(60,45,20,.12);
+  transition:opacity .25s;pointer-events:auto;z-index:5;
+}
+.lbl.soft{border-color:var(--blue);color:var(--blue);cursor:default}
+.lbl.dim{opacity:.28}
+.lbl.hide{opacity:0;pointer-events:none}
+/* ---------- 面板 ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h3{font-family:var(--serif);color:var(--ink);font-size:19px;letter-spacing:1px}
+.part-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pbtn{
+  flex:1;min-width:96px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+  font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:.18s;font-family:var(--sans)
+}
+.pbtn:hover{border-color:var(--amber);background:#FDF6E9}
+.pbtn.on{background:var(--red);border-color:var(--red);color:#fff}
+.feature{
+  border-left:4px solid var(--amber);background:#FDF8EC;border-radius:0 12px 12px 0;
+  padding:14px 16px;font-size:15.5px;line-height:1.85;min-height:118px;
+}
+.feature b{color:var(--red)}
+.feature .tip{display:block;margin-top:6px;font-size:13px;color:#8A7F6A}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+  padding:10px 22px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--red);color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;font-family:var(--sans);
+  transition:.18s;box-shadow:0 6px 16px rgba(199,64,45,.25)
+}
+.btn:hover{background:var(--red-deep)}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+.btn.ghost:hover{background:#FBEDEA}
+.btn.blue{background:var(--blue);box-shadow:0 6px 16px rgba(47,93,138,.22)}
+.btn.blue:hover{background:#254B70}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* ---------- 展开页控件 ---------- */
+.unroll-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.unroll-ctl input[type=range]{flex:1;min-width:160px;accent-color:var(--red);height:32px}
+.concl{border:1.5px dashed var(--red);border-radius:14px;padding:14px 16px;background:#FDF3F0;font-size:15px;line-height:1.9}
+.concl b{color:var(--red)}
+.concl .row{display:flex;gap:8px;align-items:center;margin:2px 0}
+.concl .row::before{content:"◆";color:var(--amber);font-size:12px}
+/* ---------- 物品图鉴 ---------- */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .2s}
+.shot:hover{transform:translateY(-4px)}
+.shot .ph{aspect-ratio:4/3.2;overflow:hidden;background:#F3EDE0}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .cap{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14.5px;color:var(--ink);font-weight:600}
+.shot .cap i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;
+  font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.lead{font-size:16px;line-height:1.9;margin-bottom:16px}
+.lead b{color:var(--red)}
+/* ---------- 判断题 ---------- */
+.quiz{display:flex;flex-direction:column;gap:16px;max-width:860px;margin:0 auto}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.qcard .q{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.7;color:var(--ink)}
+.qcard .q .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:2px}
+.qbtns{display:flex;gap:12px;margin:14px 0 0 40px}
+.qbtns button{
+  min-width:110px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  font-size:15.5px;font-weight:700;cursor:pointer;transition:.15s;font-family:var(--sans);color:var(--ink)
+}
+.qbtns button:hover:not(:disabled){border-color:var(--ink)}
+.qbtns button:disabled{cursor:default;opacity:.55}
+.qcard.done .qbtns button{opacity:.45}
+.qcard.done .qbtns button.picked{opacity:1}
+.qbtns button.picked.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.qbtns button.picked.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.qfb{display:none;margin:12px 0 0 40px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.8}
+.qfb.show{display:block}
+.qfb.right{background:var(--ok-bg);color:var(--ok)}
+.qfb.wrong{background:var(--bad-bg);color:var(--bad)}
+.qfb b{font-weight:800}
+.qscore{display:none;margin:6px auto 0;max-width:860px;background:var(--ink);color:#fff;border-radius:14px;
+  padding:14px 20px;font-size:15.5px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qscore.show{display:flex}
+.qscore .btn{min-height:40px;padding:6px 18px;font-size:14px}
+/* ---------- 任务 ---------- */
+.task-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.step:hover{border-color:var(--amber)}
+.step input{width:22px;height:22px;accent-color:var(--red);margin-top:3px;flex:none;cursor:pointer}
+.step .st{font-size:15.5px;line-height:1.8}
+.step .st b{color:var(--red)}
+.step.ok{background:#FDF8EC;border-color:var(--amber)}
+.step .st .tip{display:block;font-size:13px;color:#8A7F6A;margin-top:2px}
+.record{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.record h3{font-family:var(--serif);color:var(--ink);margin-bottom:12px}
+.record .frow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:15px}
+.record .frow label{flex:none;width:96px;color:var(--ink);font-weight:600}
+.record input{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;
+  font-size:15px;font-family:var(--sans);background:#FDFBF5;color:var(--ink)}
+.record input:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.prog{margin-top:6px;font-size:13.5px;color:#8A7F6A}
+.finding{display:none;margin-top:14px;border:1.5px dashed var(--ok);background:var(--ok-bg);color:var(--ok);
+  border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.8}
+.finding.show{display:block}
+/* ---------- 小结 ---------- */
+.summary{margin-top:26px;background:var(--ink);color:#EDE6D8;border-radius:16px;padding:22px 24px}
+.summary h3{font-family:var(--serif);color:#fff;font-size:19px;margin-bottom:12px;letter-spacing:2px}
+.summary .keys{display:flex;gap:12px;flex-wrap:wrap}
+.summary .key{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  padding:10px 16px;font-size:14.5px;line-height:1.7}
+.summary .key b{color:var(--amber)}
+/* ---------- 封面 ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:center;min-height:calc(100vh - 210px)}
+.cover-l .kicker{display:inline-block;background:#FDF3F0;color:var(--red);border:1px solid #EFC9C0;
+  font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:1px;margin-bottom:18px}
+.cover-l h1{font-family:var(--serif);font-size:clamp(40px,6vw,64px);color:var(--ink);letter-spacing:6px;line-height:1.25}
+.cover-l .sub{margin-top:14px;color:#8A7F6A;font-size:15.5px;line-height:2}
+.cover-l .go{margin-top:26px}
+.cover-l .meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.cover-l .meta span{font-size:13px;color:#8A7F6A;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+/* ---------- 底部导航 ---------- */
+nav.pager{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+}
+.pager button.nav{
+  min-width:104px;min-height:44px;border-radius:12px;border:1.5px solid var(--red);background:#fff;
+  color:var(--red);font-size:15px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:.15s
+}
+.pager button.nav:hover:not(:disabled){background:var(--red);color:#fff}
+.pager button.nav:disabled{opacity:.35;cursor:not-allowed}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#D8CDB6;transition:.2s;cursor:pointer}
+.dots i.on{background:var(--red);transform:scale(1.25)}
+.pageno{font-size:13px;color:#8A7F6A;min-width:52px;text-align:center}
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .duo,.cover,.task-grid{grid-template-columns:1fr}
+  .cover{min-height:auto;padding-bottom:10px}
+  .stage3d{height:clamp(300px,46vh,420px)}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  main{padding-bottom:88px}
+}
+@media (max-width:520px){
+  .wall{gap:10px}
+  .qbtns button{min-width:88px}
+  header.top{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+footer.credit{ text-align:center;font-size:12px;color:#B0A68F;padding:0 16px 14px}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="top">
+  <div>
+    <div class="unit">人教版（新教材）· 数学六年级下册 · 第三单元 圆柱与圆锥</div>
+    <div class="lesson">1 圆柱 —— 圆柱的认识</div>
+  </div>
+  <span class="badge">交互课件</span>
+</header>
+
+<main>
+  <!-- ============ 01 封面 ============ -->
+  <section class="slide active" id="s1">
+    <div class="cover">
+      <div class="cover-l">
+        <span class="kicker">第三单元 圆柱与圆锥 · 第 1 课时</span>
+        <h1>圆柱的认识</h1>
+        <p class="sub">生活中有许多圆柱形的物体。这节课我们用可以旋转的三维圆柱，<br>
+        一起认识圆柱的<b style="color:var(--red)">底面、侧面和高</b>，再看一看它的侧面沿高剪开后，<br>
+        会展开成什么图形。</p>
+        <div class="go"><button class="btn" id="startBtn">开始学习 →</button></div>
+        <div class="meta"><span>底面 · 两个完全相同的圆</span><span>侧面 · 曲面</span><span>高 · 有无数条</span></div>
+      </div>
+      <div class="stage3d" id="coverStage"><div class="hint">拖一拖，转一转这个圆柱</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 02 认识圆柱 ============ -->
+  <section class="slide" id="s2">
+    <div class="slide-head"><span class="chip">02</span><h2>认识圆柱的底面、侧面和高</h2><span class="sub">点一点，看一看</span></div>
+    <div class="duo">
+      <div class="stage3d" id="partsStage"><div class="hint">拖动旋转 · 点击标签或右侧按钮</div></div>
+      <div class="panel">
+        <h3>圆柱各部分的名称</h3>
+        <div class="part-btns">
+          <button class="pbtn" data-part="base">底 面</button>
+          <button class="pbtn" data-part="side">侧 面</button>
+          <button class="pbtn" data-part="height">高</button>
+          <button class="pbtn on" data-part="all">看整体</button>
+        </div>
+        <div class="feature" id="featureBox"></div>
+        <div>
+          <button class="btn blue" id="spinBtn">转一转：面动成体</button>
+          <p style="font-size:13.5px;color:#8A7F6A;margin-top:10px;line-height:1.8">
+            把一张长方形的硬纸贴在木棒上，快速转动——转出来的形状就是圆柱。<b style="color:var(--blue)">面动成体</b>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 侧面展开 ============ -->
+  <section class="slide" id="s3">
+    <div class="slide-head"><span class="chip">03</span><h2>侧面展开：沿高剪开</h2><span class="sub">观察展开的过程</span></div>
+    <div class="duo">
+      <div>
+        <div class="stage3d" id="unrollStage"><div class="hint">拖动旋转 · 也可以拖动下方滑块慢慢看</div></div>
+        <div class="unroll-ctl">
+          <button class="btn" id="unrollBtn">沿高剪开并展开</button>
+          <button class="btn ghost" id="rollBtn">卷回圆柱</button>
+          <input type="range" id="unrollRange" min="0" max="1000" value="0" aria-label="展开进度">
+        </div>
+      </div>
+      <div class="panel">
+        <h3>动手试一试</h3>
+        <div class="feature" style="min-height:0">把圆柱的侧面<b>沿高剪开</b>，展开后得到一个<b>长方形</b>（特殊情况下是正方形）。</div>
+        <div class="concl">
+          <div class="row">长方形的长 = 圆柱的<b>底面周长</b></div>
+          <div class="row">长方形的宽 = 圆柱的<b>高</b></div>
+          <div class="row">当底面周长 = 高时，展开图是<b>正方形</b></div>
+        </div>
+        <p style="font-size:13.5px;color:#8A7F6A;line-height:1.8">
+          红色虚线是剪开的地方。展开后，下面出现的圆就是圆柱的底面——它的周长正好等于长方形的长。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 物品图鉴 ============ -->
+  <section class="slide" id="s4">
+    <div class="slide-head"><span class="chip">04</span><h2>生活中的圆柱</h2><span class="sub">物品图鉴 · 找一找</span></div>
+    <p class="lead">生活中处处有圆柱。看一看下面这些物品：<b>它们的底面在哪里？侧面摸上去是什么感觉？高在哪里？</b></p>
+    <div class="wall" id="wall"></div>
+    <p class="lead" style="margin-top:18px;font-size:14.5px;color:#8A7F6A">找一找：你的教室里、家里，还有哪些圆柱形的物体？</p>
+  </section>
+
+  <!-- ============ 05 判断题 ============ -->
+  <section class="slide" id="s5">
+    <div class="slide-head"><span class="chip">05</span><h2>火眼金睛 · 判一判</h2><span class="sub">对的选「对」，错的选「错」</span></div>
+    <div class="quiz" id="quiz"></div>
+    <div class="qscore" id="qscore"><span id="qscoreText"></span><button class="btn" id="qretry">再试一次</button></div>
+  </section>
+
+  <!-- ============ 06 动手测量 ============ -->
+  <section class="slide" id="s6">
+    <div class="slide-head"><span class="chip">06</span><h2>动手测量任务</h2><span class="sub">找一个圆柱，动手研究它</span></div>
+    <div class="task-grid">
+      <div class="steps" id="steps">
+        <label class="step"><input type="checkbox" data-k="0">
+          <span class="st"><b>找一找：</b>选一个圆柱形的物体（水杯、易拉罐、茶叶罐都可以），指一指它的两个底面和侧面，摸一摸侧面有什么感觉。
+          <span class="tip">提示：底面是完全相同的两个圆，侧面是一个曲面。</span></span></label>
+        <label class="step"><input type="checkbox" data-k="1">
+          <span class="st"><b>量一量：</b>用直尺量出它的高，记在右边的记录单里。
+          <span class="tip">提示：高是两个底面之间的距离，不是只有正对着的一条。</span></span></label>
+        <label class="step"><input type="checkbox" data-k="2">
+          <span class="st"><b>算一算：</b>用绳子绕底面一周量出<b>底面周长</b>，再用直尺量出<b>直径</b>。算一算：周长 ÷ 直径 ≈ ？
+          <span class="tip">把结果记下来，多量几个不同的圆柱比一比。</span></span></label>
+        <label class="step"><input type="checkbox" data-k="3">
+          <span class="st"><b>做一做：</b>用一张长方形纸卷成圆柱，再沿高剪开铺平。展开图是什么形状？它的长、宽分别对应圆柱的什么？
+          <span class="tip">提示：长 = 底面周长，宽 = 高。</span></span></label>
+      </div>
+      <div class="record">
+        <h3>我的测量记录单</h3>
+        <div class="frow"><label>物体名称</label><input type="text" id="rName" placeholder="如：水杯 / 易拉罐"></div>
+        <div class="frow"><label>高</label><input type="number" id="rH" placeholder="___ 厘米" min="0"></div>
+        <div class="frow"><label>底面周长</label><input type="number" id="rC" placeholder="___ 厘米" min="0"></div>
+        <div class="frow"><label>直径</label><input type="number" id="rD" placeholder="___ 厘米" min="0" step="0.1"></div>
+        <div class="frow"><label>周长 ÷ 直径</label><input type="text" id="rPi" placeholder="≈ ？"></div>
+        <div class="prog" id="prog">已完成 0 / 4 步</div>
+        <div class="finding" id="finding">你发现了吗？不管哪个圆柱，<b>周长 ÷ 直径</b> 总是约等于 <b>3.14</b>——这就是圆的周长与直径的关系（圆周率 π）。展开图是长方形：<b>长 = 底面周长，宽 = 高</b>。</div>
+      </div>
+    </div>
+    <div class="summary">
+      <h3>本课小结</h3>
+      <div class="keys">
+        <span class="key"><b>底面</b>：上、下两个面，是完全相同的两个圆</span>
+        <span class="key"><b>侧面</b>：周围的面（底面除外），是一个曲面</span>
+        <span class="key"><b>高</b>：两个底面之间的距离，有无数条，长度都相等</span>
+        <span class="key"><b>侧面展开图</b>：沿高剪开 → 长方形（长 = 底面周长，宽 = 高）</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="pager">
+  <button class="nav" id="prevBtn">← 上一页</button>
+  <div class="dots" id="dots"></div>
+  <span class="pageno" id="pageno">1 / 6</span>
+  <button class="nav" id="nextBtn">下一页 →</button>
+</nav>
+<footer class="credit">课件仅供教学使用 · 讲法依据人教版（新教材）六年级下册</footer>
+
+<script src="assets/three.min.js"></script>
+<script>
+/* ================= 幻灯片切换 ================= */
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('i');if(i===0)d.classList.add('on');d.onclick=()=>go(i);dotsBox.appendChild(d);});
+let cur=0;
+const stages=[];
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  if(n===cur&&slides[cur].classList.contains('active'))return;
+  slides[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  [...dotsBox.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('pageno').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===slides.length-1;
+  stages.forEach(s=>s.active=(s.slideIndex===cur));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prevBtn').onclick=()=>go(cur-1);
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+document.getElementById('startBtn').onclick=()=>go(1);
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+go(0);
+
+/* ================= 三维舞台 ================= */
+const R=1, H=1.7, SEG_U=96, SEG_V=8;
+const RED=0xC7402D, AMBER=0xE8A33D, INK=0x22344A, PAPER_SIDE=0x358cce, PAPER_CAP=0x98dbfc;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function makeSideGeometry(){
+  const geo=new THREE.BufferGeometry();
+  const cols=SEG_U+1, rows=SEG_V+1, count=cols*rows;
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(count*3),3));
+  const idx=[];
+  for(let j=0;j<SEG_V;j++)for(let i=0;i<SEG_U;i++){
+    const a=j*cols+i,b=a+1,c=a+cols,d=c+1;
+    idx.push(a,c,b,b,c,d);
+  }
+  geo.setIndex(idx);
+  return geo;
+}
+/* 展开公式：t=0 圆柱（正面朝 +z），t=1 平面 z=+R0 */
+function sidePoint(theta,y,t,out){
+  let x,z;
+  if(t<=0.0001){ x=R*Math.sin(theta); z=R*Math.cos(theta); }
+  else if(t>=0.9999){ x=R*theta; z=R; }
+  else{
+    const Rr=R/(1-t), a=theta*(1-t);
+    x=Rr*Math.sin(a); z=-(Rr-R)+Rr*Math.cos(a);
+  }
+  out.set(x,y,z);
+}
+function updateSideGeometry(geo,t){
+  const pos=geo.attributes.position, v=new THREE.Vector3();
+  let k=0;
+  for(let j=0;j<=SEG_V;j++){
+    const y=-H/2+(j/SEG_V)*H;
+    for(let i=0;i<=SEG_U;i++){
+      const theta=-Math.PI+(i/SEG_U)*Math.PI*2;
+      sidePoint(theta,y,t,v);
+      pos.setXYZ(k++,v.x,v.y,v.z);
+    }
+  }
+  pos.needsUpdate=true;
+  geo.computeVertexNormals();
+}
+
+class Stage{
+  constructor(container,{slideIndex,autoRotate=false,labels=[],mode='plain',idleSpin=true}){
+    this.box=container; this.slideIndex=slideIndex; this.active=false;
+    this.autoRotate=autoRotate; this.idleSpin=idleSpin; this.labelDefs=labels; this.mode=mode;
+    this.labelsVisible=true;
+    this.rotY=0.55; this.rotX=0.13; this.targetRotX=0.13; this.velY=0; this.velX=0;
+    this.lastPointer=null; this.idleT=0; this.camDist=5.6; this.camDistTarget=5.6; this.camH=.22; this.camHTarget=.22;
+    this.build();
+    this.bindPointer();
+    new ResizeObserver(()=>this.resize()).observe(container);
+    this.resize();
+  }
+  build(){
+    const w=this.box.clientWidth||600,h=this.box.clientHeight||400;
+    this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    this.renderer.setSize(w,h);
+    this.box.insertBefore(this.renderer.domElement,this.box.firstChild);
+    this.scene=new THREE.Scene();
+    this.camera=new THREE.PerspectiveCamera(40,w/h,0.1,100);
+    this.scene.add(new THREE.AmbientLight(0xffffff,.6));
+    const key=new THREE.DirectionalLight(0xffffff,.62); key.position.set(3,5,4); this.scene.add(key);
+    const fill=new THREE.DirectionalLight(0xfff2dd,.25); fill.position.set(-4,2,-3); this.scene.add(fill);
+
+    this.group=new THREE.Group(); this.scene.add(this.group);
+    /* 侧面（参数化，可展开） */
+    this.sideGeo=makeSideGeometry();
+    updateSideGeometry(this.sideGeo,0);
+    this.sideMat=new THREE.MeshPhongMaterial({color:PAPER_SIDE,shininess:26,transparent:true,opacity:.92,side:THREE.DoubleSide});
+    this.side=new THREE.Mesh(this.sideGeo,this.sideMat); this.group.add(this.side);
+    /* 底面（两个圆盖） */
+    this.capMat=new THREE.MeshPhongMaterial({color:PAPER_CAP,shininess:18,transparent:true,opacity:.96,side:THREE.DoubleSide});
+    this.capBot=new THREE.Mesh(new THREE.CircleGeometry(R,64),this.capMat);
+    this.capBot.rotation.x=-Math.PI/2; this.capBot.position.y=-H/2; this.group.add(this.capBot);
+    this.capTop=new THREE.Mesh(new THREE.CircleGeometry(R,64),this.capMat.clone());
+    this.capTop.rotation.x=Math.PI/2; this.capTop.position.y=H/2; this.group.add(this.capTop);
+    /* 底面圆环描边 */
+    const ringMat=new THREE.LineBasicMaterial({color:0xB98A45,transparent:true,opacity:.9});
+    const ringPts=[]; for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;ringPts.push(new THREE.Vector3(Math.cos(a)*R,-H/2,Math.sin(a)*R));}
+    this.ringBot=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),ringMat); this.group.add(this.ringBot);
+    const ringPts2=ringPts.map(p=>new THREE.Vector3(p.x,H/2,p.z));
+    this.ringTop=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts2),ringMat); this.group.add(this.ringTop);
+    /* 影子 */
+    const shadow=new THREE.Mesh(new THREE.CircleGeometry(R*1.15,48),
+      new THREE.MeshBasicMaterial({color:0x8a7a5a,transparent:true,opacity:.16}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=-H/2-0.02; shadow.scale.set(1,1,1); this.group.add(shadow);
+    /* 高的线段（默认隐藏） */
+    this.heightLines=new THREE.Group(); this.group.add(this.heightLines);
+    const hMat=new THREE.LineDashedMaterial({color:INK,dashSize:.09,gapSize:.06,transparent:true,opacity:.95});
+    const mkLine=(pts,mat)=>{const g=new THREE.BufferGeometry().setFromPoints(pts);const l=new THREE.Line(g,mat);l.computeLineDistances();return l;};
+    this.heightLines.add(mkLine([new THREE.Vector3(0,-H/2,0),new THREE.Vector3(0,H/2,0)],hMat));
+    this.heightLines.add(mkLine([new THREE.Vector3(Math.cos(.55)*(R+.02),-H/2,Math.sin(.55)*(R+.02)),
+                                  new THREE.Vector3(Math.cos(.55)*(R+.02),H/2,Math.sin(.55)*(R+.02))],hMat));
+    this.heightLines.add(mkLine([new THREE.Vector3(Math.cos(-.55)*(R+.02),-H/2,Math.sin(-.55)*(R+.02)),
+                                  new THREE.Vector3(Math.cos(-.55)*(R+.02),H/2,Math.sin(-.55)*(R+.02))],hMat));
+    const dotG=new THREE.SphereGeometry(.035,12,12), dotM=new THREE.MeshBasicMaterial({color:INK});
+    [[0,-H/2,0],[0,H/2,0]].forEach(p=>{const d=new THREE.Mesh(dotG,dotM);d.position.set(...p);this.heightLines.add(d);});
+    this.heightLines.visible=false;
+    /* 剪开线（θ=π，红色虚线） */
+    this.cutMat=new THREE.LineDashedMaterial({color:RED,dashSize:.1,gapSize:.07});
+    this.cutLine=mkLine([new THREE.Vector3(0,-H/2,-R),new THREE.Vector3(0,H/2,-R)],this.cutMat);
+    this.cutLine.visible=false; this.group.add(this.cutLine);
+    /* 展开后的底面圆盘 + 连线（默认隐藏） */
+    this.disc=new THREE.Mesh(new THREE.CircleGeometry(R,64),
+      new THREE.MeshPhongMaterial({color:PAPER_CAP,transparent:true,opacity:0,side:THREE.DoubleSide}));
+    this.disc.rotation.x=-Math.PI/2; this.disc.position.set(0,-H/2-0.005,R+1.25); this.group.add(this.disc);
+    const discRing=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;discRing.push(new THREE.Vector3(Math.cos(a)*R,-H/2-0.005,R+1.25+Math.sin(a)*R));}
+    this.discRing=new THREE.Line(new THREE.BufferGeometry().setFromPoints(discRing),
+      new THREE.LineBasicMaterial({color:0xB98A45,transparent:true,opacity:0}));
+    this.group.add(this.discRing);
+    this.linkLine=mkLine([new THREE.Vector3(0,-H/2,R),new THREE.Vector3(0,-H/2,R+1.25)],
+      new THREE.LineDashedMaterial({color:RED,dashSize:.08,gapSize:.05,transparent:true,opacity:0}));
+    this.group.add(this.linkLine);
+    /* 面动成体：旋转的长方形 + 淡圆柱轮廓 */
+    this.ghost=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,48,1,true),
+      new THREE.MeshPhongMaterial({color:PAPER_SIDE,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));
+    this.ghost.visible=false; this.group.add(this.ghost);
+    this.spinGroup=new THREE.Group(); this.spinGroup.visible=false; this.group.add(this.spinGroup);
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(R,H),
+      new THREE.MeshPhongMaterial({color:AMBER,transparent:true,opacity:.85,side:THREE.DoubleSide}));
+    plane.geometry.translate(R/2,0,0); plane.rotation.y=-Math.PI/2; this.spinGroup.add(plane);
+    const stick=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,H+.3,10),
+      new THREE.MeshPhongMaterial({color:0x8a6a3a})); this.spinGroup.add(stick);
+    this.spinSpeed=0; this.spinOn=false;
+    /* HTML 标签 */
+    this.labels=this.labelDefs.map(def=>{
+      const el=document.createElement('div');
+      el.className='lbl'+(def.soft?' soft':''); el.textContent=def.text;
+      if(def.onclick)el.addEventListener('click',def.onclick);
+      this.box.appendChild(el);
+      return {el,anchor:def.anchor,normal:def.normal?def.normal.clone():null,show:def.show||(()=>true)};
+    });
+    this._v=new THREE.Vector3(); this._n=new THREE.Vector3(); this._c=new THREE.Vector3();
+  }
+  bindPointer(){
+    const el=this.renderer.domElement;
+    el.addEventListener('pointerdown',e=>{this.lastPointer={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId);this.idleT=0;});
+    el.addEventListener('pointermove',e=>{
+      if(!this.lastPointer)return;
+      const dx=e.clientX-this.lastPointer.x,dy=e.clientY-this.lastPointer.y;
+      this.velY=dx*0.006; this.velX=dy*0.004;
+      this.rotY+=this.velY; this.rotX=Math.max(-.6,Math.min(.85,this.rotX+this.velX)); this.targetRotX=this.rotX;
+      this.lastPointer={x:e.clientX,y:e.clientY};this.idleT=0;
+    });
+    const up=()=>{this.lastPointer=null;};
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+    el.addEventListener('wheel',e=>{e.preventDefault();
+      this.camDistTarget=Math.max(3,Math.min(12,this.camDistTarget+e.deltaY*0.003));this.idleT=0;},{passive:false});
+  }
+  resize(){
+    const w=this.box.clientWidth,h=this.box.clientHeight;
+    if(!w||!h)return;
+    this.renderer.setSize(w,h);
+    this.camera.aspect=w/h; this.camera.updateProjectionMatrix();
+  }
+  setPart(part){
+    const sideOp=part==='base'?.26:(part==='height'?.5:.92);
+    const capOp =part==='side'?.26:(part==='height'?.5:.96);
+    this.sideMat.color.setHex(part==='side'?AMBER:PAPER_SIDE);
+    this.sideMat.emissive.setHex(part==='side'?0x7a4a08:0x000000);
+    this.sideMat.opacity=sideOp;
+    [this.capMat,this.capTop.material].forEach(m=>{
+      m.color.setHex(part==='base'?0xD9701E:PAPER_CAP);
+      m.emissive.setHex(part==='base'?0x7a3800:0x000000);
+      m.opacity=capOp;
+    });
+    const ringOp=part==='base'||part==='side'?.25:(part==='height'?.5:.9);
+    this.ringBot.material.opacity=ringOp; this.ringTop.material.opacity=ringOp;
+    this.heightLines.visible=(part==='height');
+  }
+  glideTo(rx,camH){ this.targetRotX=rx; if(camH!==undefined)this.camHTarget=camH; }
+  snapFront(){ this.rotY=this.rotY-Math.round(this.rotY/(Math.PI*2))*Math.PI*2; this.velY=0; this.targetRotX=.13; }
+  setSpin(on){
+    this.spinOn=on; this.spinGroup.visible=on; this.ghost.visible=on;
+    this.labelsVisible=!on;
+    this.side.visible=!on; this.capBot.visible=!on; this.capTop.visible=!on;
+    this.ringBot.visible=!on; this.ringTop.visible=!on;
+    if(on){this.heightLines.visible=false;this.rotX=.2;this.targetRotX=.2;}
+  }
+  setUnroll(t){
+    updateSideGeometry(this.sideGeo,t);
+    /* 剪开线跟随 */
+    const v=new THREE.Vector3();
+    sidePoint(Math.PI,-H/2,t,v); this.cutLine.geometry.attributes.position.setXYZ(0,v.x,v.y,v.z);
+    sidePoint(Math.PI,H/2,t,v); this.cutLine.geometry.attributes.position.setXYZ(1,v.x,v.y,v.z);
+    this.cutLine.geometry.attributes.position.needsUpdate=true; this.cutLine.computeLineDistances();
+    /* 底盖淡出 */
+    const capOp=Math.max(0,1-t*3.2);
+    this.capMat.opacity=.96*capOp; this.capTop.material.opacity=.96*capOp;
+    this.ringBot.material.opacity=.9*capOp; this.ringTop.material.opacity=.9*capOp;
+    /* 圆盘淡入 */
+    const dOp=Math.max(0,(t-.82)/.18);
+    this.disc.material.opacity=.96*dOp; this.discRing.material.opacity=.9*dOp;
+    this.linkLine.material.opacity=.9*dOp;
+    this.camDistTarget=5.6+t*3.8;
+  }
+  update(dt){
+    if(!this.active)return;
+    /* 惯性 + 自动旋转 */
+    if(!this.lastPointer){
+      this.rotY+=this.velY; this.velY*=.94;
+      this.rotX+=(this.targetRotX-this.rotX)*Math.min(1,dt*5);
+      this.idleT+=dt;
+      const auto=!reduceMotion&&(this.autoRotate||(this.idleSpin&&this.idleT>4));
+      if(auto)this.rotY+=dt*(this.autoRotate?.35:.12);
+    }
+    if(this.spinOn){this.spinSpeed=Math.min(3.4,this.spinSpeed+dt*2.2);this.spinGroup.rotation.y+=this.spinSpeed*dt;}
+    else this.spinSpeed=0;
+    this.group.rotation.set(this.rotX,this.rotY,0);
+    this.camDist+=(this.camDistTarget-this.camDist)*Math.min(1,dt*4);
+    this.camH+=(this.camHTarget-this.camH)*Math.min(1,dt*4);
+    this.camera.position.set(0,this.camDist*this.camH,this.camDist);
+    this.camera.lookAt(0,0,0);
+    this.renderer.render(this.scene,this.camera);
+    this.updateLabels();
+  }
+  updateLabels(){
+    const w=this.box.clientWidth,h=this.box.clientHeight;
+    for(const lb of this.labels){
+      lb.el.classList.toggle('hide',!this.labelsVisible||!lb.show());
+      if(!this.labelsVisible||!lb.show())continue;
+      this._v.copy(lb.anchor); this.group.localToWorld(this._v);
+      const world=this._v.clone();
+      this._v.project(this.camera);
+      lb.el.style.transform=`translate(${(this._v.x*.5+.5)*w}px,${(-this._v.y*.5+.5)*h}px) translate(-50%,-50%)`;
+      let op=1;
+      if(lb.normal){
+        this._n.copy(lb.normal).applyQuaternion(this.group.quaternion);
+        this._c.copy(this.camera.position).sub(world).normalize();
+        op=this._n.dot(this._c)>0.05?1:.55;
+      }
+      lb.el.classList.toggle('dim',op<.6);
+    }
+  }
+}
+
+/* ---------- 封面舞台 ---------- */
+stages[0]=new Stage(document.getElementById('coverStage'),{slideIndex:0,autoRotate:true});
+/* ---------- 认识页舞台 ---------- */
+const FEATS={
+  all:'<b>圆柱</b>是由 <b>3 个面</b>围成的：上、下两个完全相同的圆和一个曲面。'+
+      '<span class="tip">点一点上面的按钮，分别认识底面、侧面和高。</span>',
+  base:'<b>底面</b>：圆柱的上、下两个面叫做底面。圆柱的底面都是圆，并且大小完全相同。'+
+       '<span class="tip">验证方法：把两个底面描下来剪一剪、比一比，或量一量半径、直径、周长。</span>',
+  side:'<b>侧面</b>：圆柱周围的面（上、下底面除外）叫做侧面。侧面是一个<b>曲面</b>，摸一摸，光滑而没有棱。'+
+       '<span class="tip">底面是平平的面，侧面是弯曲的面——这是圆柱与长方体、正方体不同的地方。</span>',
+  height:'<b>高</b>：圆柱的两个底面之间的距离叫做高。圆柱有<b>无数条高</b>，并且所有的高都相等。'+
+       '<span class="tip">高可以在圆柱的内部表示出来，也可以画在侧面上。</span>'
+};
+const featureBox=document.getElementById('featureBox');
+featureBox.innerHTML=FEATS.all;
+let partsStage;
+const VIEW={base:[.05,-.26],side:[.08,.16],height:[.14,.22],all:[.13,.22]};
+const partClick=p=>{
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.toggle('on',b.dataset.part===p));
+  featureBox.innerHTML=FEATS[p];
+  partsStage.setPart(p==='all'?null:p);
+  if(VIEW[p])partsStage.glideTo(VIEW[p][0],VIEW[p][1]);
+};
+document.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>partClick(b.dataset.part));
+stages[1]=partsStage=new Stage(document.getElementById('partsStage'),{slideIndex:1,labels:[
+  {text:'底面',anchor:new THREE.Vector3(R*.72,-H/2,R*.72),normal:new THREE.Vector3(.55,-.75,.55).normalize(),onclick:()=>partClick('base')},
+  {text:'侧面',anchor:new THREE.Vector3(0,H*.12,R),normal:new THREE.Vector3(0,0,1),onclick:()=>partClick('side')},
+  {text:'高',anchor:new THREE.Vector3(0,0,0),normal:new THREE.Vector3(0,0,1),onclick:()=>partClick('height')},
+]});
+const spinBtn=document.getElementById('spinBtn');
+spinBtn.onclick=()=>{
+  const on=!partsStage.spinOn;
+  partsStage.setSpin(on);
+  spinBtn.textContent=on?'停止转动':'转一转：面动成体';
+  if(on)featureBox.innerHTML='<b>面动成体</b>：把长方形的硬纸贴在木棒上快速转动，转出来的形状就是<b>圆柱</b>。'+
+    '<span class="tip">长方形的宽就是圆柱底面的半径，长方形的高就是圆柱的高。</span>';
+  else partClick('all');
+};
+/* ---------- 展开页舞台 ---------- */
+const unrollBtn=document.getElementById('unrollBtn'),rollBtn=document.getElementById('rollBtn'),
+      range=document.getElementById('unrollRange');
+let unrollStage,unrollT=0,anim=null;
+function setUnroll(t){
+  unrollT=Math.max(0,Math.min(1,t));
+  unrollStage.setUnroll(unrollT);
+  range.value=Math.round(unrollT*1000);
+  unrollBtn.disabled=unrollT>.999; rollBtn.disabled=unrollT<.001;
+}
+function animateTo(target){
+  if(anim)cancelAnimationFrame(anim);
+  const from=unrollT,start=performance.now(),dur=2400;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const step=now=>{
+    const p=Math.min(1,(now-start)/dur);
+    setUnroll(from+(target-from)*ease(p));
+    if(p<1)anim=requestAnimationFrame(step);else anim=null;
+  };
+  anim=requestAnimationFrame(step);
+}
+unrollBtn.onclick=()=>{stages[2].snapFront();animateTo(1);};
+rollBtn.onclick=()=>{stages[2].snapFront();animateTo(0);};
+range.oninput=()=>{if(anim){cancelAnimationFrame(anim);anim=null;}setUnroll(range.value/1000);};
+stages[2]=unrollStage=new Stage(document.getElementById('unrollStage'),{slideIndex:2,idleSpin:false,labels:[
+  {text:'沿这条高剪开',anchor:new THREE.Vector3(0,0,-R),normal:new THREE.Vector3(0,0,-1),soft:true,show:()=>unrollT<.04},
+  {text:'长 = 底面周长',anchor:new THREE.Vector3(0,-H/2-.12,R),normal:new THREE.Vector3(0,0,1),soft:true,show:()=>unrollT>.92},
+  {text:'宽 = 高',anchor:new THREE.Vector3(R*Math.PI+.32,0,R),normal:new THREE.Vector3(1,0,0),soft:true,show:()=>unrollT>.92},
+  {text:'底面（周长 = 长）',anchor:new THREE.Vector3(0,-H/2,R+1.25),normal:new THREE.Vector3(0,-1,0),soft:true,show:()=>unrollT>.92},
+]});
+setUnroll(0);
+stages[2].cutLine.visible=true;
+stages.forEach(s=>s.active=(s.slideIndex===cur));
+
+/* ---------- 渲染循环 ---------- */
+let lastT=performance.now();
+(function loop(now){
+  const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+  stages.forEach(s=>s.update(dt));
+  requestAnimationFrame(loop);
+})(lastT);
+
+/* ================= 物品图鉴 ================= */
+const PHOTOS=[
+  {src:'assets/can.svg',name:'易拉罐'},
+  {src:'assets/thermos.svg',name:'保温杯'},
+  {src:'assets/glass.svg',name:'玻璃杯'},
+  {src:'assets/battery.svg',name:'干电池'},
+  {src:'assets/candle.svg',name:'蜡烛'},
+  {src:'assets/paper-tube.svg',name:'纸筒'},
+  {src:'assets/tissue.svg',name:'圆筒纸巾盒'},
+  {src:'assets/drum.svg',name:'圆柱形鼓身'},
+];
+document.getElementById('wall').innerHTML=PHOTOS.map((p,i)=>
+  `<figure class="shot"><div class="ph"><img src="${p.src}" alt="${p.name}——圆柱形物品" loading="lazy"></div>
+   <figcaption class="cap"><i>${i+1}</i>${p.name}</figcaption></figure>`).join('');
+
+/* ================= 判断题（题目、答案、解析同源） ================= */
+const QUIZ=[
+  {q:'圆柱的两个底面是完全相同的圆。',a:true,why:'圆柱的上、下两个面叫做底面，它们是完全相同的两个圆。可以用剪一剪、量半径或量周长的方法验证。'},
+  {q:'圆柱的侧面是一个平平的面。',a:false,why:'圆柱的侧面是一个曲面，摸上去光滑弯曲；只有两个底面是平平的面。'},
+  {q:'圆柱有无数条高，并且所有的高都相等。',a:true,why:'两个底面之间的距离都叫做高，这样的线段有无数条，它们的长度都相等。'},
+];
+const quizBox=document.getElementById('quiz');
+let answered;
+function renderQuiz(){
+  answered=0;
+  quizBox.innerHTML=QUIZ.map((it,i)=>`
+    <div class="qcard" data-i="${i}">
+      <div class="q"><span class="no">${i+1}</span><span>${it.q}</span></div>
+      <div class="qbtns">
+        <button data-v="true">✓ 对</button>
+        <button data-v="false">✗ 错</button>
+      </div>
+      <div class="qfb"></div>
+    </div>`).join('');
+  document.getElementById('qscore').classList.remove('show');
+  quizBox.querySelectorAll('.qcard').forEach(card=>{
+    const i=+card.dataset.i;
+    card.querySelectorAll('.qbtns button').forEach(btn=>{
+      btn.onclick=()=>{
+        if(card.classList.contains('done'))return;
+        const v=btn.dataset.v==='true', ok=v===QUIZ[i].a;
+        card.classList.add('done');
+        btn.classList.add('picked',ok?'right':'wrong');
+        const fb=card.querySelector('.qfb');
+        fb.className='qfb show '+(ok?'right':'wrong');
+        fb.innerHTML=(ok?'<b>答对了！</b>':'<b>再想一想～</b> 正确答案：'+(QUIZ[i].a?'对。':'错。')+' ')+QUIZ[i].why;
+        answered++;
+        if(answered===QUIZ.length){
+          const score=quizBox.querySelectorAll('.picked.right').length;
+          document.getElementById('qscoreText').textContent=
+            score===QUIZ.length?'🎉 全部正确！你已经掌握了圆柱的特征。':`答对 ${score} / ${QUIZ.length} 题，再试一次巩固一下吧！`;
+          document.getElementById('qscore').classList.add('show');
+        }
+      };
+    });
+  });
+}
+document.getElementById('qretry').onclick=renderQuiz;
+renderQuiz();
+
+/* ================= 动手测量任务 ================= */
+const boxes=[...document.querySelectorAll('#steps input')];
+const prog=document.getElementById('prog'),finding=document.getElementById('finding');
+boxes.forEach(b=>b.addEventListener('change',()=>{
+  b.closest('.step').classList.toggle('ok',b.checked);
+  const n=boxes.filter(x=>x.checked).length;
+  prog.textContent=`已完成 ${n} / 4 步`;
+  if(n>=3)finding.classList.add('show');
+}));
+</script>
+<script src="design.js"></script></body>
+</html>

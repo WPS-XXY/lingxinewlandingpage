@@ -1,0 +1,7 @@
+body{background:#efe6da}.topbar{border-bottom:2px solid #393429}main{max-width:none;padding:12px 34px;gap:12px;grid-template-columns:1.2fr 1fr}.panel{border-radius:2px;box-shadow:none;padding:14px}.scale{zoom:.66}.stage-panel{background:#fff5d8}.ineq{font:700 48px Georgia;color:#673817}.props-panel,.history-panel{font-size:16px;zoom:.86}.axisNew{width:100%;height:102px;display:block;background:#172947;border-radius:5px}.axisNew circle{transition:cx .5s}
+main{zoom:.90}.stage-panel{padding:8px}.props-panel{zoom:.97}
+main{zoom:.88}.topbar{padding-block:8px}
+.negative .scale{zoom:.38;opacity:.65}.negative .axisNew{height:185px}.negative .stage-note{font-size:0}.negative .stage-note:after{content:"有负数时看数轴，越往右数越大。天平只表示大小关系。";font-size:19px;font-weight:bold;color:#973817}.axisNew{transition:height .3s}
+.negative .axisNew{height:147px}.stage-panel.negative .stage-note{margin:2px}
+
+.axisNew{background:#102239!important;border-radius:12px}.axisNew circle{stroke:#fff;stroke-width:2}.ineq{letter-spacing:4px}.op-btn{font-size:24px!important}

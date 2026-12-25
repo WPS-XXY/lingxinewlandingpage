@@ -1,0 +1,4 @@
+.lesson-title{opacity:1!important;transform:none!important}.lesson-title h1{font:600 48px STKaiti,serif}.char-box>*:not(svg){display:none}.char-box svg{height:100%;width:100%}.char-card.tracing svg path{animation:trace .18s forwards;animation-delay:var(--delay)}@keyframes trace{to{fill:#cf342a}}.subtitle p{font-size:35px}.sky{background:linear-gradient(#061126,#21477d)}
+.lesson-title{left:14%;top:7%}.lesson-title .unit{font-size:18px}.lesson-title h1{font-size:58px}#yard,#grandma,#kid{opacity:1}.char-box svg{position:absolute;inset:0}
+
+#subtitle-text{font-family:STKaiti,serif;font-weight:600}#nightLights{animation:lampGlow 4s infinite alternate}@keyframes lampGlow{to{opacity:.45}}#dipper .star.lit:not(.polaris) .halo{animation:watchStar 6s infinite var(--lag)}@keyframes watchStar{0%,18%,100%{opacity:.25}8%{opacity:1}}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>听写小达人 · 小学语文生字词听写练习</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome">
+      <span class="brand-grid"><span class="brand-char">听</span></span>
+      <span class="brand-name">听写小达人<small>小学语文 · 生字词听写</small></span>
+    </a>
+    <nav class="topnav">
+      <button class="nav-btn" id="navHome" type="button">首页</button>
+      <button class="nav-btn" id="navNotebook" type="button">错字本<span class="badge" id="nbBadge" hidden>0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============ 首页 ============ -->
+  <section class="view" id="view-home">
+    <div class="home-lead">
+      <h1>今天听写哪一课？</h1>
+      <p class="sub">选一个年级词库，点喇叭听读音，写下拼音和汉字，提交后逐字批改，错字还有笔顺动画帮你纠正。</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>① 选词库</h2>
+        <div class="pill-group" id="roundSizeGroup" role="radiogroup" aria-label="每轮词数">
+          <button class="pill" data-n="10" type="button">10 词</button>
+          <button class="pill" data-n="15" type="button">15 词</button>
+          <button class="pill" data-n="20" type="button">20 词</button>
+          <button class="pill" data-n="0" type="button">全部</button>
+        </div>
+      </div>
+      <div class="bank-grid" id="bankGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>② 或者用自定义词表</h2></div>
+      <label class="field-label" for="customWords">把要听写的词填在下面（一行一词，也可以用空格或逗号隔开，每词 2～8 个字）</label>
+      <textarea id="customWords" rows="3" placeholder="例如：&#10;彩虹&#10;蜻蜓 蝴蝶&#10;博物馆，图书馆"></textarea>
+      <div class="custom-actions">
+        <button class="btn btn-primary" id="btnCustomStart" type="button">用这些词听写</button>
+        <span class="field-msg" id="customMsg" role="alert"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>③ 错字本</h2></div>
+      <div id="nbSummary"></div>
+    </div>
+  </section>
+
+  <!-- ============ 听写进行中 ============ -->
+  <section class="view" id="view-practice" hidden>
+    <div class="practice-top">
+      <button class="btn btn-ghost" id="btnQuit" type="button">← 退出</button>
+      <span class="practice-meta" id="practiceMeta"></span>
+      <span class="practice-count" id="practiceCount">1 / 10</span>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="dictation-card">
+      <button class="play-big" id="btnPlay" type="button" aria-label="播放读音">
+        <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <span>播放读音</span>
+      </button>
+      <p class="dictation-hint">听读音，在右侧输入拼音和汉字</p>
+
+      <div class="answer-grid">
+        <div class="answer-field">
+          <label for="inputPy">拼音</label>
+          <input id="inputPy" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="用空格分开，如：tài yáng">
+          <p class="tone-note">输入一个音节后点选声调，声调不参与判分</p>
+        </div>
+        <div class="answer-field">
+          <label for="inputHz">汉字</label>
+          <input id="inputHz" type="text" autocomplete="off" spellcheck="false" placeholder="把听到的词写在这里">
+        </div>
+      </div>
+
+      <div class="practice-actions">
+        <button class="btn btn-secondary" id="btnHint" type="button">提示一下</button>
+        <button class="btn btn-secondary" id="btnSkip" type="button">不会，跳过</button>
+        <button class="btn btn-primary" id="btnSubmit" type="button">写好了 ✓</button>
+      </div>
+      <div class="hint-box" id="hintBox" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ 批改结果 ============ -->
+  <section class="view" id="view-result" hidden>
+    <div class="score-banner" id="scoreBanner"></div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="result-actions">
+      <button class="btn btn-secondary" id="btnRetryWrong" type="button">只练错词</button>
+      <button class="btn btn-primary" id="btnRetryAll" type="button">再练一轮</button>
+      <button class="btn btn-ghost" id="btnBackHome" type="button">回首页</button>
+    </div>
+  </section>
+
+  <!-- ============ 错字本 ============ -->
+  <section class="view" id="view-notebook" hidden>
+    <div class="panel-head standalone"><h2>我的错字本</h2></div>
+    <p class="sub">每次听写写错的字都会自动收进来，多看几遍笔顺，下次就不会再错啦。</p>
+    <div id="nbList"></div>
+    <div class="result-actions" id="nbActions" hidden>
+      <button class="btn btn-primary" id="btnPracticeWrong" type="button">重练这些错词</button>
+      <button class="btn btn-danger-ghost" id="btnClearNb" type="button">清空错字本</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">读音由浏览器语音合成播放 · 笔顺动画数据来自 Hanzi Writer（联网加载）· 错字本保存在本机浏览器</footer>
+
+<!-- 确认弹层 -->
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel" type="button">先不清</button>
+      <button class="btn btn-danger" id="modalOk" type="button">确定清空</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/hanzi-writer.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="design.js"></script></body>
+</html>

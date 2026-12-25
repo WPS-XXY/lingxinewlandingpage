@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>方程闯关 · 一元一次方程三关特训</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8590C'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Georgia' font-weight='bold' text-anchor='middle' fill='%23fff'%3E%3Ci%3Ex%3C/i%3E=%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F6F1E7; --grid:rgba(38,60,88,.08);
+  --surface:#FFFFFF; --surface-2:#FBF8F0;
+  --ink:#243244; --ink-soft:#64717E; --line:#E6DEC9; --line-2:#D5CBAD;
+  --accent:#E8590C; --accent-ink:#B23E04; --accent-bg:#FFF3EA;
+  --ok:#0B8A6C; --ok-bg:#E9F6F0; --ok-line:#BFE5D6;
+  --bad:#C0392B; --bad-bg:#FBEEEC; --bad-line:#F0CCC6;
+  --gold:#E09F00; --gold-dim:#D8CFBA;
+  --c1:#2F9E44; --c2:#1971C2; --c3:#D9480F;
+  --r:16px;
+  --shadow:0 1px 2px rgba(36,50,68,.05),0 6px 18px rgba(36,50,68,.08);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);min-height:100vh;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.eq{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",Georgia,serif}
+.eq i{font-style:italic;font-family:inherit;padding:0 .02em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:-.62em;text-align:center;line-height:1.2;margin:0 .18em;font-size:.78em}
+.frac .fnum{padding:0 .3em;border-bottom:.09em solid currentColor}
+.frac .fden{padding:0 .3em}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+:focus-visible{outline:3px solid rgba(232,89,12,.5);outline-offset:2px;border-radius:10px}
+
+/* ---------- 顶栏 ---------- */
+.top{max-width:720px;margin:0 auto;padding:18px 16px 4px;display:flex;align-items:center;gap:12px}
+.logo{flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tt h1{font-size:20px;letter-spacing:.5px}
+.hsub{font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+.score-chip{margin-left:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.score-chip b{color:var(--accent);font-size:15px}
+
+main{max-width:720px;margin:0 auto;padding:14px 16px 56px}
+
+/* ---------- 首页 ---------- */
+.hero h2{font-size:clamp(19px,3.6vw,23px);margin-top:6px}
+.hero p{margin-top:6px;color:var(--ink-soft);font-size:14.5px;line-height:1.7;max-width:56ch}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.rule{font-size:12.5px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.rule b{color:var(--ink)}
+.champ{background:linear-gradient(135deg,#FFF6DE,#FDEBC8);border:1.5px solid #EED9A0;border-radius:var(--r);padding:13px 16px;font-size:14.5px;font-weight:600;margin-bottom:16px}
+.levels{display:grid;gap:12px}
+.level-card{--lv:var(--c1);display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--lv);border-radius:var(--r);padding:15px 16px;cursor:pointer;box-shadow:var(--shadow);font-family:inherit;color:var(--ink);transition:transform .12s ease,box-shadow .2s ease}
+.level-card:not(.locked):hover{transform:translateY(-2px);box-shadow:0 3px 4px rgba(36,50,68,.06),0 10px 24px rgba(36,50,68,.1)}
+.level-card.locked{background:#F2EDE2;border-style:dashed;border-left:6px solid #B9AE96;box-shadow:none;cursor:not-allowed;color:var(--ink-soft)}
+.lv-badge{flex:0 0 52px;height:52px;border-radius:14px;background:var(--lv);color:#fff;display:grid;place-items:center;font-size:25px;font-weight:800;font-family:Georgia,serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.locked .lv-badge{background:#A99E86}
+.lv-info{flex:1;min-width:0;display:grid;gap:2px}
+.lv-name{font-size:16.5px;font-weight:700}
+.lv-sub{font-size:13px;color:var(--ink-soft)}
+.lv-stats{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.lv-stats .stars{margin-right:4px}
+.lv-act{flex:0 0 auto;font-weight:700;font-size:14px;color:var(--lv);white-space:nowrap}
+.locked .lv-act{color:#A99E86}
+.stars{letter-spacing:2px;color:var(--gold);font-size:14px}
+.stars .off{color:var(--gold-dim)}
+.linkbtn{background:none;border:none;color:var(--ink-soft);font-size:13.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit;padding:2px}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn.danger{color:var(--bad);font-weight:700}
+footer.foot{margin-top:26px;text-align:center;font-size:12.5px;color:#9AA5B0}
+
+/* ---------- 答题页 ---------- */
+.quiz-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lv-pill{--lv:var(--c1);background:var(--surface);border:1.5px solid var(--lv);color:var(--lv);border-radius:99px;padding:5px 13px;font-size:13.5px;font-weight:700}
+.live{margin-left:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:5px 13px;font-size:13.5px;color:var(--ink-soft)}
+.live b{color:var(--accent);font-size:15px}
+.prog{height:10px;background:#EAE2CE;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog i{--lv:var(--c1);display:block;height:100%;background:var(--lv);border-radius:99px;transition:width .35s ease}
+.q-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.pts{background:var(--accent-bg);color:var(--accent-ink);border:1px solid #F5D5BC;border-radius:99px;padding:3px 11px;font-weight:700;font-size:12.5px}
+.q-label{font-size:13px;letter-spacing:4px;color:var(--ink-soft);text-align:center}
+.eq-big{font-size:clamp(27px,6.4vw,40px);text-align:center;margin:12px 0 22px;letter-spacing:.02em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+@media (max-width:360px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer;font-size:16px;color:var(--ink);font-family:inherit;transition:border-color .12s,background .12s}
+.opt .tag{flex:0 0 26px;height:26px;border-radius:8px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink-soft)}
+.opt:hover:not(:disabled){border-color:var(--line-2)}
+.opt.sel{border-color:var(--accent);background:var(--accent-bg)}
+.opt.sel .tag{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .tag{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrongpick .tag{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.92}
+.fillin{margin-bottom:18px}
+.fill-label{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:9px}
+.fill-row{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
+.fill-row:focus-within{border-color:var(--accent)}
+.fill-x{font-size:22px;color:var(--ink-soft)}
+#ans-input{flex:1;min-width:0;border:none;background:transparent;font-size:20px;padding:10px 0;font-family:inherit;color:var(--ink);outline:none}
+#ans-input:disabled{color:var(--ink-soft)}
+#ans-input::placeholder{color:#C0B9A4}
+
+/* ---------- 按钮 ---------- */
+.btn{appearance:none;border:none;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:filter .12s,transform .06s}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 0 var(--accent-ink)}
+.btn-primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn-primary:disabled{background:#D9CFBA;box-shadow:0 3px 0 #BFB295;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--line-2)}
+.q-actions{display:flex;justify-content:center;margin-top:16px}
+
+/* ---------- 判分反馈 ---------- */
+.fb{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px;background:var(--surface);animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb.ok{border-color:var(--ok-line)}
+.fb.bad{border-color:var(--bad-line)}
+.fb-head{padding:13px 18px;font-weight:700;font-size:16.5px}
+.fb.ok .fb-head{background:var(--ok-bg);color:var(--ok)}
+.fb.bad .fb-head{background:var(--bad-bg);color:var(--bad)}
+.fb-head .eq{font-size:1.05em}
+.fb-body{padding:16px 18px;display:grid;gap:12px}
+.your-ans{font-size:14px;color:var(--ink-soft)}
+.your-ans b{color:var(--ink)}
+.kbox{background:#FFF8E4;border:1px solid #F0E1AC;border-radius:12px;padding:12px 15px;font-size:14.5px;line-height:1.75}
+.kbox .k-t{font-weight:800;color:#8A6A00;margin-right:6px}
+.steps{background:var(--surface-2);border:1.5px dashed var(--line-2);border-radius:12px;padding:13px 16px}
+.steps-title{display:block;font-size:13px;letter-spacing:3px;color:var(--ink-soft);margin-bottom:10px}
+.steps ol{list-style:none;counter-reset:st;display:grid;gap:9px}
+.steps li{counter-increment:st;display:flex;gap:11px;line-height:1.75;font-size:15.5px}
+.steps li::before{content:counter(st);flex:0 0 22px;height:22px;margin-top:3px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;display:grid;place-items:center;font-weight:700}
+.steps .eq{font-size:1.04em}
+.checkline{font-size:13.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:11px;line-height:1.7}
+
+/* ---------- 结算页 ---------- */
+.result-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:34px 22px;text-align:center}
+.result-stars{font-size:46px;letter-spacing:8px;color:var(--gold);margin-bottom:6px}
+.result-stars .off{color:var(--gold-dim)}
+.result-stars span{display:inline-block}
+.result-stars .pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.result-title{font-size:24px;font-weight:800}
+.result-title.fail{color:var(--bad)}
+.result-title.pass{color:var(--ok)}
+.result-sub{margin-top:6px;color:var(--ink-soft);font-size:14.5px}
+.result-score{margin:18px auto 6px;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rs-chip{background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;font-size:13.5px;color:var(--ink-soft)}
+.rs-chip b{display:block;font-size:20px;color:var(--ink);margin-top:1px}
+.rs-chip.hi b{color:var(--accent)}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* ---------- 杂项 ---------- */
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(16px);opacity:0;transition:.25s ease;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;pointer-events:none;z-index:50;max-width:86vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.shake{animation:shake .4s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  .top{padding-top:14px}
+  .q-card{padding:16px}
+  .level-card{gap:11px;padding:13px}
+  .lv-badge{flex-basis:46px;height:46px;font-size:22px}
+  .result-stars{font-size:38px;letter-spacing:5px}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<header class="top">
+  <div class="logo eq" aria-hidden="true"><i>x</i>=</div>
+  <div class="tt"><h1>方程闯关</h1><div class="hsub">一元一次方程 · 三关特训</div></div>
+  <div class="score-chip">⭐ 累计 <b id="total-score">0</b> 分</div>
+</header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ================= 题库（题目 / 判分答案 / 步骤 / 检验 / 知识点 同源） ================= */
+const LEVELS = [
+  { id:1, theme:'c1', name:'热身试炼', sub:'等式性质 · 直接求解',  per:10 },
+  { id:2, theme:'c2', name:'步步为营', sub:'移项 · 合并同类项 · 去括号', per:15 },
+  { id:3, theme:'c3', name:'巅峰挑战', sub:'去分母 · 综合化简',   per:25 },
+];
+const QUESTIONS = [
+  /* —— 第 1 关（选择 · 每题 10 分）—— */
+  { lv:1, type:'choice', eq:'x + 5 = 12', ans:7, options:[5,7,17,-7],
+    steps:['等式两边同时减去 5：x + 5 - 5 = 12 - 5','化简得 x = 7'],
+    check:'检验：把 x = 7 代入，左边 7 + 5 = 12，等于右边，结果正确。',
+    knowledge:'等式的性质 1：等式两边同时加上（或减去）同一个数，等式仍然成立。这是“移项”的依据。' },
+  { lv:1, type:'choice', eq:'3x = 15', ans:5, options:[3,45,5,12],
+    steps:['等式两边同时除以 3，把系数化为 1：3x ÷ 3 = 15 ÷ 3','得 x = 5'],
+    check:'检验：把 x = 5 代入，左边 3 × 5 = 15，等于右边，结果正确。',
+    knowledge:'等式的性质 2：等式两边同时乘同一个数，或除以同一个不为 0 的数，等式仍然成立。' },
+  { lv:1, type:'choice', eq:'x - 4 = -2', ans:2, options:[2,-2,6,-6],
+    steps:['移项：把 -4 移到等号右边并变号：x = -2 + 4','计算得 x = 2'],
+    check:'检验：把 x = 2 代入，左边 2 - 4 = -2，等于右边，结果正确。',
+    knowledge:'移项要变号：把一项从等号的一边移到另一边时，必须改变它的符号。' },
+  { lv:1, type:'choice', eq:'8 - x = 3', ans:5, options:[5,11,-5,3],
+    steps:['移项：-x = 3 - 8，即 -x = -5','两边同时除以 -1，把系数化为 1：x = 5'],
+    check:'检验：把 x = 5 代入，左边 8 - 5 = 3，等于右边，结果正确。',
+    knowledge:'系数是 -1 时别急着写答案：两边同时除以 -1 化为 x = a，负号不能丢。' },
+  /* —— 第 2 关（每题 15 分）—— */
+  { lv:2, type:'choice', eq:'2x + 3 = 5x - 9', ans:4, options:[4,-4,2,6],
+    steps:['移项（含 x 项移到左边、常数项移到右边，都要变号）：2x - 5x = -9 - 3','合并同类项：-3x = -12','两边同除以 -3：x = 4'],
+    check:'检验：左边 2 × 4 + 3 = 11，右边 5 × 4 - 9 = 11，左边 = 右边，结果正确。',
+    knowledge:'解一元一次方程的标准步骤之一——移项：把含 x 的项和常数项分别集中到等号两边，移项必须变号。' },
+  { lv:2, type:'choice', eq:'3(x - 2) = 2x + 1', ans:7, options:[7,5,-7,1],
+    steps:['去括号（分配律）：3x - 6 = 2x + 1','移项：3x - 2x = 1 + 6','合并得 x = 7'],
+    check:'检验：左边 3 × (7 - 2) = 15，右边 2 × 7 + 1 = 15，左边 = 右边，结果正确。',
+    knowledge:'去括号法则：括号前是正数时，去括号后各项符号不变；要用分配律乘遍括号内的每一项。' },
+  { lv:2, type:'input', eq:'5x - 2 = 3x + 8', ans:5,
+    steps:['移项：5x - 3x = 8 + 2','合并同类项：2x = 10','两边同除以 2：x = 5'],
+    check:'检验：左边 5 × 5 - 2 = 23，右边 3 × 5 + 8 = 23，左边 = 右边，结果正确。',
+    knowledge:'合并同类项：只把同类项的系数相加，字母和字母的指数保持不变。' },
+  { lv:2, type:'input', eq:'4(x + 1) - 3 = 2x + 7', ans:3,
+    steps:['去括号：4x + 4 - 3 = 2x + 7','整理常数项：4x + 1 = 2x + 7','移项、合并同类项：2x = 6','系数化为 1：x = 3'],
+    check:'检验：左边 4 × (3 + 1) - 3 = 13，右边 2 × 3 + 7 = 13，左边 = 右边，结果正确。',
+    knowledge:'括号去掉后要及时合并同类项化简，再移项，可以减少出错。' },
+  /* —— 第 3 关（填空 · 每题 25 分）—— */
+  { lv:3, type:'input', eq:'[[2x - 1|3]] = [[x + 2|2]]', ans:8,
+    steps:['两边同乘最简公分母 6，去分母：2(2x - 1) = 3(x + 2)','去括号：4x - 2 = 3x + 6','移项：4x - 3x = 6 + 2','得 x = 8'],
+    check:'检验：左边 (2 × 8 - 1) ÷ 3 = 5，右边 (8 + 2) ÷ 2 = 5，左边 = 右边，结果正确。',
+    knowledge:'去分母时两边同乘最简公分母；分数线同时起括号作用，分子是多项式时去分母后要先补上括号。' },
+  { lv:3, type:'input', eq:'3(x - 1) - 2(x + 2) = 6', ans:13,
+    steps:['去括号：3x - 3 - 2x - 4 = 6','合并同类项：x - 7 = 6','移项：x = 6 + 7','得 x = 13'],
+    check:'检验：左边 3 × 12 - 2 × 15 = 36 - 30 = 6，等于右边，结果正确。',
+    knowledge:'括号前是负数（如 -2）时，去括号后括号内每一项都要变号：-2(x + 2) = -2x - 4。' },
+  { lv:3, type:'input', eq:'[[x + 1|2]] - 1 = [[2x - 3|3]]', ans:3,
+    steps:['两边同乘 6，去分母：3(x + 1) - 6 = 2(2x - 3)','去括号：3x + 3 - 6 = 4x - 6','整理：3x - 3 = 4x - 6','移项：-x = -3','系数化为 1：x = 3'],
+    check:'检验：左边 (3 + 1) ÷ 2 - 1 = 1，右边 (2 × 3 - 3) ÷ 3 = 1，左边 = 右边，结果正确。',
+    knowledge:'去分母时，不含分母的整数项也要乘最简公分母，不能漏乘（这里的 -1 要乘 6 得 -6）。' },
+  { lv:3, type:'input', eq:'[[x + 2|4]] = 1 + [[x - 1|3]]', ans:-2,
+    steps:['两边同乘 12，去分母：3(x + 2) = 12 + 4(x - 1)','去括号：3x + 6 = 12 + 4x - 4','整理：3x + 6 = 4x + 8','移项：-x = 2','系数化为 1：x = -2'],
+    check:'检验：左边 (-2 + 2) ÷ 4 = 0，右边 1 + (-2 - 1) ÷ 3 = 1 - 1 = 0，左边 = 右边，结果正确。',
+    knowledge:'含 x 的项集中后系数可能为负（如 -x = 2），最后两边同除以负数时，结果要变号。' },
+];
+const PASS_NEEDED = 3;
+
+/* ================= 工具 ================= */
+const app = document.getElementById('app');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mathHTML(s){
+  let out = esc(s);
+  out = out.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, n, d) =>
+    `<span class="frac"><span class="fnum">${n}</span><span class="fden">${d}</span></span>`);
+  return out.replace(/x/g, '<i>x</i>').replace(/-/g, '−');
+}
+function parseNum(raw){
+  let s = String(raw).trim().toLowerCase()
+    .replace(/[−—–]/g, '-').replace(/[＝:：]/g, '=')
+    .replace(/\s+/g, '').replace(/^x=/, '').replace(/^x/, '');
+  if (!s) return NaN;
+  if (/^-?\d+\/-?\d+$/.test(s)) {
+    const [a, b] = s.split('/').map(Number);
+    return b === 0 ? NaN : a / b;
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function ansSame(v, ans){ const p = parseNum(v); return Number.isFinite(p) && Math.abs(p - ans) < 1e-9; }
+function totalBest(){ return Object.values(store.best).reduce((a, b) => a + b, 0); }
+function isUnlocked(id){ return id === 1 || !!store.passed[id - 1]; }
+function allPassed(){ return [1, 2, 3].every(l => store.passed[l]); }
+function starsOf(ratio){ return ratio >= 0.99 ? 3 : ratio >= 0.7 ? 2 : 1; }
+function starsHTML(n, big){
+  let h = '';
+  for (let i = 0; i < 3; i++)
+    h += `<span class="${i < n ? '' : 'off'}${big ? ' pop' : ''}"${big ? ` style="animation-delay:${0.12 * i + 0.1}s"` : ''}>${i < n ? '★' : '☆'}</span>`;
+  return h;
+}
+
+/* ================= 存档 ================= */
+const KEY = 'equation-quest-v1';
+function loadStore(){
+  try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); return { passed: o.passed || {}, best: o.best || {} }; } } catch (e) {}
+  return { passed: {}, best: {} };
+}
+function saveStore(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+let store = loadStore();
+
+/* ================= 会话状态 ================= */
+let S = { view:'home', lv:null, qi:0, answered:false, lastCorrect:null, sel:null, input:'', attempt:{points:0,correct:0}, result:null };
+function currentQs(){ return QUESTIONS.filter(q => q.lv === S.lv); }
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ================= 首页 ================= */
+function levelCard(l){
+  const unlocked = isUnlocked(l.id), passed = !!store.passed[l.id], best = store.best[l.id] || 0;
+  const maxPts = l.per * 4;
+  let act, stats;
+  if (!unlocked) { act = '🔒'; stats = '通关上一关解锁'; }
+  else if (passed) {
+    act = `${starsHTML(starsOf(best / maxPts))} 再闯 ›`;
+    stats = `已通关 · 最佳 ${best} 分 / ${maxPts} 分`;
+  } else { act = '开始闯关 ›'; stats = `每题 ${l.per} 分 · 满分 ${maxPts} 分 · 答对 3 题过关`; }
+  return `<button class="level-card${unlocked ? '' : ' locked'}" id="lv-${l.id}" style="--lv:var(--${l.theme})" aria-label="第${l.id}关 ${l.name}${unlocked ? '' : '，未解锁'}">
+    <span class="lv-badge" aria-hidden="true">${l.id}</span>
+    <span class="lv-info">
+      <span class="lv-name">第 ${l.id} 关 · ${l.name}</span>
+      <span class="lv-sub">${l.sub}</span>
+      <span class="lv-stats">${stats}</span>
+    </span>
+    <span class="lv-act">${act}</span>
+  </button>`;
+}
+function renderHome(){
+  S.view = 'home';
+  document.getElementById('total-score').textContent = totalBest();
+  app.innerHTML = `
+  <section class="hero">
+    <h2>一元一次方程</h2>
+    <p>每关 4 道方程，选择或填空作答。提交后即时判分，附分步解题过程和代入检验；答错会告诉你该补哪个知识点。</p>
+    <div class="rules">
+      <span class="rule">每关 <b>4</b> 题</span>
+      <span class="rule">答对 <b>3</b> 题过关、解锁下一关</span>
+      <span class="rule">积分：第1关每题 <b>10</b> 分 · 第2关 <b>15</b> 分 · 第3关 <b>25</b> 分</span>
+      <span class="rule">答错即时看 <b>解析 + 知识点</b></span>
+    </div>
+  </section>
+  ${allPassed() ? `<div class="champ">🏆 三关全部通过！累计 ${totalBest()} 分，一元一次方程已经难不倒你了。</div>` : ''}
+  <div class="levels">${LEVELS.map(levelCard).join('')}</div>
+  <footer class="foot">进度保存在本机浏览器 · <button class="linkbtn" id="btn-reset">重置进度</button></footer>`;
+  LEVELS.forEach(l => {
+    const el = document.getElementById('lv-' + l.id);
+    if (el) el.addEventListener('click', () => clickLevel(l.id));
+  });
+  bindReset();
+}
+function clickLevel(id){
+  if (!isUnlocked(id)) {
+    const el = document.getElementById('lv-' + id);
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    toast(`先通过第 ${id - 1} 关（答对 3 题）才能解锁`); return;
+  }
+  startLevel(id);
+}
+function bindReset(){
+  const b = document.getElementById('btn-reset'); if (!b) return;
+  b.addEventListener('click', () => {
+    if (b.dataset.armed === '1') { store = { passed:{}, best:{} }; saveStore(); toast('进度已重置'); render(); return; }
+    b.dataset.armed = '1'; b.textContent = '再点一次确认重置'; b.classList.add('danger');
+    setTimeout(() => { const nb = document.getElementById('btn-reset'); if (nb && nb.dataset.armed === '1') { nb.dataset.armed = ''; nb.textContent = '重置进度'; nb.classList.remove('danger'); } }, 2600);
+  });
+}
+
+/* ================= 答题页 ================= */
+function startLevel(id){
+  S = { view:'quiz', lv:id, qi:0, answered:false, lastCorrect:null, sel:null, input:'', attempt:{points:0,correct:0}, result:null };
+  render(); window.scrollTo(0, 0);
+}
+function answersHTML(q){
+  if (q.type === 'choice') {
+    const letters = ['A', 'B', 'C', 'D'];
+    return `<div class="opts" id="opts">${q.options.map((v, i) => {
+      let cls = 'opt';
+      if (!S.answered && S.sel === v) cls += ' sel';
+      if (S.answered) { if (v === q.ans) cls += ' right'; else if (S.sel === v) cls += ' wrongpick'; }
+      return `<button type="button" class="${cls}" data-v="${v}" ${S.answered ? 'disabled' : ''} aria-pressed="${!S.answered && S.sel === v}">
+        <span class="tag">${letters[i]}</span><span class="eq">x = ${mathHTML(String(v))}</span></button>`;
+    }).join('')}</div>`;
+  }
+  return `<div class="fillin">
+    <label class="fill-label" for="ans-input">填空：求 x 的值。填数值即可，如 <code>8</code>；也接受 <code>x=8</code>、分数 <code>5/2</code>。</label>
+    <div class="fill-row"><span class="fill-x eq" aria-hidden="true"><i>x</i> =</span>
+    <input id="ans-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="输入 x 的值，如：8" value="${esc(S.input)}" ${S.answered ? 'disabled' : ''}></div>
+  </div>`;
+}
+function feedbackHTML(q, l, isLast){
+  const ok = S.lastCorrect;
+  const ansStr = `<span class="eq"><i>x</i> = ${mathHTML(String(q.ans))}</span>`;
+  return `<section class="fb ${ok ? 'ok' : 'bad'}">
+    <div class="fb-head">${ok ? `答对了！本题 +${l.per} 分` : `答错了 · 正确答案是 ${ansStr}`}</div>
+    <div class="fb-body">
+      ${(!ok && q.type === 'input') ? `<div class="your-ans">你填的是「<b>${esc(S.input.trim())}</b>」— 判分只看 x 的数值，<code>x=8</code> 与 <code>8</code> 等价。</div>` : ''}
+      ${ok ? '' : `<div class="kbox"><span class="k-t">📌 知识点</span>${mathHTML(q.knowledge)}</div>`}
+      <div class="steps"><span class="steps-title">解 题 步 骤</span>
+        <ol>${q.steps.map(s => `<li><span class="eq">${mathHTML(s)}</span></li>`).join('')}</ol>
+      </div>
+      <div class="checkline">✎ ${mathHTML(q.check)}</div>
+      <div class="q-actions" style="margin-top:2px"><button class="btn btn-primary" id="btn-next">${isLast ? '查看本关成绩' : '下一题 →'}</button></div>
+    </div>
+  </section>`;
+}
+function renderQuiz(){
+  const l = LEVELS.find(x => x.id === S.lv);
+  const qs = currentQs(), q = qs[S.qi];
+  const prog = ((S.qi + (S.answered ? 1 : 0)) / qs.length) * 100;
+  const isLast = S.qi === qs.length - 1;
+  const hasAns = q.type === 'choice' ? S.sel !== null : S.input.trim() !== '';
+  app.innerHTML = `
+  <div class="quiz-top">
+    <button class="linkbtn" id="btn-back">‹ 关卡地图</button>
+    <span class="lv-pill" style="--lv:var(--${l.theme})">第 ${l.id} 关 · ${l.name}</span>
+    <span class="live">本关 <b>${S.attempt.points}</b> 分</span>
+  </div>
+  <div class="prog" style="--lv:var(--${l.theme})" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog}%"></i></div>
+  <article class="q-card">
+    <div class="q-meta"><span>第 ${S.qi + 1} / ${qs.length} 题 · 答对 ${PASS_NEEDED} 题过关</span><span class="pts">本题 +${l.per} 分</span></div>
+    <div class="q-label">解 方 程</div>
+    <div class="eq eq-big">${mathHTML(q.eq)}</div>
+    ${answersHTML(q)}
+    ${S.answered ? '' : `<div class="q-actions"><button class="btn btn-primary" id="btn-submit" ${hasAns ? '' : 'disabled'}>提交答案</button></div>`}
+  </article>
+  <div id="feedback" aria-live="polite">${S.answered ? feedbackHTML(q, l, isLast) : ''}</div>`;
+  bindQuiz(q);
+  if (S.answered) {
+    const fb = app.querySelector('.fb');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fb && fb.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+function bindQuiz(q){
+  const back = document.getElementById('btn-back');
+  back && back.addEventListener('click', () => { renderHome(); window.scrollTo(0, 0); });
+  if (!S.answered) {
+    if (q.type === 'choice') {
+      app.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { S.sel = Number(b.dataset.v); renderQuiz(); }));
+    } else {
+      const inp = document.getElementById('ans-input');
+      inp && inp.addEventListener('input', () => {
+        S.input = inp.value;
+        document.getElementById('btn-submit').disabled = S.input.trim() === '';
+      });
+      inp && inp.addEventListener('keydown', e => { if (e.key === 'Enter') submitAnswer(); });
+    }
+    const sub = document.getElementById('btn-submit');
+    sub && sub.addEventListener('click', submitAnswer);
+  } else {
+    const nxt = document.getElementById('btn-next');
+    nxt && nxt.addEventListener('click', nextStep);
+  }
+}
+function submitAnswer(){
+  if (S.answered) return;
+  const l = LEVELS.find(x => x.id === S.lv);
+  const q = currentQs()[S.qi];
+  if (q.type === 'choice') { if (S.sel === null) { toast('先选择一个答案'); return; } }
+  else if (S.input.trim() === '') { toast('先填入 x 的值'); return; }
+  const correct = q.type === 'choice' ? S.sel === q.ans : ansSame(S.input, q.ans);
+  S.answered = true; S.lastCorrect = correct;
+  if (correct) { S.attempt.points += l.per; S.attempt.correct++; }
+  renderQuiz();
+}
+function nextStep(){
+  const qs = currentQs();
+  if (S.qi < qs.length - 1) {
+    S.qi++; S.answered = false; S.lastCorrect = null; S.sel = null; S.input = '';
+    renderQuiz(); window.scrollTo(0, 0);
+  } else finishLevel();
+}
+
+/* ================= 结算页 ================= */
+function finishLevel(){
+  const l = LEVELS.find(x => x.id === S.lv);
+  const pass = S.attempt.correct >= PASS_NEEDED;
+  if (pass) { store.passed[l.id] = true; store.best[l.id] = Math.max(store.best[l.id] || 0, S.attempt.points); saveStore(); }
+  S.result = { pass, points:S.attempt.points, correct:S.attempt.correct };
+  S.view = 'result';
+  render(); window.scrollTo(0, 0);
+}
+function renderResult(){
+  const l = LEVELS.find(x => x.id === S.lv), r = S.result;
+  const n = r.correct >= 4 ? 3 : r.pass ? 2 : (r.correct >= 2 ? 1 : 0);
+  const title = r.pass ? (r.correct === 4 ? '🎉 满分通关！' : '🎉 过关成功！') : '差一点点，再来一次';
+  const sub = r.pass
+    ? `第 ${l.id} 关「${l.name}」通过${r.correct === 4 ? '，四题全对！' : ''}${l.id < 3 ? ' 已解锁下一关。' : ' 三关全部完成！'}`
+    : `过关需要答对 ${PASS_NEEDED} 题，这次答对了 ${r.correct} 题。看看上面的解析和知识点，再闯一次！`;
+  const best = store.best[l.id] || 0;
+  app.innerHTML = `
+  <section class="result-card">
+    <div class="result-stars">${starsHTML(n, true)}</div>
+    <div class="result-title ${r.pass ? 'pass' : 'fail'}">${title}</div>
+    <div class="result-sub">${sub}</div>
+    <div class="result-score">
+      <span class="rs-chip hi">本关得分<b>${r.points} 分</b></span>
+      <span class="rs-chip">答对题数<b>${r.correct} / 4</b></span>
+      ${r.pass ? `<span class="rs-chip">本关最佳<b>${best} 分</b></span>` : ''}
+    </div>
+    <div class="result-actions">
+      ${r.pass && l.id < 3 ? `<button class="btn btn-primary" id="btn-gonext">前往第 ${l.id + 1} 关 →</button>` : ''}
+      ${r.pass && l.id === 3 ? `<button class="btn btn-primary" id="btn-gomap">返回关卡地图</button>` : ''}
+      ${!r.pass ? `<button class="btn btn-primary" id="btn-retry">再闯一次</button>` : ''}
+      ${!(r.pass && l.id === 3) ? `<button class="btn btn-ghost" id="btn-map">返回关卡地图</button>` : ''}
+    </div>
+  </section>`;
+  const bind = (id, fn) => { const el = document.getElementById(id); el && el.addEventListener('click', fn); };
+  bind('btn-gonext', () => startLevel(l.id + 1));
+  bind('btn-retry', () => startLevel(l.id));
+  bind('btn-gomap', () => { renderHome(); window.scrollTo(0, 0); });
+  bind('btn-map', () => { renderHome(); window.scrollTo(0, 0); });
+}
+
+/* ================= 渲染入口 ================= */
+function render(){
+  if (S.view === 'quiz') renderQuiz();
+  else if (S.view === 'result') renderResult();
+  else renderHome();
+  document.getElementById('total-score').textContent = totalBest();
+}
+render();
+</script>
+<script src="design.js"></script></body>
+</html>

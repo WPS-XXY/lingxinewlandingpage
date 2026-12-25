@@ -1,0 +1,4 @@
+body{background:#eff5fc}.slide{max-width:none;padding:15px 45px 20px;min-height:0}.cover{min-height:580px;background:linear-gradient(90deg,#fff9f5 58%,#cee5fb 58%);padding:32px}.cover h1{font-size:72px}.cover-right{display:flex;justify-content:center}.cover-right .thermo-wrap{scale:1.22}.cover-left .goals{font-size:20px}.slide .qcard{box-shadow:none;border-radius:0}.slide .tag{border-radius:4px}
+.slide:is([data-title=情境导入],[data-title=小结与作业]){zoom:.82;width:1440px;margin:auto}.slide .hwcard{padding:15px}.slide.active{padding-bottom:10px}
+
+.cover-right{background:linear-gradient(#ffdfc4,#fdf5e8,#cce7ff)!important}.scene:has(#tUp){border-top:6px solid #bd4a26}.scene:has(#shaft){border-top:6px solid #176295}.scene:has(.bill){border-top:6px solid #04725b}#zero.chosen{background:#1b385c;color:white}#sTemp{font-size:30px!important}

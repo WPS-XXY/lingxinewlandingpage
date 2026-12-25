@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400">
+<rect width="580" height="400" fill="#fffbef"/>
+<g fill="none" stroke-width="28"><path d="M318 273V79Q318 26 353 26T390 77" stroke="#d44b37"/><path d="M190 40V320M246 246V90H420" stroke="#307fb0"/><path d="M327 144H444" stroke="#ef8773"/></g>
+<g stroke="white" stroke-width="7"><path d="M290 131Q188 55 157 140Q147 191 173 202H290Z" fill="#559cc9"/><path d="M290 131Q410 66 418 153L401 202H290Z" fill="#f08d7a"/><path d="M173 202H290L322 360Q140 300 173 202" fill="#3476ab"/><path d="M290 202H401Q428 296 322 360Z" fill="#cb4237"/></g>
+<g fill="white" font-size="22" text-anchor="middle"><text x="225" y="164">右心房</text><text x="350" y="164">左心房</text><text x="239" y="254">右心室</text><text x="349" y="254">左心室</text></g>
+<g fill="#1f423e" font-size="20"><text x="72" y="77">上腔静脉</text><text x="66" y="308">下腔静脉</text><text x="407" y="46">主动脉</text><text x="429" y="96">肺动脉</text><text x="450" y="151">肺静脉</text></g></svg>

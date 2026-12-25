@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《太阳》说明文交互讲解 · 统编版语文五年级上册第五单元</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="course-head">
+  <div class="head-inner">
+    <div class="head-left">
+      <div class="meta-row">
+        <span class="chip">统编版语文 · 五年级上册 · 第五单元</span>
+        <span class="chip chip-ghost">说明文阅读 · 了解基本的说明方法</span>
+      </div>
+      <h1 class="course-title">《太阳》</h1>
+      <p class="core-question">作者怎样把太阳的<em>远</em>、<em>大</em>、<em>热</em>说明白？</p>
+    </div>
+    <div class="sun-mark" aria-hidden="true">
+      <div class="sun-core"></div>
+    </div>
+  </div>
+  <nav class="scene-nav" aria-label="场景切换">
+    <button class="scene-tab is-current" data-scene="s1"><i>①</i>很远</button>
+    <button class="scene-tab" data-scene="s2"><i>②</i>很大</button>
+    <button class="scene-tab" data-scene="s3"><i>③</i>很热</button>
+    <button class="scene-tab" data-scene="s4"><i>④</i>小侦探</button>
+    <button class="scene-tab" data-scene="s5"><i>⑤</i>小结</button>
+  </nav>
+</header>
+
+<main class="stage">
+
+  <!-- ============ 场景① 远 ============ -->
+  <section class="scene is-active" id="scene-s1" data-scene="s1" aria-label="场景一：太阳离我们很远">
+    <div class="scene-kicker">场景一 · 太阳离我们有多远</div>
+
+    <div class="step" data-step="0">
+      <p class="lead-in">先听这句话——</p>
+      <div class="quote-card">
+        <span class="tag-example">教学例句</span>
+        <p class="quote-text">太阳离我们<mark>很远很远</mark>。</p>
+      </div>
+      <p class="think-prompt">想一想：“很远很远”，你能在脑子里<em>量</em>出到底多远吗？</p>
+    </div>
+
+    <div class="step" data-step="1">
+      <p class="lead-in">作者换了一种说法——</p>
+      <div class="big-number-card">
+        <div class="big-number">约 <b>1.5</b> 亿千米</div>
+        <div class="big-number-sub">150 000 000 千米</div>
+      </div>
+      <div class="figure-box">
+        <span class="ratio-tag">示意图，非实际比例</span>
+        <svg class="dist-fig" viewBox="0 0 1000 268" role="img" aria-label="地球与太阳之间的距离示意">
+          <defs>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe08a"/>
+              <stop offset="70%" stop-color="#ffc233"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </radialGradient>
+          </defs>
+          <!-- 距离虚线（JS 动画延伸） -->
+          <line class="dist-line" x1="112" y1="120" x2="112" y2="120" stroke="#ffcf5c" stroke-width="4" stroke-dasharray="16 12" stroke-linecap="round"/>
+          <!-- 地球 -->
+          <g class="fig-earth">
+            <circle cx="72" cy="120" r="30" fill="#6fb3e0"/>
+            <path d="M56 108 q10 -8 22 -4 q10 4 6 12 q-14 6 -28 -8z" fill="#8fd0f4" opacity=".8"/>
+            <circle cx="72" cy="120" r="30" fill="none" stroke="#a8d8f8" stroke-width="2"/>
+          </g>
+          <text class="fig-label" x="72" y="188" text-anchor="middle">地球</text>
+          <!-- 太阳 -->
+          <g class="fig-sun">
+            <circle cx="900" cy="120" r="62" fill="url(#sunGrad)"/>
+            <g stroke="#ffc233" stroke-width="4" stroke-linecap="round">
+              <line x1="900" y1="34" x2="900" y2="12"/>
+              <line x1="900" y1="206" x2="900" y2="228"/>
+              <line x1="814" y1="120" x2="792" y2="120"/>
+              <line x1="900" y1="62" x2="914" y2="48"/>
+              <line x1="900" y1="178" x2="914" y2="192"/>
+              <line x1="944" y1="76" x2="956" y2="64"/>
+              <line x1="944" y1="164" x2="956" y2="176"/>
+            </g>
+          </g>
+          <text class="fig-label" x="900" y="256" text-anchor="middle" fill="#ffc233">太阳</text>
+          <text class="fig-flag" x="492" y="86" text-anchor="middle">约 1.5 亿千米</text>
+        </svg>
+      </div>
+      <p class="side-fact">日夜不停地<em>步行</em>，约要走 <b>3500 年</b>；坐<em>飞机</em>，也要飞 <b>二十几年</b>。<span class="tag-example tag-inline">教学例句</span></p>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="recognize-card">
+        <div class="method-badge">列<br>数<br>字</div>
+        <div class="recognize-body">
+          <p class="recognize-head">把“很远很远”写成“约 1.5 亿千米”——这是<mark>列数字</mark>。</p>
+          <p class="recognize-why">数字让“远”变得<b>准确</b>、<b>具体</b>，读者心里立刻有了一杆秤。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景② 大 ============ -->
+  <section class="scene" id="scene-s2" data-scene="s2" aria-label="场景二：太阳非常大">
+    <div class="scene-kicker">场景二 · 太阳有多大</div>
+
+    <div class="step" data-step="0">
+      <p class="lead-in">再看这句话——</p>
+      <div class="quote-card">
+        <span class="tag-example">教学例句</span>
+        <p class="quote-text">大约 <mark>130 万</mark>个地球，才能抵得上<mark>一个太阳</mark>。</p>
+      </div>
+      <p class="think-prompt">想一想：130 万个地球，是多大的一堆？</p>
+    </div>
+
+    <div class="step" data-step="1">
+      <div class="volume-wrap">
+        <div class="volume-counter-card">
+          <div class="counter-num" id="volCounter">× 1</div>
+          <div class="counter-label">地球</div>
+        </div>
+        <div class="figure-box volume-box">
+          <span class="ratio-tag">示意图，非实际比例 · 比较的是体积</span>
+          <svg class="volume-fig" viewBox="0 0 640 640" role="img" aria-label="约130万个地球才能填满太阳体积的示意">
+            <defs>
+              <radialGradient id="sunBig" cx="42%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="#ffe9a8"/>
+                <stop offset="55%" stop-color="#ffc233"/>
+                <stop offset="100%" stop-color="#e8890c"/>
+              </radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="288" fill="url(#sunBig)" opacity="0.95"/>
+            <g id="dotField"></g>
+          </svg>
+          <div class="volume-legend"><i class="dot-earth"></i>1 个小点 = 1 个地球（示意）</div>
+        </div>
+      </div>
+      <p class="ratio-note">注意：比的是<b>体积</b>——130 万个地球才能“填满”太阳；<u>不是</u>把地球排成一排比直径。<span class="ratio-tag tag-inline">示意图，非实际比例</span></p>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="recognize-card">
+        <div class="method-badge">作<br>比<br>较</div>
+        <div class="recognize-body">
+          <p class="recognize-head">拿大家熟悉的<mark>地球</mark>和太阳比一比——这是<mark>作比较</mark>。</p>
+          <p class="recognize-why">太阳到底多大，一下子说不清；和地球一比，“大”就<b>看得见</b>了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景③ 热 ============ -->
+  <section class="scene" id="scene-s3" data-scene="s3" aria-label="场景三：太阳非常热">
+    <div class="scene-kicker">场景三 · 太阳有多热</div>
+
+    <div class="step" data-step="0">
+      <p class="lead-in">继续看这句话——</p>
+      <div class="quote-card">
+        <span class="tag-example">教学例句</span>
+        <p class="quote-text">太阳的<mark>表面温度</mark>约有 <mark>6000</mark> 摄氏度。</p>
+      </div>
+      <p class="think-prompt">想一想：6000℃，到底有多热？</p>
+    </div>
+
+    <div class="step" data-step="1">
+      <div class="thermo-wrap">
+        <div class="thermo-headline">
+          <div class="thermo-big">约 <b>6000</b> ℃</div>
+          <div class="thermo-cap">太阳<b>表面</b>温度</div>
+        </div>
+        <div class="figure-box thermo-box">
+          <span class="ratio-tag">刻度为示意，非等比</span>
+          <div class="thermo-track">
+            <div class="thermo-fill" id="thermoFill"><span class="thermo-current" id="thermoCurrent">0℃</span></div>
+            <div class="tickmark tm-summer" data-at="35"><b>35℃</b><span>盛夏中午</span></div>
+            <div class="tickmark tm-boil" data-at="100"><b>100℃</b><span>水烧开</span></div>
+            <div class="tickmark tm-sun" data-at="6000"><b>6000℃</b><span>太阳表面</span></div>
+          </div>
+          <div class="thermo-note">这是太阳<b>表面</b>的温度，<u>不是太阳中心</u>的温度。</div>
+        </div>
+        <div class="quote-card quote-small">
+          <span class="tag-example">教学例句</span>
+          <p class="quote-text">把钢铁放到太阳表面，它会化成<mark>气体</mark>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="recognize-card">
+        <div class="method-badge">列<br>数<br>字</div>
+        <div class="recognize-body">
+          <p class="recognize-head">写出“约 6000℃”，还是<mark>列数字</mark>。</p>
+          <p class="recognize-why">再和 <b>35℃</b> 的盛夏、<b>100℃</b> 的沸水比一比，“热”就<b>摸得着</b>了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景④ 小侦探 ============ -->
+  <section class="scene" id="scene-s4" data-scene="s4" aria-label="场景四：说明方法小侦探">
+    <div class="scene-kicker">场景四 · 说明方法小侦探</div>
+
+    <div class="step" data-step="0">
+      <p class="quiz-progress">第 <b>1</b> / 3 题</p>
+      <div class="quiz-card" data-q="0">
+        <div class="quote-card quote-quiz">
+          <span class="tag-example">教学例句</span>
+          <p class="quote-text">教室门口到操场边，约有 <mark>50</mark> 米。</p>
+        </div>
+        <p class="quiz-ask">它用了哪种说明方法？</p>
+        <div class="quiz-options" role="group" aria-label="第1题选项">
+          <button data-choice="liezishu">列数字</button>
+          <button data-choice="zuobijiao">作比较</button>
+          <button data-choice="juzi">举例子</button>
+        </div>
+        <div class="quiz-explain" hidden></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="1">
+      <p class="quiz-progress">第 <b>2</b> / 3 题</p>
+      <div class="quiz-card" data-q="1">
+        <div class="quote-card quote-quiz">
+          <span class="tag-example">教学例句</span>
+          <p class="quote-text">这棵老樟树，约有三层楼<mark>那么高</mark>。</p>
+        </div>
+        <p class="quiz-ask">它用了哪种说明方法？</p>
+        <div class="quiz-options" role="group" aria-label="第2题选项">
+          <button data-choice="liezishu">列数字</button>
+          <button data-choice="zuobijiao">作比较</button>
+          <button data-choice="juzi">举例子</button>
+        </div>
+        <div class="quiz-explain" hidden></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <p class="quiz-progress">第 <b>3</b> / 3 题</p>
+      <div class="quiz-card" data-q="2">
+        <div class="quote-card quote-quiz">
+          <span class="tag-example">教学例句</span>
+          <p class="quote-text">它一开花，<mark>蜜蜂</mark>就围着花儿打转。</p>
+        </div>
+        <p class="quiz-ask">它用了哪种说明方法？</p>
+        <div class="quiz-options" role="group" aria-label="第3题选项">
+          <button data-choice="liezishu">列数字</button>
+          <button data-choice="zuobijiao">作比较</button>
+          <button data-choice="juzi">举例子</button>
+        </div>
+        <div class="quiz-explain" hidden></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="practice-card">
+        <h2 class="practice-title">小练笔 · 把校园里的一种事物介绍清楚</h2>
+        <p class="practice-tip">选一样校园里的事物（旗杆、老树、跑道、花坛……），用两句话把它说清楚：</p>
+        <div class="practice-line">
+          <span class="practice-method">列数字</span>
+          <p class="practice-sentence">我们的 <input type="text" class="fill" data-fill="1" placeholder="事物" aria-label="事物名称"> 约有 <input type="text" class="fill" data-fill="2" placeholder="数字＋单位" aria-label="数字和单位">。</p>
+        </div>
+        <div class="practice-line">
+          <span class="practice-method">作比较</span>
+          <p class="practice-sentence">它大约有 <input type="text" class="fill" data-fill="3" placeholder="熟悉的事物" aria-label="用来比较的事物"> 那么 <input type="text" class="fill" data-fill="4" placeholder="高／长／宽" aria-label="比较的感受">。</p>
+        </div>
+        <div class="practice-actions">
+          <button class="ghost-btn" id="showSample" type="button" aria-expanded="false">看看示例</button>
+        </div>
+        <div class="sample-card" id="sampleCard" hidden>
+          <span class="tag-example">教学例句</span>
+          <p>我们的旗杆约有 <b>12 米</b> 高。它大约有 <b>四层楼</b> 那么 <b>高</b>。</p>
+        </div>
+        <p class="practice-check">填好后读一读：数字准不准？比得清不清楚？</p>
+      </div>
+    </div>
+
+    <div class="quiz-score" id="quizScore" hidden>
+      <div class="score-badge" id="scoreBadge">金牌小侦探</div>
+      <p class="score-line" id="scoreLine">答对 3 / 3 题</p>
+      <button class="ghost-btn" id="redoQuiz" type="button">重做小侦探</button>
+    </div>
+  </section>
+
+  <!-- ============ 场景⑤ 小结 ============ -->
+  <section class="scene" id="scene-s5" data-scene="s5" aria-label="场景五：小结">
+    <div class="scene-kicker">场景五 · 小结</div>
+    <div class="step" data-step="0">
+      <p class="summary-lead">作者把太阳的远、大、热说明白，靠的是——</p>
+      <div class="summary-cards">
+        <div class="sum-card" data-goto="s1">
+          <h3>准确</h3>
+          <p>数字要可靠：约 1.5 亿千米、约 6000℃</p>
+          <span class="back-link">回看“远” →</span>
+        </div>
+        <div class="sum-card" data-goto="s2">
+          <h3>具体</h3>
+          <p>有数字、有比较、有事例：130 万个地球</p>
+          <span class="back-link">回看“大” →</span>
+        </div>
+        <div class="sum-card" data-goto="s3">
+          <h3>清楚</h3>
+          <p>读者一读就明白，不用猜</p>
+          <span class="back-link">回看“热” →</span>
+        </div>
+      </div>
+      <p class="summary-final">说明文的语言密码：<mark>准确、具体、清楚</mark>。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="control-bar">
+  <div class="ctrl-inner">
+    <button class="ctrl-btn" id="btnPrev"><span class="ico">◂</span>上一步</button>
+    <div class="ctrl-mid">
+      <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+      <div class="play-group">
+        <button class="ctrl-btn ctrl-play" id="btnPlay"><span class="ico">▶</span>播放</button>
+        <button class="ctrl-btn ctrl-play" id="btnPause" hidden><span class="ico">❚❚</span>暂停</button>
+        <button class="ctrl-btn" id="btnReset"><span class="ico">↺</span>重置</button>
+      </div>
+    </div>
+    <button class="ctrl-btn ctrl-next" id="btnNext">下一步<span class="ico">▸</span></button>
+  </div>
+</footer>
+
+<div class="sr-live" aria-live="polite" id="liveRegion"></div>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般现在时 · 句型练习</title>
+<style>
+  :root{
+    --paper:#FAF6EF;
+    --surface:#FFFFFF;
+    --ink:#2A2520;
+    --ink-2:#5F5749;
+    --ink-3:#8A8071;
+    --line:#E6DCC9;
+    --line-strong:#D8CBB2;
+    --blue:#1D5DAD;
+    --blue-deep:#14477F;
+    --blue-soft:#EAF1FA;
+    --ok:#1F8A5B;
+    --ok-soft:#E8F4ED;
+    --ok-line:#BFE0CE;
+    --bad:#C6403A;
+    --bad-soft:#FBEAE8;
+    --bad-line:#EFC4C1;
+    --amber:#B86A1F;
+    --amber-soft:#FAF0E3;
+    --teal:#0F766E;
+    --teal-soft:#E6F3F1;
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+    --en:'Georgia','Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(58,48,30,.06),0 4px 14px rgba(58,48,30,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 56px}
+
+  /* ── 讲义眉头 ── */
+  .masthead{
+    padding:26px 0 16px;
+    border-bottom:3px double var(--line-strong);
+    margin-bottom:22px;
+  }
+  .masthead .kicker{
+    font-size:13px;letter-spacing:.22em;color:var(--ink-3);
+    display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .masthead .kicker .en{font-family:var(--en);font-style:italic;letter-spacing:.04em}
+  .masthead h1{
+    font-family:var(--serif);font-weight:700;font-size:30px;
+    letter-spacing:.04em;margin-top:6px;
+  }
+  .masthead h1 .dot{color:var(--blue)}
+
+  /* ── 徽章与公式 ── */
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .badge .no{
+    font-family:var(--en);font-weight:700;font-size:12px;
+    width:20px;height:20px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .badge.be{background:var(--blue-soft);color:var(--blue-deep)}
+  .badge.be .no{background:var(--blue)}
+  .badge.do{background:var(--amber-soft);color:var(--amber)}
+  .badge.do .no{background:var(--amber)}
+  .badge.wh{background:var(--teal-soft);color:var(--teal)}
+  .badge.wh .no{background:var(--teal)}
+
+  .formula{
+    display:flex;align-items:center;gap:12px;
+    background:var(--surface);
+    border:1px solid var(--line);border-left:4px solid var(--blue);
+    border-radius:8px;padding:12px 16px;
+    font-family:var(--en),var(--serif);
+    font-size:16.5px;line-height:1.5;
+  }
+  .formula .flabel{
+    flex:none;font-family:var(--sans);font-size:12px;font-weight:700;
+    letter-spacing:.14em;color:var(--blue-deep);
+    writing-mode:vertical-rl;text-orientation:upright;line-height:1;
+  }
+  .formula b{font-weight:400;border-bottom:2px dotted var(--blue);padding-bottom:1px}
+
+  /* ── 屏幕切换 ── */
+  .screen[hidden]{display:none}
+
+  /* ── 开场卡 ── */
+  .intro-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:26px 26px 24px;
+  }
+  .intro-card h2{font-family:var(--serif);font-size:21px;margin-bottom:8px}
+  .intro-card .lead{color:var(--ink-2);font-size:15px;margin-bottom:18px}
+  .type-list{border-top:1px solid var(--line);margin-bottom:22px}
+  .type-row{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 2px;border-bottom:1px solid var(--line);
+  }
+  .type-row .badge{flex:none;min-width:150px}
+  .type-row .fx{font-family:var(--en),var(--serif);font-size:14.5px;color:var(--ink-2)}
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--blue);color:#fff;border:none;cursor:pointer;
+    font-size:16px;font-weight:600;font-family:var(--sans);
+    padding:13px 34px;border-radius:999px;min-height:48px;
+    letter-spacing:.06em;
+    transition:background .15s,transform .1s;
+  }
+  .btn-primary:hover{background:var(--blue-deep)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary:disabled{background:#C9C2B4;cursor:not-allowed}
+  .intro-actions{text-align:center}
+  .intro-meta{
+    margin-top:14px;text-align:center;font-size:13px;color:var(--ink-3);
+  }
+
+  /* ── 进度 ── */
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .progress-head .pno{font-family:var(--en);font-weight:700;font-size:15px;color:var(--ink-2)}
+  .progress-head .pscore{font-size:13px;color:var(--ink-3)}
+  .bar{height:6px;background:#EFE8D9;border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .35s ease}
+
+  /* ── 题卡 ── */
+  .qcard{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:22px 24px 24px;
+  }
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .qhead .qmeta{font-size:13px;color:var(--ink-3);font-family:var(--en)}
+  .qzh{
+    font-family:var(--serif);font-size:24px;line-height:1.5;
+    padding:14px 0 18px;border-bottom:1px dashed var(--line-strong);
+    margin-bottom:18px;
+  }
+  .qzh::before{content:'译';color:var(--blue);border:1px solid var(--blue);font-size:12px;
+    font-family:var(--sans);border-radius:4px;padding:1px 5px;margin-right:10px;vertical-align:3px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:#FDFCF9;border:1.5px solid var(--line);
+    border-radius:9px;padding:13px 16px;min-height:48px;
+    font-family:var(--en);font-size:16.5px;color:var(--ink);
+    cursor:pointer;transition:border-color .12s,background .12s;
+  }
+  .opt .ol{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    border:1.5px solid var(--line-strong);color:var(--ink-2);
+    font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--sans);
+  }
+  .opt:hover{border-color:var(--blue)}
+  .opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.picked .ol{border-color:var(--blue);background:var(--blue);color:#fff}
+  .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.right .ol{border-color:var(--ok);background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .ol{border-color:var(--bad);background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+  .opt .mark{margin-left:auto;font-size:13px;font-weight:700;flex:none}
+  .opt.right .mark{color:var(--ok)}
+  .opt.wrong .mark{color:var(--bad)}
+  .qactions{display:flex;justify-content:flex-end;margin-top:18px}
+  .hint-key{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink-3)}
+
+  /* ── 判分卡 ── */
+  .verdict{margin-top:18px}
+  .verdict[hidden]{display:none}
+  .v-banner{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--serif);font-size:18px;font-weight:700;
+    padding:12px 16px;border-radius:9px;
+  }
+  .v-banner.good{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+  .v-banner.bad{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad-line)}
+  .v-banner .ic{
+    flex:none;width:26px;height:26px;border-radius:50%;color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-family:var(--sans);
+  }
+  .v-banner.good .ic{background:var(--ok)}
+  .v-banner.bad .ic{background:var(--bad)}
+  .explain{
+    margin-top:12px;border:1px solid var(--line);border-radius:9px;
+    background:#FCFAF5;padding:16px 18px;overflow:hidden;
+  }
+  .explain .ex-title{
+    font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink-3);margin-bottom:10px;
+  }
+  .explain .formula{margin-bottom:12px}
+  .explain ul{list-style:none}
+  .explain li{
+    position:relative;padding-left:18px;font-size:14.5px;color:var(--ink-2);margin-bottom:6px;
+  }
+  .explain li::before{content:'';position:absolute;left:2px;top:.72em;width:6px;height:6px;
+    border-radius:2px;background:var(--blue)}
+  .why-box{
+    margin-top:12px;padding:11px 14px;border-radius:8px;
+    background:var(--bad-soft);border:1px solid var(--bad-line);
+    font-size:14px;color:var(--ink);line-height:1.7;
+  }
+  .why-box .tag{
+    display:inline-block;background:var(--bad);color:#fff;font-size:12px;
+    border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;
+  }
+
+  /* ── 结果页 ── */
+  .result-head{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px 26px;margin-bottom:18px;
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  }
+  .score-big{font-family:var(--en);font-size:52px;font-weight:700;color:var(--blue-deep);line-height:1}
+  .score-big small{font-size:20px;color:var(--ink-3);font-weight:400}
+  .score-side .rate{font-size:15px;color:var(--ink-2);margin-bottom:6px}
+  .score-side .rate b{font-family:var(--en);font-size:20px;color:var(--ink)}
+  .score-side .comment{font-family:var(--serif);font-size:16px}
+  .result-sec{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 24px;margin-bottom:18px;
+  }
+  .result-sec h3{
+    font-family:var(--serif);font-size:17px;margin-bottom:14px;
+    padding-left:10px;border-left:4px solid var(--blue);
+  }
+  table.stats{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.stats th{
+    text-align:left;font-weight:600;color:var(--ink-3);font-size:13px;
+    padding:7px 8px;border-bottom:2px solid var(--line-strong);
+  }
+  table.stats td{padding:9px 8px;border-bottom:1px solid var(--line)}
+  table.stats tr:last-child td{border-bottom:none}
+  table.stats td.num{font-family:var(--en);font-weight:700;text-align:center;width:64px}
+  table.stats td.num.bad-n{color:var(--bad)}
+  table.stats td.num.ok-n{color:var(--ok)}
+  th.num{text-align:center}
+  .weak-card{
+    border:1px solid var(--bad-line);border-radius:9px;
+    padding:16px 18px;margin-bottom:14px;background:#FFFDFA;
+  }
+  .weak-card:last-child{margin-bottom:0}
+  .weak-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .weak-head .cnt{margin-left:auto;font-size:13px;color:var(--bad);font-weight:600;white-space:nowrap}
+  .wrong-item{
+    border-top:1px dashed var(--line-strong);padding:11px 2px 2px;margin-top:11px;
+    font-size:14.5px;
+  }
+  .wrong-item .wzh{font-family:var(--serif);font-size:15.5px;margin-bottom:3px}
+  .wrong-item .wok{color:var(--ok);font-family:var(--en);font-size:14.5px}
+  .wrong-item .wbad{color:var(--bad);font-family:var(--en);font-size:13.5px;margin-top:2px}
+  .wrong-item .wbad span{font-family:var(--sans)}
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+  .btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--surface);color:var(--blue-deep);
+    border:1.5px solid var(--blue);cursor:pointer;
+    font-size:15px;font-weight:600;font-family:var(--sans);
+    padding:12px 26px;border-radius:999px;min-height:48px;
+    transition:background .15s;
+  }
+  .btn-ghost:hover{background:var(--blue-soft)}
+  .all-good{
+    text-align:center;padding:14px;border-radius:9px;
+    background:var(--ok-soft);border:1px solid var(--ok-line);
+    font-family:var(--serif);font-size:16px;color:var(--ok);
+  }
+
+  /* ── 页脚 ── */
+  footer{
+    margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.8;
+  }
+
+  @media (max-width:480px){
+    .wrap{padding:0 14px 44px}
+    .masthead h1{font-size:24px}
+    .qcard,.intro-card{padding:18px 16px}
+    .qzh{font-size:20px}
+    .opt{font-size:15.5px;padding:12px 13px}
+    .result-head{padding:20px 18px;gap:16px}
+    .score-big{font-size:44px}
+    .type-row{flex-wrap:wrap;gap:8px}
+    .type-row .fx{flex-basis:100%;padding-left:2px}
+    table.stats th,table.stats td{padding:7px 5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker"><span>英语语法专项 · 七年级</span><span class="en">Simple Present Tense</span></div>
+    <h1>一般现在时<span class="dot"> · </span>句型练习</h1>
+  </header>
+
+  <main>
+    <!-- 开场 -->
+    <section class="screen" id="screen-intro">
+      <div class="intro-card">
+        <h2>中译英 · 选出正确翻译</h2>
+        <p class="lead">共 20 题，覆盖一般现在时 7 大句型。每题提交后即时判分，并展示该句型的标准结构；完成后按句型类型统计你的错误分布。</p>
+        <div class="type-list" id="type-list"></div>
+        <div class="intro-actions">
+          <button class="btn-primary" id="btn-start">开始练习</button>
+          <div class="intro-meta">标志词提示：every day / always / usually / often / sometimes / on Sundays…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 练习 -->
+    <section class="screen" id="screen-quiz" hidden>
+      <div class="progress-head">
+        <span class="pno" id="p-no">第 1 / 20 题</span>
+        <span class="pscore" id="p-score">已答对 0 题</span>
+      </div>
+      <div class="bar"><i id="p-bar"></i></div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <span id="q-badge"></span>
+          <span class="qmeta" id="q-meta"></span>
+        </div>
+        <div class="qzh" id="q-zh"></div>
+        <div class="opts" id="q-opts"></div>
+        <div class="qactions">
+          <button class="btn-primary" id="btn-submit" disabled>提交判分</button>
+          <button class="btn-primary" id="btn-next" hidden>下一题</button>
+        </div>
+        <div class="hint-key" id="hint-key">键盘：1–4 选择选项，回车提交</div>
+
+        <div class="verdict" id="verdict" hidden>
+          <div class="v-banner" id="v-banner"></div>
+          <div class="explain">
+            <div class="ex-title">正确句型结构</div>
+            <div id="v-formula"></div>
+            <ul id="v-points"></ul>
+            <div class="why-box" id="v-why" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result" hidden>
+      <div class="result-head">
+        <div class="score-big" id="r-score">0<small> / 20</small></div>
+        <div class="score-side">
+          <div class="rate">正确率 <b id="r-rate">0%</b></div>
+          <div class="comment" id="r-comment"></div>
+        </div>
+      </div>
+
+      <div class="result-sec">
+        <h3>句型类型统计</h3>
+        <table class="stats">
+          <thead><tr><th>句型类型</th><th>题数</th><th class="num">答对</th><th class="num">答错</th></tr></thead>
+          <tbody id="r-stats"></tbody>
+        </table>
+      </div>
+
+      <div class="result-sec" id="r-weak-sec">
+        <h3>错误句型分析</h3>
+        <div id="r-weak"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-retry-wrong" hidden>错题重练</button>
+        <button class="btn-ghost" id="btn-restart">重新开始</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    讲法与术语依据：参照 21 世纪教育网人教版七年级上册《一般现在时态讲解》课件——概念与标志词、动词 be（am/is/are）与实义动词 do 两大结构、肯定句 / 否定句 / 一般疑问句 / 特殊疑问句、实义动词第三人称单数（单三）形式的构成规则。
+  </footer>
+</div>
+
+<script>
+/* ═══════════ 句型类型体系（与题库、讲解、统计同源） ═══════════ */
+const TYPES = {
+  A:{no:'A', name:'be动词·肯定句', cat:'be',
+     formula:'主语 + <b>am / is / are</b> + 其它',
+     points:['I 用 am；he / she / it 及单个人名用 is；you / we / they 及复数用 are','常用缩写：I am → I\'m，is not → isn\'t，are not → aren\'t']},
+  B:{no:'B', name:'be动词·否定句', cat:'be',
+     formula:'主语 + <b>am / is / are + not</b> + 其它',
+     points:['在 be 动词后面直接加 not','常用缩写：isn\'t = is not，aren\'t = are not；I am not 不缩写']},
+  C:{no:'C', name:'be动词·一般疑问句', cat:'be',
+     formula:'<b>Am / Is / Are</b> + 主语 + 其它 ?',
+     points:['把 be 动词提到句首，首字母大写，句末改问号','肯定回答：Yes, 主语 + am/is/are. 否定回答：No, 主语 + am/is/are + not.']},
+  D:{no:'D', name:'实义动词·肯定句', cat:'do',
+     formula:'非单三主语 + <b>动词原形</b> ／ 单三主语 + <b>动词单三</b> + 其它',
+     points:['主语是第三人称单数（he / she / it、单个人名等）时，动词用"单三"形式','单三构成：一般加 -s（like→likes）；o/s/x/ch/sh 结尾加 -es（watch→watches）；辅音字母 + y 变 y 为 i 加 -es（study→studies）；have→has']},
+  E:{no:'E', name:'实义动词·否定句', cat:'do',
+     formula:'非单三主语 + <b>don\'t</b> + 动词原形 ／ 单三主语 + <b>doesn\'t</b> + <b>动词原形</b> + 其它',
+     points:['在实义动词前加 don\'t（非单三主语）或 doesn\'t（单三主语）','关键点：doesn\'t 后面的动词必须还原为原形 ✗ doesn\'t lives → ✓ doesn\'t live']},
+  F:{no:'F', name:'实义动词·一般疑问句', cat:'do',
+     formula:'<b>Do / Does</b> + 主语 + <b>动词原形</b> + 其它 ?',
+     points:['非单三主语用 Do，单三主语用 Does；Does 后动词还原为原形','回答：Yes, 主语 + do/does. ／ No, 主语 + don\'t/doesn\'t.']},
+  G:{no:'G', name:'特殊疑问句', cat:'wh',
+     formula:'<b>特殊疑问词</b> + <b>do / does</b> + 主语 + <b>动词原形</b> + 其它 ?',
+     points:['常用疑问词：what / where / who / when / what time / why / how many / how old','结构 = 特殊疑问词 + 一般疑问句；单三主语用 does，动词还原为原形']}
+};
+
+/* ═══════════ 题库（20 题，覆盖 A–G 全部句型） ═══════════ */
+const QUESTIONS = [
+{type:'D',zh:'每个人都喜欢这首歌。',options:[{t:'Everyone likes this song.',ok:true},{t:'Everyone like this song.',tag:'主谓一致',why:'Everyone 指每一个人，作主语时谓语用第三人称单数。'},{t:'Everyone liking this song.',tag:'缺少谓语',why:'这里需要谓语动词 likes。'},{t:'Everyone is like this song.',tag:'多加 be',why:'表示喜欢时，like 本身是实义动词。'}]},
+{type:'E',zh:'他不吃鱼。',options:[{t:"He doesn't eat fish.",ok:true},{t:"He don't eat fish.",tag:'助动词',why:'He 是第三人称单数，否定句用 doesn’t。'},{t:"He doesn't eats fish.",tag:'动词原形',why:'doesn’t 后要用 eat。'},{t:'He not eat fish.',tag:'缺少助动词',why:'要用 does not 加动词原形。'}]},
+{type:'F',zh:'他喜欢音乐吗？',options:[{t:'Does he like music?',ok:true},{t:'Does he likes music?',tag:'重复三单',why:'Does 已经体现第三人称单数，like 要用原形。'},{t:'Do he like music?',tag:'助动词',why:'He 作主语时疑问句用 Does。'},{t:'Is he like music?',tag:'助动词',why:'like 表示喜欢时，疑问句用 Does。'}]},
+  {type:'A', zh:'她是一名小学生。', options:[
+    {t:'She is a pupil.', ok:true},
+    {t:'She are a pupil.', tag:'be动词误用', why:'主语 She 是第三人称单数，be 动词要用 is。'},
+    {t:'She does a pupil.', tag:'动词误用', why:'"是"要用 be 动词 is，不能用实义动词 does。'},
+    {t:'She is a teacher.', tag:'词义不符', why:'teacher 意为"老师"，与中文"小学生"不符。'}]},
+  {type:'A', zh:'孩子们在公园里。', options:[
+    {t:'The children are in the park.', ok:true},
+    {t:'The children is in the park.', tag:'be动词误用', why:'children 是复数，be 动词要用 are。'},
+    {t:'The children am in the park.', tag:'be动词误用', why:'am 只用于主语 I。'},
+    {t:'The children be in the park.', tag:'be动词误用', why:'陈述句中 be 动词须用 am / is / are 的具体形式，不能直接用 be。'}]},
+  {type:'B', zh:'大明不是一名小学生。', options:[
+    {t:'Daming isn\'t a pupil.', ok:true},
+    {t:'Daming doesn\'t a pupil.', tag:'否定词误用', why:'be 动词句的否定在 be 后加 not（isn\'t），不能用 doesn\'t。'},
+    {t:'Daming not is a pupil.', tag:'语序错误', why:'not 应放在 be 动词之后：is not / isn\'t。'},
+    {t:'Daming aren\'t a pupil.', tag:'be动词误用', why:'主语 Daming 是第三人称单数，应用 isn\'t。'}]},
+  {type:'B', zh:'他现在不在家。', options:[
+    {t:'He isn\'t at home now.', ok:true},
+    {t:'He doesn\'t at home now.', tag:'否定词误用', why:'句中缺少 be 动词，应为 isn\'t at home。'},
+    {t:'He not at home now.', tag:'缺少be动词', why:'句子缺少谓语动词 is：He isn\'t at home now.'},
+    {t:'He are not at home now.', tag:'be动词误用', why:'主语 He 是第三人称单数，应用 isn\'t。'}]},
+  {type:'C', zh:'大明是一名小学生吗？', options:[
+    {t:'Is Daming a pupil?', ok:true},
+    {t:'Does Daming a pupil?', tag:'助动词误用', why:'be 动词句变一般疑问句把 be 动词提前，不用 Does。'},
+    {t:'Are Daming a pupil?', tag:'be动词误用', why:'主语 Daming 是第三人称单数，应用 Is。'},
+    {t:'Is Daming a teacher?', tag:'词义不符', why:'teacher 意为"老师"，与中文"小学生"不符。'}]},
+  {type:'C', zh:'孩子们在公园里吗？', options:[
+    {t:'Are the children in the park?', ok:true},
+    {t:'The children are in the park?', tag:'语序错误', why:'一般疑问句要把 be 动词 Are 提到句首。'},
+    {t:'Do the children in the park?', tag:'助动词误用', why:'be 动词句变疑问句提前 Are，不用 Do。'},
+    {t:'Is the children in the park?', tag:'be动词误用', why:'children 是复数，应用 Are。'}]},
+  {type:'D', zh:'我父母每年参观长城。', options:[
+    {t:'My parents visit the Great Wall every year.', ok:true},
+    {t:'My parents visits the Great Wall every year.', tag:'三单变化', why:'parents 是复数，属非单三主语，动词用原形 visit。'},
+    {t:'My parents visiting the Great Wall every year.', tag:'非谓语形式', why:'一般现在时的谓语用动词原形，不能用 -ing 形式。'},
+    {t:'My parents is visit the Great Wall every year.', tag:'多加be动词', why:'实义动词谓语句不能再加 be 动词。'}]},
+  {type:'D', zh:'大明住在中国。', options:[
+    {t:'Daming lives in China.', ok:true},
+    {t:'Daming live in China.', tag:'三单变化', why:'主语 Daming 是第三人称单数，live 要加 -s 变 lives。'},
+    {t:'Daming living in China.', tag:'非谓语形式', why:'谓语动词须用单三形式 lives。'},
+    {t:'Daming is live in China.', tag:'多加be动词', why:'实义动词谓语句不能再加 be 动词。'}]},
+  {type:'D', zh:'他经常在家吃晚饭。', options:[
+    {t:'He often has dinner at home.', ok:true},
+    {t:'He often haves dinner at home.', tag:'三单变化', why:'have 的单三形式是 has，不是 haves（不规则变化）。'},
+    {t:'He often have dinner at home.', tag:'三单变化', why:'主语 He 是第三人称单数，have 要变为 has。'},
+    {t:'He often is having dinner at home.', tag:'时态混用', why:'is having 是现在进行时；标志词 often 表明应用一般现在时。'}]},
+  {type:'D', zh:'他每天晚上看电视。', options:[
+    {t:'He watches TV every evening.', ok:true},
+    {t:'He watchs TV every evening.', tag:'三单变化', why:'watch 以 ch 结尾，加 -es：watches，不能只加 -s。'},
+    {t:'He watch TV every evening.', tag:'三单变化', why:'主语 He 是第三人称单数，watch 要加 -es。'},
+    {t:'He is watch TV every evening.', tag:'多加be动词', why:'一般现在时实义动词谓语句不能再加 be 动词。'}]},
+  {type:'D', zh:'她努力学习。', options:[
+    {t:'She studies hard.', ok:true},
+    {t:'She studys hard.', tag:'三单变化', why:'study 是"辅音字母 + y"结尾，要变 y 为 i 加 -es：studies。'},
+    {t:'She study hard.', tag:'三单变化', why:'主语 She 是第三人称单数，study 要变为 studies。'},
+    {t:'She is study hard.', tag:'多加be动词', why:'实义动词谓语句不能再加 be 动词。'}]},
+  {type:'E', zh:'大明不住在中国。', options:[
+    {t:'Daming doesn\'t live in China.', ok:true},
+    {t:'Daming doesn\'t lives in China.', tag:'动词未还原', why:'doesn\'t 后面的动词必须还原为原形 live。'},
+    {t:'Daming don\'t live in China.', tag:'do/does误用', why:'主语 Daming 是第三人称单数，应用 doesn\'t。'},
+    {t:'Daming isn\'t live in China.', tag:'否定词误用', why:'实义动词的否定用 doesn\'t，不能用 be 动词 isn\'t。'}]},
+  {type:'E', zh:'我们星期日不上学。', options:[
+    {t:'We don\'t go to school on Sundays.', ok:true},
+    {t:'We doesn\'t go to school on Sundays.', tag:'do/does误用', why:'主语 We 不是第三人称单数，应用 don\'t。'},
+    {t:'We don\'t goes to school on Sundays.', tag:'动词未还原', why:'don\'t 后面的动词用原形 go。'},
+    {t:'We aren\'t go to school on Sundays.', tag:'否定词误用', why:'实义动词的否定用 don\'t，不能用 aren\'t。'}]},
+  {type:'F', zh:'你妈妈每天看报纸吗？', options:[
+    {t:'Does your mother read newspapers every day?', ok:true},
+    {t:'Does your mother reads newspapers every day?', tag:'动词未还原', why:'Does 后面的动词必须还原为原形 read。'},
+    {t:'Do your mother read newspapers every day?', tag:'do/does误用', why:'your mother 是第三人称单数主语，应用 Does。'},
+    {t:'Is your mother read newspapers every day?', tag:'助动词误用', why:'read 是实义动词，疑问句用 Does 提前，不用 Is。'}]},
+  {type:'F', zh:'你喜欢跑步吗？', options:[
+    {t:'Do you like running?', ok:true},
+    {t:'Does you like running?', tag:'do/does误用', why:'主语 you 不是第三人称单数，应用 Do。'},
+    {t:'Do you likes running?', tag:'动词未还原', why:'主语 you 后动词用原形 like。'},
+    {t:'Are you like running?', tag:'助动词误用', why:'like 是实义动词，一般疑问句用 Do 提前。'}]},
+  {type:'G', zh:'大明经常几点起床？', options:[
+    {t:'What time does Daming often get up?', ok:true},
+    {t:'What time does Daming often gets up?', tag:'动词未还原', why:'does 后面的动词用原形 get。'},
+    {t:'What time do Daming often get up?', tag:'do/does误用', why:'主语 Daming 是第三人称单数，应用 does。'},
+    {t:'What time Daming often gets up?', tag:'缺少助动词', why:'特殊疑问句要借助 does 构成疑问语序。'}]},
+  {type:'G', zh:'他们喜欢收集什么？', options:[
+    {t:'What do they like collecting?', ok:true},
+    {t:'What does they like collecting?', tag:'do/does误用', why:'主语 they 不是第三人称单数，应用 do。'},
+    {t:'What do they likes collecting?', tag:'动词未还原', why:'主语 they 后动词用原形 like。'},
+    {t:'What they like collecting?', tag:'缺少助动词', why:'特殊疑问句要借助 do 构成疑问语序。'}]}
+];
+
+const LETTERS = ['A','B','C','D'];
+
+/* ═══════════ 状态 ═══════════ */
+let order = [];        // 本次轮次要做的题目索引
+let cursor = 0;        // 当前进行到第几题
+let picked = -1;       // 当前选择
+let phase = 'pick';    // pick | judged
+let results = {};      // 题索引 -> {pickedIdx, correct}
+let reviewingWrong = false;
+
+const $ = id => document.getElementById(id);
+const screens = {intro:$('screen-intro'), quiz:$('screen-quiz'), result:$('screen-result')};
+
+function show(name){
+  Object.entries(screens).forEach(([k,el])=> el.hidden = (k!==name));
+  window.scrollTo({top:0});
+}
+
+/* ═══════════ 开场：句型一览 ═══════════ */
+(function renderTypeList(){
+  $('type-list').innerHTML = Object.values(TYPES).map(t=>(
+    '<div class="type-row">'+
+      '<span class="badge '+t.cat+'"><span class="no">'+t.no+'</span>'+t.name+'</span>'+
+      '<span class="fx">'+t.formula+'</span>'+
+    '</div>'
+  )).join('');
+})();
+
+/* ═══════════ 练习流程 ═══════════ */
+function startQuiz(indices, keepResults){
+  order = indices.slice();for(let k=order.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
+  cursor = 0;
+  if(!keepResults){results={};for(const q of QUESTIONS){for(let i=q.options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q.options[i],q.options[j]]=[q.options[j],q.options[i]]}}}
+  show('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  picked = -1;
+  phase = 'pick';
+  const q = QUESTIONS[order[cursor]];
+  const t = TYPES[q.type];
+
+  $('p-no').textContent = '第 ' + (cursor+1) + ' / ' + order.length + ' 题';
+  const done = Object.keys(results).length;
+  const rightCount = Object.values(results).filter(r=>r.correct).length;
+  $('p-score').textContent = '已答对 ' + rightCount + ' 题';
+  $('p-bar').style.width = (done / order.length * 100) + '%';
+
+  $('q-badge').innerHTML = '<span class="badge '+t.cat+'"><span class="no">'+t.no+'</span>'+t.name+'</span>';
+  $('q-meta').textContent = 'No.' + (order[cursor]+1);
+  $('q-zh').textContent = q.zh;
+
+  $('q-opts').innerHTML = q.options.map((o,i)=>(
+    '<button class="opt" data-i="'+i+'" aria-pressed="false">'+
+      '<span class="ol">'+LETTERS[i]+'</span><span>'+o.t.replace(/</g,'&lt;')+'</span>'+
+    '</button>'
+  )).join('');
+  $('q-opts').querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click', ()=> pickOption(+btn.dataset.i));
+  });
+
+  $('btn-submit').hidden = false;
+  $('btn-submit').disabled = true;
+  $('btn-next').hidden = true;
+  $('verdict').hidden = true;
+  $('hint-key').hidden = false;
+}
+
+function pickOption(i){
+  if(phase!=='pick') return;
+  picked = i;
+  $('q-opts').querySelectorAll('.opt').forEach((btn,idx)=>{
+    btn.classList.toggle('picked', idx===i);
+    btn.setAttribute('aria-pressed', idx===i ? 'true':'false');
+  });
+  $('btn-submit').disabled = false;
+}
+
+function judge(){
+  if(phase!=='pick' || picked<0) return;
+  phase = 'judged';
+  const qi = order[cursor];
+  const q = QUESTIONS[qi];
+  const t = TYPES[q.type];
+  const correctIdx = q.options.findIndex(o=>o.ok);
+  const isRight = picked===correctIdx;
+  results[qi] = {pickedIdx:picked, correct:isRight};
+
+  // 选项染色
+  $('q-opts').querySelectorAll('.opt').forEach((btn,idx)=>{
+    btn.disabled = true;
+    btn.classList.remove('picked');
+    if(idx===correctIdx){
+      btn.classList.add('right');
+      btn.insertAdjacentHTML('beforeend','<span class="mark">✓ 正确答案</span>');
+    }else if(idx===picked){
+      btn.classList.add('wrong');
+      btn.insertAdjacentHTML('beforeend','<span class="mark">✗ 你的选择</span>');
+    }else{
+      btn.classList.add('dim');
+    }
+  });
+
+  // 判分横幅
+  const banner = $('v-banner');
+  banner.className = 'v-banner ' + (isRight?'good':'bad');
+  banner.innerHTML = isRight
+    ? '<span class="ic">✓</span>回答正确，句型掌握到位！'
+    : '<span class="ic">✗</span>回答错误，正确答案已标出';
+
+  // 句型结构讲解（与题库同源）
+  $('v-formula').innerHTML = '<div class="formula"><span class="flabel">结构</span><span>'+t.formula+'</span></div>';
+  $('v-points').innerHTML = t.points.map(p=>'<li>'+p+'</li>').join('');
+
+  // 错因说明
+  const whyBox = $('v-why');
+  if(!isRight){
+    const w = q.options[picked];
+    whyBox.hidden = false;
+    whyBox.innerHTML = '<span class="tag">'+w.tag+'</span><b>'+w.t.replace(/</g,'&lt;')+'</b> — '+w.why;
+  }else{
+    whyBox.hidden = true;
+  }
+
+  $('verdict').hidden = false;
+  $('btn-submit').hidden = true;
+  const last = cursor === order.length-1;
+  $('btn-next').hidden = false;
+  $('btn-next').textContent = last ? '查看成绩统计' : '下一题';
+  $('hint-key').hidden = true;
+
+  const rightCount = Object.values(results).filter(r=>r.correct).length;
+  $('p-score').textContent = '已答对 ' + rightCount + ' 题';
+  $('p-bar').style.width = ((cursor+1) / order.length * 100) + '%';
+  $('verdict').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function next(){
+  if(cursor === order.length-1){ showResult(); }
+  else{ cursor++; renderQuestion(); }
+}
+
+/* ═══════════ 结果统计（按句型类型） ═══════════ */
+function showResult(){
+  reviewingWrong = false;
+  const total = QUESTIONS.length;
+  const answered = Object.keys(results);
+  const right = answered.filter(qi=>results[qi].correct).length;
+  const wrongQis = answered.filter(qi=>!results[qi].correct);
+
+  $('r-score').innerHTML = right + '<small> / ' + total + '</small>';
+  const rate = Math.round(right/total*100);
+  $('r-rate').textContent = rate + '%';
+  $('r-comment').textContent =
+    rate>=90 ? '优秀！一般现在时句型掌握扎实。' :
+    rate>=75 ? '良好，个别句型再巩固一下就很好了。' :
+    rate>=60 ? '继续加油，重点看下面的错误句型分析。' :
+               '建议从错误句型入手，把结构公式再过一遍。';
+
+  // 按类型统计（以全部 20 题为口径，未答视为未作答不计）
+  const byType = {};
+  Object.values(TYPES).forEach(t=> byType[t.no] = {total:0, right:0, wrong:0});
+  QUESTIONS.forEach((q,i)=>{
+    if(!(q.type in byType)) return;
+    if(results[i]){
+      byType[q.type].total++;
+      results[i].correct ? byType[q.type].right++ : byType[q.type].wrong++;
+    }
+  });
+
+  $('r-stats').innerHTML = Object.values(TYPES).map(t=>{
+    const s = byType[t.no];
+    return '<tr>'+
+      '<td><span class="badge '+t.cat+'"><span class="no">'+t.no+'</span>'+t.name+'</span></td>'+
+      '<td class="num">'+s.total+'</td>'+
+      '<td class="num ok-n">'+s.right+'</td>'+
+      '<td class="num '+(s.wrong>0?'bad-n':'')+'">'+s.wrong+'</td>'+
+    '</tr>';
+  }).join('');
+
+  // 错误句型分析卡
+  const weakTypes = Object.values(TYPES).filter(t=>byType[t.no].wrong>0);
+  if(weakTypes.length===0){
+    $('r-weak-sec').hidden = true;
+  }else{
+    $('r-weak-sec').hidden = false;
+    $('r-weak').innerHTML = weakTypes.map(t=>{
+      const wrongItems = wrongQis.map(qi=>({qi, q:QUESTIONS[qi]}))
+        .filter(x=>x.q.type===t.no)
+        .map(x=>{
+          const r = results[x.qi];
+          const okOpt = x.q.options.find(o=>o.ok);
+          const badOpt = x.q.options[r.pickedIdx];
+          return '<div class="wrong-item">'+
+            '<div class="wzh">'+x.q.zh+'</div>'+
+            '<div class="wok">✓ '+okOpt.t+'</div>'+
+            '<div class="wbad">✗ '+badOpt.t.replace(/</g,'&lt;')+' <span>（'+badOpt.tag+'：'+badOpt.why+'）</span></div>'+
+          '</div>';
+        }).join('');
+      return '<div class="weak-card">'+
+        '<div class="weak-head">'+
+          '<span class="badge '+t.cat+'"><span class="no">'+t.no+'</span>'+t.name+'</span>'+
+          '<span class="cnt">答错 '+byType[t.no].wrong+' 题</span>'+
+        '</div>'+
+        '<div class="formula"><span class="flabel">结构</span><span>'+t.formula+'</span></div>'+
+        '<ul style="list-style:none;margin-top:10px">'+
+          t.points.map(p=>'<li style="position:relative;padding-left:18px;font-size:14px;color:var(--ink-2);margin-bottom:5px">'+
+            '<span style="position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:2px;background:var(--blue)"></span>'+p+'</li>').join('')+
+        '</ul>'+ wrongItems +
+      '</div>';
+    }).join('');
+  }
+
+  $('btn-retry-wrong').hidden = wrongQis.length===0;
+  show('result');
+}
+
+/* ═══════════ 事件绑定 ═══════════ */
+$('btn-start').addEventListener('click', ()=> startQuiz(QUESTIONS.map((_,i)=>i)));
+$('btn-submit').addEventListener('click', judge);
+$('btn-next').addEventListener('click', next);
+$('btn-restart').addEventListener('click', ()=> startQuiz(QUESTIONS.map((_,i)=>i)));
+$('btn-retry-wrong').addEventListener('click', ()=>{
+  const wrongQis = Object.keys(results).filter(qi=>!results[qi].correct).map(Number);
+  if(wrongQis.length>0){ reviewingWrong = true; startQuiz(wrongQis, true); }
+});
+
+// 键盘：1–4 选择，回车提交/下一题
+document.addEventListener('keydown', e=>{
+  if(screens.quiz.hidden) return;
+  if(phase==='pick' && ['1','2','3','4'].includes(e.key)){
+    pickOption(+e.key - 1);
+  }else if(e.key==='Enter' && !e.target.classList.contains('opt')){
+    if(phase==='pick' && picked>=0) judge();
+    else if(phase==='judged' && !$('btn-next').hidden) next();
+  }
+});
+</script>
+<script src="design.js"></script></body>
+</html>

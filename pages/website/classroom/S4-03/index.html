@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有理数的混合运算 · 运算顺序逐层演示</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%23d9480f"/><text x="16" y="23" font-size="20" text-anchor="middle" fill="white" font-family="Georgia">÷</text></svg>'>
+<style>
+:root{
+  --paper:#f6f2ea;
+  --card:#fffdf8;
+  --ink:#24313d;
+  --ink2:#5c6b78;
+  --dim:#aeb7bf;
+  --line:#e6dfd2;
+  --pen:#d9480f;
+  --pen-deep:#b53c0b;
+  --pen-soft:#fff2e8;
+  --ok:#2f9e44;
+  --grid:rgba(36,49,61,.055);
+  --math:Georgia,"Times New Roman","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.65;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px;border-radius:6px}
+
+/* ===== 顶栏 ===== */
+.top{padding:26px 0 6px}
+.top-in{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kicker{
+  display:inline-block;font-size:12.5px;letter-spacing:.12em;color:var(--pen-deep);
+  border:1px solid rgba(217,72,15,.35);border-radius:999px;padding:2px 12px;background:rgba(217,72,15,.05);
+}
+h1{
+  font-family:"Songti SC","STSong","SimSun",serif;
+  font-size:clamp(24px,3.4vw,32px);font-weight:700;margin:10px 0 0;letter-spacing:.02em;
+}
+h1 .h-sub{
+  font-size:.52em;color:var(--ink2);font-weight:400;margin-left:14px;letter-spacing:.08em;
+  padding-left:14px;border-left:1px solid var(--line);
+}
+.tabs{display:inline-flex;border:1.5px solid var(--ink);border-radius:11px;overflow:hidden;background:#fff}
+.tabs button{
+  border:0;background:transparent;color:var(--ink2);font-size:14.5px;font-family:inherit;
+  padding:9px 20px;cursor:pointer;min-height:42px;
+}
+.tabs button+button{border-left:1.5px solid var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;font-weight:600}
+
+/* ===== 规则条 ===== */
+.rules{display:flex;gap:10px;flex-wrap:wrap;padding-top:16px}
+.rule-chip{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:7px 14px;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px;
+}
+.rule-chip b{
+  font-family:var(--math);color:#fff;background:var(--pen);border-radius:50%;
+  width:21px;height:21px;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;flex:0 0 auto;
+}
+
+/* ===== 主区 ===== */
+.main-grid{display:grid;grid-template-columns:332px 1fr;gap:20px;align-items:start;padding-top:18px;padding-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(36,49,61,.05)}
+
+/* 流程线 */
+.flow{padding:18px 14px 14px}
+.flow-head{
+  font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:8px;
+  padding:0 6px 12px;border-bottom:1px dashed var(--line);margin-bottom:10px;
+}
+.flow-head span{font-size:12px;color:var(--ink2);font-weight:400}
+.flow-body{position:relative}
+#flowline{list-style:none;margin:0;padding:0;position:relative}
+#flowline::before{content:"";position:absolute;left:20px;top:14px;bottom:14px;width:2px;background:var(--line);border-radius:2px}
+#flowProg{position:absolute;left:20px;top:14px;width:2px;background:var(--pen);border-radius:2px;transition:height .35s ease;z-index:0}
+.node{position:relative}
+.node button{
+  display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;cursor:pointer;
+  padding:7px 8px;border-radius:11px;text-align:left;font-family:inherit;min-height:42px;
+}
+.node button:hover{background:rgba(36,49,61,.05)}
+.node .dot{
+  width:27px;height:27px;border-radius:50%;flex:0 0 auto;position:relative;z-index:1;
+  background:#fff;border:2px solid var(--line);color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--math);
+  font-size:12.5px;font-weight:700;
+}
+.node.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.node.now .dot{background:var(--pen);border-color:var(--pen);color:#fff;box-shadow:0 0 0 4px rgba(217,72,15,.16);animation:breath 1.6s ease-in-out infinite}
+.node.todo{opacity:.5}
+.node.now button{background:rgba(217,72,15,.07)}
+.nbody{display:flex;align-items:baseline;gap:9px;min-width:0;flex-wrap:wrap}
+.nlabel{font-size:14.5px;font-weight:700;color:var(--ink)}
+.node.done .nlabel{color:var(--ok)}
+.node.now .nlabel{color:var(--pen-deep)}
+.nmini{font-family:var(--math);font-size:12.5px;color:var(--ink2)}
+@keyframes breath{0%,100%{box-shadow:0 0 0 4px rgba(217,72,15,.16)}50%{box-shadow:0 0 0 8px rgba(217,72,15,.07)}}
+
+/* 讲台 */
+.stage{padding:20px 22px 18px}
+.step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;
+  border-radius:9px;padding:6px 14px;font-size:14px;font-weight:600;letter-spacing:.03em;
+}
+.ex-hint{font-size:12.5px;color:var(--ink2)}
+.rule-line{margin:14px 2px 6px;font-size:15.5px;color:var(--ink)}
+.rule-line .hl{color:var(--pen-deep);font-weight:600}
+.board{
+  margin-top:10px;border:1px solid var(--line);border-radius:13px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;background-position:center;
+  padding:34px 18px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.expr{
+  font-family:var(--math);font-size:clamp(23px,3.6vw,36px);line-height:2.05;letter-spacing:.03em;
+  text-align:center;max-width:100%;
+}
+.expr sup{font-size:.52em;line-height:0}
+.expr dm{color:var(--dim)}
+.expr nw{color:var(--dim);border-bottom:2px dotted rgba(217,72,15,.5);padding-bottom:1px}
+.expr act{
+  display:inline-block;color:var(--ink);font-weight:700;background:var(--pen-soft);
+  border:2.5px solid var(--pen);border-radius:10px 14px 9px 12px;
+  padding:0 10px 2px;box-shadow:2.5px 3px 0 rgba(217,72,15,.18);
+  transform:rotate(-.4deg);animation:pop .3s ease;
+}
+@keyframes pop{0%{transform:rotate(-.4deg) scale(.94);opacity:.4}100%{transform:rotate(-.4deg) scale(1);opacity:1}}
+.chain-origin{font-size:clamp(16px,2vw,20px);color:var(--dim)}
+.fx-row{display:flex;align-items:baseline;gap:14px}
+.fx-eq{font-family:var(--math);font-size:clamp(30px,5vw,44px);color:var(--ink2)}
+.fx{font-family:var(--math);font-size:clamp(48px,8vw,68px);font-weight:700;color:var(--pen);line-height:1.2}
+.calc{min-height:52px;margin-top:14px;display:flex;justify-content:center}
+.calc-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:center}
+.pen-calc{
+  font-family:var(--math);font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--pen);
+  border-bottom:2.5px solid rgba(217,72,15,.55);padding:0 4px 3px;
+}
+.pen-note{font-size:13px;color:var(--ink2)}
+.after{min-height:40px;display:flex;justify-content:center;margin-top:2px}
+.after-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.after-label{
+  font-size:12px;color:#fff;background:var(--ink2);border-radius:6px;padding:2px 9px;letter-spacing:.15em;
+}
+.after-expr{font-family:var(--math);font-size:clamp(17px,2.2vw,22px);color:var(--ink)}
+.after-expr sup{font-size:.55em}
+.mute{color:var(--dim)}
+
+/* 控制条 */
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  height:42px;padding:0 15px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-size:14.5px;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn:hover:not(:disabled){border-color:#c8bca6;background:#fbf7ef}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn .ic{display:inline-flex}
+.btn.main{background:var(--pen);border-color:var(--pen);color:#fff;font-weight:600}
+.btn.main:hover:not(:disabled){background:var(--pen-deep);border-color:var(--pen-deep)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover:not(:disabled){background:#17242e}
+.speed{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
+.speed button{
+  border:0;background:#fff;color:var(--ink2);font-size:13px;font-family:inherit;
+  padding:0 13px;height:40px;cursor:pointer;
+}
+.speed button+button{border-left:1.5px solid var(--line)}
+.speed button.on{background:var(--ink);color:#fff}
+.progress{height:5px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--pen);border-radius:99px;transition:width .3s ease}
+.stepcount{font-size:12.5px;color:var(--ink2);margin-top:8px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== 易错批注 ===== */
+.notes{padding-bottom:8px}
+.notes h2{
+  font-family:"Songti SC","STSong","SimSun",serif;font-size:19px;margin:26px 0 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.notes h2::before{content:"";width:5px;height:19px;background:var(--pen);border-radius:3px}
+.note-list{
+  list-style:none;margin:0;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;
+  counter-reset:nk;
+}
+.note-list li{
+  counter-increment:nk;position:relative;padding:6px 0 6px 38px;font-size:14.5px;color:var(--ink);
+}
+.note-list li::before{
+  content:counter(nk);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;
+  background:var(--pen-soft);border:1.5px solid rgba(217,72,15,.5);color:var(--pen-deep);
+  font-family:var(--math);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.note-list b{color:var(--pen-deep)}
+.note-list .m{font-family:var(--math)}
+
+/* ===== 页脚 ===== */
+.foot{padding:20px 0 34px}
+.foot-in{
+  border-top:1px dashed var(--line);padding-top:16px;font-size:12.5px;color:var(--ink2);line-height:1.9;
+}
+.foot-in p{margin:0 0 4px}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .flow{padding:14px 10px 10px}
+  .node button{padding:5px 6px;min-height:38px}
+  .nmini{font-size:11.5px}
+  .board{padding:26px 12px;min-height:112px}
+  .speed{margin-left:0}
+  .note-list{grid-template-columns:1fr}
+  .top{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <span class="kicker">初中数学 · 七年级 · 有理数的运算</span>
+      <h1>有理数的混合运算<span class="h-sub">运算顺序 · 逐层演示</span></h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="例题切换">
+      <button role="tab" aria-selected="true" data-ex="0">例 1</button>
+      <button role="tab" aria-selected="false" data-ex="1">例 2</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap rules" aria-label="混合运算顺序总则">
+  <div class="rule-chip"><b>①</b>先乘方，再乘除，最后加减</div>
+  <div class="rule-chip"><b>②</b>同级运算，从左到右进行</div>
+  <div class="rule-chip"><b>③</b>有括号，先做括号内的运算（按小、中、大括号依次进行）</div>
+</section>
+
+<main class="wrap main-grid">
+  <aside class="flow card" aria-label="运算流程线">
+    <div class="flow-head">运算流程线<span>从上到下，一层一层点亮</span></div>
+    <div class="flow-body">
+      <div id="flowProg" style="height:0"></div>
+      <ol id="flowline"></ol>
+    </div>
+  </aside>
+
+  <section class="stage card" aria-label="算式讲台">
+    <div class="step-head">
+      <span class="badge" id="stepBadge"></span>
+      <span class="ex-hint">红框 = 该先算的一层 · 其余暂不看</span>
+    </div>
+    <p class="rule-line" id="ruleLine" aria-live="polite"></p>
+    <div class="board" id="board"></div>
+    <div class="calc" id="calcBox"></div>
+    <div class="after" id="afterBox"></div>
+    <div class="controls" role="group" aria-label="演示控制">
+      <button class="btn" id="btnReset" title="回到第一步">⟲ 重置</button>
+      <button class="btn" id="btnPrev">← 上一步</button>
+      <button class="btn main" id="btnNext">下一步 →</button>
+      <button class="btn dark" id="btnPlay"></button>
+      <button class="btn" id="btnEnd" title="直接跳到最后结果">结果 ⤓</button>
+      <div class="speed" role="group" aria-label="自动播放速度">
+        <button data-speed="4600">慢</button><button data-speed="3000" class="on">正常</button><button data-speed="1600">快</button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <div class="stepcount" id="stepCount"></div>
+  </section>
+</main>
+
+<section class="wrap notes">
+  <h2>易错批注</h2>
+  <ul class="note-list card">
+    <li><b>奇负偶正：</b>负数的奇次幂为负、偶次幂为正，如 <span class="m">(−3)² ＝ 9、(−3)³ ＝ −27</span>；而 <span class="m">−3² ＝ −9</span>，底数是 3 不是 −3，括号要看清。</li>
+    <li><b>减去一个数，等于加上它的相反数：</b><span class="m">1 − (−5) ＝ 1 + 5 ＝ 6</span>，先变号再计算，不容易错。</li>
+    <li><b>同级运算从左到右：</b>乘除算完才能算加减；同一级里不能跳着算，也不能先算右边。</li>
+    <li><b>巧用运算律：</b>交换律、结合律、分配律能让计算更简便，使用时注意符号与括号不改变乘方结果。</li>
+  </ul>
+</section>
+
+<footer class="wrap foot">
+  <div class="foot-in">
+    <p>讲法与术语依据：人教版《数学》七年级上册 · 第二章「有理数的运算」——先乘方，再乘除，最后加减；同级运算从左到右进行；如有括号，先做括号内的运算（按小括号、中括号、大括号依次进行）。</p>
+    <p>课件讲法与术语参考 21 世纪教育网（21cnjy.com）「有理数的混合运算」配套课件与章节知识清单。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var EX = [
+  {
+    tab:"例 1",
+    origin:'5 + (−2)<sup>3</sup> × 4 ÷ 8 − (1 − 6)',
+    finalValue:'6',
+    steps:[
+      {layer:"审题",mini:"看清算式",
+       rule:"先看清算式：这道题里同时有 <span class='hl'>括号、乘方、乘除、加减</span> 四类运算。下面沿左侧流程线从上到下，一层一层算。"},
+      {layer:"括号",mini:"(1−6)＝−5",
+       rule:"<span class='hl'>有括号，先做括号内的运算</span>。其余部分先变灰，不算。",
+       expr:'<dm>5 + (−2)<sup>3</sup> × 4 ÷ 8 − </dm><act>(1 − 6)</act>',
+       calc:['(1 − 6) ＝ −5','用 −5 替换这一段'],
+       after:'5 + (−2)<sup>3</sup> × 4 ÷ 8 − (−5)'},
+      {layer:"乘方",mini:"(−2)³＝−8",
+       rule:"括号算完，<span class='hl'>先乘方</span>。负数的奇次幂是负数——奇负偶正。",
+       expr:'<dm>5 + </dm><act>(−2)<sup>3</sup></act><dm> × 4 ÷ 8 − </dm><nw>(−5)</nw>',
+       calc:['(−2)³ ＝ −8','用 −8 替换这一段'],
+       after:'5 + (−8) × 4 ÷ 8 − (−5)'},
+      {layer:"乘除 ①",mini:"(−8)×4＝−32",
+       rule:"<span class='hl'>再乘除</span>。同级运算从左到右：先算左边的乘法。",
+       expr:'<dm>5 + </dm><act>(−8) × 4</act><dm> ÷ 8 − (−5)</dm>',
+       calc:['(−8) × 4 ＝ −32','用 −32 替换这一段'],
+       after:'5 + (−32) ÷ 8 − (−5)'},
+      {layer:"乘除 ②",mini:"(−32)÷8＝−4",
+       rule:"乘除还没算完，<span class='hl'>继续从左到右</span>算除法。",
+       expr:'<dm>5 + </dm><act>(−32) ÷ 8</act><dm> − (−5)</dm>',
+       calc:['(−32) ÷ 8 ＝ −4','用 −4 替换这一段'],
+       after:'5 + (−4) − (−5)'},
+      {layer:"加减 ①",mini:"5+(−4)＝1",
+       rule:"乘除算完，<span class='hl'>最后加减</span>，仍从左到右。",
+       expr:'<act>5 + (−4)</act><dm> − (−5)</dm>',
+       calc:['5 + (−4) ＝ 1','用 1 替换这一段'],
+       after:'1 − (−5)'},
+      {layer:"加减 ②",mini:"1−(−5)＝6",
+       rule:"<span class='hl'>减去一个数，等于加上它的相反数</span>：1 − (−5) ＝ 1 + 5。",
+       expr:'<act>1 − (−5)</act>',
+       calc:['1 − (−5) ＝ 6','全部算完'],
+       after:'6'},
+      {layer:"结果",mini:"结果＝6",final:true,
+       rule:"整条流程线走完，得到最终结果。回顾顺序：<span class='hl'>先括号 → 再乘方 → 再乘除 → 最后加减</span>。"}
+    ]
+  },
+  {
+    tab:"例 2",
+    origin:'(−1)<sup>2026</sup> − [2 − (−3)<sup>2</sup>] ÷ (−7)',
+    finalValue:'0',
+    steps:[
+      {layer:"审题",mini:"看清算式",
+       rule:"先看清算式：有<span class='hl'>中括号、乘方、乘除、加减</span>。指数 2026 很大，不用展开——用符号法则判断就够了。"},
+      {layer:"括号",mini:"(−3)²＝9",
+       rule:"<span class='hl'>有括号先算括号内</span>。括号里面又混着乘方和加减——括号内仍按「先乘方、后加减」：先算 (−3)²。",
+       expr:'<dm>(−1)<sup>2026</sup> − [2 − </dm><act>(−3)<sup>2</sup></act><dm>] ÷ (−7)</dm>',
+       calc:['(−3)² ＝ 9','括号内先算乘方'],
+       after:'(−1)<sup>2026</sup> − [2 − 9] ÷ (−7)'},
+      {layer:"括号",mini:"2−9＝−7",
+       rule:"括号内继续算加减：2 − 9 ＝ −7。<span class='hl'>括号算完，去掉中括号</span>。",
+       expr:'<dm>(−1)<sup>2026</sup> − </dm><act>[2 − 9]</act><dm> ÷ (−7)</dm>',
+       calc:['2 − 9 ＝ −7','去掉中括号'],
+       after:'(−1)<sup>2026</sup> − (−7) ÷ (−7)'},
+      {layer:"乘方",mini:"(−1)²⁰²⁶＝1",
+       rule:"<span class='hl'>再乘方</span>：(−1)²⁰²⁶ 的指数 2026 是偶数，负数的偶次幂是正数，所以等于 1。",
+       expr:'<act>(−1)<sup>2026</sup></act><dm> − (−7) ÷ (−7)</dm>',
+       calc:['(−1)²⁰²⁶ ＝ 1','指数 2026 是偶数'],
+       after:'1 − (−7) ÷ (−7)'},
+      {layer:"乘除",mini:"(−7)÷(−7)＝1",
+       rule:"<span class='hl'>再乘除</span>：负数除以负数，同号得正。",
+       expr:'<dm>1 − </dm><act>(−7) ÷ (−7)</act>',
+       calc:['(−7) ÷ (−7) ＝ 1','同号得正'],
+       after:'1 − 1'},
+      {layer:"加减",mini:"1−1＝0",
+       rule:"<span class='hl'>最后加减</span>：1 − 1 ＝ 0。",
+       expr:'<act>1 − 1</act>',
+       calc:['1 − 1 ＝ 0','全部算完'],
+       after:'0'},
+      {layer:"结果",mini:"结果＝0",final:true,
+       rule:"整条流程线走完，得到最终结果。注意本题两处用到<span class='hl'>奇负偶正</span>。"}
+    ]
+  }
+];
+
+for(let [i,a,b,c] of [[2,3,4,2],[3,4,6,3],[4,5,8,4],[5,6,10,5]]){
+ let n=a*a, m=b/c, origin='(−'+a+')² − '+b+' ÷ '+c
+ EX.push({origin,finalValue:n-m,steps:[
+ {layer:'审题',mini:'圈出底数',rule:'先判断平方的底数。负号在括号里面，底数是整个负数。'},
+ {layer:'乘方',mini:'负数的平方',rule:'乘方优先于乘除。注意括号的位置。',expr:'<act>(−'+a+')²</act> − '+b+' ÷ '+c,calc:['(−'+a+') × (−'+a+') = '+n,'去掉括号后的 −'+a+'² 却是 −'+n],after:n+' − '+b+' ÷ '+c},
+ {layer:'除法',mini:'先除后减',rule:'除法优先于减法。',expr:n+' − <act>'+b+' ÷ '+c+'</act>',calc:[b+' ÷ '+c+' = '+m,'先算商'],after:n+' − '+m},
+ {layer:'减法',mini:'算出结果',rule:'最后做减法。',expr:'<act>'+n+' − '+m+'</act>',calc:[n+' − '+m+' = '+(n-m),'核对结果']},
+ {layer:'回顾',mini:'变式对比',rule:'把负号移到括号外，结果会变成 −'+(n+m)+'。试着说出原因。',final:true}]})
+}
+document.querySelector('.tabs').insertAdjacentHTML('beforeend','<button role="tab" aria-selected="false" data-ex="2">换一题</button>')
+var SVG_PLAY='<svg class="ic" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+var SVG_PAUSE='<svg class="ic" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2.5h3.2v11H4zM8.8 2.5H12v11H8.8z" fill="currentColor"/></svg>';
+
+var cur=0, exIdx=0, timer=null, speed=3000;
+function $(id){return document.getElementById(id)}
+function ex(){return EX[exIdx]}
+function steps(){return ex().steps}
+
+function renderFlow(){
+  var html='', i, st, cls, n=steps().length;
+  for(i=0;i<n;i++){
+    st=steps()[i];
+    cls = i<cur ? 'done' : (i===cur ? 'now' : 'todo');
+    html+='<li class="node '+cls+'"><button type="button" data-i="'+i+'"'+
+      (i===cur?' aria-current="step"':'')+
+      '><span class="dot">'+(i<cur?'✓':(i+1))+'</span>'+
+      '<span class="nbody"><span class="nlabel">'+st.layer+'</span><span class="nmini">'+st.mini+'</span></span></button></li>';
+  }
+  $('flowline').innerHTML=html;
+  var frac = n>1 ? cur/(n-1) : 0;
+  $('flowProg').style.height='calc((100% - 28px) * '+frac+')';
+  var btns=$('flowline').querySelectorAll('button');
+  for(i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){goTo(parseInt(this.getAttribute('data-i'),10),true)});
+  }
+}
+
+function renderStep(){
+  var st=steps()[cur], n=steps().length;
+  $('stepBadge').textContent='第 '+(cur+1)+' / '+n+' 步 · '+st.layer;
+  $('ruleLine').innerHTML=st.rule;
+  if(st.final){
+    $('board').innerHTML='<div class="expr chain-origin">'+ex().origin+'</div>'+
+      '<div class="fx-row"><span class="fx-eq">＝</span><span class="fx">'+ex().finalValue+'</span></div>';
+    $('calcBox').innerHTML='';
+    $('afterBox').innerHTML='';
+  }else{
+    $('board').innerHTML='<div class="expr">'+(st.expr||ex().origin)+'</div>';
+    $('calcBox').innerHTML=st.calc?'<div class="calc-line"><span class="pen-calc">'+st.calc[0]+'</span><span class="pen-note">'+st.calc[1]+'</span></div>':'';
+    $('afterBox').innerHTML=st.after?'<div class="after-line"><span class="after-label">替换后</span><span class="after-expr">'+st.after+'</span></div>':'';
+  }
+  $('btnPrev').disabled=(cur===0);
+  $('btnNext').disabled=(cur===n-1);
+  $('prog').style.width=((cur+1)/n*100)+'%';
+  $('stepCount').textContent='步骤 '+(cur+1)+' ／ '+n;
+}
+
+function renderAll(){renderFlow();renderStep()}
+
+function goTo(i,byUser){
+  if(byUser) stopPlay();
+  var n=steps().length;
+  cur=Math.max(0,Math.min(n-1,i));
+  renderAll();
+}
+
+function stopPlay(){
+  if(timer){clearInterval(timer);timer=null}
+  updatePlayBtn();
+}
+
+function updatePlayBtn(){
+  $('btnPlay').innerHTML = timer ? (SVG_PAUSE+'暂停') : (SVG_PLAY+'播放');
+}
+
+function play(){
+  if(timer){stopPlay();return}
+  if(cur>=steps().length-1){cur=0;renderAll()}
+  timer=setInterval(function(){
+    if(cur>=steps().length-1){stopPlay();return}
+    cur++;renderAll();
+  },speed);
+  updatePlayBtn();
+}
+
+$('btnNext').addEventListener('click',function(){goTo(cur+1,true)});
+$('btnPrev').addEventListener('click',function(){goTo(cur-1,true)});
+$('btnReset').addEventListener('click',function(){goTo(0,true)});
+$('btnEnd').addEventListener('click',function(){goTo(steps().length-1,true)});
+$('btnPlay').addEventListener('click',play);
+
+var tabs=document.querySelectorAll('.tabs button');
+for(var t=0;t<tabs.length;t++){
+  tabs[t].addEventListener('click',function(){
+    stopPlay();
+    let chosen=+this.dataset.ex;exIdx=chosen===2?(exIdx>=2?2+(exIdx-1)%4:2):chosen;
+    cur=0;
+    for(var k=0;k<tabs.length;k++){tabs[k].setAttribute('aria-selected',k===Math.min(exIdx,2)?'true':'false')}
+    renderAll();
+  });
+}
+
+var spd=document.querySelectorAll('.speed button');
+for(var s=0;s<spd.length;s++){
+  spd[s].addEventListener('click',function(){
+    stopPlay();
+    speed=parseInt(this.getAttribute('data-speed'),10);
+    for(var k=0;k<spd.length;k++){spd[k].classList.remove('on')}
+    this.classList.add('on');
+  });
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.target!==document.body)return;
+  if(e.key==='ArrowRight'){e.preventDefault();goTo(cur+1,true)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1,true)}
+  else if(e.key===' '){e.preventDefault();play()}
+});
+
+renderAll();
+updatePlayBtn();
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

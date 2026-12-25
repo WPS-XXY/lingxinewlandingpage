@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坐标轴对称演示 · 平面直角坐标系</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 16h18M16 25V7' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22' cy='10' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#2563eb"/>
+      <path d="M7 16h18M16 25V7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M25 16l-2.6-1.9v3.8zM16 7l-1.9 2.6h3.8z" fill="#fff"/>
+      <circle cx="22" cy="10" r="2.6" fill="#fff"/>
+    </svg>
+    <div class="brand-text">
+      <h1>坐标轴对称演示</h1>
+      <p>点击坐标系中的任意一点，观察它关于 x 轴与 y 轴的对称点及坐标变化</p>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="canvas-card" aria-label="坐标系画布">
+    <svg id="plane" viewBox="0 0 700 540" role="application" tabindex="0"
+         aria-label="平面直角坐标系。点击可放置点 P，并显示它关于 x 轴与 y 轴的对称点"></svg>
+    <p class="canvas-hint">点击画布放置点 P · 放置后可用方向键按 0.5 微调位置</p>
+  </section>
+
+  <aside class="panel">
+    <section class="panel-block">
+      <h2>点的坐标</h2>
+      <div id="coordList">
+        <p class="empty-text">尚未选择点<br>点击左侧坐标系开始探索</p>
+      </div>
+    </section>
+
+    <section class="panel-block">
+      <h2>对称规律</h2>
+      <div class="rule">
+        <span class="rule-dot" style="background:var(--px)"></span>
+        <div>
+          <strong>关于 x 轴对称</strong>
+          <p>横坐标不变，纵坐标互为相反数</p>
+          <code>(x, y) → (x, −y)</code>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="rule-dot" style="background:var(--py)"></span>
+        <div>
+          <strong>关于 y 轴对称</strong>
+          <p>横坐标互为相反数，纵坐标不变</p>
+          <code>(x, y) → (−x, y)</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-block" id="noteBlock" hidden>
+      <h2>特殊情况</h2>
+      <p id="noteText"></p>
+    </section>
+
+    <div class="panel-actions">
+      <button id="clearBtn" type="button" disabled>清除点 P</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>P 与 P₁ 关于 x 轴对称（沿竖直方向折叠可重合）；P 与 P₂ 关于 y 轴对称（沿水平方向折叠可重合）。</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

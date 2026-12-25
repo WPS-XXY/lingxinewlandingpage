@@ -1,0 +1,1 @@
+Stroke data from hanzi-writer-data 2.0.1, Make Me a Hanzi, based on Arphic fonts under Arphic Public License. See ARPHICPL.TXT.

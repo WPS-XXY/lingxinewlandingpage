@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角的度量 · 动画小课堂</title>
+<style>
+  :root{
+    --ink:#2b2a26; --ink-soft:#6b675e; --paper:#faf6ee; --card:#ffffff; --line:#e9e2d4;
+    --teal:#0f9ba8; --teal-deep:#0e7c87; --red:#e5484d; --blue:#2f6fed;
+    --orange:#c05621; --slate:#64748b; --green:#2fa36b; --gold:#ffd84d;
+    --radius:18px; --shadow:0 10px 30px rgba(43,42,38,.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--paper); color:var(--ink); display:flex; flex-direction:column;
+  }
+  /* ---------- 顶栏 ---------- */
+  .top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .grade-badge{
+    font-size:13px; font-weight:700; color:var(--teal-deep);
+    border:1.5px solid rgba(15,155,168,.45); background:rgba(15,155,168,.08);
+    padding:5px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .top h1{font-size:24px; font-weight:800; letter-spacing:1px;}
+  .top h1 .sub{font-size:14px; font-weight:600; color:var(--ink-soft); margin-left:10px; letter-spacing:2px;}
+  .progress{
+    font-size:14px; font-weight:700; color:var(--ink-soft);
+    background:var(--card); border:1.5px solid var(--line);
+    padding:7px 16px; border-radius:999px; white-space:nowrap;
+  }
+  .progress b{color:var(--teal-deep); font-size:16px;}
+  /* ---------- 主区 ---------- */
+  main{
+    flex:1; display:grid; grid-template-columns:minmax(0,1fr) 352px; gap:20px;
+    padding:0 28px 24px; max-width:1440px; margin:0 auto; width:100%;
+    min-height:0;
+  }
+  .stage-card{
+    background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); min-height:0; overflow:hidden;
+    background-image:
+      linear-gradient(rgba(43,42,38,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43,42,38,.045) 1px, transparent 1px);
+    background-size:34px 34px; background-position:center;
+    display:flex;
+  }
+  .stage-card svg{width:100%; height:100%; display:block;}
+  /* ---------- 步骤面板 ---------- */
+  .panel{
+    background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px 22px 18px; display:flex; flex-direction:column;
+    gap:14px; overflow-y:auto; min-height:0;
+  }
+  .step-chip{
+    align-self:flex-start; font-size:13px; font-weight:800; color:#fff;
+    background:var(--teal); padding:5px 14px; border-radius:999px; letter-spacing:1px;
+  }
+  .panel h2{font-size:23px; font-weight:800; line-height:1.3;}
+  .step-body{display:flex; flex-direction:column; gap:10px;}
+  .step-body p{font-size:15.5px; line-height:1.75; color:#43413b;}
+  .step-body b{font-weight:800;}
+  .hl-red{color:var(--red);} .hl-blue{color:var(--blue);}
+  .hl-teal{color:var(--teal-deep);} .hl-orange{color:var(--orange);}
+  .hl-slate{color:var(--slate);} .hl-green{color:var(--green);} .hl-ink{color:var(--ink);}
+  .mnemonic{
+    display:flex; align-items:center; gap:10px;
+    background:#fff6d9; border:1.5px dashed #e5c04b; border-radius:14px; padding:11px 14px;
+  }
+  .mnemonic .m-chip{
+    font-size:12px; font-weight:800; color:#7a5c0e; background:#ffe9a3;
+    padding:3px 9px; border-radius:999px; flex-shrink:0;
+  }
+  .mnemonic span:last-child{font-size:16.5px; font-weight:800; color:#7a5c0e; letter-spacing:1px;}
+  .mnemonic[hidden]{display:none;}
+  .controls{display:flex; gap:10px; margin-top:2px;}
+  .btn{
+    flex:1; height:52px; border:none; border-radius:26px; font-size:17px; font-weight:800;
+    cursor:pointer; font-family:inherit; letter-spacing:1px;
+    transition:transform .08s ease, box-shadow .08s ease, opacity .2s;
+    user-select:none; -webkit-user-select:none;
+  }
+  .btn-primary{background:var(--teal); color:#fff; box-shadow:0 4px 0 #0b7c87;}
+  .btn-primary:hover{background:#10a8b6;}
+  .btn-primary:active{transform:translateY(3px); box-shadow:0 1px 0 #0b7c87;}
+  .btn-secondary{background:#fff; color:var(--ink); border:2px solid var(--line); box-shadow:0 3px 0 var(--line);}
+  .btn-secondary:hover{border-color:#d8cfba; background:#fdfbf5;}
+  .btn-secondary:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line);}
+  .btn:disabled{opacity:.38; cursor:not-allowed; transform:none;}
+  .btn:focus-visible,.dots button:focus-visible,.btn-ghost:focus-visible{
+    outline:3px solid rgba(15,155,168,.45); outline-offset:2px;
+  }
+  .sub-controls{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .btn-ghost{
+    border:none; background:none; font-family:inherit; font-size:14px; font-weight:700;
+    color:var(--ink-soft); cursor:pointer; padding:8px 6px; border-radius:10px;
+    user-select:none; -webkit-user-select:none;
+  }
+  .btn-ghost:hover{color:var(--teal-deep); background:rgba(15,155,168,.07);}
+  .dots{display:flex; gap:8px;}
+  .dots button{
+    width:34px; height:34px; border-radius:50%; border:2px solid var(--line);
+    background:#fff; color:var(--ink-soft); font-size:14px; font-weight:800;
+    cursor:pointer; font-family:inherit; transition:all .15s;
+  }
+  .dots button:hover{border-color:var(--teal);}
+  .dots button.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .dots button.done{border-color:rgba(15,155,168,.5); color:var(--teal-deep);}
+  .tip{font-size:12.5px; color:#a39b8a; line-height:1.6; margin-top:auto;}
+  /* ---------- SVG 样式 ---------- */
+  svg text{font-family:inherit; text-anchor:middle; dominant-baseline:central;}
+  .prot-body{fill:rgba(47,186,196,.15);}
+  .prot-rim{stroke:var(--teal); stroke-width:3.5; fill:none;}
+  .prot-base{fill:rgba(15,155,168,.28); stroke:var(--teal); stroke-width:1.5;}
+  .prot-tab{fill:rgba(15,155,168,.28); stroke:var(--teal); stroke-width:1.5;}
+  .prot-baseline{stroke:var(--teal-deep); stroke-width:2.5;}
+  .tick{stroke:var(--teal-deep); stroke-width:1.1;}
+  .tick.t5{stroke-width:1.7;}
+  .tick.t10{stroke-width:2.3;}
+  .num-outer{fill:var(--orange); font-size:13.5px; font-weight:700;}
+  .num-inner{fill:var(--slate); font-size:12.5px; font-weight:600;}
+  .cross{stroke:var(--teal-deep); stroke-width:2;}
+  .center-dot{fill:#fff; stroke:var(--teal-deep); stroke-width:2.6;}
+  .glow-zero{stroke:var(--gold); stroke-width:14; stroke-linecap:round;}
+  .ray-red{stroke:var(--red); stroke-width:7; stroke-linecap:round; stroke-dasharray:330;}
+  .ray-blue{stroke:var(--blue); stroke-width:7; stroke-linecap:round; stroke-dasharray:330;}
+  .ray-glow{stroke:var(--gold); stroke-width:17; stroke-linecap:round;}
+  .vertex-dot{fill:var(--ink); stroke:#fff; stroke-width:2.5;}
+  .angle-arc{stroke:var(--ink); stroke-width:3; fill:none; stroke-dasharray:48;}
+  .q-mark{font-size:27px; font-weight:800; fill:var(--ink);
+    paint-order:stroke; stroke:#fff; stroke-width:5px; stroke-linejoin:round;}
+  .deg-label{font-size:24px; font-weight:800; fill:var(--green);
+    paint-order:stroke; stroke:#fff; stroke-width:5px; stroke-linejoin:round;}
+  .side-label{font-size:16px; font-weight:800;
+    paint-order:stroke; stroke:#fff; stroke-width:4.5px; stroke-linejoin:round;}
+  .side-label.red{fill:var(--red);} .side-label.blue{fill:var(--blue);}
+  .side-label.ink{fill:var(--ink);}
+  .plabel-text{font-size:15px; font-weight:800;
+    paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round;}
+  .plabel-text.teal{fill:var(--teal-deep);}
+  .plabel-text.orange{fill:var(--orange);}
+  .plabel-text.slate{fill:var(--slate);}
+  .leader{stroke:#a89f8d; stroke-width:1.6;}
+  .leader-dot{fill:#a89f8d;}
+  .badge-rect{fill:#fff3c4; stroke:#e8c747; stroke-width:1.5;}
+  .badge-text{font-size:16.5px; font-weight:800; fill:#7a5c0e;}
+  .chip-green{fill:var(--green);}
+  .chip-text{font-size:19px; font-weight:800; fill:#fff; letter-spacing:1px;}
+  .ring-anim{fill:none; stroke:var(--teal); stroke-width:4;
+    transform-box:fill-box; transform-origin:center;
+    animation:ringPulse 1.3s ease-out infinite;}
+  @keyframes ringPulse{
+    0%{transform:scale(.35); opacity:.9;}
+    100%{transform:scale(1.25); opacity:0;}
+  }
+  .halo{fill:rgba(47,163,107,.14); stroke:var(--green); stroke-width:3.5;
+    transform-box:fill-box; transform-origin:center;
+    animation:haloPulse 1.6s ease-in-out infinite;}
+  @keyframes haloPulse{
+    0%,100%{transform:scale(1); opacity:.95;}
+    50%{transform:scale(1.28); opacity:.45;}
+  }
+  .lens-arc{stroke:var(--teal); stroke-width:3.5; fill:none;}
+  .lens-glass{fill:url(#glassGrad); pointer-events:none;}
+  .lens-rim{fill:none; stroke:#26414a; stroke-width:6;}
+  .lens-rim-in{fill:none; stroke:#fff; stroke-width:2; opacity:.85;}
+  .lens-shine{fill:none; stroke:#fff; stroke-width:7; stroke-linecap:round; opacity:.55;}
+  .lens-shine2{fill:none; stroke:#fff; stroke-width:4.5; stroke-linecap:round; opacity:.45;}
+  .lens-handle{fill:#26414a;}
+  .dash-circle{fill:none; stroke:var(--slate); stroke-width:2.2; stroke-dasharray:5 4;}
+  /* ---------- 响应式 ---------- */
+  @media (max-width:960px){
+    main{grid-template-columns:1fr; padding:0 14px 18px; gap:14px;}
+    .top{padding:12px 16px;}
+    .stage-card{overflow-x:auto;}
+    .stage-card svg{min-width:760px; height:auto; aspect-ratio:960/660;}
+    .panel{overflow:visible;}
+    .tip{margin-top:4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ring-anim,.halo{animation:none;}
+  }
+</style>
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="grade-badge">四年级 · 数学</span>
+    <h1>角的度量<span class="sub">动画小课堂</span></h1>
+  </div>
+  <div class="progress">第 <b id="stepNow">1</b> 步 / 共 4 步</div>
+</header>
+
+<main>
+  <section class="stage-card" aria-label="量角器测量角动画舞台">
+    <svg id="stage" viewBox="0 0 960 660" role="img" aria-label="量角器测量角的动画演示">
+      <defs>
+        <clipPath id="lensClip"><circle cx="558.6" cy="246.8" r="101"/></clipPath>
+        <radialGradient id="glassGrad" cx="38%" cy="32%" r="78%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 量角器（局部坐标：中心为原点，圆心朝上） -->
+      <g id="gProt" opacity="0">
+        <g id="gProtBase">
+          <path class="prot-body" d="M -230 0 A 230 230 0 0 1 230 0 Z"/>
+          <path class="prot-rim" d="M -230 0 A 230 230 0 0 1 230 0"/>
+          <line id="glowZero" x1="0" y1="0" x2="230" y2="0" class="glow-zero" opacity="0"/>
+          <rect class="prot-base" x="-230" y="0" width="460" height="13" rx="6"/>
+          <rect class="prot-tab" x="-30" y="13" width="60" height="9" rx="4.5"/>
+          <line class="prot-baseline" x1="-230" y1="0" x2="230" y2="0"/>
+          <g id="gTicks"></g>
+        </g>
+        <g id="gProtNums">
+          <g id="gNums"></g>
+          <g class="center-mark">
+            <line x1="-13" y1="0" x2="13" y2="0" class="cross"/>
+            <line x1="0" y1="-13" x2="0" y2="13" class="cross"/>
+            <circle r="5" class="center-dot"/>
+          </g>
+          <g id="gProtLabels" opacity="0">
+            <line x1="-112" y1="44" x2="-10" y2="10" class="leader"/>
+            <circle cx="-10" cy="10" r="2.6" class="leader-dot"/>
+            <text x="-128" y="54" class="plabel-text teal">中心点</text>
+            <line x1="150" y1="34" x2="184" y2="8" class="leader"/>
+            <circle cx="184" cy="8" r="2.6" class="leader-dot"/>
+            <text x="150" y="50" class="plabel-text teal">零刻度线</text>
+            <line x1="-168" y1="-172" x2="-151" y2="-130" class="leader"/>
+            <circle cx="-151" cy="-130" r="2.6" class="leader-dot"/>
+            <text x="-185" y="-185" class="plabel-text orange">外圈刻度</text>
+            <line x1="90" y1="-108" x2="86" y2="-136" class="leader"/>
+            <circle cx="86" cy="-136" r="2.6" class="leader-dot"/>
+            <text x="97" y="-93" class="plabel-text slate">内圈刻度</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- 角的两条边与标注 -->
+      <g id="gRays">
+        <line id="redGlow" x1="430" y1="400" x2="760" y2="400" class="ray-glow" opacity="0"/>
+        <line id="redLine" x1="430" y1="400" x2="760" y2="400" class="ray-red"/>
+        <line id="blueLine" x1="430" y1="400" x2="642.1" y2="147.2" class="ray-blue"/>
+        <circle id="vdot" cx="430" cy="400" r="6.5" class="vertex-dot" opacity="0"/>
+        <path id="angleArc" d="M 485 400 A 55 55 0 0 0 465.4 357.9" class="angle-arc"/>
+        <text id="qMark" x="502.5" y="366.2" class="q-mark" opacity="0">?</text>
+        <text id="degLabel" x="502.5" y="366.2" class="deg-label" opacity="0">50°</text>
+        <g id="gAngleLabels" opacity="0">
+          <text x="402" y="441" class="side-label ink">顶点</text>
+          <text x="595" y="377" class="side-label red">红边</text>
+          <text x="516" y="256" class="side-label blue">蓝边</text>
+        </g>
+      </g>
+
+      <!-- 庆祝徽章与读数 -->
+      <g id="gBadges">
+        <g id="gRing" opacity="0" transform="translate(430 400)">
+          <circle r="46" class="ring-anim"/>
+        </g>
+        <g id="centerBadge" opacity="0" transform="translate(320 478)"><g class="pop">
+          <rect x="-118" y="-21" width="236" height="42" rx="21" class="badge-rect"/>
+          <text class="badge-text">中心点 ↔ 顶点 对齐啦！</text>
+        </g></g>
+        <g id="zeroBadge" opacity="0" transform="translate(690 452)"><g class="pop">
+          <rect x="-128" y="-21" width="256" height="42" rx="21" class="badge-rect"/>
+          <text class="badge-text">零刻度线 ↔ 红边 重合啦！</text>
+        </g></g>
+        <g id="readout" opacity="0" transform="translate(400 497)"><g class="pop">
+          <rect x="-96" y="-24" width="192" height="48" rx="24" class="chip-green"/>
+          <text class="chip-text">这个角 = 50°</text>
+        </g></g>
+      </g>
+
+      <!-- 放大镜 -->
+      <g id="gLens" opacity="0">
+        <g clip-path="url(#lensClip)">
+          <g id="lensScene" transform="translate(558.6 246.8) scale(2) translate(-558.6 -246.8)"></g>
+        </g>
+        <circle cx="558.6" cy="246.8" r="105" class="lens-glass"/>
+        <circle cx="558.6" cy="246.8" r="105" class="lens-rim"/>
+        <circle cx="558.6" cy="246.8" r="100" class="lens-rim-in"/>
+        <path d="M 522.3 168.9 A 86 86 0 0 0 488.2 197.5" class="lens-shine"/>
+        <path d="M 527.6 188.5 A 66 66 0 0 0 509.5 202.6" class="lens-shine2"/>
+        <rect x="0" y="-10" width="56" height="20" rx="10" class="lens-handle"
+              transform="translate(631.4 319.6) rotate(45)"/>
+      </g>
+    </svg>
+  </section>
+
+  <aside class="panel">
+    <div class="step-chip" id="stepChip">第 1 步 · 共 4 步</div>
+    <h2 id="stepTitle" aria-live="polite"></h2>
+    <div id="stepBody" class="step-body"></div>
+    <div id="mnemonic" class="mnemonic" hidden>
+      <span class="m-chip">口诀</span><span id="mnemonicText"></span>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" class="btn btn-secondary">← 上一步</button>
+      <button id="nextBtn" class="btn btn-primary">下一步 →</button>
+    </div>
+    <div class="sub-controls">
+      <button id="replayBtn" class="btn-ghost">↻ 重看这一步</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <p class="tip">小提示：每一步都会停下来等你慢慢看；想再看一遍，随时点「上一步」或「重看这一步」。</p>
+  </aside>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ============ 几何模型（画面与读数同源） ============ */
+  var V = {x:430, y:400};          // 角的顶点 = 量角器中心最终位置
+  var R = 230;                      // 量角器半径
+  var RAY = 330;                    // 边长（超出弧线，便于读数）
+  var ANGLE = 50;                   // 这个角 50°
+  var ARC_LEN = 55 * ANGLE * Math.PI / 180;   // 角内弧长 ≈ 48
+  function rad(d){ return d * Math.PI / 180; }
+  function polar(cx, cy, r, deg){
+    var a = rad(deg);
+    return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) };
+  }
+  var BLUE_END = polar(V.x, V.y, RAY, ANGLE);   // (642.1, 147.2)
+
+  /* ============ 生成量角器刻度与数字 ============ */
+  var gTicks = $('gTicks'), gNums = $('gNums');
+  function mk(name, attrs, parent, text){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  for (var d = 0; d <= 180; d++){
+    var len = d % 10 === 0 ? 18 : (d % 5 === 0 ? 12 : 7);
+    var p1 = polar(0, 0, R, d), p2 = polar(0, 0, R - len, d);
+    mk('line', {x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
+      'class':'tick' + (d%10===0 ? ' t10' : d%5===0 ? ' t5' : '')}, gTicks);
+  }
+  for (var d2 = 0; d2 <= 180; d2 += 10){
+    var po = polar(0, 0, 196, d2);
+    mk('text', {x:po.x, y:po.y, 'class':'num-outer'}, gNums, String(d2));
+    var pi = polar(0, 0, 170, d2);
+    mk('text', {x:pi.x, y:pi.y, 'class':'num-inner'}, gNums, String(180 - d2));
+  }
+
+  /* ============ 生成放大镜内的放大画面（与主画面同一模型） ============ */
+  var LENS = {x:558.6, y:246.8, r:105, k:2};   // 镜心在蓝边上（半径200处），放大 2 倍
+  var lensScene = $('lensScene');
+  var la1 = polar(V.x, V.y, R, 70), la2 = polar(V.x, V.y, R, 30);
+  mk('path', {d:'M '+la1.x+' '+la1.y+' A '+R+' '+R+' 0 0 1 '+la2.x+' '+la2.y,
+    'class':'lens-arc'}, lensScene);
+  for (var d3 = 30; d3 <= 70; d3++){
+    var len3 = d3 % 10 === 0 ? 18 : (d3 % 5 === 0 ? 12 : 7);
+    var q1 = polar(V.x, V.y, R, d3), q2 = polar(V.x, V.y, R - len3, d3);
+    mk('line', {x1:q1.x, y1:q1.y, x2:q2.x, y2:q2.y,
+      'class':'tick' + (d3%10===0 ? ' t10' : d3%5===0 ? ' t5' : '')}, lensScene);
+  }
+  mk('line', {x1:V.x, y1:V.y, x2:BLUE_END.x, y2:BLUE_END.y, 'class':'ray-blue'}, lensScene);
+  for (var d4 = 30; d4 <= 70; d4 += 10){
+    var po4 = polar(V.x, V.y, 196, d4);
+    mk('text', {x:po4.x, y:po4.y, 'class':'num-outer'}, lensScene, String(d4));
+    var pi4 = polar(V.x, V.y, 170, d4);
+    mk('text', {x:pi4.x, y:pi4.y, 'class':'num-inner'}, lensScene, String(180 - d4));
+  }
+  // 外圈 50 高亮 + 对勾；内圈 130 虚线圈提示"不读它"
+  var o50 = polar(V.x, V.y, 196, ANGLE);       // (556.0, 249.9)
+  var i130 = polar(V.x, V.y, 170, ANGLE);      // (539.3, 269.8)
+  mk('circle', {cx:o50.x, cy:o50.y, r:16, 'class':'halo'}, lensScene);
+  mk('circle', {cx:i130.x, cy:i130.y, r:14, 'class':'dash-circle'}, lensScene);
+  mk('circle', {cx:585, cy:236, r:10.5, fill:'#2fa36b'}, lensScene);
+  mk('text', {x:585, y:236.5, 'font-size':'14', 'font-weight':'800', fill:'#fff'}, lensScene, '✓');
+
+  /* ============ 状态机 ============ */
+  // 各字段含义：
+  // px,py,rot 量角器位置与旋转 | po 量角器透明度
+  // red,blue 两边绘制进度(0~1) | vdot 顶点圆点 | arc 角弧进度 | q 问号
+  // la 角标注(顶点/红边/蓝边) | lp 量角器部件标注
+  // cb 中心对齐徽章 | zb 零线对齐徽章 | gz 零线高亮 | gr 红边高亮
+  // lens 放大镜进度 | ro 读数揭晓
+  var START = {px:480, py:448, rot:12};
+  function state(o){ return Object.assign({
+    px:START.px, py:START.py, rot:START.rot, po:0,
+    red:0, blue:0, vdot:0, arc:0, q:0, la:0, lp:0,
+    cb:0, zb:0, gz:0, gr:0, lens:0, ro:0
+  }, o || {}); }
+  var BLANK = state({});
+  var SETTLED = [
+    state({po:1, red:1, blue:1, vdot:1, arc:1, q:1, la:1, lp:1}),
+    state({po:1, red:1, blue:1, vdot:1, arc:1, q:1, la:1, px:V.x, py:V.y, rot:START.rot, cb:1}),
+    state({po:1, red:1, blue:1, vdot:1, arc:1, q:1, la:1, px:V.x, py:V.y, rot:0, gz:1, gr:1, zb:1}),
+    state({po:1, red:1, blue:1, vdot:1, arc:1, la:0, px:V.x, py:V.y, rot:0, gz:1, gr:1, lens:1, ro:1})
+  ];
+
+  var cur = Object.assign({}, BLANK);
+  var step = 1;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function DUR(x){ return RM ? Math.max(120, x * 0.25) : x; }
+
+  /* ============ 渲染 ============ */
+  var gProt=$('gProt'), redLine=$('redLine'), blueLine=$('blueLine'), redGlow=$('redGlow'),
+      vdot=$('vdot'), angleArc=$('angleArc'), qMark=$('qMark'), degLabel=$('degLabel'),
+      gAngleLabels=$('gAngleLabels'), gProtLabels=$('gProtLabels'), glowZero=$('glowZero'),
+      centerBadge=$('centerBadge'), zeroBadge=$('zeroBadge'), readout=$('readout'),
+      gRing=$('gRing'), gLens=$('gLens');
+  function outBack(t){
+    var c1 = 1.70158 * 0.9, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function render(){
+    gProt.setAttribute('transform',
+      'translate(' + cur.px + ' ' + cur.py + ') rotate(' + cur.rot + ')');
+    gProt.setAttribute('opacity', clamp01(cur.po));
+    redLine.style.strokeDashoffset  = RAY * (1 - clamp01(cur.red));
+    blueLine.style.strokeDashoffset = RAY * (1 - clamp01(cur.blue));
+    redGlow.setAttribute('opacity', clamp01(cur.gr) * 0.85);
+    vdot.setAttribute('opacity', clamp01(cur.vdot));
+    angleArc.style.strokeDashoffset = ARC_LEN * (1 - clamp01(cur.arc));
+    qMark.setAttribute('opacity', clamp01(cur.q) * (1 - clamp01(cur.ro)));
+    degLabel.setAttribute('opacity', clamp01(cur.ro));
+    gAngleLabels.setAttribute('opacity', clamp01(cur.la));
+    gProtLabels.setAttribute('opacity', clamp01(cur.lp));
+    glowZero.setAttribute('opacity', clamp01(cur.gz) * 0.6);
+    setPop(centerBadge, cur.cb); setPop(zeroBadge, cur.zb); setPop(readout, cur.ro);
+    gRing.setAttribute('opacity', clamp01(cur.cb));
+    var s = outBack(clamp01(cur.lens));
+    gLens.setAttribute('transform',
+      'translate(' + LENS.x + ' ' + LENS.y + ') scale(' + s + ') translate(' + (-LENS.x) + ' ' + (-LENS.y) + ')');
+    gLens.setAttribute('opacity', Math.min(1, clamp01(cur.lens) * 1.8));
+  }
+  function setPop(node, v){
+    v = clamp01(v);
+    node.setAttribute('opacity', v);
+    node.querySelector('.pop').setAttribute('transform',
+      'scale(' + (0.6 + 0.4 * outBack(v)) + ')');
+  }
+
+  /* ============ 补间引擎 ============ */
+  var runId = 0;
+  function easeIO(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  function linear(t){ return t; }
+  function cancelAnim(){ runId++; }
+  function tween(to, dur, ease, done){
+    var my = runId, from = Object.assign({}, cur), t0 = performance.now();
+    ease = ease || easeIO;
+    (function frame(now){
+      if (my !== runId) return;
+      var t = Math.min(1, (now - t0) / dur), e = ease(t);
+      for (var k in to) cur[k] = from[k] + (to[k] - from[k]) * e;
+      render();
+      if (t < 1) requestAnimationFrame(frame); else if (done) done();
+    })(performance.now());
+  }
+  function seq(segs){
+    var my = runId;
+    (function next(i){
+      if (my !== runId || i >= segs.length) return;
+      var sg = segs[i];
+      tween(sg.set || {}, DUR(sg.dur), sg.ease || easeIO, function(){ next(i + 1); });
+    })(0);
+  }
+
+  /* ============ 四步脚本（每步都慢，结束长期停留） ============ */
+  var SCRIPTS = {
+    1: function(){ seq([
+        {dur:700,  set:{po:1}, ease:easeOut},
+        {dur:800,  set:{red:1, vdot:1}},
+        {dur:800,  set:{blue:1}},
+        {dur:500,  set:{arc:1, q:1}, ease:easeOut},
+        {dur:500,  set:{la:1}, ease:easeOut},
+        {dur:600,  set:{lp:1}, ease:easeOut}
+      ]); },
+    2: function(){ seq([
+        {dur:450,  set:{lp:0}},
+        {dur:3000, set:{px:V.x, py:V.y}},
+        {dur:500,  set:{cb:1}, ease:outBack}
+      ]); },
+    3: function(){ seq([
+        {dur:400,  set:{cb:0}},
+        {dur:2800, set:{rot:0}},
+        {dur:500,  set:{gz:1, gr:1}, ease:easeOut},
+        {dur:450,  set:{zb:1}, ease:outBack}
+      ]); },
+    4: function(){ seq([
+        {dur:400,  set:{zb:0, la:0}},
+        {dur:900,  set:{lens:1}, ease:linear},
+        {dur:350,  set:{}},
+        {dur:650,  set:{ro:1}, ease:outBack}
+      ]); }
+  };
+
+  /* ============ 步骤文案 ============ */
+  var META = [
+    { title:'认识量角器和角',
+      html:'<p>量角器是<b>测量角的大小</b>的工具，半圆形的，直直的底边上有两圈刻度。</p>'
+         + '<p>看这个角：从同一个<span class="hl-ink"><b>顶点</b></span>出发，一条<b class="hl-red">红色的边</b>，一条<b class="hl-blue">蓝色的边</b>。</p>'
+         + '<p>量角器上：<b class="hl-teal">中心点</b>在正中间；两端的"0"叫<b class="hl-teal">零刻度线</b>；靠外的一圈是<b class="hl-orange">外圈刻度</b>，靠里的一圈是<b class="hl-slate">内圈刻度</b>。</p>',
+      mn:null },
+    { title:'中心点 对 顶点',
+      html:'<p>轻轻把量角器<b>移上去</b>，让<b class="hl-teal">中心点</b>正好落在角的<b>顶点</b>上。</p>'
+         + '<p>两个点要<b>完全重合</b>，不能偏哦！</p>',
+      mn:'中心点对顶点' },
+    { title:'零刻度线 对 边',
+      html:'<p>转动量角器，让<b class="hl-teal">零刻度线</b>和角的一条边重合——我们请<b class="hl-red">红色的边</b>来对齐！</p>'
+         + '<p>看，零刻度线和红边<b>贴在一起</b>啦。</p>',
+      mn:'零刻度线对边' },
+    { title:'读内圈还是外圈？',
+      html:'<p>放大镜里，蓝边指着两个刻度：<b class="hl-orange">外圈 50</b>，<b class="hl-slate">内圈 130</b>，读哪一个？</p>'
+         + '<p>秘诀：和红边重合的零刻度线是<b class="hl-orange">外圈的"0"</b>，所以读<b class="hl-orange">外圈</b>——这个角是 <b class="hl-green">50°</b>！</p>'
+         + '<p>要是读了内圈的 130，可就错啦。</p>',
+      mn:'零线在哪圈，就读哪圈' }
+  ];
+
+  /* ============ 面板与导航 ============ */
+  var stepChip=$('stepChip'), stepTitle=$('stepTitle'), stepBody=$('stepBody'),
+      mnemonic=$('mnemonic'), mnemonicText=$('mnemonicText'),
+      prevBtn=$('prevBtn'), nextBtn=$('nextBtn'), replayBtn=$('replayBtn'),
+      dotsBox=$('dots'), stepNow=$('stepNow');
+  var dots = [];
+  for (var i5 = 1; i5 <= 4; i5++){
+    (function(n){
+      var b = document.createElement('button');
+      b.textContent = n;
+      b.setAttribute('aria-label', '跳到第 ' + n + ' 步');
+      b.addEventListener('click', function(){ if (n !== step) goTo(n); else replay(); });
+      dotsBox.appendChild(b); dots.push(b);
+    })(i5);
+  }
+  function updatePanel(){
+    var m = META[step - 1];
+    stepChip.textContent = '第 ' + step + ' 步 · 共 4 步';
+    stepNow.textContent = step;
+    stepTitle.textContent = m.title;
+    stepBody.innerHTML = m.html;
+    if (m.mn){ mnemonic.hidden = false; mnemonicText.textContent = m.mn; }
+    else mnemonic.hidden = true;
+    prevBtn.disabled = (step === 1);
+    nextBtn.textContent = step === 4 ? '从头再看一遍 ↻' : '下一步 →';
+    for (var i = 0; i < 4; i++){
+      dots[i].className = (i + 1 === step) ? 'active' : (i + 1 < step ? 'done' : '');
+    }
+  }
+  function statesEqual(a){
+    for (var k in a){ if (Math.abs(cur[k] - a[k]) > 0.001) return false; }
+    return true;
+  }
+  function goTo(n, opts){
+    opts = opts || {};
+    cancelAnim();
+    step = n; updatePanel();
+    if (opts.script && SCRIPTS[n]){
+      // 脚本式前进前，先快速归位到上一步的定格状态（已就位则直接开演）
+      var from = n > 1 ? SETTLED[n - 2] : BLANK;
+      if (statesEqual(from)){ SCRIPTS[n](); }
+      else tween(from, DUR(450), easeIO, function(){ SCRIPTS[n](); });
+      return;
+    }
+    // 通用过渡：从当前状态平滑变到目标步骤的定格状态
+    tween(SETTLED[n - 1], DUR(800), easeIO);
+  }
+  function replay(){
+    cancelAnim();
+    var from = step > 1 ? SETTLED[step - 2] : BLANK;
+    tween(from, DUR(500), easeIO, function(){ SCRIPTS[step](); });
+  }
+  function restart(){
+    cancelAnim();
+    step = 1; updatePanel();
+    tween(BLANK, DUR(600), easeIO, function(){ SCRIPTS[1](); });
+  }
+  prevBtn.addEventListener('click', function(){ if (step > 1) goTo(step - 1); });
+  nextBtn.addEventListener('click', function(){
+    if (step < 4) goTo(step + 1, {script:true});
+    else restart();
+  });
+  replayBtn.addEventListener('click', replay);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); step < 4 ? goTo(step + 1, {script:true}) : restart(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); if (step > 1) goTo(step - 1); }
+  });
+
+  /* ============ 启动 ============ */
+  render();
+  updatePanel();
+  var my = runId;
+  setTimeout(function(){ if (my === runId && step === 1) SCRIPTS[1](); }, 500);
+})();
+</script>
+<script src="design.js"></script></body>
+</html>

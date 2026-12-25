@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平行四边形的面积 · 教学动画 | 人教版五年级上册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%232E6B4F'/%3E%3Cpath%20d='M8%2022%20L12%2010%20L26%2010%20L22%2022%20Z'%20fill='%23FDF0CE'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30"><path d="M5.5 17.5 L9 6.5 L20.5 6.5 L17 17.5 Z" fill="#FDF0CE" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="titles">
+      <h1>平行四边形的面积</h1>
+      <p>人教版数学 · 五年级上册 · 第六单元 多边形的面积</p>
+    </div>
+  </div>
+  <div class="meta-pill">割补法演示 · 底 6 厘米 · 高 4 厘米</div>
+</header>
+
+<main class="layout">
+  <section class="col-left">
+    <div class="stage-card">
+      <svg id="stage" data-step="0" viewBox="0 0 860 520" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="平行四边形沿高剪开、平移拼成长方形的动画演示">
+        <defs>
+          <pattern id="grid" x="70" y="80" width="90" height="90" patternUnits="userSpaceOnUse">
+            <path d="M90 0 L0 0 0 90" fill="none" stroke="#EAE3CF" stroke-width="1.6"/>
+          </pattern>
+          <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#E1570A"/>
+          </marker>
+          <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2E6B4F"/>
+          </marker>
+        </defs>
+
+        <!-- 方格纸：1 格 = 1 平方厘米 -->
+        <rect x="70" y="80" width="720" height="360" fill="url(#grid)"/>
+
+        <!-- 图形本体：右側梯形 + 左侧三角形（剪开前拼成平行四边形） -->
+        <polygon id="trap" points="250,440 610,440 790,80 250,80"/>
+        <polygon id="tri"  points="70,440 250,80 250,440"/>
+        <path id="outline" d="M70 440 L610 440 L790 80 L250 80 Z" fill="none"/>
+
+        <!-- 第1步：底与高 -->
+        <line id="baseHighlight" x1="70" y1="440" x2="610" y2="440"/>
+        <g id="heightGrp">
+          <line id="heightLine" x1="250" y1="80" x2="250" y2="440"/>
+          <path id="rightAngle" d="M250 424 h16 v16" fill="none"/>
+          <g id="dimHeight">
+            <line x1="302" y1="80" x2="302" y2="440" marker-start="url(#arrO)" marker-end="url(#arrO)"/>
+            <text x="316" y="268" class="dim-label c-height">高 4 厘米</text>
+          </g>
+        </g>
+        <g id="dimBase">
+          <line x1="70" y1="478" x2="610" y2="478" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
+          <text x="340" y="510" text-anchor="middle" class="dim-label c-base">底 6 厘米</text>
+        </g>
+        <text id="slantNote" x="150" y="256" text-anchor="end" class="halo"><tspan class="x-mark">✕</tspan> 斜边不是高</text>
+
+        <!-- 第2步：沿高剪开 -->
+        <line id="cutline" x1="250" y1="80" x2="250" y2="440"/>
+        <text id="scissors" x="250" y="70" text-anchor="middle">✂️</text>
+
+        <!-- 第3步：拼成长方形 -->
+        <rect id="rectOutline" x="250" y="80" width="540" height="360" fill="none"/>
+        <g id="moveArrow">
+          <line x1="185" y1="42" x2="682" y2="42" marker-end="url(#arrG)"/>
+          <text x="436" y="26" text-anchor="middle">向右平移 6 厘米</text>
+        </g>
+
+        <!-- 第4步：对应关系 -->
+        <g id="dimLen">
+          <line x1="250" y1="478" x2="790" y2="478" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
+          <text x="520" y="510" text-anchor="middle" class="dim-label c-base">长 = 底 6 厘米</text>
+        </g>
+        <g id="dimWidth">
+          <line x1="222" y1="80" x2="222" y2="440" marker-start="url(#arrO)" marker-end="url(#arrO)"/>
+          <text x="208" y="268" text-anchor="end" class="dim-label c-height">宽 = 高 4 厘米</text>
+        </g>
+
+        <!-- 第5步：公式 -->
+        <text id="stageFormulaSub" x="520" y="228" text-anchor="middle" class="halo">平行四边形面积 = 底 × 高</text>
+        <text id="stageFormula" x="520" y="276" text-anchor="middle" class="halo">S = 6 × 4 = 24（平方厘米）</text>
+      </svg>
+      <div id="areaBadge" class="area-badge" hidden>✓ 形状变了，面积不变</div>
+    </div>
+
+    <div class="controls">
+      <button id="btnReset" class="btn ghost" type="button">↺ 重置</button>
+      <button id="btnPrev" class="btn ghost" type="button">← 上一步</button>
+      <button id="btnNext" class="btn primary" type="button">下一步 →</button>
+      <button id="btnAuto" class="btn ghost" type="button">▶ 自动播放</button>
+      <span class="kbd-hint">键盘 ← → 翻页 · R 重置</span>
+    </div>
+  </section>
+
+  <aside class="col-right">
+    <section class="panel step-panel">
+      <div id="chips" class="chips" role="tablist" aria-label="演示步骤"></div>
+      <div class="caption">
+        <h2 id="stepTitle">平行四边形的面积</h2>
+        <p id="stepDesc">这是一个平行四边形。怎样才能求出它的面积呢？我们用「剪一剪、拼一拼」的办法来研究。点击「下一步」开始演示。</p>
+      </div>
+    </section>
+
+    <section id="formulaCard" class="panel formula-card" hidden>
+      <p class="f-line1">长方形面积 = 长 × 宽</p>
+      <p class="f-line2">平行四边形面积 = <b class="c-base">底</b> × <b class="c-height">高</b></p>
+      <p class="f-line3">S = <b class="c-base">6</b> × <b class="c-height">4</b> = <b>24</b>（平方厘米）</p>
+    </section>
+
+    <section id="quizCard" class="panel quiz-card locked">
+      <div class="quiz-lock" id="quizLock"><span class="lock-ico">🔒</span>完成 5 步演示后，来挑战这道题！</div>
+      <div class="quiz-body">
+        <h3><span class="q-tag">课堂练习</span>选一选</h3>
+        <p class="q-text">一个平行四边形的底是 6 厘米，高是 4 厘米，斜边长 5 厘米。它的面积是多少平方厘米？</p>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </aside>
+</main>
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>

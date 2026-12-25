@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单词配对乐 — 小学英语图文配对练习</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css"></head>
+<body data-screen="start">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ico" aria-hidden="true">🧩</span>
+    <span class="brand-name">单词配对乐<small>English Word Match</small></span>
+  </div>
+  <div class="hud" id="hud">
+    <div class="dots" id="dots" aria-label="练习进度"></div>
+    <div class="chip" title="得分">⭐ <b id="scoreVal">0</b></div>
+    <div class="chip" title="用时">⏱ <b id="timeVal">00:00</b></div>
+    <button class="chip chip-btn" id="soundBtn" title="音效开关" aria-pressed="true">🔊</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- 开始页 -->
+  <section class="screen active" id="screen-start">
+    <div class="hero">
+      <h1>把单词和图片<span class="hl">配对</span>吧！</h1>
+      <p class="sub">点一个英文单词，再点它对应的图片。配对成功打勾得分，配错会抖一抖提醒你～</p>
+      <div class="demo-row" aria-hidden="true">
+        <span class="demo-card word">cat</span>
+        <span class="demo-arrow">➜</span>
+        <span class="demo-card pic">🐱</span>
+        <span class="demo-check">✓</span>
+      </div>
+      <ol class="steps">
+        <li><b>①</b> 点一个英文单词</li>
+        <li><b>②</b> 再点右边对应的图片</li>
+        <li><b>③</b> 一次配对成功 +10 分，错后配对成功 +5 分</li>
+      </ol>
+      <button class="btn primary big" id="btnStart">开始练习 ▶</button>
+      <p class="topics">6 组主题：🐾 动物 · 🍇 水果 · 🍽️ 食物 · 🎒 学习用品 · ⛅ 天气 · 🚦 交通</p>
+    </div>
+  </section>
+
+  <!-- 练习页 -->
+  <section class="screen" id="screen-game">
+    <div class="group-banner">
+      <span class="badge" id="groupBadge">第 1/6 组</span>
+      <span class="gname" id="groupName">动物</span>
+      <span class="pips" id="pips" aria-label="本组配对进度"></span>
+    </div>
+    <div class="board" id="board">
+      <div class="col">
+        <div class="col-label">单词 Words</div>
+        <div class="cards" id="wordsCol"></div>
+      </div>
+      <div class="col">
+        <div class="col-label">图片 Pictures</div>
+        <div class="cards" id="picsCol"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结算页 -->
+  <section class="screen" id="screen-end">
+    <div class="end-card">
+      <h2 id="endTitle">练习完成！</h2>
+      <div class="stars" id="stars" aria-label="星级"></div>
+      <div class="score-big"><b id="endScore">0</b><small id="endMax">/ 240</small></div>
+      <div class="end-stats">
+        <div class="stat"><b id="statFirst">0/0</b><span>首次配对成功</span></div>
+        <div class="stat"><b id="statAcc">0%</b><span>正确率</span></div>
+        <div class="stat"><b id="statTime">00:00</b><span>用时</span></div>
+      </div>
+      <div class="review-box" id="reviewBox">
+        <h3>错词回顾 <small>点一下词语可以听发音</small></h3>
+        <div class="wrong-list" id="wrongList"></div>
+      </div>
+      <div class="end-actions">
+        <button class="btn primary" id="btnRetry">再练一遍</button>
+        <button class="btn secondary" id="btnReview">只练错词</button>
+        <button class="btn ghost" id="btnHome">回到首页</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="design.js"></script></body>
+</html>
