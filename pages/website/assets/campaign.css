@@ -1,0 +1,29 @@
+#wbCarousel #webBannerCard{
+ --ink:#122c57;--mid:#405775;--accent:#2453b1;--paper:#f1f7ff;--art:url(banner/flow.svg);--pos:center;--size:100% 100%;
+ background:var(--paper);border:0;box-shadow:0 2px 9px #142a4908;
+}
+#wbCarousel #webBannerCard[data-tone=warm]{
+ --ink:#39271e;--mid:#6e5341;--accent:#a13d21;--paper:#fff7e8;
+ --art:url(../showcases/9/assets/chibi-hero.webp);--pos:right 45%;--size:76% auto;
+}
+#wbCarousel #webBannerCard[data-tone=sage]{
+ --ink:#103b41;--mid:#3d5f60;--accent:#10685e;--paper:#effbf8;
+ --art:url(../showcases/21/assets/img/day3-sunrise.jpg);--pos:right 54%;--size:76% auto;
+}
+#webBannerCard:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+ background:linear-gradient(90deg,var(--paper) 25%,color-mix(in srgb,var(--paper) 94%,transparent) 33%,transparent 62%),var(--art) var(--pos)/var(--size) no-repeat;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent);
+}
+#wbCarousel #webBannerCard .web-banner-visual{background:none}
+#wbCarousel #webBannerCard .web-banner-title{color:var(--ink);font-weight:650}
+#wbCarousel #webBannerCard .web-banner-desc,#webBannerCard #wbExample{color:var(--mid)}
+#webBannerCard .web-banner-badge{color:var(--accent);letter-spacing:1.2px;display:flex;align-items:center;gap:8px}
+#webBannerCard .web-banner-badge:before{content:"";width:20px;height:2px;background:currentColor}
+#webBannerCard .web-banner-cta{background:var(--ink);box-shadow:0 4px 10px #16233319}
+#webBannerCard .web-banner-cta:hover{background:var(--accent)}
+#webBannerCard .dual-demo section{border-color:#ffffffb0;box-shadow:0 12px 28px #17253624,0 2px 5px #17253612}
+#webBannerCard .transfer{color:var(--ink);background:#fffc;width:28px;line-height:28px;border-radius:50%;font-size:19px;margin:auto}
+@media(max-width:700px){
+ #wbCarousel #webBannerCard:before{background:linear-gradient(var(--paper) 42%,transparent 77%),var(--art) center 65%/cover no-repeat}
+}
