@@ -259,44 +259,10 @@
   <!-- ===== 开始页 ===== -->
   <section id="screen-start" class="screen active">
     <div class="hero">
-      <div class="card scene-card">
-        <svg viewBox="0 0 640 300" role="img" aria-label="水循环场景插画：太阳、云、雨、大海和冰山">
-          <rect width="640" height="300" rx="12" fill="#DFF2FE"/>
-          <g class="rays" stroke="#FFC53D" stroke-width="5" stroke-linecap="round">
-            <line x1="90" y1="14" x2="90" y2="30"/><line x1="90" y1="98" x2="90" y2="114"/>
-            <line x1="40" y1="64" x2="56" y2="64"/><line x1="124" y1="64" x2="140" y2="64"/>
-            <line x1="54" y1="28" x2="65" y2="39"/><line x1="115" y1="89" x2="126" y2="100"/>
-            <line x1="126" y1="28" x2="115" y2="39"/><line x1="65" y1="89" x2="54" y2="100"/>
-          </g>
-          <circle cx="90" cy="64" r="26" fill="#FFC53D" stroke="#E09B12" stroke-width="3"/>
-          <g class="float-slow">
-            <g fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3">
-              <circle cx="330" cy="86" r="26"/><circle cx="366" cy="76" r="32"/><circle cx="404" cy="88" r="24"/>
-              <rect x="316" y="86" width="102" height="26" rx="13"/>
-            </g>
-          </g>
-          <g class="hero-rain" stroke="#4FA8E8" stroke-width="4" stroke-linecap="round">
-            <line x1="340" y1="128" x2="340" y2="140"/>
-            <line x1="368" y1="132" x2="368" y2="144"/>
-            <line x1="396" y1="128" x2="396" y2="140"/>
-          </g>
-          <path d="M0 232 Q60 214 120 232 T240 232 T360 232 T480 232 T600 232 T760 232 V300 H0 Z" fill="#7FC8F5"/>
-          <path d="M0 252 Q60 236 120 252 T240 252 T360 252 T480 252 T600 252 T760 252 V300 H0 Z" fill="#4FA8E8"/>
-          <g>
-            <polygon points="520,236 556,168 592,236" fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3"/>
-            <polygon points="540,236 556,196 574,236" fill="#CFEAFB"/>
-          </g>
-          <g fill="#8FD0F7">
-            <circle class="vapor-dot" cx="200" cy="220" r="6"/>
-            <circle class="vapor-dot" cx="240" cy="226" r="5"/>
-            <circle class="vapor-dot" cx="170" cy="224" r="4"/>
-          </g>
-          <text x="320" y="286" text-anchor="middle" font-size="13" fill="#2B6CA3" font-weight="700">固态 · 液态 · 气态，水一直在旅行</text>
-        </svg>
-      </div>
-      <h1>水的三态变化 · 闯关</h1>
-      <p class="sub">小学科学知识点挑战 · 共 10 关</p>
-      <div class="card rules">
+      <p class="sub">小学科学　 /　 知识挑战　 10 关</p>
+<h1>水的三态变化</h1>
+<p class="lead">湖面上的冰，消失后去了哪里？</p>
+<div class="card rules">
         <div class="rule"><span class="ico">1</span><span>每关一道选择题，<b>点选项立即判定</b>，并展示生活化解析。</span></div>
         <div class="rule"><span class="ico">2</span><span>答对一题<b>点亮一颗星</b>，顶部星星栏实时记录进度。</span></div>
         <div class="rule"><span class="ico">3</span><span>答错不要紧，结算页可以<b>补星挑战</b>错题。</span></div>
@@ -361,64 +327,13 @@
       <button class="btn ghost" id="btn-anim-back" style="min-height:40px;padding:8px 18px;font-size:14px">← 返回结算</button>
     </div>
     <div class="card anim-stage" id="anim-stage">
-      <svg id="cycle-svg" viewBox="0 0 640 360" role="img" aria-label="水的三态变化循环动画：蒸发、凝结、降水、冻结、熔化">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#CBE9FD"/><stop offset="1" stop-color="#EAF6FD"/>
-          </linearGradient>
-        </defs>
-        <rect width="640" height="360" rx="12" fill="url(#sky)"/>
-        <!-- 太阳 -->
-        <g class="a-sunray" stroke="#FFC53D" stroke-width="5" stroke-linecap="round">
-          <line x1="96" y1="28" x2="96" y2="44"/><line x1="96" y1="112" x2="96" y2="128"/>
-          <line x1="46" y1="78" x2="62" y2="78"/><line x1="130" y1="78" x2="146" y2="78"/>
-          <line x1="60" y1="42" x2="71" y2="53"/><line x1="121" y1="103" x2="132" y2="114"/>
-          <line x1="132" y1="42" x2="121" y2="53"/><line x1="71" y1="103" x2="60" y2="114"/>
-        </g>
-        <circle cx="96" cy="78" r="26" fill="#FFC53D" stroke="#E09B12" stroke-width="3"/>
-        <!-- 大海 -->
-        <path d="M0 292 Q60 276 120 292 T240 292 T360 292 T480 292 T600 292 T760 292 V360 H0 Z" fill="#7FC8F5"/>
-        <path d="M0 312 Q60 298 120 312 T240 312 T360 312 T480 312 T600 312 T760 312 V360 H0 Z" fill="#4FA8E8"/>
-        <!-- 山 -->
-        <polygon points="400,300 520,120 640,300" fill="#8FB98F" stroke="#6E9E6E" stroke-width="3"/>
-        <polygon class="a-cap" points="482,172 520,120 558,172 540,164 520,176 500,164" stroke-width="3"/>
-        <!-- 熔化溪流 -->
-        <path class="a-stream" d="M520 190 Q500 240 470 268 T420 296" fill="none" stroke="#9ADCFB" stroke-width="7" stroke-linecap="round"/>
-        <!-- 云 -->
-        <g class="a-cloud" style="transform-origin:300px 96px">
-          <g fill="#FFFFFF" stroke="#BFE3F7" stroke-width="3">
-            <circle cx="262" cy="100" r="24"/><circle cx="298" cy="88" r="32"/><circle cx="336" cy="100" r="24"/>
-            <rect x="250" y="100" width="98" height="24" rx="12"/>
-          </g>
-        </g>
-        <!-- 蒸发气泡 -->
-        <g fill="#8FD0F7">
-          <circle class="a-vapor" cx="180" cy="272" r="7"/>
-          <circle class="a-vapor d2" cx="230" cy="278" r="6"/>
-          <circle class="a-vapor d3" cx="140" cy="276" r="5"/>
-        </g>
-        <!-- 雨 -->
-        <g stroke="#4FA8E8" stroke-width="4" stroke-linecap="round">
-          <line class="a-rain" x1="272" y1="136" x2="272" y2="148"/>
-          <line class="a-rain r2" x1="300" y1="140" x2="300" y2="152"/>
-          <line class="a-rain r3" x1="328" y1="136" x2="328" y2="148"/>
-          <line class="a-rain r4" x1="286" y1="152" x2="286" y2="164"/>
-        </g>
-        <!-- 雪 -->
-        <g fill="#FFFFFF" stroke="#9CCFEA" stroke-width="2">
-          <circle class="a-snow" cx="500" cy="120" r="5"/>
-          <circle class="a-snow s2" cx="530" cy="116" r="4"/>
-          <circle class="a-snow s3" cx="515" cy="126" r="3.5"/>
-        </g>
-        <!-- 阶段标签 -->
-        <text x="320" y="344" text-anchor="middle" font-size="14" fill="#2B6CA3" font-weight="700" id="cycle-caption">太阳照射，海面变暖…</text>
-      </svg>
+      <div id="cycle-svg"><span id="cycle-caption"></span></div>
     </div>
     <div class="steps" id="steps">
       <div class="step" data-step="0"><span class="no">1</span><div><b>蒸发<span class="change">液态 → 气态</span></b><p>太阳照射，海水和江河的水受热变成水蒸气，悄悄升上天空。</p></div></div>
       <div class="step" data-step="1"><span class="no">2</span><div><b>凝结<span class="change">气态 → 液态</span></b><p>水蒸气升到高空遇冷，凝结成许多小水滴，聚在一起变成云。</p></div></div>
       <div class="step" data-step="2"><span class="no">3</span><div><b>降水<span class="change">液态落下</span></b><p>云里的小水滴越聚越多、越来越重，落下来就形成了雨。</p></div></div>
-      <div class="step" data-step="3"><span class="no">4</span><div><b>冻结<span class="change">液态 → 固态</span></b><p>在高寒的山顶，温度降到 0℃ 以下，水和小水滴结成冰晶，变成雪和冰。</p></div></div>
+      <div class="step" data-step="3"><span class="no">4</span><div><b>冻结<span class="change">液态 → 固态</span></b><p>在寒冷的山间，湖水向外放热，湖面逐渐结冰。</p></div></div>
       <div class="step" data-step="4"><span class="no">5</span><div><b>熔化<span class="change">固态 → 液态</span></b><p>太阳出来，冰雪吸热熔化成水，顺着溪流回到江河和大海。循环重新开始！</p></div></div>
     </div>
     <div class="anim-actions">
@@ -435,7 +350,7 @@
 const QUESTIONS = [
   { tag:"三态认知", q:"自然界中的冰、水和水蒸气分别是什么状态？",
     options:["固态、液态、气态","固态、液态、液态","液态、液态、气态","固态、气态、液态"], answer:0,
-    explain:"水的三种状态是固态、液态和气态：冰是固态，水是液态，水蒸气是气态。雾、露、固态、气态、液态、霜其实都是水在不同温度下的样子。" },
+    explain:"水的三种状态是固态、液态和气态：冰是固态，水是液态，水蒸气是气态。雾和露是液态的小水滴，霜是固态的冰晶。" },
   { tag:"蒸发", q:"湿衣服挂在阳光下慢慢变干，衣服上的水发生了什么变化？",
     options:["凝结成了小水珠","蒸发成了水蒸气","结冰了","没有达到 100 ℃，水不会蒸发"], answer:1,
     explain:"水受热后变成水蒸气飞散到空气中，这个过程叫蒸发。晾晒衣服、吹干头发，都是水在蒸发。" },
@@ -588,7 +503,7 @@ const CAPTIONS = [
   "① 蒸发：太阳照射，水变成水蒸气升上天空",
   "② 凝结：水蒸气遇冷变成小水滴，聚成云",
   "③ 降水：小水滴越聚越多，落下来形成雨",
-  "④ 冻结：山顶 0℃ 以下，水结成冰和雪",
+  "④ 冻结：湖水放热，湖面逐渐结冰",
   "⑤ 熔化：冰雪熔化成水，流回大海"
 ];
 let anim = { elapsed:0, last:0, playing:true, raf:null, stageHTML:null };
