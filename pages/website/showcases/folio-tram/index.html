@@ -17,7 +17,7 @@ body{background:#0d1c2b;color:#fff3ce}main{min-height:max(100svh,570px);position
 
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
-<body><main><figure></figure><header><strong>山海夜行　✧</strong><button onclick="show('傍晚出发，沿海入城',a.map(x=>x[1]+'　'+x[2]+'\n'+x[3]).join('\n\n'))">完整路线　↗</button></header><section><small></small><h1></h1><p></p><button id="walk">本站漫步　→</button></section><footer></footer></main>
+<body><main><figure></figure><header><strong>山海夜行　✧</strong><button onclick="show('傍晚出发，沿海入城',a.map(x=>x[1]+'　'+x[2]+'\n'+x[3]).join('\n\n'))">完整路线</button></header><section><small></small><h1></h1><p></p><button id="walk">本站漫步　→</button></section><footer></footer></main>
 <div id="walkbook"><div class="ticket"><small>LINE 04　 /　17:30 — 20:30</small><strong>沿着海岸，等一城灯亮。</strong>四站散步手记　·　从码头到山城</div></div><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
 function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}

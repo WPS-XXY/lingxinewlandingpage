@@ -82,7 +82,8 @@ const init=`新员工安全培训
   集合清点：到集合点向组长报到，发现缺员立即报告，切勿擅自返回。
   事故上报：记录时间、地点与现场情况。\n  伤情记录：按现场情况记录伤情与救助经过。\n个人防护\n  护目镜：磨削前确认镜片完好。\n  防护鞋：进入指定区域穿防砸安全鞋。\n  听力保护：高噪声区域佩戴耳塞。`
 const $=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let raw=localStorage.factoryOutline||init,isPlant=localStorage.factoryCustom!=='yes',root,groups,closed=new Set,selected='0:1',z=1,x=0,y=0,drag
+const plantPreview=window.frameElement?.dataset.motionCover==='1';
+let raw=plantPreview?init:localStorage.factoryOutline||init,isPlant=plantPreview||localStorage.factoryCustom!=='yes',root,groups,closed=new Set,selected='0:1',z=1,x=0,y=0,drag
 const colors=[['#b84026','#fde6da'],['#24675b','#d9efea'],['#b17212','#faebc7'],['#2959bb','#e4edff'],['#a63258','#fbe2ed']]
 function parse(s){let list=s.split('\n').filter(a=>a.trim()),head=list.shift()?.trim(),gs=[]
 for(let a of list){if(!/^\s/.test(a))gs.push({name:a.trim(),items:[]});else if(gs.length)gs.at(-1).items.push(a.trim())}
@@ -141,6 +142,9 @@ svg+=open('id',id,line)+'<rect x="'+(a-4)+'" y="'+(y-19)+'" width="261" height="
 $('canvas').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="690" viewBox="0 0 1320 690" font-family="system-ui,sans-serif">'+svg+pins+'</svg>'
 let tree=$('tree');tree.querySelector('svg')?.remove();tree.firstElementChild.remove()
 tree.insertAdjacentHTML('afterbegin',mobile+'</div>')
+}
+if(window.frameElement?.dataset.motionCover==='1')window.previewZone=i=>{
+  if(isPlant){selected=i+':0';factory()}
 }
 function render(scroll=false){
 let height=Math.max(676,...[0,1].map(r=>groups.reduce((n,g,i)=>n+(i%2===r?Math.max(2,closed.has(i)?1:g.items.length)*66+42:0),0)))

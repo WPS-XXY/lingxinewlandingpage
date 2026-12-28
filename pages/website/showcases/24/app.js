@@ -3,6 +3,7 @@
    数据仅写入本机 localStorage；60 份基线为固定种子生成的初始数据。 */
 
 const NS = 'lx-survey-v1';
+const previewOnly = window.frameElement?.dataset.motionCover === '1';
 const $ = s => document.querySelector(s);
 const delay = ms => new Promise(r => setTimeout(r, ms));
 
@@ -28,15 +29,8 @@ const PAINS = [
   { id: 'none', label: '暂无明显痛点' },
 ];
 const STAR_LABELS = ['', '很不满意', '不满意', '一般', '满意', '非常满意'];
-function moodMark(n) {
-  const colors = ['','#f5a290','#ffbf93','#fadd95','#efcf77','#ffbe48'];
-  const mouth = ['','M15 33 Q24 21 33 33','M18 31 Q24 26 30 31','M18 30 H30','M16 28 Q24 38 32 28','M15 27 H33 Q32 35 24 35 Q16 35 15 27Z'];
-  const eyes = n===5 ? '<path d="M12 20 Q16 13 20 20 M28 20 Q32 13 36 20"/>' : '<path d="M16 19v2 M32 19v2"/>';
-  return '<svg viewBox="0 0 48 48" fill="none" stroke="#4b2939" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="22" fill="'+colors[n]+'" stroke="none"/>'+ eyes + '<path d="'+mouth[n]+'" fill="'+ (n===5?'#fff7e7':'none') +'"/></svg>';
-}
-const MOODS = ['', '😞', '😕', '😐', '😊', '🤩'];
 const STEP_CHEERS = ['开始啦', '继续～', '过半了', '快完成了', '最后一题'];
-const npsCaption = n => n === null ? '点击分数，或用方向键 / 数字键。' : n <= 6 ? '感谢您的坦诚，我们会优先改进。' : n <= 8 ? '谢谢！再进一步就是满分推荐。' : '太棒了，感谢您的认可！';
+const npsCaption = n => n === null ? '点击分数，或用方向键 / 数字键。' : n <= 6 ? '感谢您的坦诚，我们会优先改进。' : n <= 8 ? '已记录您的推荐意愿。' : '已记录您的推荐意愿。';
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pop(el, from = 0.7) {
   if (!el || !el.animate || reducedMotion()) return;
@@ -44,8 +38,8 @@ function pop(el, from = 0.7) {
 }
 const QUESTIONS = [
   { key: 'stars', kind: 'stars', short: '整体满意度', required: true,
-    title: '您对灵犀产品的整体满意度如何？',
-    help: '凭直觉选一个表情就好，没有标准答案。',
+    title: '这次用灵犀，体验怎么样？',
+    help: '回想最近一次使用，选出最符合感受的分数。',
     err: '请先选择星级评分。' },
   { key: 'features', kind: 'checks', short: '常用功能', required: true, options: FEATURES,
     title: '您常用以下哪些功能？',
@@ -85,11 +79,11 @@ let storageOK = true;
 try { localStorage.setItem(NS + ':probe', '1'); localStorage.removeItem(NS + ':probe'); }
 catch (e) { storageOK = false; }
 function load(key, fallback) {
-  try { const v = localStorage.getItem(NS + ':' + key); return v ? JSON.parse(v) : fallback; }
+  if(previewOnly)return fallback; try { const v = localStorage.getItem(NS + ':' + key); return v ? JSON.parse(v) : fallback; }
   catch (e) { return fallback; }
 }
-function save(key, val) { localStorage.setItem(NS + ':' + key, JSON.stringify(val)); }
-function remove(key) { try { localStorage.removeItem(NS + ':' + key); } catch (e) {} }
+function save(key, val) { if(previewOnly)return; localStorage.setItem(NS + ':' + key, JSON.stringify(val)); }
+function remove(key) { if(previewOnly)return; try { localStorage.removeItem(NS + ':' + key); } catch (e) {} }
 
 /* ---------- 基线数据生成 ---------- */
 function mulberry32(a) {
@@ -268,10 +262,10 @@ function renderQuestionBody(q) {
       ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="mood-btn" role="radio" data-action="star" data-value="${n}"
         aria-checked="${state.answers.stars === n}" tabindex="${(state.answers.stars ?? 1) === n ? 0 : -1}"
         aria-label="${n} 星，${STAR_LABELS[n]}">
-        <span class="mood-face" aria-hidden="true">${moodMark(n)}</span>
+        <span class="mood-face" aria-hidden="true">${n}</span>
         <span class="mood-cap">${n} 星</span><span class="mood-label">${STAR_LABELS[n]}</span></button>`).join('')}
       </div>
-      <p class="picked-line" id="pickedLine">${state.answers.stars ? `已选：<strong>${state.answers.stars} 星 · ${STAR_LABELS[state.answers.stars]} <span aria-hidden="true">${MOODS[state.answers.stars]}</span></strong>` : '点击表情，或用方向键 / 数字键 1–5。'}</p>`;
+      <p class="picked-line" id="pickedLine">${state.answers.stars ? `已选：<strong>${state.answers.stars} 星 · ${STAR_LABELS[state.answers.stars]}</strong>` : '点击评分，或按数字键 1–5。'}</p>`;
     body.appendChild(wrap);
   } else if (q.kind === 'checks') {
     const wrap = document.createElement('div');
@@ -291,7 +285,7 @@ function renderQuestionBody(q) {
         aria-checked="${state.answers.nps === n}" tabindex="${(state.answers.nps ?? 0) === n ? 0 : -1}"
         aria-label="${n} 分">${n}</button>`).join('')}
       </div>
-      <div class="nps-ends"><span><span aria-hidden="true">😐</span> 0 · 完全不可能</span><span>10 · 非常愿意 <span aria-hidden="true">🤩</span></span></div>
+      <div class="nps-ends"><span>0 · 完全不可能</span><span>10 · 非常愿意</span></div>
       <p class="picked-line" id="pickedLine">${state.answers.nps !== null ? `已选：<strong>${state.answers.nps} 分</strong> · ${npsCaption(state.answers.nps)}` : npsCaption(null)}</p>`;
     body.appendChild(wrap);
   } else if (q.kind === 'text') {
@@ -363,7 +357,7 @@ function renderSuccess() {
   const lower = state.dataset.filter(x => x.stars < r.stars).length;
   const pct = s.total ? Math.round(lower / s.total * 100) : 0;
   const insight = r.stars >= 4
-    ? `您的满意度高于 ${pct}% 的答卷 <span aria-hidden="true">${MOODS[r.stars]}</span>${r.nps >= 9 ? ' · 您是推荐者 🎉' : ''}`
+    ? `您的满意度高于 ${pct}% 的答卷${r.nps >= 9 ? ' · 您是推荐者' : ''}`
     : '感谢坦诚反馈，您提到的问题会进入改进清单。';
   $('#successInsight').innerHTML = insight;
 }
@@ -661,7 +655,7 @@ window.survey33=v=>{if(v!==undefined){state.answers.suggestion=v;scheduleDraft()
     b.setAttribute('aria-checked', String(v === n));
     b.tabIndex = v === n ? 0 : -1;
   });
-  $('#pickedLine').innerHTML = `已选：<strong>${n} 星 · ${STAR_LABELS[n]} <span aria-hidden="true">${MOODS[n]}</span></strong>`;
+  $('#pickedLine').innerHTML = `已选：<strong>${n} 星 · ${STAR_LABELS[n]}</strong>`;
   pop(document.querySelector(`#starGroup [data-value="${n}"] .mood-face`), 0.6);
   $('#qError').hidden = true;
   renderStepList(); scheduleDraft();

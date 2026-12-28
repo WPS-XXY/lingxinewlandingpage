@@ -100,7 +100,9 @@ function tweenNum(el, to, suffix) {
   tweens.set(el, requestAnimationFrame(step));
 }
 
+const isRoomPreview=window.frameElement?.dataset.motionCover==='1';
 function save() {
+  if(isRoomPreview)return;
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
   catch (e) {
     if (!storageWarned) { storageWarned = true; showToast('浏览器存储不可用，数据仅在本次会话内有效。', { type: 'warn', duration: 6000 }); }
@@ -171,7 +173,7 @@ function makeSeeds() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = isRoomPreview ? null : localStorage.getItem(LS_KEY);
     if (raw) {
       const s = JSON.parse(raw);
       if (s && Array.isArray(s.bookings)) state = Object.assign({ bookings: [], favorites: [], draft: null, seedDay: null }, s);
@@ -466,6 +468,7 @@ function hideConflict() { $('#conflict-msg').hidden = true; }
 
 /* ---------- 草稿 ---------- */
 function scheduleDraft() {
+  if(isRoomPreview)return;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => {
     const v = formValues();

@@ -103,7 +103,7 @@ button:disabled{cursor:not-allowed}
 .rarity-传说{color:#8A5A00; background:var(--gold-pale)}
 .rarity-稀有{color:#A03A52; background:#FFE3EA}
 .rarity-常见{color:var(--ink-soft); background:var(--surface-2)}
-.pool-stock{font-size:13px; font-weight:700; white-space:nowrap}
+.pool-row{transition:background-color .22s}.pool-stock{font-size:13px; font-weight:700; white-space:nowrap}
 .pool-stock.low{color:var(--warn)}
 .pool-stock.out{color:var(--ink-soft); font-weight:500}
 .pool-row.is-out{opacity:.62}
@@ -1130,6 +1130,7 @@ function loop(t){
     let v = clawX;
     if(cruising && !reduced && !document.hidden && !holdDir && tapTarget == null){
       idleTime += dt;
+      if (window.frameElement?.dataset.motionCover==='1') cableLen=46+95*(.5-.5*Math.cos(idleTime*.0025));
       v = HOME_X + (MAX_X-HOME_X)*.46*(1-Math.cos(idleTime*.00078));
     }
     if(holdDir){ v += holdDir * 0.28 * dt; tapTarget = null; }
@@ -1149,6 +1150,9 @@ function loop(t){
     if(lastAimed) $("cap-" + lastAimed)?.classList.remove("aimed");
     if(aimId) $("cap-" + aimId).classList.add("aimed");
     $("targetLabel").textContent = aim ? plush[aimId][2] + " · " + aim.prize.name : "Linx 和小伙伴";
+    for(const [i,row] of [...$("poolList").children].entries()){
+      row.style.backgroundColor=PRIZES[i]?.id===aimId?'#ffe1a1':'';
+    }
     lastAimed = aimId;
   }
   const goal = reduced ? 0 : cruising && !busy ? Math.sin(idleTime*.00078)*-4 : holdDir * 4 + (tapTarget != null ? Math.sign(tapTarget - clawX) * 3 : 0);
@@ -1169,7 +1173,7 @@ renderAll();
 applyClaw();
 requestAnimationFrame(loop);
 </script>
-<script defer src="revision.js"></script><!-- Scene polish -->
+<script defer src="revision.js?v=detail3"></script><!-- Scene polish -->
 <style>
 
 body .side-col #poolList .pool-row{position:relative;border-bottom:1px dotted #b7684555;border-top:0}

@@ -156,7 +156,7 @@ export function build(stage,mini,less,day){
  book.add(paper);paper.castShadow=paper.receiveShadow=true
  let flip=0,sign=1
  function flipPage(t){
-  let k=clamp((t-flip-210)/705)
+  let k=clamp((t-flip-(mini?20:210))/(mini?580:705))
   paper.visible=!!flip&&k>0&&k<1
   if(!paper.visible)return
   let attr=leaf.attributes.position
@@ -260,11 +260,11 @@ export function build(stage,mini,less,day){
   if(!less&&t-stamp<(mini?42:24))return
   stamp=t
   flipPage(t)
-  if(turn!==null&&t-turn>=800)landscape(old)
+  if(turn!==null&&t-turn>=(mini?330:800))landscape(old)
   let time=less?0:t/1000,age=(t-start)/1000
   phi+=(desired-phi)*.13;book.rotation.y=-.18+phi+Math.sin(time*.51)*.058
   for(let {g,delay,flat} of sheets){
-   let f=less?1:turn===null?ease((age-delay)/.73):1-clamp((t-turn)/350)**2
+   let f=less?1:mini?(turn===null?.44+.56*ease((age-delay*.35)/.54):1-.56*clamp((t-turn)/330)**2):turn===null?ease((age-delay)/.73):1-clamp((t-turn)/350)**2
    if(flat){g.scale.setScalar(Math.max(.002,f));continue}
    g.rotation.x=-(1-f)*1.42;g.scale.y=.01+.99*f;g.visible=f>.022
   }

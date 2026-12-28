@@ -6,7 +6,7 @@ const watch=(sel,fn)=>{const ob=new MutationObserver(fn);ob.observe(Q(sel),{subt
 const money=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2})
 const jump=el=>el.scrollIntoView({block:'center'})
 
-let box=panel('.stage-actions','<button>进入全屏夜读 ↗</button>'),d=document.createElement('dialog');d.className='night33';d.innerHTML='<img alt=""><small></small><strong></strong><div><button>上一句</button><button>换一句</button><button>收藏</button><button>退出</button></div>';document.body.append(d)
+let box=panel('.stage-actions','<button>进入全屏夜读</button>'),d=document.createElement('dialog');d.className='night33';d.innerHTML='<img alt=""><small></small><strong></strong><div><button>上一句</button><button>换一句</button><button>收藏</button><button>退出</button></div>';document.body.append(d)
 function paint(){Q('strong',d).textContent=Q('#stage-quote-text').textContent;Q('small',d).textContent=Q('#stage-song').textContent+'　'+Q('#stage-artist').textContent;Q('img',d).src=Q('#film-img').src;A('button',d)[2].textContent=Q('#btn-fav').textContent.trim()}
 let stamp=document.createElement('small');stamp.className='filmStamp';d.append(stamp);function mark(){stamp.textContent='夜间放映　/　'+Q('#stage-quote-text').textContent.replace(/[，。！？、\s「」]/g,'').length+' 字　·　'+(Q('#btn-fav').textContent.includes('已收藏')?'已收入收藏':'夜读中')}
 new MutationObserver(mark).observe(Q('#stage'),{childList:true,subtree:true});mark()

@@ -1,84 +1,128 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>摄影师简历与作品集</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg,#faf8f1);color:var(--fg,#191918)}h1,h2,p,figure{margin:0}button,input,textarea,select,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;transition:.25s}button:hover,a:hover{opacity:.72}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:3vh 5vw;position:relative;z-index:3;font-size:14px}header strong{font-size:21px;letter-spacing:-.03em}small,.mono{font:13px/1.5 ui-monospace,monospace;letter-spacing:.08em}.serif{font-family:Georgia,"Songti SC",serif}.btn{display:inline-block;padding:12px 24px;border-radius:50px;background:var(--accent,#202322);color:var(--ink,white);font-weight:600}.circle{border:1px solid;width:46px;height:46px;border-radius:50%;font-size:22px}.slide{animation:enter .65s both}@keyframes enter{from{opacity:.3;transform:translateY(14px)}}@keyframes zoom{from{scale:1}to{scale:1.1}}dialog{border:0;border-radius:16px;padding:32px;max-width:min(90vw,600px);color:#222}dialog::backdrop{background:#0009}dialog p{margin:16px 0;white-space:pre-line}dialog button{float:right}input,textarea,select{max-width:100%;background:transparent;border:1px solid #8887;padding:10px;border-radius:6px}@media(max-width:700px){header,footer{font-size:12px;gap:8px}header strong{font-size:17px}.wide{display:none!important}.row{gap:10px;flex-wrap:wrap}.btn{padding:10px 17px}small,.mono{font-size:11px}}
-body{background:#193ad4;color:white}header{border-bottom:1px solid #fff6}h1{font:900 clamp(56px,10.4vw,200px)/.9 Arial;letter-spacing:-.085em}section{padding:6vh 5vw 4vh;align-items:end!important}section p{font-size:20px}main{overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;width:max-content;gap:1.1vw;transform:translateX(-5vw) rotate(-4deg);padding:4vh 0 6vh}figure button{background:#fffbee;padding:.75vw;color:black;text-align:left;animation:arrive .85s both}figure button:nth-child(2){animation-delay:.1s}figure button:nth-child(3){animation-delay:.2s}@keyframes arrive{from{opacity:.25;translate:15vw}}figure img{display:block;width:34vw;height:clamp(170px,36vh,30vw);object-fit:cover;margin-bottom:8px}figure button:hover{translate:0 -12px;opacity:1}nav{display:flex;gap:20px}nav .on{color:#efff55;border-bottom:2px solid}dialog img{width:100%;max-height:54vh;object-fit:contain}@media(max-width:700px){figure img{width:68vw;height:32vh}figure{transform:translateX(-9vw) rotate(-5deg)}figure button{padding:7px}section p{font-size:16px}nav{gap:10px}h1{font-size:17vw}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>
-
-#archive{background:#f7f5ee;color:#141b29;padding:8vw 5vw}
-#archive>strong{font:900 8.4vw/.92 Arial;letter-spacing:-.08em}
-.series{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:5vw;border-top:2px solid;margin-top:6vw;padding-top:4vw}
-.series h2{font-size:clamp(32px,4vw,64px);letter-spacing:-.06em;margin:20px 0}
-.series p{line-height:1.9}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林岛 · 摄影作品集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#24251f;background:#f7f5ee;font:16px/1.65 'PingFang SC',system-ui}
+h1,h2,p,figure{margin:0}
+a,button{font:inherit;color:inherit;text-decoration:none;border:0;padding:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+main{height:100svh;min-height:530px;position:relative;isolation:isolate;overflow:hidden;background:#141715;color:white;display:flex;flex-direction:column;padding:0 4.2vw}
+figure,figure img,figure:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figure{z-index:-1}
+figure img{opacity:0;transition:opacity 1.05s;transform:scale(1.01)}
+figure img.active{opacity:1;animation:expose 12s ease-out both}
+@keyframes expose{from{scale:1.085}to{scale:1}}
+figure:after{content:"";background:linear-gradient(180deg,#0e171d66,transparent 26%,transparent 45%,#080f149c),linear-gradient(90deg,#07141e55,transparent 66%)}
+header,nav,footer,.film,.row{display:flex;gap:clamp(16px,2.6vw,56px);align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:26px 0;font-weight:500}
+header b{font:italic 36px/1.15 Georgia,serif;letter-spacing:-2px}
+header small{font-size:13px;letter-spacing:.15em;margin-left:18px}
+nav a,nav button{border-bottom:1px solid transparent}
+nav :hover{border-color:white}
+.copy{margin-top:auto;width:fit-content;text-shadow:0 1px 20px #1114}
+.copy p{font-size:clamp(15px,1.5vw,28px);letter-spacing:.18em}
+.copy small,.count{font:13px ui-monospace,monospace;letter-spacing:.09em}
+.copy small{border-right:1px solid #fffa;padding-right:20px;margin-right:20px}
+h1{font:normal clamp(64px,min(10vw,17vh),205px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.066em;margin:1vh 0 4vh}
+h1 em{font-weight:400}
+footer{border-top:1px solid #fff8;min-height:112px;padding:18px 0 23px}
+footer nav button{opacity:.72}
+footer nav button.on{opacity:1;border-color:white}
+.film{gap:10px}
+.film img{display:block;width:clamp(70px,7vw,134px);aspect-ratio:1.6;object-fit:cover}
+.film button{padding:3px;border:1px solid transparent;opacity:.78}
+.film .active,.film button:hover{border-color:white;opacity:1}
+#auto{width:44px;height:44px;display:grid;place-items:center}
+#auto:after{content:"";width:5px;height:14px;border-inline:3px solid}
+#auto[data-paused=true]:after{height:0;width:0;border:8px solid transparent;border-left:12px solid;margin-left:9px}
+#archive{margin:0 5vw;padding:10vh 0}
+.row h2{font:normal clamp(42px,6vw,108px) Georgia,serif;letter-spacing:-.05em}
+.row button{border-bottom:1px solid}
+.series{display:grid;grid-template-columns:1fr 2fr;gap:7vw;border-top:1px solid #918e84;margin-top:6vh;padding:5vh 0}
+.series h2{font:500 clamp(28px,3vw,54px) 'Songti SC',serif;margin:17px 0}
+.series p{color:#53534d;max-width:24em;line-height:2}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .strip button:first-child{grid-column:span 2}
-.strip img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;transition:transform .45s}
-.strip button:first-child img{aspect-ratio:2.1}
-.strip button{overflow:hidden;text-align:left;background:#172bba;color:white}
-.strip button:hover{opacity:1}
-.strip button:hover img{transform:scale(1.055)}
-.strip small{display:block;padding:8px 12px;font-size:12px}
-@media(max-width:700px){.series{display:block;padding:30px 0}.strip{margin-top:24px}.strip small{min-height:64px;padding:6px}}
-
-@media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
+.strip button{text-align:left;align-self:start}
+.strip img{width:100%;aspect-ratio:1.5;display:block;object-fit:cover}
+.strip small{display:block;margin-top:9px}
+dialog{width:min(92vw,1080px);padding:0 0 22px;background:#f7f5ee;color:#21221c;border:none}
+dialog::backdrop{background:#090b0ae6}
+dialog img{width:100%;max-height:68svh;display:block;object-fit:contain;background:#101210}
+dialog .row,dialog p{margin:18px 26px 0;white-space:pre-line}
+dialog p{line-height:2}
+dialog button{border-bottom:1px solid}
+dialog:not(:has(img)){width:min(92vw,560px)}
+@media(min-width:761px){body[data-shot="0"] .copy{margin-bottom:12vh}}
+@media(max-width:760px){
+header small,.count{display:none}header b{font-size:27px}header,footer{font-size:14px}
+footer{flex-direction:column-reverse;align-items:start;padding-bottom:30px;gap:20px}
+footer nav{gap:7vw}h1{font-size:16vw}main{padding:0 6vw}.series{grid-template-columns:1fr}
+.film{width:100%;gap:4px}.film img{width:20vw}.film #auto{margin-left:auto}.row h2{font-size:9vw}
+}
+@media(prefers-reduced-motion:reduce){figure img,figure img.active{animation:none;transition:none}}
 </style>
-<body><main><header><strong>林 岛　/　摄影师</strong><button onclick="show('关于林岛',cv)">关于我　↗</button></header><section class="row"><h1>FRAME<br>BY LIN<span style="color:#efff55">.</span></h1><p>独立摄影师，常驻上海<br>风景 · 街头 · 商业静物</p></section><figure></figure><footer><nav></nav><button onclick="save(cv,'摄影简历.txt')">下载简历 ↓</button></footer></main><div id="archive"><strong>CONTACT SHEETS.</strong><div id="prints"></div></div><dialog><h2></h2><p></p><button class="btn" onclick="this.parentElement.close()">关闭</button></dialog><script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),mini=window.frameElement?.dataset.motionCover==='1',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show=(h,p)=>{$('dialog h2').textContent=h;$('dialog p').textContent=p;$('dialog').showModal()};
-function play(fn,ms=3500,full=false){if(!motion||(!mini&&!full))return;let t=setInterval(()=>{if(!document.hidden&&!$('dialog').open)fn()},ms);for(let e of ['pointerdown','keydown','wheel'])addEventListener(e,()=>clearInterval(t),{once:true})}
-function swap(el){el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
-function save(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-
-const cv='林岛　/　摄影师　上海\n2021—2023　生活方式杂志摄影编辑\n2024 至今　独立摄影师，提供品牌静物与空间拍摄。\n代表系列　北海岸、在路上、手作日常',names=['北海岸','在路上','手作日常'],pics=[55,56,47,33,30,34,35,44,51],notes=['在渡船上等雾散去，借栏杆把视线引向峡湾。','灯塔和远处的海平线，构成一张极简的海岸肖像。','逆光里，两串脚印逐渐重叠。','跟着单车移动镜头，把路灯拉成一条线。','雨刚停，路面把橙色的灯光延长了一倍。','一场阵雨留下的微小透镜。','手掌的力道藏在陶土的每一道纹路里。','透过窗帘的光，刚好落在滤杯边缘。','用搅拌的动作串起厨房里的静物。'];
-$('nav').innerHTML=names.map((n,i)=>'<button onclick="go('+i+')">0'+(i+1)+' '+n+'</button>').join('');let i=0;
-function detail(k){$('dialog img')?.remove();let img=new Image;img.src=pics[k]+'.webp';$('dialog').prepend(img);show(names[Math.floor(k/3)],notes[k]);$('dialog').onclose=()=>img.remove()}
-function go(j){i=j%3;$('figure').innerHTML=[i*3,i*3+1,i*3+2].map(k=>'<button onclick="detail('+k+')"><img alt="'+notes[k]+'" src="'+pics[k]+'.webp"><small>LIN　/　FRAME 0'+(k+1)+'</small></button>').join('');all('nav button').forEach((b,k)=>b.classList.toggle('on',i==k))}go(0);play(()=>go(i+1),3900,true)
-</script><script>
-(()=>{
-
-const intros=['雾里的海面和天空常常连成一片。我把每一张的地平线摆在不同高度，试着让三张照片连起来，有船身起伏的节奏。','同一段路，跟着骑车的人走一遍，停下来再看一遍。车轮、积水和叶片上的雨滴，把一次阵雨留在了三个尺度里。','给陶艺工作室拍的一组制作记录。先拍手上的泥，再去厨房看一只杯子如何被使用，最后回到工作台。']
-$('#prints').innerHTML=names.map((name,j)=>`<article class="series"><div><small>SERIES　0${j+1} / 03</small><h2>${name}</h2><p>${intros[j]}</p></div><div class="strip">${[0,1,2].map(k=>{let v=j*3+k;return `<button data-print="${v}"><img src="${pics[v]}.webp" loading="lazy" alt=""><small>${notes[v]}</small></button>`}).join('')}</div></article>`).join('')
-all('[data-print]').forEach((button,k)=>button.onclick=()=>detail(k))
-$('footer').insertAdjacentHTML('beforeend','<a href="#archive">全部九张 ↓</a>')
-
-})();
-</script>
-<style>
-
-@media (hover:hover) and (prefers-reduced-motion:no-preference){main figure button{transition:translate .45s,scale .45s,opacity .4s}main figure:has(button:hover) button:not(:hover){opacity:.65;scale:.97}main figure button:hover{translate:0 -16px;scale:1.04;z-index:5}}
-main figure button:focus-visible{outline:3px solid #fff164}
-
-</style>
-<!-- Scene polish -->
-<style>
-
-body main{transition:background .85s}
-main section.row p{max-width:19em;line-height:1.6}
-main figure button{box-shadow:0 14px 32px #0002;position:relative}
-main figure button small{display:flex;justify-content:space-between;gap:4px;align-items:center;font:12px/1.6 monospace}
-main figure button small:after{content:attr(data-shot);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:60%}
-@media(min-width:900px){main figure button:nth-child(2){rotate:4deg;translate:0 -12px}main figure button:nth-child(3){rotate:8deg;translate:0 3vh}main section.row h1{font-size:min(9.8vw,17vh)}}
-@media(max-width:780px){main figure button small:after{display:none}}
-
-</style>
+<main>
+<figure><img class="active" src="55.webp" alt="雾中渡船与峡湾"></figure>
+<header><div><b>Lin Dao</b><small>林岛　/　上海 · 独立摄影师</small></div><nav><a href="#archive">全部作品</a><button id="about">关于我</button></nav></header>
+<div class="copy"><p><small id="number"></small><span id="series"></span></p><h1></h1></div>
+<footer><nav aria-label="选择系列"></nav><div class="film"><span class="count"></span><button id="auto" aria-label="暂停轮播"></button></div></footer>
+</main>
+<div id="archive"><div class="row"><h2>Selected <i>Work</i></h2><button id="save">下载简历</button></div><div id="prints"></div></div>
+<dialog><div class="row"><h2></h2><button onclick="this.closest('dialog').close()">关闭</button></div><p></p></dialog>
 <script>
-addEventListener('DOMContentLoaded',()=>{
- const el=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s)),still=matchMedia('(prefers-reduced-motion: reduce)').matches
- const watch=(selector,render)=>{const root=el(selector);if(!root)return;new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render()}
- const make=(tag,name,parent)=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e}
-
-watch('main figure',()=>{let k=list('main nav button').findIndex(b=>b.classList.contains('on'));el('main').style.background=['#153bc9','#173e34','#962c1c'][k]||''
-list('main figure button').forEach(b=>{let img=b.querySelector('img');b.querySelector('small').dataset.shot=img.alt.split(/[。·，]/)[0].slice(0,11)})})
-
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const cv='林岛　/　摄影师　上海\n2021—2023　生活方式杂志摄影编辑\n2024 至今　独立摄影师，提供品牌静物与空间拍摄。\n代表系列　北海岸、在路上、手作日常',names=['北海岸','在路上','手作日常'],pics=[55,56,47,33,30,34,35,44,51],notes=['在渡船上等雾散去，借栏杆把视线引向峡湾。','灯塔和远处的海平线，构成一张极简的海岸肖像。','逆光里，两串脚印逐渐重叠。','跟着单车移动镜头，把路灯拉成一条线。','雨刚停，路面把橙色的灯光延长了一倍。','一场阵雨留下的微小透镜。','手掌的力道藏在陶土的每一道纹路里。','透过窗帘的光，刚好落在滤杯边缘。','用搅拌的动作串起厨房里的静物。'];
+const intros=['雾里的海面和天空常常连成一片。我把每一张的地平线摆在不同高度，试着让三张照片连起来，有船身起伏的节奏。','同一段路，跟着骑车的人走一遍，停下来再看一遍。车轮、积水和叶片上的雨滴，把一次阵雨留在了三个尺度里。','给陶艺工作室拍的一组制作记录。先拍手上的泥，再去厨房看一只杯子如何被使用，最后回到工作台。']
+const titles=['North <em>Coast</em>','In <em>Transit</em>','By <em>Hand</em>']
+let current=0,timer,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const slides=pics.map((id,k)=>{
+ const img=k?new Image():$('figure img')
+ img.alt=notes[k]
+ if(k){img.fetchPriority='low';img.src=id+'.webp';$('figure').append(img)}
+ return img
 })
-</script>
-<style media="screen" id="art-direction">
-#archive .series{border-top-color:#123bca;counter-increment:album}
-.series h2:before{content:"№ " counter(album,decimal-leading-zero);display:block;color:#153cb3;font:14px monospace;letter-spacing:.05em;margin-bottom:15px}
-#archive .strip small{font:13px/1.6 monospace;letter-spacing:.025em}
-main figure img{box-shadow:0 15px 25px #081c732d}
-body dialog h2{border-bottom:2px solid;padding-bottom:18px}
-
-body dialog{width:min(92vw,540px);max-height:92dvh;background:#153dc1;color:#fffefe;border-radius:5px;padding:clamp(22px,3vw,42px);border:0;box-shadow:0 24px 80px #0004;overflow:auto}
-body dialog::backdrop{background:#12131a80;backdrop-filter:blur(5px)}
-body dialog h2{font-size:clamp(25px,2.2vw,36px);line-height:1.28;margin:0 0 20px}
-body dialog p{font:16px/1.85 system-ui;white-space:pre-line}
-body dialog .btn{margin-top:22px;background:#fffefe;color:#153dc1;min-width:110px;padding:10px 18px}
-@media(prefers-reduced-motion:no-preference){body dialog[open]{animation:unfold .32s ease-out}@keyframes unfold{from{opacity:.2;translate:0 16px}}}
-body dialog:before{content:"";display:block;height:clamp(110px,24vh,230px);margin:0 0 24px;background:url(44.webp) center/cover}</style></body></html>
+function play(on){
+ clearInterval(timer);paused=!on
+ $('#auto').dataset.paused=paused
+ $('#auto').setAttribute('aria-label',on?'暂停轮播':'开始轮播')
+ if(on)timer=setInterval(()=>{if(!document.hidden&&!$('dialog').open)select(current+1)},window.frameElement?.dataset.motionCover==='1'?3850:6300)
+}
+function select(k,manual=false){
+ if(manual)play(false)
+ current=(k+9)%9;document.body.dataset.shot=current
+ const group=Math.floor(current/3)
+ const img=slides[current]
+ const expose=()=>{if(slides[current]===img)slides.forEach(s=>s.classList.toggle('active',s===img))}
+ if(img.complete)expose();else img.onload=expose
+ $('#number').textContent='0'+(group+1)+' / 03'
+ $('#series').textContent=names[group]
+ $('h1').innerHTML=titles[group]
+ $('.count').textContent='0'+(current+1)+' / 09'
+ all('footer nav button').forEach((b,i)=>{b.classList.toggle('on',i===group);b.setAttribute('aria-pressed',i===group)})
+ all('.thumb').forEach((b,i)=>{
+  const j=group*3+i
+  b.classList.toggle('active',j===current)
+  b.innerHTML='<img src="'+pics[j]+'.webp" alt="'+notes[j]+'">'
+  b.onclick=()=>j===current?detail(j):select(j,true)
+ })
+}
+$('footer nav').innerHTML=names.map((n,j)=>'<button onclick="select('+j*3+',true)">'+n+'</button>').join('')
+$('#auto').insertAdjacentHTML('beforebegin','<button class="thumb"></button>'.repeat(3))
+$('#auto').onclick=()=>play(paused)
+function detail(i){
+ const dialog=$('dialog')
+ dialog.querySelector('img')?.remove()
+ if(i!=null)dialog.prepend(slides[i].cloneNode())
+ $('dialog h2').textContent=i==null?'关于林岛':names[Math.floor(i/3)]
+ $('dialog p').textContent=i==null?cv:notes[i]
+ dialog.showModal()
+}
+$('#about').onclick=()=>detail()
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cv],{type:'text/plain;charset=utf-8'}));a.download='林岛 - 摄影简历.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#prints').innerHTML=names.map((n,j)=>`<article class="series"><div><small>0${j+1} / 03</small><h2>${n}</h2><p>${intros[j]}</p></div><div class="strip">${[0,1,2].map(k=>{let v=j*3+k;return `<button onclick="detail(${v})"><img src="${pics[v]}.webp" alt=""><small>${notes[v]}</small></button>`}).join('')}</div></article>`).join('')
+addEventListener('keydown',e=>{if(!$('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key))select(current+(e.key==='ArrowLeft'?-1:1),true)})
+select(Number(new URLSearchParams(location.search).get('shot'))||0);play(!paused)
+</script></html>

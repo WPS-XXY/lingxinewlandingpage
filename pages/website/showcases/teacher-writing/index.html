@@ -1455,7 +1455,7 @@ function renderHome() {
         <div class="stamp">七 年 级　 /　 写 作 实 践</div>
         <h1>作文讲评<span>集</span></h1>
         <div class="verse">${group?.volume==='七下'?'在细节里写人，在景物里寄情。':'从日常里取材，把感受写具体。'}</div>
-        <button class="cinema">放映第一课　↗</button><i></i><i></i><i></i>
+        <button class="cinema">放映第一课</button><i></i><i></i><i></i>
       </div>
       <div class="toc">
        <div class="terms">${groups.map(g=>`<button class="${group===g?'chosen':''}" data-action="term" data-term="${escAttr(g.volume)}">${esc(g.volume==='七上'?'七年级上册':g.volume==='七下'?'七年级下册':g.volume)}</button>`).join('')}<small>${group?.units.length||0} 个单元</small></div>

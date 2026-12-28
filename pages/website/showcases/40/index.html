@@ -47,10 +47,10 @@ function cover(){
  $('lakeTitle').innerHTML=page===2?'为什么鱼看起来<br>比实际位置浅？':guess?'实物与虚像':'光的折射'
  $('prompt').hidden=page!==0||!!guess
 }
-function show(){let lake=page===0||page===2;document.querySelector('main').classList.toggle('lake',lake);$('prompt').hidden=page===2;$('feedback').innerHTML=page===0?'从岸边斜看水中的鱼，<br>鱼的实际位置比你看到的……':'光从水中斜射入空气时远离法线。沿折射光反向延长，看到的鱼在实际位置上方。';cover();$('bench').hidden=page!==1;$('next').textContent='下一幕';for(let el of [a,f,t,document.querySelector("[onclick=\"swap()\"]")])el.disabled=page===3; $('nav').innerHTML=pages.map((v,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
+function show(){let lake=page===0||page===2;document.querySelector('main').classList.toggle('lake',lake);$('prompt').hidden=page===2;$('feedback').innerHTML=page===0?'站在岸边斜看水中的鱼，<br>它比看上去更深，还是更浅？':'光从水中斜射入空气时远离法线。沿折射光反向延长，看到的鱼在实际位置上方。';cover();$('bench').hidden=page!==1;$('next').textContent='下一幕';for(let el of [a,f,t,document.querySelector("[onclick=\"swap()\"]")])el.disabled=page===3; $('nav').innerHTML=pages.map((v,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
 $('sub').textContent='第 '+(page+1)+' 幕　/　'+pages[page];$('step').innerHTML='0'+(page+1)+pages.map((x,j)=>'<i class="'+(j<page?'past':j===page?'on':'')+'"></i>').join('')+'04'
-$('prev').disabled=!page;$('next').textContent=['动手验证 →','解释鱼的位置 →','随堂练习 →','重新开始'][page]
-$('lead').textContent=['光从空气斜射入水，方向会改变吗？','保持水到空气的方向，分别记录 20° 和 40° 的光路。','比较两侧介质的折射率与光线方向。','从水射向空气，入射角为 60° 时会怎样？'][page]
+$('prev').disabled=!page;$('next').textContent=['动手验证','解释鱼的位置','随堂练习','重新开始'][page]
+$('lead').textContent=['光从水中斜射向空气，方向会改变吗？','让光从水中射向空气，记录入射角为 20° 和 40° 的光路。','比较两侧介质的折射率与光线方向。','从水射向空气，入射角为 60° 时会怎样？'][page]
 $('quiz').innerHTML=page==3?['靠近法线','远离法线','全反射'].map((v,i)=>'<button onclick="grade('+i+')">'+v+'</button>').join(''):'';update()}
 function grade(i){answer=i===2?'正确。水到空气的临界角约为 48.8°，60° 已超过临界角。':'再想想，入射角超过临界角时还有折射光吗？';update()}
 let lab=null
@@ -70,18 +70,65 @@ function go(i,restart=false){
  if(guess&&page===0)$('feedback').textContent='沿虚线反向看，鱼的实际位置更深。'
 }
 function stage(k){go((page+k)%4,k===1)}
-function reset(){if(page===1){lab=null;records=[];$('log').innerHTML=""}guess='';cover();observation=52;$('watch').value=52;$('deg').textContent='52°';if(!page)$('feedback').innerHTML='从岸边斜看水中的鱼，<br>鱼的实际位置比你看到的……';if(page===3)setLab([1,0,60]);else if(page===1)setLab([1,0,36]);else lab=null;answer='';update()}
+function reset(){if(page===1){lab=null;records=[];$('log').innerHTML=""}guess='';cover();observation=52;$('watch').value=52;$('deg').textContent='52°';if(!page)$('feedback').innerHTML='站在岸边斜看水中的鱼，<br>它比看上去更深，还是更浅？';if(page===3)setLab([1,0,60]);else if(page===1)setLab([1,0,36]);else lab=null;answer='';update()}
 function swap(){let v=f.value;f.value=t.value;t.value=v;update()}
 function state(){let i=+a.value,n=ns[f.value],m=ns[t.value],ratio=n*Math.sin(i*rad)/m;return {i,n,m,r:ratio>1?null:Math.asin(ratio)/rad}}
-function update(){document.querySelector('main').classList.toggle('inverted',+f.value>+t.value);let {i,n,m,r}=state();$('inc').textContent=i+'°';$('ref').textContent=page===0||page===3&&!answer?'？':r===null?'全反射':r.toFixed(1)+'°'
+function update(){document.querySelector('main').classList.toggle('inverted',+f.value>+t.value);if(page===1)$('lead').textContent=+f.value===1&&+t.value===0?'让光从水中射向空气，记录入射角为 20° 和 40° 的光路。':'改变入射角，比较光在两种介质中的传播方向。';let {i,n,m,r}=state();$('inc').textContent=i+'°';$('ref').textContent=page===0||page===3&&!answer?'？':r===null?'全反射':r.toFixed(1)+'°'
 let desc=r===null?'超过临界角 '+(Math.asin(m/n)/rad).toFixed(1)+'°，另一侧没有折射光。':!i?'垂直入射，光线沿法线直行。':n===m?'折射率相同，光线方向不变。':n<m?'折射角小于入射角，光线向法线偏折。':'折射角大于入射角，光线远离法线。'
 $('note').textContent=['先预测光线会靠近还是远离法线，再到下一幕验证。',desc,'折射定律　n₁ sin i = n₂ sin r。'+desc,answer||'选出你的判断，观察光路验证。'][page];draw()}
 let guess='',observation=52,records=[]
+const miniature=window.frameElement?.dataset.motionCover==='1'
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+const lakePhoto=new Image()
+lakePhoto.src='waterline.jpg'
+lakePhoto.onload=()=>draw()
+// Anchor the photographed meniscus at the origin, independent of the stage aspect ratio.
+function waterBackground(c,w,h){
+ if(!lakePhoto.naturalWidth)return
+ const z=Math.max(w*2/lakePhoto.width,h/(.445*lakePhoto.height))
+ c.save()
+ c.globalAlpha=(page===2||page===0) ? .89 : .62
+ c.drawImage(lakePhoto,-lakePhoto.width*z/2,-.448*lakePhoto.height*z,lakePhoto.width*z,lakePhoto.height*z)
+ const shade=c.createLinearGradient(0,-h,0,h)
+ for(const [pos,opacity] of [[0,.63],[.39,.39],[.51,.18],[1,.38]])shade.addColorStop(pos,'rgba(0,24,23,'+opacity+')')
+ c.globalAlpha=1;c.fillStyle=shade;c.fillRect(-w,-h,w*2,h*2);c.restore()
+}
+const ripples=[]
+function disturb(e){
+ if(page!==0||guess||still.matches)return
+ const rect=cv.getBoundingClientRect()
+ ripples.push([(e.clientX-rect.left-oX)/S,(e.clientY-rect.top-oY)/S,T])
+ if(ripples.length>6)ripples.shift()
+}
+cv.addEventListener('pointerdown',disturb)
+function surface(c,w,h){
+ c.save();c.globalCompositeOperation='screen'
+ // Sun shafts and changing highlights on the right bank. Keep the text in shade.
+ for(let j=0;j<10;j++){
+  const u=w*(.23+j*.106+.07*Math.sin(T*.8+j))
+  const g=c.createLinearGradient(u,-h,u-w*.53,h*.8)
+  g.addColorStop(0,'rgba(255,233,170,'+(.05+.05*Math.sin(T*1.5+j))+')')
+  g.addColorStop(1,'#81e3cf00')
+  c.fillStyle=g;c.beginPath();c.moveTo(u,-h);c.lineTo(u+12+j,-h);c.lineTo(u-w*.42,h);c.lineTo(u-w*.72,h);c.fill()
+ }
+ for(const [x,y,time] of ripples){
+  for(let j=0;j<3;j++){
+   const p=(T-time-j*.12)/1.9
+   if(p<=0||p>=1)continue
+   c.beginPath();c.ellipse(x,y,148*Math.sqrt(p),84*Math.sqrt(p),0,0,2*Math.PI)
+   c.strokeStyle='rgba(218,255,239,'+(.78*(1-p)**2)+')';c.lineWidth=1.8;c.stroke()
+  }
+ }
+ c.restore()
+}
+
 function scenery(c,w,h){
  const sky=c.createLinearGradient(0,-270,0,265)
  for(const [k,col] of [[0,'#021916'],[.33,'#08312e'],[.49,'#266157'],[.50,'#387d70'],[.52,'#07514c'],[.72,'#023b36'],[1,'#011b19']])sky.addColorStop(k,col)
  c.fillStyle=sky;c.fillRect(-w,-h,w*2,h*2)
  const glow=c.createRadialGradient(0,0,0,0,0,400);glow.addColorStop(0,'#ffdfab33');glow.addColorStop(1,'#ffc67000');c.fillStyle=glow;c.fillRect(-w,-h,w*2,h*2)
+ const natural=page===0||page===2||(+f.value + +t.value===1)
+ if(natural)waterBackground(c,w,h)
  c.save();c.beginPath();c.rect(-w,0,w*2,h);c.clip()
  for(let i=0;i<22;i++){
   const x=60+21*i+Math.sin(T+i)*12
@@ -165,14 +212,14 @@ c.save();c.translate(ex,ey);c.fillStyle='white';c.fill(new Path2D('M-22 0Q0 -22 
 function predict(v){guess=true;cover();$('feedback').textContent=['看到的是虚像。','判断正确。','斜看时方向会变。'][v]+'光从水中斜射入空气，折射光远离法线。逆着光线看，鱼显得更浅。';draw()}
 function saveRay(){let {i,r}=state(),v=[f.value,t.value,i,r],k=v.slice(0,3).join();records=[v,...records.filter(a=>a.slice(0,3).join()!==k)].slice(0,3);$('log').innerHTML=records.map(([from,to,i,r],j)=>'<button onclick="recall('+j+')">'+names[from]+' → '+names[to]+'　'+i+'° / '+(r==null?'全反射':r.toFixed(1)+'°')+'</button>').join('')}
 function recall(j){[f.value,t.value,a.value]=records[j];update()}
-function draw(){let w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio,2)
+function draw(){let w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;let d=miniature?.65:Math.min(devicePixelRatio,2)
 if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
 let c=ctx,{i,n,m,r}=state(),A=i*rad,B=r*rad,R=168;let wide=w/h>1.7;S=Math.min(w/810,h/540);oX=w/2;oY=h*.5
 c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.translate(oX,oY);c.scale(S,S)
 let W=w/2/S,H=h/2/S
 c.translate(0,h*.5/S-oY/S)
 if(page===0&&!guess){
- c.save();c.translate(.106*W,.624*H);c.scale(1,.6)
+ surface(c,W,H);c.save();c.translate(.106*W,.624*H);c.scale(1,.6)
  for(let j=0;j<4;j++){let t=(T*.38+j/4)%1;c.beginPath();c.arc(0,0,10+t*125,0,7);c.strokeStyle='rgba(206,255,242,'+Math.sin(t*Math.PI)*.39+')';c.lineWidth=.9;c.stroke()}
  c.restore()
  for(let k=0;k<43;k++){let x=Math.sin(k*27)*W*.68+W*.25,y=Math.cos(k*13)*H*.85+Math.sin(T+k)*7;c.beginPath();c.arc(x,y,1+k%3*.52,0,7);c.fillStyle='rgba(255,248,197,'+(.24+.24*Math.sin(T*2+k))+')';c.fill()}
@@ -188,7 +235,7 @@ for(let side of [-1,1]){let med=side<0?f.value:t.value,g=c.createLinearGradient(
 if(med==1)for(let k=0;k<90;k++){let x=Math.sin(k*133)*W,y=side*(5+Math.abs(Math.cos(k*43))*.46*H);c.fillStyle='#9deafe33';c.beginPath();c.arc(x,y,k%4*.45,0,7);c.fill()}
 if(!wide)label(names[med]+'   '+ns[med],-W+79,side*37,'#c6edf7',17)}
 if(!wide)for(let x=-400;x<=400;x+=40)line(x,-H,x,H,'#a4ccee0d');if(!wide)for(let y=-280;y<=280;y+=40)line(-W,y,W,y,'#a4ccee0d')
-if(m==1.33||n==1.33){for(let j=-W;j<W;j+=3){let wave=x=>Math.sin(x*.1+T)*1.25+Math.cos(x*.29-T)*.8+Math.sin(x*.51)*.5;line(j,wave(j),j+3,wave(j+3),'#94e9ed88',1.3);if(Math.cos(j*5)>0)line(j,3,j+4,3,'#9afcff44')}}line(-W,0,W,0,'#87edff',.8);c.setLineDash([6,6]);line(0,-H,0,H,'#d7e7faea',1.8);c.setLineDash([]);label('法线',27,-232,'#c5d9eb')
+if(m==1.33||n==1.33){for(let j=-W;j<W;j+=3){let wave=x=>Math.sin(x*.1+T)*1.25+Math.cos(x*.29-T)*.8+Math.sin(x*.51)*.5;line(j,wave(j),j+3,wave(j+3),'#94e9ed88',1.3);if(Math.cos(j*5)>0)line(j,3,j+4,3,'#9afcff44')}}line(-W,0,W,0,'#87edff',.8);c.setLineDash([6,6]);line(0,-H,0,H,'#d7e7faea',1.8);c.setLineDash([]);label('法线',-32*flip,-226*flip,'#c5d9eb')
 for(let radius of [R-16,R,R+37]){c.beginPath();c.arc(0,0,radius,0,7);c.strokeStyle=radius===R?'#b9eaff77':'#c8eefa20';c.stroke()}
 for(let j=0;j<360;j+=2){let b=j*rad,x=Math.sin(b),y=-Math.cos(b),l=j%10?5:14;line(x*R,y*R,x*(R-l),y*(R-l),'#c6efff99',1);if(j%30===0)label((90-Math.abs(j%180-90))+'°',x*187,y*187+5,'#a8cee6',13)}
 function arc(start,end,col){c.beginPath();c.moveTo(0,0);c.arc(0,0,84,start,end);c.closePath();c.fillStyle=col+'22';c.fill();c.beginPath();c.arc(0,0,84,start,end);c.strokeStyle=col;c.lineWidth=2;c.stroke()}
@@ -200,8 +247,8 @@ if(page!==0&&(page!==3||answer)){if(r!==null){arc(Math.PI/2-B,Math.PI/2,'#70f3ff
 let halo=c.createRadialGradient(0,0,1,0,0,24);halo.addColorStop(0,'white');halo.addColorStop(1,'#aafaff00');c.fillStyle=halo;c.fillRect(-25,-25,50,50)
 if(wide){if(i>=24)label(i+'°',-Math.sin(A/2)*118,-Math.cos(A/2)*118,'#ffda83',18);if(page>0&&(page!==3||answer)&&r>=22)label(r.toFixed(1)+'°',Math.sin(B/2)*118,Math.cos(B/2)*118,'#a2fcff',18)}else label('入射光',-W+72,-H*.43,'#ffca79',17);if(!wide&&page>0&&(page!==3||answer))label(r===null?'反射光':'折射光',W-72,r===null?-H*.43:H*.39,r===null?'#ffca79':'#8af4ff',17)
 }
-function move(e){if(page===3||page!==1)return;let b=cv.getBoundingClientRect();a.value=Math.round(Math.atan2(Math.max(0,oX-e.clientX+b.left),Math.max(0,(+f.value>+t.value?-1:1)*(oY-e.clientY+b.top)))/rad);update()}
-cv.onpointerdown=e=>{let b=cv.getBoundingClientRect();if(e.clientX>b.left+oX+10||(+f.value>+t.value?-1:1)*(e.clientY-b.top-oY)>10)return;cv.setPointerCapture(e.pointerId);move(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e)}
+function move(e){if(page!==1)return;let b=cv.getBoundingClientRect();a.value=Math.round(Math.atan2(Math.max(0,oX-e.clientX+b.left),Math.max(0,(+f.value>+t.value?-1:1)*(oY-e.clientY+b.top)))/rad);update()}
+cv.onpointerdown=e=>{if(page!==1)return;let b=cv.getBoundingClientRect();if(e.clientX>b.left+oX+10||(+f.value>+t.value?-1:1)*(e.clientY-b.top-oY)>10)return;cv.setPointerCapture(e.pointerId);move(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))move(e)}
 function setObservation(v){
  observation=Math.round(v*10)/10
  $('watch').value=observation
@@ -214,7 +261,23 @@ $('watch').oninput=e=>{
 }
 for(let el of [a,t,f])el.oninput=update
 new ResizeObserver(draw).observe(cv);show()
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden){T+=.045;draw()}},45)
+if(!still.matches){
+ let previous=performance.now()
+ function renderClock(now){
+  requestAnimationFrame(renderClock)
+  if(document.hidden||now-previous<(miniature?62:35))return
+  T+=Math.min(.15,(now-previous)/1000);previous=now
+  if(miniature){
+   const phase=T%14
+   const target=phase<6.5?0:phase<10.8?2:1
+   if(page!==target){go(target);cv.animate([{opacity:.28},{opacity:1}],{duration:540})}
+   if(page===2)setObservation(44+16*Math.sin(phase*1.45))
+   if(page===1){a.value=30+Math.round(12*Math.sin(phase*1.9));update();return}
+  }
+  draw()
+ }
+ requestAnimationFrame(renderClock)
+}
 </script>
 <style>
 
@@ -279,4 +342,16 @@ main :is(#from,#to,#log button){background:#062928e6;border-color:#99d9cb66;colo
 @media(min-aspect-ratio:6/5){body main:not(.cover) #story .intro{top:11%;width:33%}body main:not(.cover) h2{font-size:3cqw}main #nav button{font-size:1.38cqw}main #note,main #lead{font-size:1.32cqw;line-height:1.55}}
 @media(max-aspect-ratio:6/5){body main.cover figure{background-position:75% 55%;background-size:auto 124%}body main.cover #story #lakeTitle{font-size:37px}}
 @media(prefers-reduced-motion:no-preference){main #story .intro,main #bench,main .metrics{animation:lessonIn .48s ease-out}@keyframes lessonIn{from{opacity:.4;translate:0 8px}}}
-@media(max-aspect-ratio:6/5){body main.cover #story .intro,body main.cover #story .question{width:auto}body main.cover #story #feedback{font-size:17px}}</style></html>
+@media(max-aspect-ratio:6/5){body main.cover #story .intro,body main.cover #story .question{width:auto}body main.cover #story #feedback{font-size:17px}}
+main.cover figure{isolation:isolate;overflow:hidden}
+body main.cover figure{background:#021715}
+main.cover figure:before{content:'';position:absolute;inset:0;background:linear-gradient(#001812ad,transparent 21%,transparent 78%,#001713b0),url(koi.png) center/cover;z-index:-1}
+@media(min-aspect-ratio:6/5) and (prefers-reduced-motion:no-preference){
+main.cover figure:before{transform-origin:55% 80%;animation:pondLight 9s ease-in-out infinite alternate}
+@keyframes pondLight{from{transform:scale(1)}to{transform:scale(1.055);filter:brightness(1.14)}}}
+@media(max-aspect-ratio:6/5){main.cover figure:before{background-position:80% 60%;background-size:auto 125%}}
+main footer button,#step{font-variant-numeric:tabular-nums}
+main #prompt button{border-radius:6px}
+main.lake:not(.cover) .observer{padding:1em;background:#022722a8;border-radius:6px}
+#watch,#angle{accent-color:#ffd095}
+</style></html>

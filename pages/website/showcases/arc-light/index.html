@@ -9,7 +9,7 @@ figure{position:relative;height:min(54vw,77vh);margin:0;isolation:isolate;backgr
 #sample{display:inline-block;padding:5px 12px;border-radius:4px;font:13px monospace;transition:background .18s}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
-<body><header><strong>物理实验　/　光学</strong><button id="reset">恢复初始位置 ↺</button></header><main><article><small>EXPERIMENT　03</small><h1><b>RGB.</b><br>光的三原色</h1><p id="q"></p><section></section><nav><button>自由混光</button><button>挑战配色</button><button id="why">看原理 ↗</button></nav></article><figure aria-label="可拖动的三束色光"></figure></main><footer><span>拖动光斑改变重叠区域，滑动调节亮度</span><small id="value"></small></footer>
+<body><header><strong>物理实验　/　光学</strong><button id="reset">恢复初始位置 ↺</button></header><main><article><small>EXPERIMENT　03</small><h1><b>RGB.</b><br>光的三原色</h1><p id="q"></p><section></section><nav><button>自由混光</button><button>挑战配色</button><button id="why">看原理</button></nav></article><figure aria-label="可拖动的三束色光"></figure></main><footer><span>拖动光斑改变重叠区域，滑动调节亮度</span><small id="value"></small></footer>
 <script>
 const $=s=>document.querySelector(s),mini=window.frameElement?.dataset.motionCover==='1',names=['红','绿','蓝'],colors=['#f00','#0f0','#00f'],base=[[0,-36],[-31,18],[31,18]],circles=[],inputs=[]
 let quiz=-1,targets=[['黄',[255,255,0]],['青',[0,255,255]],['品红',[255,0,255]],['白',[255,255,255]]],answer=false
