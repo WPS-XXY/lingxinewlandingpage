@@ -11,8 +11,14 @@ footer p{background:#fffefaed;border-radius:14px;padding:12px 18px;font-weight:6
 #tracks{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}#tracks i{width:12px;height:20px;transform:skew(-14deg);background:#ed542a;border:1px solid white;animation:pass .35s}#tracks .hit{background:#13468e}@keyframes pass{from{translate:0 -18px;opacity:.2}}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}}
 </style>
-<body><header><b>❄ ALPINE / 07</b><span id="score">限时穿旗　45 s</span></header><section><h1>SNOW<br><i>LINE.</i></h1><h2>雪线之下</h2></section><div id="flash"></div><footer><p>拖动或按 ← →，带 Linx 穿过旗门</p><button class="action">出发　↗</button></footer><dialog><h1 style="font-size:42px">FINISH!</h1><p></p><button class="action">再滑一次</button></dialog><script type="module" src="snow.js?v=linx"></script><style media="screen" id="art-direction">
+<body><header><b>❄ ALPINE / 07</b><span id="score">限时穿旗　45 s</span></header><section><h1>SNOW<br><i>LINE.</i></h1><h2>雪线之下</h2></section><div id="flash"></div><footer><p>拖动或按 ← →，带 Linx 穿过旗门</p><button class="action"><span>出发</span></button></footer><dialog><h1 style="font-size:42px">FINISH!</h1><p></p><button class="action">再滑一次</button></dialog><script type="module" src="snow.js?v=linx"></script><style media="screen" id="art-direction">
 #score{padding:7px 12px;background:#103651;color:white;border-left:5px solid #f05025;font-variant-numeric:tabular-nums}
+/* Match the slope of the title and give both race controls a short press. */
+.action{background:#d73613;border-radius:14px;box-shadow:0 4px 0 #982708;transition:transform .12s,box-shadow .12s,background-color .12s}
+footer .action span{display:inline-block;letter-spacing:.12em;padding-left:.12em;transform:skewX(-8deg)}
+.action:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+@media(hover:hover){.action:hover{background:#e23b13}}
+.action:active{transform:translateY(3px);box-shadow:0 1px 0 #982708}
 #flash{text-shadow:0 3px 0 #fff9}
 body dialog{background:repeating-linear-gradient(120deg,#ef4c24 0 14px,#fff 14px 28px) top/100% 9px no-repeat,#f2faff;color:#163550;border-radius:4px;border:none}
 body dialog h1{font-size:clamp(26px,4vw,54px);line-height:1.2}
