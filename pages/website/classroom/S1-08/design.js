@@ -7,10 +7,18 @@ if(location.search==='?cover'){
 ;(()=>{
  const shelf=document.querySelector('.evap');shelf.innerHTML=''
  const d=document.createElement('dialog');d.className='life';document.body.append(d)
- for(let [title,shape,copy] of [
- ['晾干的衬衫','<circle cx="170" cy="30" r="24" fill="#f9b20e"/><path d="M95 22C80 7 109 4 103 17L68 37H140L95 22" fill="none" stroke="#754d2c" stroke-width="3"/><path d="M75 26L40 49L56 70L73 61V105H130V61L145 70L162 49L125 26Q100 57 75 26" fill="#188eb4"/><path d="M73 96H130M73 84H130" stroke="#80d9e9" stroke-width="6"/>','湿衣服里的水没有烧开，为什么也能变干？水在常温下就会从表面蒸发，变成看不见的水蒸气。把衣服摊开，通常干得更快。'],
- ['杯外的水珠','<path d="M60 14H140L132 105H68Z" fill="#f9ffff" stroke="#184e6e" stroke-width="4"/><path d="M66 45H134L127 100H73Z" fill="#57bade"/><path d="M90 35L110 24L121 48L101 57Z" fill="white"/><g class="drops" fill="#137da4"><circle cx="63" cy="52" r="6"/><circle cx="137" cy="68" r="7"/><circle cx="84" cy="74" r="5"/></g>','杯子没有漏水，杯壁外的小水珠从哪儿来？空气中的水蒸气碰到冰冷的杯壁，放热凝结成液态水。烧水时看到的白气也是细小的水滴。']
- ]){let b=document.createElement('button');let art='<svg viewBox="0 0 200 120">'+shape+'</svg>';b.innerHTML=art+title+' ↗';shelf.append(b);b.onclick=()=>{d.innerHTML='<button>返回实验</button><h2>'+title+'</h2>'+art+copy;d.firstChild.onclick=()=>d.close();d.showModal()}}
+ for(const [image,title,question,answer,file,author,lic] of [
+ ['drying','晾晒的衣服','没烧开，水也能蒸发吗？','在常温下，衣服表面的水也会蒸发，变成看不见的水蒸气。把衣服摊开能增大蒸发面积，通常干得更快。','Washing_Line,_Iceland.jpg','Drw25','by-sa'],
+ ['window','窗上的水珠','关紧的窗，水珠从哪里来？','空气中的水蒸气接触冷玻璃，放热凝结成小水滴。冰杯外壁也会出现水珠，并不是杯子漏水。烧水时看到的白气也是细小的水滴。','Window_in_Ireland.jpg','Danielclauzier','by']
+ ]){
+ const b=document.createElement('button')
+ const art='<img alt="" src="'+image+'.jpg">'
+ b.innerHTML=art+'<span>'+title+' ↗</span>';shelf.append(b)
+ b.onclick=()=>{
+ d.innerHTML='<figure>'+art+'<figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+file+'">'+author+'</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/'+lic+'/3.0/">CC '+lic.toUpperCase()+' 3.0</a></figcaption></figure><article><button>返回实验</button><h2>'+question+'</h2><details><summary>看解释</summary><p>'+answer+'</p></details></article>'
+ d.querySelector('button').onclick=()=>d.close();d.showModal()
+ }
+ }
 })()
 
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);

@@ -1,0 +1,28 @@
+教育场景 · 图像来源与使用说明
+
+《数星星的孩子》
+夏夜庭院为生成式绘本插画。北斗七星连线用于理解课文中的勺形比喻，方位与角距为教学示意。
+
+《从细胞到生物体》
+牛肺动脉内皮细胞，ImageJ 示例影像，公有领域。蓝色为细胞核，绿色为微管，红色为肌动蛋白丝。颜色来自荧光标记。
+https://commons.wikimedia.org/wiki/File:FluorescentCells.jpg
+红洋葱鳞片叶表皮，Adrian J. Hunter，原始观察倍率 100×，比例尺 200 µm。TIFF 转 JPEG，沿用 CC BY-SA 3.0。
+https://commons.wikimedia.org/wiki/File:Cells_from_a_red_onion_epidermal_peel.tif
+心脏示意图，ZooFari、Rehua。CC BY-SA 3.0。
+https://commons.wikimedia.org/wiki/File:Heart_diagram_zh.svg
+消化系统示意图，Mariana Ruiz、Jmarchn、PhiLiP。公有领域。
+https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_zh-hans.svg
+
+《太阳》
+NASA/SDO and the AIA, EVE, and HMI science teams. AIA 171 Å，极紫外波段伪彩色观测，页面采用静态存档。
+https://sdo.gsfc.nasa.gov/assets/img/latest/latest_2048_0171.jpg
+
+《水的三态变化》
+Washing Line, Iceland，Drw25，CC BY-SA 3.0。
+https://commons.wikimedia.org/wiki/File:Washing_Line,_Iceland.jpg
+Window in Ireland，Danielclauzier，CC BY 3.0。
+https://commons.wikimedia.org/wiki/File:Window_in_Ireland.jpg
+
+许可全文
+https://creativecommons.org/licenses/by-sa/3.0/
+https://creativecommons.org/licenses/by/3.0/

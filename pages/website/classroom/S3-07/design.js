@@ -1,11 +1,3 @@
-(()=>{
-let cells=''
-for(let j=0;j<240;j++){
- let a=j*2.4,r=18*Math.sqrt(j),x=315+Math.cos(a)*r,y=315+Math.sin(a)*r
- cells+='<circle cx="'+x+'" cy="'+y+'" r="'+(8+j%8)+'" fill="url(#nuc)" stroke="#baff9f" stroke-opacity=".4"/>'
-}
-document.querySelector('.slide.cover').insertAdjacentHTML('afterbegin','<svg class="micro" viewBox="0 0 630 630" aria-hidden="true"><defs><radialGradient id="nuc" cx=".35" cy=".36"><stop stop-color="#efffba"/><stop offset=".25" stop-color="#97df61"/><stop offset=".46" stop-color="#79ce93"/><stop offset="1" stop-color="#035545"/></radialGradient></defs><circle cx="315" cy="315" r="306" fill="none" stroke="#527c65" stroke-dasharray="1 6" stroke-width="9"/><g>'+cells+'</g></svg>')
-})()
 ;(()=>{
 const cards=[...document.querySelectorAll('.q-card,.fill-wrap')],nav=document.createElement('div')
 cards[0].parentNode.before(nav)

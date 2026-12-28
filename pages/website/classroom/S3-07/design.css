@@ -12,3 +12,20 @@ body{background:#edf5e9;--green:#006458;--ink:#0a3934}.stage:has(.cover.active){
 [data-name="组织"] .pt{padding:12px 17px;align-self:start}
 [data-name="组织"] .lens{width:330px}
 [data-name="组织"] .pt p{font-size:18px;line-height:1.55}
+.stage:has(.cover.active){background:#010703}
+.slide.cover{background:linear-gradient(90deg,#010703 40%,transparent 72%),url(assets/endothelium.jpg) right center/auto 111% no-repeat;animation:focus 1.2s ease-out}
+@keyframes focus{from{filter:blur(3px)}to{filter:none}}
+.cover .sample{order:4;color:#b2c5bc;font:16px/1.8 system-ui;margin-top:22px}
+.cover .sample a,.scale-note a{color:inherit}
+.cover .sub{font-size:23px;line-height:1.7;max-width:510px}
+.cover h1{font-size:80px}.cover .hint{display:none}
+[data-name="细胞"] .lens,[data-name="组织"] .lens{width:100%;height:auto;aspect-ratio:auto;border:0;border-radius:3px;box-shadow:none}
+[data-name="细胞"] .lens img,[data-name="组织"] .lens img{height:auto;display:block;width:100%;object-fit:contain}
+[data-name="细胞"] .scale-note{font-size:14px}
+[data-name="细胞"] .lens img,[data-name="组织"] .lens img{border-radius:0}
+[data-name="细胞"] .lens:after,[data-name="组织"] .lens:after{top:12px;right:12px;bottom:auto}
+[data-name="细胞"] .scale-note{background:none;color:#135958;letter-spacing:0}
+.scope figcaption a{color:inherit}
+.scope .lens.tint:has([src$=".svg"]){width:100%;height:448px;aspect-ratio:auto;border:none;background:white}
+.scope .lens.tint img[src$=".svg"]{background:white;width:100%;height:100%;padding:10px}
+.scope .lens.tint:after{right:10px;bottom:10px}

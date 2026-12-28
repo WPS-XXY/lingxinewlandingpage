@@ -1,4 +1,4 @@
-document.body.insertAdjacentHTML('beforeend',`<svg class="solar" viewBox="0 0 700 700"><defs><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="6" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="23"/><feBlend in2="noise" mode="multiply"/></filter><radialGradient id="gas" cx=".4" cy=".4" r=".6"><stop stop-color="#fff8a3"/><stop offset=".76" stop-color="#ffad28"/><stop offset=".96" stop-color="#ff5109"/><stop offset="1" stop-color="#ffdb7f"/></radialGradient><clipPath id="disk"><circle cx="350" cy="350" r="270"/></clipPath></defs><circle cx="350" cy="350" r="271" fill="url(#gas)"/><g clip-path="url(#disk)"><circle cx="350" cy="350" r="273" fill="url(#gas)" filter="url(#f)"/></g><circle cx="350" cy="350" r="310" stroke="#ffbe6877" stroke-dasharray="2 8" fill="none"/></svg>`)
+document.body.insertAdjacentHTML('beforeend','<figure class="solar"><img src="sdo.jpg" alt="太阳动力学天文台拍摄的日冕"><figcaption>太阳日冕　·　极紫外 171 Å 伪彩色影像　<a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener">NASA / SDO · AIA ↗</a></figcaption></figure>')
 ;(()=>{
 const stage=document.querySelector('.stage')
 function fit(){

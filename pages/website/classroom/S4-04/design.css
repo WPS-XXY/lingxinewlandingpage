@@ -2,3 +2,19 @@
 .lesson-title{left:14%;top:7%}.lesson-title .unit{font-size:18px}.lesson-title h1{font-size:58px}#yard,#grandma,#kid{opacity:1}.char-box svg{position:absolute;inset:0}
 
 #subtitle-text{font-family:STKaiti,serif;font-weight:600}#nightLights{animation:lampGlow 4s infinite alternate}@keyframes lampGlow{to{opacity:.45}}#dipper .star.lit:not(.polaris) .halo{animation:watchStar 6s infinite var(--lag)}@keyframes watchStar{0%,18%,100%{opacity:.25}8%{opacity:1}}
+.sky{background:linear-gradient(180deg,#020d2752,transparent 36%,transparent 73%,#03122cb0),url(summer.jpg) center/cover}
+#yard,#grandma,#kid,.moon{display:none}
+.lesson-title{left:11%;top:19%;text-shadow:0 3px 17px #02112e}
+.lesson-title .unit{font:20px system-ui;color:#fff5dd;letter-spacing:4px}
+.lesson-title h1{font-size:74px;letter-spacing:5px}
+#dipper .star:not(.polaris) .core{opacity:.85;filter:drop-shadow(0 0 5px #ffce68)}
+.intro #dipper .star:not(.polaris) .rays{animation:shine 4.5s ease-in-out var(--lag) infinite;opacity:.7}
+.intro #dipper .star:not(.polaris) .halo{opacity:.54}
+.intro #dipper-line{animation:connect 4.5s ease-in-out infinite;stroke-width:2}
+@keyframes shine{0%,34%,100%{transform:scale(.82);opacity:.72}12%{transform:scale(1.8);opacity:1}}
+@keyframes connect{0%{stroke-dashoffset:.85}60%,86%{stroke-dashoffset:0;opacity:.93}100%{stroke-dashoffset:0;opacity:0}}
+.paused *{animation-play-state:paused!important}
+#dipper text{paint-order:stroke;stroke:#052450;stroke-width:4}
+#bubble-inner{filter:drop-shadow(0 2px 12px #061736)}
+.subtitle{bottom:79px;width:max-content;max-width:80%;border:0;background:#04132bcc}
+.subtitle:has(p:empty){display:none}.intro .subtitle{display:none}

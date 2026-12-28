@@ -177,11 +177,11 @@ async function timeline() {
   const t = token;
   clearSubtitle();
 
-  await wait(2200); if (dead(t)) return;              // 夜空与星光渐现
+  $('#stage').classList.add('intro');
   show('#lesson-title');
-  await wait(2300); if (dead(t)) return;              // 课题浮现
-  show('#yard'); show('#grandma'); show('#kid');
-  await wait(1900); if (dead(t)) return;              // 院子里的孩子和奶奶
+  if (location.search.includes('cover')) return;
+  await wait(3750); if (dead(t)) return;
+  $('#stage').classList.remove('intro');
 
   // 句1：星星像珍珠
   if (await line(
@@ -276,13 +276,13 @@ function reset() {
 }
 
 $('#btn-play').addEventListener('click', () => {
-  state.paused = !state.paused;if(state.paused)audio.pause();else if(audio.src&&state.voiceOn&&!audio.ended)audio.play().catch(()=>{});
+  state.paused = !state.paused;$('#stage').classList.toggle('paused',state.paused);if(state.paused)audio.pause();else if(audio.src&&state.voiceOn&&!audio.ended)audio.play().catch(()=>{});
   $('#btn-play').textContent = state.paused ? '▶' : '⏸';
   $('#btn-play').setAttribute('aria-label', state.paused ? '播放' : '暂停');
   if (state.paused) stopSpeak();
 });
 $('#btn-replay').addEventListener('click', () => {
-  reset();
+  reset();$('#stage').classList.remove('paused');
   state.paused = false;
   $('#btn-play').textContent = '⏸';
   $('#btn-play').setAttribute('aria-label', '暂停');
@@ -296,5 +296,5 @@ $('#btn-voice').addEventListener('click', () => {
 });
 
 /* 自动开始（视觉部分；TTS 在首次交互后生效） */
-setTimeout(() => { timeline(); }, 600);
+timeline();
 })();
