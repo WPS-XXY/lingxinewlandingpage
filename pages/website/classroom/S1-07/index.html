@@ -187,7 +187,7 @@
     .ring-anim,.halo{animation:none;}
   }
 </style>
-<link rel="stylesheet" href="design.css"></head>
+<link rel="stylesheet" href="design.css?v=layout1230"></head>
 <body>
 <header class="top">
   <div class="brand">
@@ -237,9 +237,9 @@
             <line x1="-168" y1="-172" x2="-151" y2="-130" class="leader"/>
             <circle cx="-151" cy="-130" r="2.6" class="leader-dot"/>
             <text x="-185" y="-185" class="plabel-text orange">外圈刻度</text>
-            <line x1="90" y1="-108" x2="86" y2="-136" class="leader"/>
+            <line x1="76" y1="-85" x2="78" y2="-122" class="leader"/>
             <circle cx="86" cy="-136" r="2.6" class="leader-dot"/>
-            <text x="97" y="-93" class="plabel-text slate">内圈刻度</text>
+            <text x="71" y="-72" class="plabel-text slate">内圈刻度</text>
           </g>
         </g>
       </g>
@@ -255,8 +255,8 @@
         <text id="degLabel" x="502.5" y="366.2" class="deg-label" opacity="0">50°</text>
         <g id="gAngleLabels" opacity="0">
           <text x="402" y="441" class="side-label ink">顶点</text>
-          <text x="595" y="377" class="side-label red">红边</text>
-          <text x="516" y="256" class="side-label blue">蓝边</text>
+          <text x="735" y="373" class="side-label red">红边</text>
+          <text x="613" y="134" class="side-label blue">蓝边</text>
         </g>
       </g>
 
@@ -351,7 +351,7 @@
   for (var d2 = 0; d2 <= 180; d2 += 10){
     var po = polar(0, 0, 196, d2);
     mk('text', {x:po.x, y:po.y, 'class':'num-outer'}, gNums, String(d2));
-    var pi = polar(0, 0, 170, d2);
+    var pi = polar(0, 0, 155, d2);
     mk('text', {x:pi.x, y:pi.y, 'class':'num-inner'}, gNums, String(180 - d2));
   }
 
@@ -371,7 +371,7 @@
   for (var d4 = 30; d4 <= 70; d4 += 10){
     var po4 = polar(V.x, V.y, 196, d4);
     mk('text', {x:po4.x, y:po4.y, 'class':'num-outer'}, lensScene, String(d4));
-    var pi4 = polar(V.x, V.y, 170, d4);
+    var pi4 = polar(V.x, V.y, 155, d4);
     mk('text', {x:pi4.x, y:pi4.y, 'class':'num-inner'}, lensScene, String(180 - d4));
   }
   // 外圈 50 高亮 + 对勾；内圈 130 虚线圈提示"不读它"
@@ -599,5 +599,5 @@
   setTimeout(function(){ if (my === runId && step === 1) SCRIPTS[1](); }, 500);
 })();
 </script>
-<script src="design.js"></script></body>
+<script src="design.js?v=layout1230"></script></body>
 </html>

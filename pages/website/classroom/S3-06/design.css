@@ -29,3 +29,7 @@ body.on-cover .nav{background:transparent}body.on-cover .nav-btn{background:#fff
 .slide .guess-grid{mix-blend-mode:multiply}
 .cover .cover-kicker{order:0}.cover .cover-title{order:0}.cover .cover-kicker{display:none}
 .slide.cover:before{order:-2}.cover .cover-kicker{display:block;order:-1}
+.guess-card .face-zi{gap:32px}
+.guess-card .face-zi i{font-size:28px;letter-spacing:2px;line-height:1.4}
+.slide .zi-main{gap:16px}
+.slide .zi-py{font-size:25px;line-height:1.4;color:#554936}

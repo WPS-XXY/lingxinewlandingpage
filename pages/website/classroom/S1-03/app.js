@@ -107,9 +107,9 @@ function buildPlane() {
 
   // 空状态提示
   const empty = el('g', { id: 'emptyNote' }, svg);
-  const t1 = el('text', { x: CX, y: CY - 12, 'text-anchor': 'middle', class: 'empty-note' }, empty);
+  const t1 = el('text', { x: CX + 145, y: CY - 143, 'text-anchor': 'middle', class: 'empty-note' }, empty);
   t1.textContent = '点击坐标系中的任意位置';
-  const t2 = el('text', { x: CX, y: CY + 14, 'text-anchor': 'middle', class: 'empty-note' }, empty);
+  const t2 = el('text', { x: CX + 145, y: CY - 116, 'text-anchor': 'middle', class: 'empty-note' }, empty);
   t2.textContent = '放置点 P 并观察它的对称点';
 }
 

@@ -5,3 +5,5 @@ body{background:#ffefca}.top{background:#1c3251;color:white}.top *{color:white}.
 #s3 #unrollStage{max-height:499px}#s3{padding-block:5px}
 #s4 .shot .ph{aspect-ratio:auto;height:170px}#s4 .shot img{object-fit:contain}#s4 .wall{gap:10px}#s6 .steps{gap:6px}#s6 .step{padding:7px 14px}#s6 .step .st{line-height:1.43}#s6 .record{padding:12px 16px}#s6 .frow{margin-bottom:7px}#s6 .summary{display:flex;align-items:center;gap:15px;margin-top:9px;padding:10px 16px}#s6 .summary h3{margin:0;white-space:nowrap}#s6 .summary .key{padding:7px 10px}#s6 .keys{gap:7px}#s6 .lead{margin-bottom:6px}
 #s4 .shot .ph{height:142px;background:#fff9e9}#s4 .lead{margin:7px 0!important}#s4 .slide-head{margin:0}#s4 .shot .cap{padding:6px 15px}#s4 .shot img{transition:transform .5s}#s4 .shot:hover img{transform:scale(1.12)}
+header.top{background:#183453;padding-block:9px}
+footer.credit{position:fixed;bottom:0;left:22px;height:65px;padding:0;display:flex;align-items:center;max-width:31vw;color:#655a4c;font-size:14px;text-align:left;z-index:31}
