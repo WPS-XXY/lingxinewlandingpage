@@ -44,8 +44,17 @@
 .wb-route>div+div div{padding:0 8px;line-height:24px;color:#626b6b;border-radius:5px}
 .dual-demo:not([data-step="5"]) .wb-route>div+div div:first-child,.dual-demo[data-step="5"] .wb-route>div+div div:nth-child(2){color:#176254;background:#e0f0e9;font-weight:600}
 .dual-demo[data-step="5"] .wb-route .wb-dali{background-image:linear-gradient(0deg,#092b36a1,transparent),url(../showcases/21/assets/img/day2-xizhou.jpg);animation:selectCells .45s both}
-#wbExample{border:0;background:transparent;color:#434b55;font-size:13px;font-weight:500;line-height:36px;white-space:nowrap;padding:0;cursor:pointer}
-#wbExample:hover{text-decoration:underline;text-underline-offset:4px}
+#wbCta,#wbExample{white-space:nowrap;justify-content:center;line-height:20px}
+#wbCta svg,#wbExample svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#wbCta[aria-expanded=true] svg{transform:rotate(180deg)}
+#wbExample{display:inline-flex;align-items:center;gap:3px;border:0;border-radius:9px;background:transparent;
+  font-size:13px;font-weight:500;height:36px;padding:0 8px;cursor:pointer}
+#webBannerCard #wbExample:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+#wbCta:focus-visible,#wbExample:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  #wbCta svg,#wbExample svg{transition:transform .16s ease}
+  #wbExample:hover svg{transform:translateX(2px)}
+}
 #wbDots .wb-dot{height:21px;margin:-9px 0;background:transparent;overflow:visible}
 #wbDots .wb-dot:before,#wbCarousel #wbDots .wb-dot.active:after{content:"";position:absolute;inset:9px 0;border-radius:3px}
 #wbDots .wb-dot:before{background:#ddd}
@@ -55,7 +64,8 @@
   #wbCarousel .web-banner-card{grid-template-rows:1fr 156px;gap:4px;padding:16px 18px 9px}
   #wbCarousel .web-banner-head{gap:4px;margin-bottom:6px}
   #wbCarousel .web-banner-desc{margin-bottom:12px}
-  #wbCarousel .web-banner-actions{gap:9px}
+  #wbCarousel .web-banner-actions{gap:4px}
+  #wbExample{padding:0 4px}
   #wbCarousel .web-banner-cta{padding:0 11px}
 }
 .dual-demo .pointer{position:absolute;top:0;left:0;width:14px;height:19px;transition:transform .45s ease;filter:drop-shadow(0 1px 1px #fff)}

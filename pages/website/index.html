@@ -176,7 +176,7 @@
       background:#eef3ff;color:var(--blue);
     }
     .web-banner-desc{margin:0 0 18px;font-size:13px;line-height:21px;color:var(--t2)}
-    .web-banner-actions{position:relative;display:inline-flex;align-items:center;gap:14px}
+    .web-banner-actions{position:relative;display:inline-flex;align-items:center;gap:8px}
     .web-banner-cta{
       height:34px;padding:0 16px;border-radius:10px;background:#0d0d0d;color:#fff;
       font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;
@@ -217,7 +217,6 @@
     #wbFileMenu .wb-cta-item{min-height:36px;font-size:14px}
     #wbFileMenu .wb-cta-item:is(:hover,:focus-visible){background:#f4f4f6}
     #wbFileMenu .wb-cta-item img{width:16px;height:16px;border:0;border-radius:0}
-    .wb-cta-clip{width:12px;height:12px;flex:none;opacity:.85;filter:invert(1)}
     #cloudDocumentPicker{width:min(740px,calc(100% - 32px));padding:0;border:1px solid #e4e0d7;border-radius:16px;color:#191917;background:#fff;box-shadow:0 18px 70px #0003}
     #cloudDocumentPicker::backdrop{background:#18181555}
     .cloud-picker-head,.cloud-picker-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
@@ -739,7 +738,7 @@
     #tplModalClone:disabled{opacity:.6}
   </style>
 <link rel="stylesheet" href="../embedded.css">
-<link rel="stylesheet" href="assets/banner-demo.css">
+<link rel="stylesheet" href="assets/banner-demo.css?v=actions4">
 <link rel="stylesheet" href="assets/campaign.css">
 <script src="assets/banner-demo.js?v=copy3"></script>
 
@@ -931,8 +930,14 @@
                   </div>
                   <p class="web-banner-desc" id="wbDesc">导入 Excel 表格，按季度筛选数据，直观对比营收与利润变化</p>
                   <div class="web-banner-actions">
-                    <button type="button" class="web-banner-cta" id="wbCta" aria-expanded="false" aria-controls="wbFileMenu">创建看板</button>
-                    <button type="button" id="wbExample">看经营看板 ↗</button>
+                    <button type="button" class="web-banner-cta" id="wbCta" aria-expanded="false" aria-controls="wbFileMenu">
+                      <span>创建看板</span>
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+                    </button>
+                    <button type="button" id="wbExample">
+                      <span>看经营看板</span>
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+                    </button>
                     <div class="wb-cta-menu" id="wbFileMenu" aria-label="选择文件来源">
                       <button type="button" class="wb-cta-item" data-pick="本地文件"><img src="assets/banner/attachment-monitor.svg" alt="">本地文件</button>
                       <button type="button" class="wb-cta-item" data-pick="本地文件夹"><img src="assets/banner/attachment-folder.svg" alt="">本地文件夹</button>
@@ -2263,9 +2268,9 @@
       $('#wbTitle').textContent = item.title;
       $('#wbBadge').textContent = item.badge;
       $('#wbDesc').textContent = item.desc;
-      $('#wbExample').textContent = item.example+' ↗';
+      $('#wbExample span').textContent = item.example;
       wbCta.setAttribute('aria-controls',idx===2?'wbCtaMenu':'wbFileMenu');
-      wbCta.innerHTML = item.cta + (idx!==2 ? '<img class="wb-cta-clip" src="assets/banner/attachment-paperclip.svg" alt="">' : '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      wbCta.querySelector('span').textContent = item.cta;
       drawDemo(idx, reduced.matches ? 7000 : 0);
     }
     function playBanner(now) {
