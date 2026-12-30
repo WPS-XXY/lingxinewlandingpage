@@ -280,7 +280,7 @@ svg text{font-family:var(--font-sans)}
   .p-count{display:none}
 }
 </style>
-<link rel="stylesheet" href="design.css"></head>
+<link rel="stylesheet" href="design.css?v=review22"></head>
 <body>
 <noscript><p style="padding:24px">本课件需要启用 JavaScript 才能翻页和演示实验动画。</p></noscript>
 <main class="deck">
@@ -429,7 +429,7 @@ svg text{font-family:var(--font-sans)}
             <text x="150" y="74" font-size="20" fill="#1f3a5f" font-weight="600">同一高度 h</text>
             <text x="120" y="235" font-size="19" fill="#1f3a5f">斜面</text>
             <rect id="surfRect" x="320" y="280" width="660" height="24" fill="url(#patTowel)" stroke="#a8926b" stroke-width="2"/>
-            <text id="surfLabel" x="336" y="330" font-size="20" fill="#6f675a" font-weight="600">毛巾表面（阻力大）</text>
+            <text id="surfLabel" x="190" y="336" font-size="20" fill="#6f675a" font-weight="600">毛巾表面（阻力大）</text>
             <line x1="320" y1="278" x2="980" y2="278" stroke="#1f3a5f" stroke-width="0"/>
             <g id="markers"></g>
             <g id="cart4">
@@ -846,7 +846,7 @@ function run4(){
         ln.setAttribute('x1',stopX);ln.setAttribute('y1',262);ln.setAttribute('x2',stopX);ln.setAttribute('y2',278);
         ln.setAttribute('stroke','#d97b06');ln.setAttribute('stroke-width','3');
         var tx=document.createElementNS(ns,'text');
-        tx.setAttribute('x',stopX);tx.setAttribute('y',254);tx.setAttribute('font-size','17');
+        tx.setAttribute('x',stopX);tx.setAttribute('y',177);tx.setAttribute('font-size','17');
         tx.setAttribute('fill','#d97b06');tx.setAttribute('font-weight','700');tx.setAttribute('text-anchor','middle');
         tx.textContent='停';
         markers.appendChild(ln);markers.appendChild(tx);
@@ -855,7 +855,7 @@ function run4(){
   }
   up2.then(function(){
     if(!tk.cancelled){
-      setCart4(TOP4.x,TOP4.y,SLOPE_DEG);
+      if(s.dist===Infinity)setCart4(TOP4.x,TOP4.y,SLOPE_DEG);
       var row=document.getElementById(s.row);
       row.classList.add('tested');
       row.querySelector('.r-res').innerHTML='<b>'+s.res+'</b>';
@@ -934,5 +934,5 @@ QUIZ.forEach(function(qz,qi){
 updateScore();
 })();
 </script>
-<script src="design.js"></script></body>
+<script src="design.js?v=review22"></script></body>
 </html>

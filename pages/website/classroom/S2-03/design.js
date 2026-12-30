@@ -20,3 +20,19 @@ ok.onclick=()=>{
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
 let board=$('#board');function draw(){let r=board.getBoundingClientRect();if(!r.width)return;$('.thread')?.remove();svg(board,'<svg class="thread" width="100%" height="100%"></svg>');all('#wordsCol .matched').forEach((w,i)=>{let p=all('#picsCol .matched').find(t=>t.dataset.word===w.dataset.word);if(!p)return;let a=w.getBoundingClientRect(),b=p.getBoundingClientRect(),x=a.right-r.left,y=a.top+a.height/2-r.top,u=b.left-r.left,v=b.top+b.height/2-r.top,c=['#ea572e','#206cb5','#07765d','#953994'][i];svg($('.thread'),'<path pathLength="1" fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round" d="M'+x+' '+y+' C'+(x+65)+' '+y+' '+(u-65)+' '+v+' '+u+' '+v+'"/>')})}for(let e of all('#wordsCol,#picsCol'))new MutationObserver(()=>requestAnimationFrame(draw)).observe(e,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new ResizeObserver(draw).observe(board)
 })()
+
+;document.body.insertAdjacentHTML('beforeend','<a class="credit22" target="_blank" rel="noopener" href="../classroom-image-credits.txt">图片来源与许可 ↗</a>')
+;(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const label=document.querySelector('.demo-card.word'),photo=document.querySelector('.demo-card.pic img')
+ const words=[['cat','tabby'],['dog','dog'],['fish','fish'],['bird','robin']]
+ let n=0
+ setInterval(async()=>{
+   if(document.hidden||!label.offsetWidth)return
+   const [word,name]=words[(n+1)%words.length],pic=new Image()
+   pic.src=name+'.jpg'
+   try{await pic.decode()}catch{return}
+   n=(n+1)%words.length;label.textContent=word;photo.src=pic.src
+   photo.animate([{opacity:.45,scale:.94},{opacity:1,scale:1}],{duration:390})
+ },3600)
+})()

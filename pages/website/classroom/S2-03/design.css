@@ -2,3 +2,17 @@ body{background:#fff6db;--primary:#ff5f36;--primary-deep:#b43517}.topbar{backgro
 .hero h1{font-size:68px;text-wrap:initial}.hero .hl:before{content:"";display:block}.hero .topics{font-size:15px}.demo-row .demo-check{right:82px;top:110px}
 
 #board{position:relative;column-gap:150px}.thread{position:absolute;inset:0;pointer-events:none;overflow:visible}.thread path{stroke-dasharray:1;animation:tie .55s ease-out}@keyframes tie{from{stroke-dashoffset:1}}#board .matched{opacity:.86!important}.word-txt{font:800 36px Georgia}
+
+
+.demo-row .demo-card.pic{padding:10px;background:white;overflow:hidden}
+.demo-card.pic img{width:100%;height:100%;object-fit:cover;border-radius:10px;object-position:50% 32%}
+#board:has(.card img){grid-template-columns:1fr 222px;column-gap:235px;max-width:830px;margin:auto}
+#board:has(.card img) .card{height:123px;min-height:0;padding:4px}
+#picsCol img{height:109px;width:100%;object-fit:contain;border-radius:9px;pointer-events:none}
+#picsCol .card:has(img){background:#fff}
+#board .card.matched img{animation:printed .42s}
+@keyframes printed{from{scale:.88}}
+.credit22{position:fixed;right:28px;bottom:16px;font-size:15px;color:#62482a}
+
+#board:has(.card img) .word-txt{font-size:36px}#board #picsCol .card:has(img){background:#fff}#board #picsCol .card.matched:has(img){background:#e3f6dd}
+.demo-row .demo-card.word{font-size:83px}.demo-card.pic img:not([src*="tabby"]){object-fit:contain;background:white}

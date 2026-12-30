@@ -4,3 +4,12 @@ body{background:#e9f5f2}.cover h1{font-size:58px;color:#00594e}.cover .thin{disp
 .apparatus{cursor:zoom-in;background:#fcfbf3}.annot-t{font-weight:700}.scopeSheet{padding:22px 36px;background:#fffdf5;color:#034f46;border:none;margin:auto;width:1060px}.scopeSheet::backdrop{background:#042823cb}.scopeSheet button{float:right;background:#105548;color:white;padding:12px 24px;font-size:21px;border:none}.scopeSheet .apparatus{width:100%!important;height:580px!important;max-height:none!important;cursor:zoom-out}.scopeSheet p{font-size:21px}
 
 #p2 .grid-2 .card{border:0;border-top:7px solid #663969;background:#fbf7ff;border-radius:0}#p2 .grid-2 .card+div{border-color:#187c7c;background:#f2fcff}#p2 .expr{padding:22px 8px;font-size:23px}#p2 .expr-arrow{animation:showarrow 1s ease-out}@keyframes showarrow{from{clip-path:inset(0 100% 0 0)}}
+
+
+.demo-steps li.current{border-color:#0e6966;background:#085754;color:white}
+.demo-steps li.current .sn{color:#153c3c;background:#ffcd74}
+.demo-steps li.done .sn{color:#0d544e;background:#bce4d2}
+.demo-steps li{transition:background .22s,color .22s}
+.demo-status{border-left:6px solid #cb6c19;font-size:20px}
+.demo-tab.active{box-shadow:inset 0 -4px #e5a13e}
+.scopeSheet::backdrop{background:#071f20bf}

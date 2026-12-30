@@ -2,3 +2,10 @@
 ;(()=>{let d=document.createElement('dialog');d.style='margin:auto;padding:32px;max-width:1060px';d.innerHTML='<button class="btn">返回</button>';document.body.append(d);d.append(document.querySelector('.notes'),document.querySelector('footer'));let b=document.createElement('button');b.className='btn';b.textContent='易错点';document.querySelector('.tabs').after(b);b.onclick=()=>d.showModal();d.firstChild.onclick=()=>d.close();d.onkeydown=e=>e.stopPropagation()})()
 
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);})()
+
+;document.querySelectorAll('dialog form').forEach(f=>{
+const input=f.querySelector('input'),out=f.querySelector('output');
+out.setAttribute('aria-live','polite');
+f.addEventListener('submit',()=>f.dataset.ok=out.value==='正确！'?'yes':'no');
+input.oninput=()=>{out.value='';delete f.dataset.ok}
+})

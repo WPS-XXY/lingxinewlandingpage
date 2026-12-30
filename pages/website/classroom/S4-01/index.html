@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>《太阳》说明文交互讲解 · 统编版语文五年级上册第五单元</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="design.css"></head>
+<link rel="stylesheet" href="design.css?v=review22"></head>
 <body>
 
 <header class="course-head">
@@ -65,30 +65,15 @@
           <!-- 距离虚线（JS 动画延伸） -->
           <line class="dist-line" x1="112" y1="120" x2="112" y2="120" stroke="#ffcf5c" stroke-width="4" stroke-dasharray="16 12" stroke-linecap="round"/>
           <!-- 地球 -->
-          <g class="fig-earth">
-            <circle cx="72" cy="120" r="30" fill="#6fb3e0"/>
-            <path d="M56 108 q10 -8 22 -4 q10 4 6 12 q-14 6 -28 -8z" fill="#8fd0f4" opacity=".8"/>
-            <circle cx="72" cy="120" r="30" fill="none" stroke="#a8d8f8" stroke-width="2"/>
-          </g>
+          <g class="fig-earth"><clipPath id="crop-earth"><circle cx="72" cy="120" r="35"/></clipPath><image href="earth.jpg" x="37" y="85" width="70" height="70" clip-path="url(#crop-earth)"/></g>
           <text class="fig-label" x="72" y="188" text-anchor="middle">地球</text>
           <!-- 太阳 -->
-          <g class="fig-sun">
-            <circle cx="900" cy="120" r="62" fill="url(#sunGrad)"/>
-            <g stroke="#ffc233" stroke-width="4" stroke-linecap="round">
-              <line x1="900" y1="34" x2="900" y2="12"/>
-              <line x1="900" y1="206" x2="900" y2="228"/>
-              <line x1="814" y1="120" x2="792" y2="120"/>
-              <line x1="900" y1="62" x2="914" y2="48"/>
-              <line x1="900" y1="178" x2="914" y2="192"/>
-              <line x1="944" y1="76" x2="956" y2="64"/>
-              <line x1="944" y1="164" x2="956" y2="176"/>
-            </g>
-          </g>
+          <g class="fig-sun"><clipPath id="crop-sun"><circle cx="900" cy="120" r="84"/></clipPath><image href="sdo.jpg" x="816" y="36" width="168" height="168" clip-path="url(#crop-sun)"/></g>
           <text class="fig-label" x="900" y="256" text-anchor="middle" fill="#ffc233">太阳</text>
           <text class="fig-flag" x="492" y="86" text-anchor="middle">约 1.5 亿千米</text>
         </svg>
       </div>
-      <p class="side-fact">日夜不停地<em>步行</em>，约要走 <b>3500 年</b>；坐<em>飞机</em>，也要飞 <b>二十几年</b>。<span class="tag-example tag-inline">教学例句</span></p>
+      <p class="side-fact">日夜不停地<em>步行</em>，约要走 <b>3500 年</b>；坐<em>飞机</em>，也要飞 <b>二十几年</b>。<span class="tag-example tag-inline">大小和距离不按比例</span></p>
     </div>
 
     <div class="step" data-step="2">
@@ -328,6 +313,6 @@
 
 <div class="sr-live" aria-live="polite" id="liveRegion"></div>
 
-<script src="app.js"></script>
-<script src="design.js"></script></body>
+<script src="app.js?v=review22"></script>
+<script src="design.js?v=review22"></script></body>
 </html>

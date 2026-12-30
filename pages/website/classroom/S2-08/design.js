@@ -12,3 +12,8 @@ const line=document.createElement('div');line.className='quoteEn';head.after(lin
 section.addEventListener('click',e=>{let el=e.target.closest('.opt');if(el)line.textContent=el.lastElementChild.textContent.trim()})
 new MutationObserver(()=>line.textContent='').observe(head,{childList:true})
 })()
+
+;(()=>{
+const line=document.querySelector('.quoteEn');
+new MutationObserver(()=>{if(line.textContent)line.animate([{opacity:.3,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:270})}).observe(line,{childList:true})
+})()

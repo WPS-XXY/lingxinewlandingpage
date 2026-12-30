@@ -12,3 +12,8 @@ cards.forEach((c,i)=>{
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
 all('.lens').forEach(e=>{if(!e.querySelector('img'))return;e.style.position='relative';e.title='点击放大，再次点击还原';let drag=false,x,y;function move(t){let r=e.getBoundingClientRect();e.querySelector('img').style.transformOrigin=(t.clientX-r.left)/r.width*100+'% '+(t.clientY-r.top)/r.height*100+'%'}e.onpointerdown=t=>{drag=false;x=t.clientX;y=t.clientY;e.setPointerCapture(t.pointerId)};e.onpointermove=t=>{if(e.hasPointerCapture(t.pointerId)&&Math.hypot(x-t.clientX,y-t.clientY)>6){drag=true;e.classList.add('focused');move(t)}};e.onclick=t=>{t.stopPropagation();if(!drag){move(t);e.classList.toggle('focused')}}})
 })()
+
+;document.querySelectorAll('.lens:has(img)').forEach(el=>{
+el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',el.querySelector('img').alt+'，放大或还原');
+el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();el.classList.toggle('focused');el.querySelector('img').style.transformOrigin='center'}}
+})

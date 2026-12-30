@@ -18,3 +18,15 @@
 #bubble-inner{filter:drop-shadow(0 2px 12px #061736)}
 .subtitle{bottom:79px;width:max-content;max-width:80%;border:0;background:#04132bcc}
 .subtitle:has(p:empty){display:none}.intro .subtitle{display:none}
+
+
+#subtitle-text .seg{color:#e8edf5;text-shadow:0 2px 4px #031638}
+#subtitle-text .seg.on{color:#ffdd83;background:linear-gradient(#ffd676,#ffd676) no-repeat left bottom/100% 2px;padding-bottom:4px;animation:readAlong .44s ease}
+@keyframes readAlong{from{background-size:0 2px}}
+#subtitle-text .sep{opacity:.5}
+#subtitle-text{line-height:1.7;text-wrap:balance}
+.char-card.tracing .pinyin{color:#ffdd83;font-weight:700}
+#stage.paused .controls #btn-play{background:#ffd97c;color:#14243e}
+#stage.paused #subtitle-text .on{animation-play-state:paused}
+
+.char-card .char-note{color:#fff2d1;font-size:16px}.char-card.tracing svg path{animation-name:traceBrighter}@keyframes traceBrighter{to{fill:#ff846e}}

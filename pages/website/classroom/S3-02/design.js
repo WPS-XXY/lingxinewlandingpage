@@ -18,3 +18,11 @@ let m=$('#markers'),v=m.ownerSVGElement;svg(v,'<g id="landings"/>');new Mutation
 })()
 
 
+
+;(()=>{
+const car=document.querySelector('#cart4'),track=document.querySelector('#markers');
+track.insertAdjacentHTML('beforebegin','<line id="distance22" x1="320" x2="320" y1="279" y2="279" stroke="#eb7b25" stroke-width="6"/>');
+const trace=document.querySelector('#distance22');
+new MutationObserver(()=>{const pos=car.transform.baseVal.getItem(0).matrix.e;trace.setAttribute('x2',Math.max(320,Math.min(980,pos)))})
+.observe(car,{attributes:true,attributeFilter:['transform']})
+})()

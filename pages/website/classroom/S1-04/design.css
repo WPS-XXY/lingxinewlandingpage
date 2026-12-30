@@ -5,3 +5,16 @@ main{zoom:.88}.topbar{padding-block:8px}
 .negative .axisNew{height:147px}.stage-panel.negative .stage-note{margin:2px}
 
 .axisNew{background:#102239!important;border-radius:12px}.axisNew circle{stroke:#fff;stroke-width:2}.ineq{letter-spacing:4px}.op-btn{font-size:24px!important}
+
+
+#feedback .fb-rule{background:#17344b;color:#fff4bf;font-weight:650;padding:9px 14px;border-radius:4px}
+#feedback .fb-error{border-inline-start:5px solid #ae3928;padding:10px;color:#972714;background:#fff4ec}
+#history li:first-child{border-left:4px solid #255c89;background:#edf6ff;padding-left:12px;animation:recordStep .3s}
+@keyframes recordStep{from{translate:0 -8px;opacity:.2}}
+#ineqSign.flash-flip{background:#ffe293;color:#8e2a12;border-radius:8px}
+.op-btn.is-active{box-shadow:inset 0 -5px #f3b43d}
+
+
+.foot{margin-block:4px;padding-block:3px}#feedback .fb-rule{margin:4px 0;padding:6px 12px}
+.history-panel #history{max-height:145px;scrollbar-gutter:stable}.history-panel li{flex-shrink:0}.foot{max-width:1370px;line-height:1.5}
+.history-panel #history{max-height:142px;gap:6px;scroll-snap-type:y mandatory}.history-panel .h-item{min-height:68px;scroll-snap-align:start;box-sizing:border-box}.history-panel .h-change{overflow:visible;white-space:normal;overflow-wrap:anywhere}

@@ -403,6 +403,9 @@ function byId(id) { return document.getElementById(id); }
       txt(gDyn, B.x + 26, B.y - 10, 'B', 'sv-term', null, 'middle', COLORS.grn);
       txt(gDyn, A.x - 26, A.y - 10, 'A', 'sv-term', null, 'middle', COLORS.grn);
     }
+    const reverse=mode==='reversed';
+    byId('p3Rev').setAttribute('aria-pressed',String(reverse));
+    byId('p3Eq').textContent=reverse?'B → O → A　光路可逆':'∠r = ∠i ✔';
     byId('p3i').textContent = Math.round(angle) + '°';
     byId('p3r').textContent = Math.round(angle) + '°';
   }

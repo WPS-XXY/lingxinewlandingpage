@@ -31,3 +31,9 @@ body{background:#ecf6fb;color:#092f4b;--blue-deep:#003859;--blue:#006982}
 #cycle-svg canvas{width:100%;height:100%}
 .hero .lead{animation:ask 1.5s ease-out}
 @keyframes ask{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+
+#weather{isolation:isolate;overflow:hidden}
+#weather:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,#001832ed),var(--view) center/cover;z-index:-1;transition:opacity .55s;opacity:0}
+#weather.field:before{opacity:1}
+#weather small{font:17px/1.5 system-ui;letter-spacing:1px;margin-bottom:13px}

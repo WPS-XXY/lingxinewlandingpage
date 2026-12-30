@@ -187,7 +187,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 20px 8px;display:grid;grid-temp
   .ineq-sign,.pan-value{animation:none!important}
 }
 </style>
-<link rel="stylesheet" href="design.css"></head>
+<link rel="stylesheet" href="design.css?v=review22"></head>
 <body>
 
 <header class="topbar">
@@ -499,7 +499,7 @@ function renderFeedback(fx){
     '<p class="fb-rule">基本性质'+h.propId+'：'+esc(propRule(h.propId))+'</p>';
 }
 function renderHistory(){
-  el.history.innerHTML='';
+  el.history.scrollTop=0;el.history.innerHTML='';
   el.historyEmpty.style.display=history.length?'none':'block';
   for(var i=history.length-1;i>=0;i--){
     var h=history[i];
@@ -556,5 +556,5 @@ el.setInitBtn.addEventListener('click',setInit);
 render(null);
 })();
 </script>
-<script src="design.js"></script></body>
+<script src="design.js?v=review22"></script></body>
 </html>

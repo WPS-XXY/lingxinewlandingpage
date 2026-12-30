@@ -8,3 +8,13 @@ let v=$('svg[aria-label^="子集"]');if(!v)return;v.setAttribute('viewBox','0 0 
 
 document.querySelector('.page.cover').insertAdjacentHTML('beforeend','<svg class="vennIntro" viewBox="0 0 500 360"><circle cx="176" cy="170" r="141" fill="#3e6fe1"/><circle cx="324" cy="170" r="141" fill="#fa7255"/><path class="shared" d="M250 50A141 141 0 0 1 250 290A141 141 0 0 1 250 50"/><g text-anchor="middle" fill="white"><text x="100" y="121">A</text><text x="400" y="121">B</text><text x="132" y="200">1</text><text x="250" y="180" fill="#172252">2</text><text x="368" y="200">3</text></g></svg>')
 
+
+;(()=>{
+const nav=[...document.querySelectorAll('.pick button')],qs=[...document.querySelectorAll('#qlist .qcard')];
+const sync=()=>qs.forEach((q,i)=>{const b=nav[i];if(!b)return;
+b.setAttribute('aria-current',String(q.style.display!=='none'));
+const done=q.classList.contains('locked'),correct=q.classList.contains('right');
+b.dataset.verdict=done?(correct?'yes':'no'):'';
+b.textContent=(i+1)+(done?(correct?' ✓':' ×'):'')});
+new MutationObserver(sync).observe(document.querySelector('#qlist'),{subtree:true,attributes:true,attributeFilter:['style','class']});sync()
+})()

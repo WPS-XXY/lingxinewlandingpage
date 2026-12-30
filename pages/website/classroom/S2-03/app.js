@@ -180,6 +180,11 @@ function makeCard(word, side, idx) {
   btn.innerHTML = side === 'word'
     ? '<span class="word-txt">' + meta.en + '</span><span class="check">✓</span>'
     : '<span class="emoji" role="img" aria-label="' + meta.zh + '">' + meta.emoji + '</span><span class="check">✓</span>';
+  const photos = {cat:'tabby',dog:'dog',bird:'robin',fish:'fish'};
+  if(side==='pic' && Object.hasOwn(photos,word) && GROUPS[0].name==='动物'){
+    const img=new Image();img.alt=meta.zh;img.src=photos[word]+'.jpg';
+    btn.querySelector('.emoji').replaceWith(img);
+  }
   btn.addEventListener('click', () => onCardClick(btn));
   return btn;
 }
@@ -231,7 +236,7 @@ function handleCorrect(wordEl, picEl, word) {
 
   S.matchedInRound++; renderPips(); updateHUD();
   playDing(); speak(word);
-  floatPts(picEl, '+' + pts);
+  // 正确分值由顶部提示统一展示。
   toast('配对成功！+' + pts + ' 分', 'good');
 
   const total = S.rounds[S.roundIdx].words.length;

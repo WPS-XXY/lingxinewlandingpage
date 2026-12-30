@@ -2,3 +2,14 @@ body{background:#f6f1e1;--area-fill:#ffbe41;--area-fill2:#ef6454;--area-stroke:#
 .col-right:has(#feedback:not([hidden])) #formulaCard{display:none}.col-right{gap:8px;padding:17px}.quiz-body .options{gap:5px}.quiz-body .options button{padding:8px 13px}.quiz-body .feedback{margin-top:7px;padding:9px;line-height:1.45}.quiz-card{flex:none}.chips{gap:6px}.quiz-body .q-text{margin:5px 0}
 
 #trap,#tri{stroke:#643f18;stroke-width:2}.squares #trap{fill:url(#honey)!important}.squares #tri{fill:url(#coral)!important}.controls label{font-size:18px;cursor:pointer}.kbd-hint{display:none}.squares #cutline{stroke:#8e2119;stroke-width:5}
+
+
+#chips .chip{font-variant-numeric:tabular-nums}
+.caption h2{line-height:1.32;text-wrap:balance}
+#stepDesc{font-size:24px;line-height:1.65}
+#stage[data-step="2"] #cutline{stroke-dasharray:10 7;animation:snip 1.5s linear infinite}
+@keyframes snip{to{stroke-dashoffset:-51}}
+#quizCard #feedback:not([hidden]){font-size:20px;border-inline-start:5px solid currentColor}
+.col-right:has(#feedback:not([hidden])) #quizCard{padding-top:12px}
+#cutReason{display:block;text-align:center;font:700 21px/1.4 system-ui;color:#253071;margin:0 auto 10px}
+#cutReason[hidden]{display:none}

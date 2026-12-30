@@ -9,3 +9,5 @@ body{background:#030404}
 @keyframes expose{from{filter:brightness(.42)}}
 .solar{top:98px;right:34px;width:570px}
 .solar figcaption{position:absolute;bottom:-19px;width:100%}
+
+.fig-sun{filter:drop-shadow(0 0 9px #ffb52955)}.dist-line{animation:distance22 2.5s linear infinite}@keyframes distance22{to{stroke-dashoffset:-56}}

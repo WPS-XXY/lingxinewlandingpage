@@ -3,3 +3,12 @@ body{background:#121c38;color:#eef5ff}.top{background:#f3ffb4}main#app{max-width
 #app:has(.fb)>:not(.q-card):not(#feedback){grid-column:1/-1}#app:has(.fb){gap:9px;padding-bottom:8px}
 
 #app .q-card{background:#fcfcf6;border-radius:3px;border-top:6px solid #bfff36}#app .eq-big{padding:22px 0;background:linear-gradient(90deg,#e7f1ff 50%,#ffecd9 50%);display:flex;justify-content:center;align-items:center;font:700 46px Georgia}#app .eq-big>span{flex:1;text-align:center}#app .eq-big>b{background:#141f39;color:white;padding:0 12px;border-radius:50%}#app .fb li{animation:solve .38s both;animation-delay:calc(var(--k)*.19s)}@keyframes solve{from{transform:translateY(-9px);opacity:0}}.checkline{border-left:5px solid #187857;background:#e1f8ee}
+
+
+.levels .level-card{position:relative;overflow:hidden}
+.levels .lv-badge{font:italic 700 54px/1 Georgia}
+.levels .level-card:after{content:attr(data-eq);position:absolute;top:32px;right:24px;font:italic 600 32px/1.35 Georgia;color:#202b47}
+.levels .lv-name{font-weight:800}
+#app .fb li::marker{font-weight:bold;color:#4767a0}
+#app .fb li .eq{font:600 23px/1.45 Georgia,serif}
+#app .fb .checkline{padding-left:12px}

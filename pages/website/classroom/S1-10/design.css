@@ -4,3 +4,16 @@ main{padding:16px 46px}.page.active{min-height:100%;display:grid;align-content:c
 .topbar #depth{background:#123c48;color:#fff;border:1px solid #5fa4ac}.dot[hidden]{display:none!important}
 
 #scene1 .flagWind{transform-origin:0 0;animation:waveFlag 1.2s ease-in-out infinite alternate}@keyframes waveFlag{to{transform:skewY(9deg)}}.seg-btn{font-size:20px!important}.scene-panel{overflow:hidden}
+
+
+.sum-left .flow{display:grid;grid-template-columns:1fr 38px 1fr;gap:9px}
+.sum-left .flow .fbox{padding:13px 6px;font-size:21px;border:1px solid #99cfcf66;animation:circulate 6s infinite}
+.sum-left .flow .fbox:nth-child(3){animation-delay:1.5s}
+.sum-left .flow .fbox:nth-child(5){grid-area:3/3;animation-delay:3s}
+.sum-left .flow .fbox:nth-child(7){grid-area:3/1;animation-delay:4.5s}
+.sum-left .flow .farrow:nth-child(4){grid-area:2/3;transform:rotate(90deg)}
+.sum-left .flow .farrow:nth-child(6){grid-area:3/2;transform:rotate(180deg)}
+.sum-left .flow .farrow{align-self:center;justify-self:center;line-height:1}
+.sum-right th:nth-child(2){color:#ffce76}.sum-right th:nth-child(3){color:#9fddff}
+@keyframes circulate{0%,21%{background:#ffda8f;color:#103441}25%,100%{background:#164251;color:white}}
+.sum-left .flow .fbox span{color:inherit}

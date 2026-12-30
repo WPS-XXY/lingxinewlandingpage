@@ -12,9 +12,15 @@
  window.showTen=frame
  const demo=()=>window.mode10===2?frame(14,7,true):frame(8,5,false)
  document.querySelectorAll('#modes button').forEach((btn,i)=>btn.onclick=()=>{document.querySelector('#modes .selected').classList.remove('selected');btn.classList.add('selected');window.mode10=i;demo()})
- demo();setInterval(()=>{if(!start.classList.contains('hidden'))demo()},4800)
+ demo();setInterval(()=>{if(start.getClientRects().length&&!art.classList.contains('mind')&&!art.contains(document.activeElement))demo()},4800)
 })()
 
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
 let ten=$('#ten');ten.onclick=e=>{if(e.target.closest('#ten>div'))ten.classList.toggle('mind')};new MutationObserver(()=>{ten.classList.remove('mind');ten.querySelector('div').title='点击遮住十格板'}).observe(ten,{childList:true});ten.querySelector('div').title='点击遮住十格板'
+})()
+
+;(()=>{
+const frame=document.querySelector('#ten');
+function bind(){let box=frame.querySelector('div');box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-label','遮住或展开十格板');box.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();box.click()}}}
+bind();new MutationObserver(bind).observe(frame,{childList:true})
 })()

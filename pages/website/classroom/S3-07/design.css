@@ -29,3 +29,18 @@ body{background:#edf5e9;--green:#006458;--ink:#0a3934}.stage:has(.cover.active){
 .scope .lens.tint:has([src$=".svg"]){width:100%;height:448px;aspect-ratio:auto;border:none;background:white}
 .scope .lens.tint img[src$=".svg"]{background:white;width:100%;height:100%;padding:10px}
 .scope .lens.tint:after{right:10px;bottom:10px}
+
+
+[data-name="组织"] .lv-body{grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
+[data-name="组织"] .scope{min-height:0;align-self:center}
+[data-name="组织"] .scope .lens{height:238px;max-height:none!important;padding:0}
+[data-name="组织"] .scope .lens img{width:100%;height:100%;object-fit:cover}
+[data-name="组织"] .tbl-wrap{align-self:center}
+[data-name="组织"] .cmp :is(td,th){padding:11px 10px;line-height:1.45}
+[data-name="组织"] .cmp tbody tr:nth-child(2){background:#ffe2dd;color:#793122;font-weight:650}
+[data-name="组织"] .pt{align-self:stretch}
+[data-name="组织"] .chainflow .cf{transition:background .25s}
+.scope .lens.focused:after{content:"−";background:#ad481f}
+.scope .lens:focus-visible{outline:4px solid #106254;outline-offset:4px}
+
+[data-name="组织"] .points{overflow:visible}

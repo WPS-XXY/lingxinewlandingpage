@@ -27,3 +27,14 @@ function paint(){
 }
 new MutationObserver(paint).observe(document.querySelector('#anim-stage'),{subtree:true,childList:true})
 })()
+
+;(()=>{
+const wall=document.querySelector('#weather'),label=document.createElement('small'),tag=document.querySelector('#q-tag');
+wall.prepend(label);
+function change(){
+ const shot={'蒸发':['../S1-08/drying','户外晾晒'],'生活现象':['../S1-08/window','窗边观察'],'霜的形成':['snow','对照观察 · 雪晶的电子显微照片'],'凝固点':['snow','冰晶观察 · 雪晶的电子显微照片']}[tag.textContent];
+ wall.classList.toggle('field',!!shot);label.textContent=shot?shot[1]:'冰川湖';
+ if(shot)wall.style.setProperty('--view','url('+shot[0]+'.jpg)')
+}
+new MutationObserver(change).observe(tag,{childList:true});change()
+})()

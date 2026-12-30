@@ -1,3 +1,16 @@
 body{background:#f8eed8;color:#232f26}.mountains{height:48vh;opacity:.92;animation:mist 7s ease-in-out infinite alternate}@keyframes mist{to{transform:scale(1.07) translateX(1%)}}#screen-start{padding-top:9vh}.title-row h1{font:800 100px STKaiti,serif;letter-spacing:14px}.seal{transform:rotate(8deg)}.rules,.subtitle{font-size:23px}.q-card{background:#fffaf1;border:0;border-top:5px solid #913627;box-shadow:none;padding:40px}.q-stem{font-size:32px}#screen-quiz{max-width:1160px;width:90vw;margin:auto}.q-card button{font-size:23px;color:#21281e}main:has(#screen-quiz:not([hidden])){max-width:1220px;padding:28px 20px}#screen-quiz .q-card{padding:26px 36px}
 
 #screen-quiz .q-card{position:relative;background:#fffbef;padding:38px 46px;border-top:6px solid #822e21;box-shadow:0 14px 0 -7px #ebd8b8,0 27px 0 -15px #bda789}#q-stem{font:700 32px/1.55 STKaiti,serif}#opts{display:grid;grid-template-columns:1fr 1fr;gap:13px}#opts button{font-size:25px;padding:17px}#q-stem b{display:inline-grid;place-items:center;vertical-align:middle;width:82px;height:82px;background:linear-gradient(#a432252c,#a432252c) center/1px 100% no-repeat,linear-gradient(#a432252c,#a432252c) center/100% 1px no-repeat;border:2px solid #ad4534;font-size:58px;color:#8b2115;animation:sealIn .45s}#feedback{border-left:5px solid #8e3225;font:600 23px/1.5 STKaiti,serif;animation:sealIn .4s}@keyframes sealIn{from{opacity:.15;transform:translateX(14px)}}
+
+
+body:has(#screen-start:not([hidden])){background:linear-gradient(90deg,#f8eed8 40%,transparent 69%),url(guo.jpg) right 38%/61% auto no-repeat,#f8eed8}
+body:has(#screen-start:not([hidden])) .mountains{display:none}
+main:has(#screen-start:not([hidden])){margin:0;padding:0;width:57%;max-width:none}
+#screen-start{padding-top:19vh}
+#screen-start:after{content:"北宋　郭熙《早春图》局部";position:fixed;bottom:30px;right:36px;color:#fff5df;background:#2d251bc9;padding:7px 14px;letter-spacing:2px}
+body:has(#screen-quiz:not([hidden])){background:linear-gradient(#fcf4e4ee,#f6e5cbbd),url(guo.jpg) center 46%/cover}
+body:has(#screen-quiz:not([hidden])) .mountains{display:none}
+#opts button{transition:background .25s,border-color .25s;text-align:left}
+#opts button:not(:disabled):hover{box-shadow:inset 5px 0 #8b2115;background:#f9e9cc}
+#screen-quiz .q-card{margin-top:5vh}
+@media(prefers-reduced-motion:no-preference){.title-row .seal{animation:sealPrint .6s both}@keyframes sealPrint{from{scale:1.7;opacity:0}75%{scale:.93}}}

@@ -3,3 +3,10 @@ body{padding:0}#deck .page{padding:4px 0 0}.q-grid{display:block}.q-grid .q-card
 .q-grid .q-ans svg{max-height:225px}
 
 #p3Fig{background:radial-gradient(ellipse at 50% 65%,#17314c,#081120 70%)}.ro-item{position:relative;overflow:hidden}.ro-item:after{content:"";position:absolute;bottom:0;left:0;height:7px;background:#ff6963;width:var(--angle)}.ro-r:after{background:#ffcb44}.ro-item output{font:700 46px Georgia;font-variant-numeric:tabular-nums}.term-card{border-left:5px solid #4ba8ed}.fig-ctrl button{font-size:19px}
+
+
+#p3Rev[aria-pressed=true]{background:#ffe7a2;color:#192336;border-color:#ffcf53}
+#p3Eq{font-size:21px;white-space:nowrap}
+#p3Fig svg{touch-action:none}
+#p3Fig line[marker-end]{filter:drop-shadow(0 0 3px #ffd99259)}
+.ro-item:after{transition:width .09s linear}

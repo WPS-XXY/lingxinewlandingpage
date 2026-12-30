@@ -24,3 +24,9 @@ if(location.search==='?cover'){
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
 svg($('#stage'),'<svg id="trace" viewBox="0 0 250 278"><text x="15" y="31" font-size="18" fill="#14416a">温度 / °C</text><path stroke="#abc1cf" d="M45 44V238H238M45 65H238M45 205H238" fill="none"/><g fill="#214469" font-size="16"><text x="10" y="70">100</text><text x="24" y="210">0</text><text x="160" y="263">时间 →</text></g><polyline stroke="#007888" stroke-width="3" fill="none"/><circle r="5" fill="#d45121"/></svg>');let data=[];$('#btnReset').addEventListener('click',()=>data=[]);setInterval(()=>{let t=Number($('#tempValue').textContent.replace('−','-'));if(!Number.isFinite(t))return;if(data.length===1&&t===data[0])return;data.push(t);if(data.length>240)data.shift();let x=i=>46+i*187/Math.max(55,data.length-1);$('#trace polyline').setAttribute('points',data.map((v,i)=>x(i)+','+(205-v*1.4)).join(' '));$('#trace circle').setAttribute('cx',x(data.length-1));$('#trace circle').setAttribute('cy',205-t*1.4)},180)
 })()
+
+;(()=>{
+let title=document.querySelector('#infoTitle');
+const sync=()=>title.parentNode.dataset.phase=/汽|气态|沸腾/.test(title.textContent)?'汽':/液态/.test(title.textContent)?'水':'冰';
+new MutationObserver(sync).observe(title,{childList:true});sync()
+})()

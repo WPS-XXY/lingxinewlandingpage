@@ -18,3 +18,7 @@ let d=document.createElement('dialog');document.body.append(d);d.className='scop
 })()
 
 
+
+;document.querySelectorAll('.demo-status').forEach(el=>{
+new MutationObserver(()=>el.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:330})).observe(el,{childList:true})
+})

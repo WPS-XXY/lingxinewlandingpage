@@ -2,3 +2,12 @@ body{background:#eff5fc}.slide{max-width:none;padding:15px 45px 20px;min-height:
 .slide:is([data-title=情境导入],[data-title=小结与作业]){zoom:.82;width:1440px;margin:auto}.slide .hwcard{padding:15px}.slide.active{padding-bottom:10px}
 
 .cover-right{background:linear-gradient(#ffdfc4,#fdf5e8,#cce7ff)!important}.scene:has(#tUp){border-top:6px solid #bd4a26}.scene:has(#shaft){border-top:6px solid #176295}.scene:has(.bill){border-top:6px solid #04725b}#zero.chosen{background:#1b385c;color:white}#sTemp{font-size:30px!important}
+
+
+.scene:has(#tUp) .stage{transition:background .4s}
+.scene:has(#tUp.on-pos) .stage{background:linear-gradient(#fff0d8,#fffbf4)}
+.scene:has(#tDown.on-neg) .stage{background:linear-gradient(#f5fbff,#cce5ff)}
+#shaft .fl.here{font-weight:800;box-shadow:inset 5px 0 #163956}
+#shaft .fl{transition:background .24s}
+#sMercury{transition:height .55s ease,background .45s}
+#sTemp,#elevRead{font-variant-numeric:tabular-nums}

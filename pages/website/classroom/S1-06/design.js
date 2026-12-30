@@ -17,3 +17,9 @@ if(location.search){let n=0;setInterval(()=>goTo(n=++n%5),3800)}
 ;(()=>{const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=(e,s)=>e.insertAdjacentHTML("beforeend",s);
 function half(){ $('#halfArc')?.remove();if(!/^第 1 /.test($('#stepReadout').textContent))return;svg($('#board'),'<g id="halfArc" transform="translate(730 310)" fill="#742341" text-anchor="middle"><path d="M-105 0A105 105 0 0 1 105 0" stroke="#b43142" stroke-width="10" fill="none"/><path stroke="#b43142" stroke-width="10" d="M-165 60H165" stroke-dasharray="330"><animate attributeName="stroke-dashoffset" values="330;0;0" dur="3s" repeatCount="indefinite"/></path><text y="125" font-size="26">半圈弧有多长？</text></g>')}half();new MutationObserver(half).observe($('#stepReadout'),{childList:true})
 })()
+
+;(()=>{
+const range=document.querySelector('#pieces input'),out=document.createElement('output');
+range.parentNode.append(out);out.style='display:inline-block;width:104px;font-variant-numeric:tabular-nums;color:#a42f35';
+const sync=()=>out.value=range.value+'%';range.addEventListener('input',sync);sync()
+})()

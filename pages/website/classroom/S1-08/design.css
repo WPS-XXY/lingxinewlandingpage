@@ -12,3 +12,12 @@ body{background:#e7edea}.app{max-width:1470px;grid-template-columns:950px 470px;
 .life article{padding:36px}.life h2{clear:both;padding:46px 0 24px;font:700 36px/1.4 system-ui}
 .life figcaption{font:16px system-ui}.life a{color:inherit}.life summary{cursor:pointer;font:600 24px system-ui;color:#05625b}
 .life details p{font-size:23px;padding-top:16px}.life button{cursor:pointer}
+
+
+.info-card{transition:background .4s}
+.info-card[data-phase="冰"]{background:#123c68}.info-card[data-phase="水"]{background:#00545b}.info-card[data-phase="汽"]{background:#733721}
+#tempValue{font-variant-numeric:tabular-nums}
+.life details[open] p{border-left:4px solid #107a76;padding:6px 15px;margin-top:18px;animation:observe22 .45s}
+@keyframes observe22{from{opacity:.15;translate:0 10px}}
+.life figure img{transition:scale 1.2s}
+.life:has(details[open]) img{scale:1.075}
